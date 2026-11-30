@@ -4,6 +4,92 @@ Consolidated archive of generated reports (newest first): weekly/monthly
 performance reports plus a compact per-day digest of the market picks.
 Maintained automatically by `consolidate_reports.py` -- do not edit by hand.
 
+<!-- report: weekly 2026-11-30 -->
+## Weekly Report — 2026-11-30
+
+WEEKLY PERFORMANCE REPORT
+2026-11-23 to 2026-11-30
+
+Home win picks
+Total picks: 70
+Wins: 41
+Losses: 26
+Pushes: 2
+Pending: 0
+Win rate: 61.2%
+
+Performance by confidence:
+  close: 33/51 wins (64.7%)
+  perfect: 1/2 wins (50.0%)
+  qualified: 7/14 wins (50.0%)
+
+DOUBLE CHANCE (HOME OR DRAW)
+Total picks: 70
+Wins: 56
+Losses: 11
+Pending: 2
+Win rate: 83.6%
+
+OVER 2.5 GOALS
+Total picks: 115
+Wins: 74
+Losses: 32
+Pushes: 4
+Pending: 0
+Win rate: 69.8%
+
+Performance by confidence:
+  qualified: 74/106 wins (69.8%)
+
+OVER 1.5 GOALS
+Total picks: 115
+Wins: 90
+Losses: 16
+Pending: 4
+Win rate: 84.9%
+
+UNDER 2.5 GOALS
+Total picks: 0
+Wins: 0
+Losses: 0
+Pushes: 0
+Pending: 0
+
+UNDER 3.5 GOALS
+Total picks: 0
+Wins: 0
+Losses: 0
+Pending: 0
+
+BTTS YES
+Total picks: 26
+Wins: 14
+Losses: 10
+Pushes: 1
+Pending: 0
+Win rate: 58.3%
+
+BTTS NO
+Total picks: 4
+Wins: 1
+Losses: 3
+Pushes: 0
+Pending: 0
+Win rate: 25.0%
+
+OVER 0.5 TEAM GOAL
+Total picks: 673
+Wins: 508
+Losses: 123
+Pushes: 11
+Pending: 8
+Win rate: 80.5%
+
+---
+For informational purposes only
+Gamble responsibly
+
+
 <!-- report: daily 2026-11-30 -->
 ## Daily Picks — 2026-11-30
 
