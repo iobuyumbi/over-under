@@ -4,6 +4,48 @@ Consolidated archive of generated reports (newest first): weekly/monthly
 performance reports plus a compact per-day digest of the market picks.
 Maintained automatically by `consolidate_reports.py` -- do not edit by hand.
 
+<!-- report: daily 2026-11-30 -->
+## Daily Picks — 2026-11-30
+
+### Over/Under 2.5  (5)
+  ✅ Lecce vs Atalanta (Italian Serie A) — Over 2.5 · High 80.5%
+  ✅ Lillestrom vs HamKam (Norwegian Tippeligaen) — Over 2.5 · High 79.8%
+  ✅ OB Odense vs Nordsjaelland (Danish SAS Ligaen) — Over 2.5 · High 74.8%
+  ✅ Cruz Azul vs Leon (Mexican Primera Apertura) — Over 2.5 · High 61.4%
+  ✅ Carshalton vs AFC Whyteleafe (Ryman Premier) — Over 2.5 · High 71.8%
+
+### BTTS  (1)
+  ✅ Besiktas vs Galatasaray (Turkish Super Lig) — BTTS Yes · High 68.3%
+
+### Home Win  (1)
+  👀 Benfica vs Famalicao (Portuguese Liga) — Home Win · High 90.1%
+
+### Team Goals Over 0.5  (23)
+  🔥 Real Oviedo vs Celta de Vigo B (Spanish Segunda) — Home to Score · High 84.7%
+  🔥 M. Netanya vs H Beer Sheva (Israeli League) — Home to Score · Medium 74.6%
+  ✅ Cagliari vs Milan (Italian Serie A) — Home to Score · Low 63.9%
+  ✅ Lillestrom vs HamKam (Norwegian Tippeligaen) — Home to Score · High 87.4%
+  ✅ OB Odense vs Nordsjaelland (Danish SAS Ligaen) — Home to Score · Medium 77.0%
+  ✅ Uni Craiova vs Din. Bucharest (Romanian Liga 1) — Home to Score · High 82.4%
+  ✅ Guadalajara vs Pachuca (Mexican Primera Apertura) — Home to Score · Medium 73.3%
+  ✅ Cruz Azul vs Leon (Mexican Primera Apertura) — Home to Score · High 85.6%
+  ✅ Mushuc Runa vs Tecnico Universitario (Ecuador Liga Pro) — Home to Score · Medium 72.2%
+  🔥 Lecce vs Atalanta (Italian Serie A) — Away to Score · High 91.6%
+  🔥 Carshalton vs AFC Whyteleafe (Ryman Premier) — Away to Score · High 89.7%
+  ✅ Goztepe vs Trabzonspor (Turkish Super Lig) — Away to Score · High 92.4%
+  ✅ Besiktas vs Galatasaray (Turkish Super Lig) — Away to Score · High 79.4%
+  ✅ Fakel Voronezh vs Spartak Moscow (Russian Premier) — Away to Score · High 83.5%
+  ✅ OB Odense vs Nordsjaelland (Danish SAS Ligaen) — Away to Score · High 89.9%
+  ✅ Korona Kielce vs Cracovia (Polish Ekstraklasa) — Away to Score · Medium 70.2%
+  ✅ Benfica vs Famalicao (Portuguese Liga) — Away to Score · Medium 74.1%
+  ✅ Real Oviedo vs Celta de Vigo B (Spanish Segunda) — Away to Score · Medium 67.4%
+  ✅ Kudrivka vs Metalist (Ukrainian League) — Away to Score · High 86.3%
+  ✅ Zemun vs FK Rad (Serbian League) — Away to Score · Medium 73.0%
+  ✅ Guadalajara vs Pachuca (Mexican Primera Apertura) — Away to Score · High 77.2%
+  ✅ Cruz Azul vs Leon (Mexican Primera Apertura) — Away to Score · High 77.9%
+  ✅ Mushuc Runa vs Tecnico Universitario (Ecuador Liga Pro) — Away to Score · Low 62.1%
+
+
 <!-- report: daily 2026-11-29 -->
 ## Daily Picks — 2026-11-29
 

@@ -2871,115 +2871,133 @@ date,home_team,away_team,score
 2026-11-28,Woking,Barrow,1-2
 2026-11-28,Wrexham,Portsmouth,1-0
 2026-11-28,Zemun,FK Rad,
-2026-11-29,AEK Athens,PAOK Salonika,
-2026-11-29,Albirex Niigata,Ventforet Kofu,
-2026-11-29,Almeria,Sp. Gijon,
-2026-11-29,Arda,CSKA,
-2026-11-29,Arsenal,Man City,
-2026-11-29,Atletico Mineiro,Vasco,
-2026-11-29,Atromitos,Panathinaikos,
-2026-11-29,Audax Italiano,Palestino,
-2026-11-29,Auxerre,Marseille,
-2026-11-29,B Dortmund,B Leverkusen,
-2026-11-29,Blaublitz Akita,Yokohama FC,
-2026-11-29,Boca Juniors,Gimnasia La Plata,
-2026-11-29,Botafogo,Bahia,
-2026-11-29,Brann,Kristiansund,
-2026-11-29,Braunschweig,Wolfsburg,
-2026-11-29,Brighton,Newcastle,
-2026-11-29,C Palace,Hull,
-2026-11-29,Cadiz,Cordoba,
-2026-11-29,Cerro Porteno,Club Guarani,
-2026-11-29,Cheonan City,Daegu,
-2026-11-29,Chungnam Asan,Busan IPark,
-2026-11-29,Como,Juventus,
-2026-11-29,Coritiba,Flamengo,
-2026-11-29,Corum,Kocaelispor,
-2026-11-29,Degerfors,Orgryte IS,
-2026-11-29,Den Haag,Utrecht,
-2026-11-29,Deportivo,Barcelona,
+2026-11-29,AEK Athens,PAOK Salonika,3-2
+2026-11-29,Albirex Niigata,Ventforet Kofu,5-3
+2026-11-29,Almeria,Sp. Gijon,1-0
+2026-11-29,Arda,CSKA,2-1
+2026-11-29,Arsenal,Man City,2-2
+2026-11-29,Atletico Mineiro,Vasco,0-2
+2026-11-29,Atromitos,Panathinaikos,0-4
+2026-11-29,Audax Italiano,Palestino,2-1
+2026-11-29,Auxerre,Marseille,0-2
+2026-11-29,B Dortmund,B Leverkusen,1-2
+2026-11-29,Blaublitz Akita,Yokohama FC,1-1
+2026-11-29,Boca Juniors,Gimnasia La Plata,1-0
+2026-11-29,Botafogo,Bahia,1-2
+2026-11-29,Brann,Kristiansund,2-0
+2026-11-29,Braunschweig,Wolfsburg,1-1
+2026-11-29,Brighton,Newcastle,0-1
+2026-11-29,C Palace,Hull,2-3
+2026-11-29,Cadiz,Cordoba,1-3
+2026-11-29,Cerro Porteno,Club Guarani,0-2
+2026-11-29,Cheonan City,Daegu,1-1
+2026-11-29,Chungnam Asan,Busan IPark,0-0
+2026-11-29,Como,Juventus,3-0
+2026-11-29,Coritiba,Flamengo,2-2
+2026-11-29,Corum,Kocaelispor,0-1
+2026-11-29,Degerfors,Orgryte IS,0-2
+2026-11-29,Den Haag,Utrecht,3-4
+2026-11-29,Deportivo,Barcelona,1-5
 2026-11-29,Deportivo Recoleta,Sp Luqueno,
-2026-11-29,Deportivo Tachira,Carabobo FC,
-2026-11-29,Everton de Vina del Mar,O'Higgins,
-2026-11-29,Eyupspor,Basaksehir,
-2026-11-29,F. Sittard,Heerenveen,
-2026-11-29,FC Brno,Viktoria Plzen,
-2026-11-29,FC Magdeburg,Cottbus,
-2026-11-29,FC Sion,Young Boys,
-2026-11-29,Fenerbahce,Erzurum B,
-2026-11-29,Ferencvaros,Zalaegerszeg,
-2026-11-29,Feyenoord,Ajax,
-2026-11-29,Fredrikstad,Aalesund,
-2026-11-29,Freiburg,RB Leipzig,
-2026-11-29,Fulham,Bournemouth,
-2026-11-29,Gazovik Orenburg,Rodina Moscow,
-2026-11-29,Gimpo Citizen,Hwaseong,
-2026-11-29,Granada,AD Ceuta,
-2026-11-29,Greuther Furth,Arminia,
-2026-11-29,Hearts,Celtic,
-2026-11-29,Hoffenheim,Augsburg,
-2026-11-29,IK Start,Sarpsborg,
-2026-11-29,Incheon United,Gangwon,
-2026-11-29,Independiente M,Once Caldas,
-2026-11-29,Instituto,River Plate,
-2026-11-29,Internacional,Red Bull Bragantino,
-2026-11-29,Jablonec,Pardubice,
-2026-11-29,Jeonnam Dragons,Suwon Samsung,
-2026-11-29,Jubilo Iwata,Tochigi City,
-2026-11-29,Kalmar,AIK Solna,
-2026-11-29,Karpaty Lvov,Polessya Zhitomir,
-2026-11-29,Kawasaki F,Gamba Osaka,
-2026-11-29,Koper,NK Celje,
-2026-11-29,Kryliya Sovetov,Din. Moscow,
-2026-11-29,Lech Poznan,Pogon Szczecin,
-2026-11-29,Legia Warsaw,Wieczysta Krakow,
-2026-11-29,Los Angeles FC,St. Louis City SC,
-2026-11-29,Lucerne,Lugano,
-2026-11-29,Lyngby,Viborg,
-2026-11-29,Lyon,Monaco,
-2026-11-29,Machida Zelvia,Tokyo Verdy,
-2026-11-29,Mallorca,Castellon,
-2026-11-29,Mirassol,Paranaense,
-2026-11-29,NEC Nijmegen,FC Twente,
-2026-11-29,Nagoya Grampus,Avispa Fukuoka,
-2026-11-29,Neman Grodno,Gomel,
-2026-11-29,Nublense,Cobresal,
-2026-11-29,OFI Crete,Levadiakos,
-2026-11-29,Oita Trinita,Tokushima Vortis,
+2026-11-29,Deportivo Tachira,Carabobo FC,2-1
+2026-11-29,Everton de Vina del Mar,O'Higgins,2-2
+2026-11-29,Eyupspor,Basaksehir,1-5
+2026-11-29,F. Sittard,Heerenveen,1-2
+2026-11-29,FC Brno,Viktoria Plzen,0-0
+2026-11-29,FC Magdeburg,Cottbus,2-1
+2026-11-29,FC Sion,Young Boys,0-1
+2026-11-29,Fenerbahce,Erzurum B,3-0
+2026-11-29,Ferencvaros,Zalaegerszeg,1-0
+2026-11-29,Feyenoord,Ajax,1-1
+2026-11-29,Fredrikstad,Aalesund,4-3
+2026-11-29,Freiburg,RB Leipzig,2-2
+2026-11-29,Fulham,Bournemouth,1-2
+2026-11-29,Gazovik Orenburg,Rodina Moscow,1-2
+2026-11-29,Gimpo Citizen,Hwaseong,0-1
+2026-11-29,Granada,AD Ceuta,3-1
+2026-11-29,Greuther Furth,Arminia,0-0
+2026-11-29,Hearts,Celtic,3-1
+2026-11-29,Hoffenheim,Augsburg,0-4
+2026-11-29,IK Start,Sarpsborg,2-1
+2026-11-29,Incheon United,Gangwon,1-4
+2026-11-29,Independiente M,Once Caldas,1-0
+2026-11-29,Instituto,River Plate,0-1
+2026-11-29,Internacional,Red Bull Bragantino,1-0
+2026-11-29,Jablonec,Pardubice,1-0
+2026-11-29,Jeonnam Dragons,Suwon Samsung,2-2
+2026-11-29,Jubilo Iwata,Tochigi City,1-0
+2026-11-29,Kalmar,AIK Solna,5-0
+2026-11-29,Karpaty Lvov,Polessya Zhitomir,1-1
+2026-11-29,Kawasaki F,Gamba Osaka,1-2
+2026-11-29,Koper,NK Celje,1-1
+2026-11-29,Kryliya Sovetov,Din. Moscow,0-0
+2026-11-29,Lech Poznan,Pogon Szczecin,0-3
+2026-11-29,Legia Warsaw,Wieczysta Krakow,2-0
+2026-11-29,Los Angeles FC,St. Louis City SC,4-1
+2026-11-29,Lucerne,Lugano,2-2
+2026-11-29,Lyngby,Viborg,2-4
+2026-11-29,Lyon,Monaco,1-3
+2026-11-29,Machida Zelvia,Tokyo Verdy,4-1
+2026-11-29,Mallorca,Castellon,0-0
+2026-11-29,Mirassol,Paranaense,3-0
+2026-11-29,NEC Nijmegen,FC Twente,0-1
+2026-11-29,Nagoya Grampus,Avispa Fukuoka,1-0
+2026-11-29,Neman Grodno,Gomel,2-3
+2026-11-29,Nublense,Cobresal,2-0
+2026-11-29,OFI Crete,Levadiakos,1-0
+2026-11-29,Oita Trinita,Tokushima Vortis,1-2
 2026-11-29,Olimpia,Sp. San Lorenzo,
-2026-11-29,Otelul Galati,UT Arad,
-2026-11-29,PEC Zwolle,AZ Alkmaar,
-2026-11-29,Portland Timb.,Dallas,
-2026-11-29,R. Rostov,FK Krasnodar,
-2026-11-29,RB Salzburg,LASK Linz,
-2026-11-29,Randers,AC Horsens,
-2026-11-29,Rapid Buch.,Botosani,
-2026-11-29,Ried,Hartberg,
-2026-11-29,Roma,Monza,
-2026-11-29,Rosario,Barracas Central,
-2026-11-29,Royal Antwerp,Anderlecht,
-2026-11-29,Sandefjord,Tromso,
-2026-11-29,Santa Fe,Atletico Nacional,
-2026-11-29,Sassuolo,Napoli,
-2026-11-29,Silkeborg,Aarhus,
-2026-11-29,Sint-Truidense,Genk,
-2026-11-29,Slavia Mozyr,Dinamo Brest,
-2026-11-29,Slavia Prague,Banik Ostrava,
-2026-11-29,Sociedad,Sevilla,
+2026-11-29,Otelul Galati,UT Arad,1-0
+2026-11-29,PEC Zwolle,AZ Alkmaar,1-1
+2026-11-29,Portland Timb.,Dallas,2-2
+2026-11-29,R. Rostov,FK Krasnodar,1-1
+2026-11-29,RB Salzburg,LASK Linz,1-1
+2026-11-29,Randers,AC Horsens,1-0
+2026-11-29,Rapid Buch.,Botosani,5-0
+2026-11-29,Ried,Hartberg,0-0
+2026-11-29,Roma,Monza,4-0
+2026-11-29,Rosario,Barracas Central,2-2
+2026-11-29,Royal Antwerp,Anderlecht,0-1
+2026-11-29,Sandefjord,Tromso,2-2
+2026-11-29,Santa Fe,Atletico Nacional,1-1
+2026-11-29,Sassuolo,Napoli,0-0
+2026-11-29,Silkeborg,Aarhus,0-3
+2026-11-29,Sint-Truidense,Genk,3-3
+2026-11-29,Slavia Mozyr,Dinamo Brest,0-1
+2026-11-29,Slavia Prague,Banik Ostrava,3-2
+2026-11-29,Sociedad,Sevilla,2-4
 2026-11-29,Sportivo Ameliano,Libertad,
-2026-11-29,St Liege,Club Brugge,
-2026-11-29,Sturm Graz,Swarovski Wattens,
-2026-11-29,Suwon FC,Cheongju,
-2026-11-29,Swansea,Cardiff,
-2026-11-29,Tegevajaro Miyazaki,Sagan Tosu,
-2026-11-29,Thun,St Gallen,
-2026-11-29,Toulouse,Rennes,
-2026-11-29,Udinese,Fiorentina,
-2026-11-29,Union La Calera,Universidad de Concepcion,
-2026-11-29,Union St Gilloise,Gent,
-2026-11-29,Valencia,Osasuna,
-2026-11-29,Vegalta Sendai,Montedio Yamagata,
-2026-11-29,Viking,Valerenga,
-2026-11-29,Vitoria,Santos,
-2026-11-29,Yokohama F. Marinos,FC Tokyo,
-2026-11-29,Zeleznicar Pancevo,OFK Belgrade,
+2026-11-29,St Liege,Club Brugge,3-1
+2026-11-29,Sturm Graz,Swarovski Wattens,1-2
+2026-11-29,Suwon FC,Cheongju,3-3
+2026-11-29,Swansea,Cardiff,3-0
+2026-11-29,Tegevajaro Miyazaki,Sagan Tosu,1-2
+2026-11-29,Thun,St Gallen,2-0
+2026-11-29,Toulouse,Rennes,3-2
+2026-11-29,Udinese,Fiorentina,1-0
+2026-11-29,Union La Calera,Universidad de Concepcion,2-1
+2026-11-29,Union St Gilloise,Gent,3-1
+2026-11-29,Valencia,Osasuna,1-1
+2026-11-29,Vegalta Sendai,Montedio Yamagata,3-0
+2026-11-29,Viking,Valerenga,7-2
+2026-11-29,Vitoria,Santos,2-3
+2026-11-29,Yokohama F. Marinos,FC Tokyo,1-1
+2026-11-29,Zeleznicar Pancevo,OFK Belgrade,2-0
+2026-11-30,Lecce,Atalanta,
+2026-11-30,Lillestrom,HamKam,
+2026-11-30,OB Odense,Nordsjaelland,
+2026-11-30,Cruz Azul,Leon,
+2026-11-30,Carshalton,AFC Whyteleafe,
+2026-11-30,Benfica,Famalicao,
+2026-11-30,Besiktas,Galatasaray,
+2026-11-30,Real Oviedo,Celta de Vigo B,
+2026-11-30,M. Netanya,H Beer Sheva,
+2026-11-30,Cagliari,Milan,
+2026-11-30,Uni Craiova,Din. Bucharest,
+2026-11-30,Guadalajara,Pachuca,
+2026-11-30,Mushuc Runa,Tecnico Universitario,
+2026-11-30,Goztepe,Trabzonspor,
+2026-11-30,Fakel Voronezh,Spartak Moscow,
+2026-11-30,Korona Kielce,Cracovia,
+2026-11-30,Kudrivka,Metalist,
+2026-11-30,Zemun,FK Rad,
