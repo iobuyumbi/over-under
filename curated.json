@@ -1,5 +1,6 @@
 {
   "date": "2026-11-30",
+  "publish_days": 5,
   "rules": {
     "allow_watchlist": false,
     "allow_weak_league": false,
@@ -36,13 +37,13 @@
     ]
   },
   "counts": {
-    "parsed": 45,
-    "accepted": 2,
-    "rejected": 43,
+    "parsed": 55,
+    "accepted": 15,
+    "rejected": 40,
     "accepted_by_market": {
-      "Over/Under": 2,
+      "Over/Under": 14,
       "BTTS": 0,
-      "Home Win": 0
+      "Home Win": 1
     }
   },
   "accepted": [
@@ -57,7 +58,7 @@
       "tier": "Solid",
       "xg_home": 1.57,
       "xg_away": 2.69,
-      "stake_pct": "0.7% @ 2.0",
+      "stake_pct": "0.5% @ 2.0",
       "ev_per_dollar": "+59.6c/$  ·  Edge +59.6%",
       "has_weak_flag": false,
       "has_thin_data": false,
@@ -78,7 +79,7 @@
       "tier": "Solid",
       "xg_home": 1.29,
       "xg_away": 2.62,
-      "stake_pct": "0.5% @ 2.0",
+      "stake_pct": "0.4% @ 2.0",
       "ev_per_dollar": "+49.6c/$  ·  Edge +49.6%",
       "has_weak_flag": false,
       "has_thin_data": false,
@@ -87,9 +88,290 @@
         "Missed: Away over 2.5 (last 3) (1/3); Away over 2.5 (last 6) (2/6) (+1 more)"
       ],
       "reject_reason": null
+    },
+    {
+      "fixture": "Coventry vs Ipswich",
+      "date": "2026-12-01",
+      "league": "Premier League",
+      "market": "Over/Under",
+      "pick": "Over 2.5",
+      "confidence_pct": 87.4,
+      "confidence_label": "High",
+      "tier": "Solid",
+      "xg_home": 3.15,
+      "xg_away": 1.83,
+      "stake_pct": "0.6% @ 2.0",
+      "ev_per_dollar": "+74.8c/$  ·  Edge +74.8%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 18/15 checks passed",
+      "notes": [],
+      "reject_reason": null
+    },
+    {
+      "fixture": "Barnsley vs Wycombe",
+      "date": "2026-12-01",
+      "league": "Football League One",
+      "market": "Over/Under",
+      "pick": "Over 2.5",
+      "confidence_pct": 84.3,
+      "confidence_label": "High",
+      "tier": "Solid",
+      "xg_home": 2.45,
+      "xg_away": 2.2,
+      "stake_pct": "0.5% @ 2.0",
+      "ev_per_dollar": "+68.6c/$  ·  Edge +68.6%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 16/15 checks passed",
+      "notes": [
+        "Missed: Away over 2.5 (last 3) (1/3); Away over 2.5 (last 6) (2/6)"
+      ],
+      "reject_reason": null
+    },
+    {
+      "fixture": "Hapoel Jerusalem vs H. Haifa",
+      "date": "2026-12-01",
+      "league": "Israeli League",
+      "market": "Over/Under",
+      "pick": "Over 2.5",
+      "confidence_pct": 74.5,
+      "confidence_label": "High",
+      "tier": "Solid",
+      "xg_home": 1.84,
+      "xg_away": 2.05,
+      "stake_pct": "0.4% @ 2.0",
+      "ev_per_dollar": "+49.0c/$  ·  Edge +49.0%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 18/15 checks passed",
+      "notes": [],
+      "reject_reason": null
+    },
+    {
+      "fixture": "Chelsea vs C Palace",
+      "date": "2026-12-02",
+      "league": "Premier League",
+      "market": "Over/Under",
+      "pick": "Over 2.5",
+      "confidence_pct": 88.2,
+      "confidence_label": "High",
+      "tier": "Solid",
+      "xg_home": 3.2,
+      "xg_away": 1.88,
+      "stake_pct": "0.6% @ 2.0",
+      "ev_per_dollar": "+76.4c/$  ·  Edge +76.4%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 16/15 checks passed",
+      "notes": [
+        "Missed: Away over 2.5 (last 3) (1/3); Home over 2.5 (last 3) (1/3)"
+      ],
+      "reject_reason": null
+    },
+    {
+      "fixture": "Hearts vs Aberdeen",
+      "date": "2026-12-02",
+      "league": "Scottish Premier",
+      "market": "Over/Under",
+      "pick": "Over 2.5",
+      "confidence_pct": 82.5,
+      "confidence_label": "High",
+      "tier": "Solid",
+      "xg_home": 2.26,
+      "xg_away": 2.23,
+      "stake_pct": "0.5% @ 2.0",
+      "ev_per_dollar": "+65.0c/$  ·  Edge +65.0%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 18/15 checks passed",
+      "notes": [],
+      "reject_reason": null
+    },
+    {
+      "fixture": "Dundee vs Celtic",
+      "date": "2026-12-02",
+      "league": "Scottish Premier",
+      "market": "Over/Under",
+      "pick": "Over 2.5",
+      "confidence_pct": 74.5,
+      "confidence_label": "High",
+      "tier": "Solid",
+      "xg_home": 1.85,
+      "xg_away": 2.04,
+      "stake_pct": "0.4% @ 2.0",
+      "ev_per_dollar": "+49.0c/$  ·  Edge +49.0%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 18/15 checks passed",
+      "notes": [],
+      "reject_reason": null
+    },
+    {
+      "fixture": "B Leverkusen vs RB Leipzig",
+      "date": "2026-12-02",
+      "league": "German Cup",
+      "market": "Over/Under",
+      "pick": "Over 2.5",
+      "confidence_pct": 80.3,
+      "confidence_label": "High",
+      "tier": "Solid",
+      "xg_home": 2.01,
+      "xg_away": 2.29,
+      "stake_pct": "0.5% @ 2.0",
+      "ev_per_dollar": "+60.6c/$  ·  Edge +60.6%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 18/15 checks passed",
+      "notes": [],
+      "reject_reason": null
+    },
+    {
+      "fixture": "Wealdstone vs Woking",
+      "date": "2026-12-04",
+      "league": "National League",
+      "market": "Over/Under",
+      "pick": "Over 2.5",
+      "confidence_pct": 80.0,
+      "confidence_label": "High",
+      "tier": "Solid",
+      "xg_home": 2.46,
+      "xg_away": 1.82,
+      "stake_pct": "0.5% @ 2.0",
+      "ev_per_dollar": "+60.0c/$  ·  Edge +60.0%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 16/15 checks passed",
+      "notes": [
+        "Missed: Overall goal activity (6) (neither team had activity in all available: 6/6)"
+      ],
+      "reject_reason": null
+    },
+    {
+      "fixture": "Toulouse vs PSG",
+      "date": "2026-12-04",
+      "league": "French Ligue 1",
+      "market": "Over/Under",
+      "pick": "Over 2.5",
+      "confidence_pct": 86.4,
+      "confidence_label": "High",
+      "tier": "Solid",
+      "xg_home": 1.07,
+      "xg_away": 3.8,
+      "stake_pct": "0.6% @ 2.0",
+      "ev_per_dollar": "+72.8c/$  ·  Edge +72.8%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 14/15 checks passed",
+      "notes": [
+        "Missed: Home goal volume (last 6) (scored 9, opp conceded 7); Home over 2.5 (last 6) (3/6) (+1 more)"
+      ],
+      "reject_reason": null
+    },
+    {
+      "fixture": "Arminia vs Dyn Dresden",
+      "date": "2026-12-04",
+      "league": "German Bundesliga 2",
+      "market": "Over/Under",
+      "pick": "Over 2.5",
+      "confidence_pct": 72.5,
+      "confidence_label": "High",
+      "tier": "Solid",
+      "xg_home": 2.23,
+      "xg_away": 1.53,
+      "stake_pct": "0.4% @ 2.0",
+      "ev_per_dollar": "+45.0c/$  ·  Edge +45.0%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 16/15 checks passed",
+      "notes": [
+        "Missed: Away goal volume (last 6) (scored 9, opp conceded 8); Overall goal activity (6) (neither team had activity in all available: 6/6)"
+      ],
+      "reject_reason": null
+    },
+    {
+      "fixture": "Molde vs Viking",
+      "date": "2026-12-04",
+      "league": "Norwegian Tippeligaen",
+      "market": "Over/Under",
+      "pick": "Over 2.5",
+      "confidence_pct": 78.4,
+      "confidence_label": "High",
+      "tier": "Solid",
+      "xg_home": 2.05,
+      "xg_away": 2.11,
+      "stake_pct": "0.5% @ 2.0",
+      "ev_per_dollar": "+56.8c/$  ·  Edge +56.8%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 18/15 checks passed",
+      "notes": [],
+      "reject_reason": null
+    },
+    {
+      "fixture": "Telstar vs FC Groningen",
+      "date": "2026-12-04",
+      "league": "Netherlands League",
+      "market": "Over/Under",
+      "pick": "Over 2.5",
+      "confidence_pct": 89.3,
+      "confidence_label": "High",
+      "tier": "Solid",
+      "xg_home": 2.59,
+      "xg_away": 2.64,
+      "stake_pct": "0.6% @ 2.0",
+      "ev_per_dollar": "+78.6c/$  ·  Edge +78.6%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 18/15 checks passed",
+      "notes": [],
+      "reject_reason": null
+    },
+    {
+      "fixture": "Connah's Q vs Holywell Town",
+      "date": "2026-12-04",
+      "league": "Welsh Premier",
+      "market": "Home Win",
+      "pick": "Home Win",
+      "confidence_pct": 94.2,
+      "confidence_label": "High",
+      "tier": "Premium",
+      "xg_home": null,
+      "xg_away": null,
+      "stake_pct": "9.3% @ 2.8",
+      "ev_per_dollar": "+163.8c/$  ·  Edge +163.8%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 11/11 checks passed",
+      "notes": [
+        "H2H note: Away defence gate: venue_5/5 (PASS)"
+      ],
+      "reject_reason": null
     }
   ],
   "rejected_top": [
+    {
+      "fixture": "Banks o'Dee vs Buckie Thistle",
+      "date": "2026-12-04",
+      "league": "Scottish Highland League",
+      "market": "Home Win",
+      "pick": "Home Win",
+      "confidence_pct": 92.0,
+      "confidence_label": "High",
+      "tier": "Watchlist",
+      "xg_home": null,
+      "xg_away": null,
+      "stake_pct": "0.0% @ 2.8",
+      "ev_per_dollar": "+157.6c/$  ·  Edge +157.6%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 9/11 checks passed",
+      "notes": [
+        "H2H note: Away defence gate: venue_5/5 (PASS)",
+        "Missed: Away goals scored (12 > 5); Home goals conceded (7 > 5)"
+      ],
+      "reject_reason": "tier Watchlist"
+    },
     {
       "fixture": "Juventus vs Sassuolo",
       "date": "2026-12-03",
@@ -110,7 +392,7 @@
         "H2H note: Away defence gate: venue_5/5 (PASS)",
         "Missed: Away goals scored (6 > 5); Home goals conceded (6 > 5)"
       ],
-      "reject_reason": "not today (2026-12-03)"
+      "reject_reason": "tier Watchlist"
     },
     {
       "fixture": "Cruzeiro vs Internacional",
@@ -132,7 +414,7 @@
         "H2H note: Away defence gate: venue_5/5 (PASS)",
         "Missed: Away goals conceded (9 < 10)"
       ],
-      "reject_reason": "not today (2026-12-03)"
+      "reject_reason": "tier Watchlist"
     },
     {
       "fixture": "Benfica vs Famalicao",
@@ -167,7 +449,7 @@
       "tier": "Premium",
       "xg_home": null,
       "xg_away": null,
-      "stake_pct": "13.2% @ 2.8",
+      "stake_pct": "8.3% @ 2.8",
       "ev_per_dollar": "+147.2c/$  ·  Edge +147.2%",
       "has_weak_flag": true,
       "has_thin_data": false,
@@ -175,28 +457,7 @@
       "notes": [
         "H2H note: Away defence gate: venue_5/5 (PASS)"
       ],
-      "reject_reason": "not today (2026-12-03)"
-    },
-    {
-      "fixture": "Chelsea vs C Palace",
-      "date": "2026-12-02",
-      "league": "Premier League",
-      "market": "Over/Under",
-      "pick": "Over 2.5",
-      "confidence_pct": 88.2,
-      "confidence_label": "High",
-      "tier": "Solid",
-      "xg_home": 3.2,
-      "xg_away": 1.88,
-      "stake_pct": "0.8% @ 2.0",
-      "ev_per_dollar": "+76.4c/$  ·  Edge +76.4%",
-      "has_weak_flag": false,
-      "has_thin_data": false,
-      "profile_checks": "Profile: 16/15 checks passed",
-      "notes": [
-        "Missed: Away over 2.5 (last 3) (1/3); Home over 2.5 (last 3) (1/3)"
-      ],
-      "reject_reason": "not today (2026-12-02)"
+      "reject_reason": "weak-ROI / poor-league-win-rate flag"
     },
     {
       "fixture": "Bournemouth vs Brighton",
@@ -218,26 +479,28 @@
         "H2H note: Away defence gate: best_v3/5_o4/10 (FAIL)",
         "Missed: Away goals conceded (6 < 10); Away overall form (5) (3W-2L in 5)"
       ],
-      "reject_reason": "not today (2026-12-02)"
+      "reject_reason": "tier Watchlist"
     },
     {
-      "fixture": "Coventry vs Ipswich",
-      "date": "2026-12-01",
-      "league": "Premier League",
+      "fixture": "Bologna vs Roma",
+      "date": "2026-12-04",
+      "league": "Italian Serie A",
       "market": "Over/Under",
       "pick": "Over 2.5",
-      "confidence_pct": 87.4,
+      "confidence_pct": 87.0,
       "confidence_label": "High",
       "tier": "Solid",
-      "xg_home": 3.15,
-      "xg_away": 1.83,
-      "stake_pct": "0.8% @ 2.0",
-      "ev_per_dollar": "+74.8c/$  ·  Edge +74.8%",
-      "has_weak_flag": false,
+      "xg_home": 1.14,
+      "xg_away": 3.8,
+      "stake_pct": "0.6% @ 2.0",
+      "ev_per_dollar": "+74.0c/$  ·  Edge +74.0%",
+      "has_weak_flag": true,
       "has_thin_data": false,
-      "profile_checks": "Profile: 18/15 checks passed",
-      "notes": [],
-      "reject_reason": "not today (2026-12-01)"
+      "profile_checks": "Profile: 16/15 checks passed",
+      "notes": [
+        "Missed: Home over 2.5 (last 6) (3/6); Home total goals (last 6) (16)"
+      ],
+      "reject_reason": "weak-ROI / poor-league-win-rate flag"
     },
     {
       "fixture": "Inter vs Genoa",
@@ -259,47 +522,7 @@
         "H2H note: Away defence gate: venue_4/5 (PASS)",
         "Missed: Away overall form (5) (3W-2L in 5)"
       ],
-      "reject_reason": "not today (2026-12-01)"
-    },
-    {
-      "fixture": "Barnsley vs Wycombe",
-      "date": "2026-12-01",
-      "league": "Football League One",
-      "market": "Over/Under",
-      "pick": "Over 2.5",
-      "confidence_pct": 84.3,
-      "confidence_label": "High",
-      "tier": "Solid",
-      "xg_home": 2.45,
-      "xg_away": 2.2,
-      "stake_pct": "0.8% @ 2.0",
-      "ev_per_dollar": "+68.6c/$  ·  Edge +68.6%",
-      "has_weak_flag": false,
-      "has_thin_data": false,
-      "profile_checks": "Profile: 16/15 checks passed",
-      "notes": [
-        "Missed: Away over 2.5 (last 3) (1/3); Away over 2.5 (last 6) (2/6)"
-      ],
-      "reject_reason": "not today (2026-12-01)"
-    },
-    {
-      "fixture": "Hearts vs Aberdeen",
-      "date": "2026-12-02",
-      "league": "Scottish Premier",
-      "market": "Over/Under",
-      "pick": "Over 2.5",
-      "confidence_pct": 82.5,
-      "confidence_label": "High",
-      "tier": "Solid",
-      "xg_home": 2.26,
-      "xg_away": 2.23,
-      "stake_pct": "0.7% @ 2.0",
-      "ev_per_dollar": "+65.0c/$  ·  Edge +65.0%",
-      "has_weak_flag": false,
-      "has_thin_data": false,
-      "profile_checks": "Profile: 18/15 checks passed",
-      "notes": [],
-      "reject_reason": "not today (2026-12-02)"
+      "reject_reason": "tier Watchlist"
     },
     {
       "fixture": "Ferencvaros vs Honved",
@@ -312,7 +535,7 @@
       "tier": "Solid",
       "xg_home": null,
       "xg_away": null,
-      "stake_pct": "11.8% @ 2.8",
+      "stake_pct": "7.4% @ 2.8",
       "ev_per_dollar": "+131.0c/$  ·  Edge +131.0%",
       "has_weak_flag": false,
       "has_thin_data": false,
@@ -321,7 +544,7 @@
         "H2H note: Away defence gate: venue_4/5 (PASS)",
         "Missed: Away goals scored (9 > 5); Home recent form (1/2 < 2)"
       ],
-      "reject_reason": "not today (2026-12-03)"
+      "reject_reason": "confidence 82.5% < 85.0%"
     },
     {
       "fixture": "Dallas vs Portland Timb.",
@@ -343,7 +566,7 @@
         "H2H note: Away defence gate: venue_4/5 (PASS) · 4 H2H meetings logged",
         "Missed: Away goals scored (9 > 5); Away overall form (5) (3W-1L in 5)"
       ],
-      "reject_reason": "not today (2026-12-03)"
+      "reject_reason": "tier Watchlist"
     },
     {
       "fixture": "Dunfermline vs Arbroath",
@@ -365,7 +588,7 @@
         "H2H note: Away defence gate: venue_5/5 (PASS)",
         "Missed: Away overall form (5) (4W-1L in 5)"
       ],
-      "reject_reason": "not today (2026-12-01)"
+      "reject_reason": "tier Watchlist"
     },
     {
       "fixture": "Marine vs Bedford",
@@ -387,7 +610,7 @@
         "H2H note: Away defence gate: venue_5/5 (PASS)",
         "Missed: Away goals scored (6 > 5); Home recent form (1/2 < 2)"
       ],
-      "reject_reason": "not today (2026-12-01)"
+      "reject_reason": "tier Watchlist"
     },
     {
       "fixture": "Berkhamsted vs Basingstoke",
@@ -400,7 +623,7 @@
       "tier": "Solid",
       "xg_home": 2.64,
       "xg_away": 1.77,
-      "stake_pct": "0.7% @ 2.0",
+      "stake_pct": "0.5% @ 2.0",
       "ev_per_dollar": "+63.2c/$  ·  Edge +63.2%",
       "has_weak_flag": false,
       "has_thin_data": false,
@@ -408,7 +631,7 @@
       "notes": [
         "Missed: Away goal volume (last 6) (scored 7, opp conceded 8)"
       ],
-      "reject_reason": "not today (2026-12-01)"
+      "reject_reason": "conservative league keyword: Southern League"
     },
     {
       "fixture": "Lecce vs Atalanta",
@@ -421,7 +644,7 @@
       "tier": "Solid",
       "xg_home": 0.91,
       "xg_away": 3.41,
-      "stake_pct": "0.7% @ 2.0",
+      "stake_pct": "0.5% @ 2.0",
       "ev_per_dollar": "+61.0c/$  ·  Edge +61.0%",
       "has_weak_flag": true,
       "has_thin_data": false,
@@ -442,13 +665,13 @@
       "tier": "Solid",
       "xg_home": 1.69,
       "xg_away": 2.63,
-      "stake_pct": "0.7% @ 2.0",
+      "stake_pct": "0.5% @ 2.0",
       "ev_per_dollar": "+61.0c/$  ·  Edge +61.0%",
       "has_weak_flag": true,
       "has_thin_data": false,
       "profile_checks": "Profile: 18/15 checks passed",
       "notes": [],
-      "reject_reason": "not today (2026-12-01)"
+      "reject_reason": "weak-ROI / poor-league-win-rate flag"
     },
     {
       "fixture": "Warrington vs Bury",
@@ -461,7 +684,7 @@
       "tier": "Solid",
       "xg_home": 1.81,
       "xg_away": 2.49,
-      "stake_pct": "0.7% @ 2.0",
+      "stake_pct": "0.5% @ 2.0",
       "ev_per_dollar": "+60.6c/$  ·  Edge +60.6%",
       "has_weak_flag": false,
       "has_thin_data": false,
@@ -469,26 +692,7 @@
       "notes": [
         "Missed: Overall goal activity (6) (neither team had activity in all available: 6/6)"
       ],
-      "reject_reason": "not today (2026-12-01)"
-    },
-    {
-      "fixture": "B Leverkusen vs RB Leipzig",
-      "date": "2026-12-02",
-      "league": "German Cup",
-      "market": "Over/Under",
-      "pick": "Over 2.5",
-      "confidence_pct": 80.3,
-      "confidence_label": "High",
-      "tier": "Solid",
-      "xg_home": 2.01,
-      "xg_away": 2.29,
-      "stake_pct": "0.7% @ 2.0",
-      "ev_per_dollar": "+60.6c/$  ·  Edge +60.6%",
-      "has_weak_flag": false,
-      "has_thin_data": false,
-      "profile_checks": "Profile: 18/15 checks passed",
-      "notes": [],
-      "reject_reason": "not today (2026-12-02)"
+      "reject_reason": "conservative league keyword: Unibond"
     },
     {
       "fixture": "Oxford vs Sheff Wed",
@@ -510,7 +714,7 @@
         "H2H note: Away defence gate: venue_4/5 (PASS)",
         "Missed: Away goals conceded (9 < 10)"
       ],
-      "reject_reason": "not today (2026-12-01)"
+      "reject_reason": "tier Watchlist"
     },
     {
       "fixture": "Chicago vs Charlotte FC",
@@ -523,7 +727,7 @@
       "tier": "Premium",
       "xg_home": 1.67,
       "xg_away": 2.62,
-      "stake_pct": "0.7% @ 2.0",
+      "stake_pct": "0.5% @ 2.0",
       "ev_per_dollar": "+60.2c/$  ·  Edge +60.2%",
       "has_weak_flag": true,
       "has_thin_data": false,
@@ -531,7 +735,7 @@
       "notes": [
         "H2H note: 4 H2H meetings logged"
       ],
-      "reject_reason": "not today (2026-12-03)"
+      "reject_reason": "weak-ROI / poor-league-win-rate flag"
     },
     {
       "fixture": "Chicago vs Charlotte FC",
@@ -550,7 +754,7 @@
       "has_thin_data": false,
       "profile_checks": "",
       "notes": [],
-      "reject_reason": "not today (2026-12-03)"
+      "reject_reason": "weak-ROI / poor-league-win-rate flag"
     },
     {
       "fixture": "Berkhamsted vs Basingstoke",
@@ -569,7 +773,7 @@
       "has_thin_data": false,
       "profile_checks": "",
       "notes": [],
-      "reject_reason": "not today (2026-12-01)"
+      "reject_reason": "conservative league keyword: Southern League"
     },
     {
       "fixture": "Barnet vs Rotherham",
@@ -591,7 +795,7 @@
         "H2H note: Away defence gate: best_v3/5_o7/10 (FAIL)",
         "Missed: Away goals conceded (6 < 10); Home goals conceded (8 > 5)"
       ],
-      "reject_reason": "not today (2026-12-01)"
+      "reject_reason": "tier Watchlist"
     },
     {
       "fixture": "Leyton Orient vs Peterborough",
@@ -613,45 +817,26 @@
         "H2H note: Away defence gate: venue_4/5 (PASS)",
         "Missed: Away goals scored (7 > 5)"
       ],
-      "reject_reason": "not today (2026-12-01)"
+      "reject_reason": "tier Watchlist"
     },
     {
-      "fixture": "Hapoel Jerusalem vs H. Haifa",
-      "date": "2026-12-01",
-      "league": "Israeli League",
-      "market": "Over/Under",
-      "pick": "Over 2.5",
-      "confidence_pct": 74.5,
+      "fixture": "Shakhtar vs Kryvbas",
+      "date": "2026-12-04",
+      "league": "Ukrainian League",
+      "market": "BTTS",
+      "pick": "BTTS No",
+      "confidence_pct": 74.1,
       "confidence_label": "High",
-      "tier": "Solid",
-      "xg_home": 1.84,
-      "xg_away": 2.05,
-      "stake_pct": "0.5% @ 2.0",
-      "ev_per_dollar": "+49.0c/$  ·  Edge +49.0%",
-      "has_weak_flag": false,
+      "tier": "Premium",
+      "xg_home": 0.5,
+      "xg_away": 1.07,
+      "stake_pct": "3.7% @ 1.85",
+      "ev_per_dollar": "",
+      "has_weak_flag": true,
       "has_thin_data": false,
-      "profile_checks": "Profile: 18/15 checks passed",
+      "profile_checks": "",
       "notes": [],
-      "reject_reason": "not today (2026-12-01)"
-    },
-    {
-      "fixture": "Dundee vs Celtic",
-      "date": "2026-12-02",
-      "league": "Scottish Premier",
-      "market": "Over/Under",
-      "pick": "Over 2.5",
-      "confidence_pct": 74.5,
-      "confidence_label": "High",
-      "tier": "Solid",
-      "xg_home": 1.85,
-      "xg_away": 2.04,
-      "stake_pct": "0.5% @ 2.0",
-      "ev_per_dollar": "+49.0c/$  ·  Edge +49.0%",
-      "has_weak_flag": false,
-      "has_thin_data": false,
-      "profile_checks": "Profile: 18/15 checks passed",
-      "notes": [],
-      "reject_reason": "not today (2026-12-02)"
+      "reject_reason": "weak-ROI / poor-league-win-rate flag"
     },
     {
       "fixture": "Carshalton vs AFC Whyteleafe",
@@ -664,7 +849,7 @@
       "tier": "Solid",
       "xg_home": 1.12,
       "xg_away": 2.6,
-      "stake_pct": "0.5% @ 2.0",
+      "stake_pct": "0.3% @ 2.0",
       "ev_per_dollar": "+43.6c/$  ·  Edge +43.6%",
       "has_weak_flag": true,
       "has_thin_data": false,
@@ -685,13 +870,13 @@
       "tier": "Solid",
       "xg_home": 1.55,
       "xg_away": 2.13,
-      "stake_pct": "0.5% @ 2.0",
+      "stake_pct": "0.3% @ 2.0",
       "ev_per_dollar": "+42.2c/$  ·  Edge +42.2%",
       "has_weak_flag": true,
       "has_thin_data": false,
       "profile_checks": "Profile: 18/15 checks passed",
       "notes": [],
-      "reject_reason": "not today (2026-12-01)"
+      "reject_reason": "weak-ROI / poor-league-win-rate flag"
     },
     {
       "fixture": "Chatham Town vs St Albans",
@@ -710,7 +895,7 @@
       "has_thin_data": false,
       "profile_checks": "",
       "notes": [],
-      "reject_reason": "not today (2026-12-01)"
+      "reject_reason": "weak-ROI / poor-league-win-rate flag"
     },
     {
       "fixture": "Palmeiras vs Coritiba",
@@ -732,7 +917,7 @@
         "H2H note: Away defence gate: venue_4/5 (PASS)",
         "Missed: Home overall form (5) (2W-2L in 5); Home recent form (1/2 < 2)"
       ],
-      "reject_reason": "not today (2026-12-03)"
+      "reject_reason": "tier Watchlist"
     },
     {
       "fixture": "Besiktas vs Galatasaray",
@@ -754,6 +939,25 @@
       "reject_reason": "confidence 68.3% < 70.0%"
     },
     {
+      "fixture": "Wimborne T vs Bradford",
+      "date": "2026-12-04",
+      "league": "English FA Cup",
+      "market": "BTTS",
+      "pick": "BTTS No",
+      "confidence_pct": 67.6,
+      "confidence_label": "High",
+      "tier": "Premium",
+      "xg_home": 0.78,
+      "xg_away": 0.91,
+      "stake_pct": "2.5% @ 1.85",
+      "ev_per_dollar": "",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "",
+      "notes": [],
+      "reject_reason": "confidence 67.6% < 68.0%"
+    },
+    {
       "fixture": "Vasco vs Vitoria",
       "date": "2026-12-03",
       "league": "Brazilian Serie A",
@@ -764,7 +968,7 @@
       "tier": "Solid",
       "xg_home": 1.6,
       "xg_away": 1.85,
-      "stake_pct": "0.4% @ 2.0",
+      "stake_pct": "0.3% @ 2.0",
       "ev_per_dollar": "+34.0c/$  ·  Edge +34.0%",
       "has_weak_flag": true,
       "has_thin_data": false,
@@ -772,7 +976,7 @@
       "notes": [
         "Missed: Away over 2.5 (last 3) (1/3)"
       ],
-      "reject_reason": "not today (2026-12-03)"
+      "reject_reason": "weak-ROI / poor-league-win-rate flag"
     },
     {
       "fixture": "H Beer Sheva vs Bnei Sakhnin",
@@ -785,13 +989,13 @@
       "tier": "Solid",
       "xg_home": 1.12,
       "xg_away": 0.69,
-      "stake_pct": "4.5% @ 1.85",
+      "stake_pct": "2.3% @ 1.85",
       "ev_per_dollar": "",
       "has_weak_flag": false,
       "has_thin_data": false,
       "profile_checks": "",
       "notes": [],
-      "reject_reason": "not today (2026-12-03)"
+      "reject_reason": "confidence 66.4% < 68.0%"
     },
     {
       "fixture": "Kilmarnock vs Hibernian",
@@ -804,7 +1008,7 @@
       "tier": "Solid",
       "xg_home": 1.59,
       "xg_away": 1.79,
-      "stake_pct": "0.3% @ 2.0",
+      "stake_pct": "0.2% @ 2.0",
       "ev_per_dollar": "+31.2c/$  ·  Edge +31.2%",
       "has_weak_flag": false,
       "has_thin_data": false,
@@ -812,7 +1016,7 @@
       "notes": [
         "Missed: Away BTTS (last 6 away) (2/6); Away total goals (last 6) (16) (+2 more)"
       ],
-      "reject_reason": "not today (2026-12-02)"
+      "reject_reason": "confidence 65.6% < 70.0%"
     },
     {
       "fixture": "Chesterfield vs Exeter",
@@ -825,7 +1029,7 @@
       "tier": "Solid",
       "xg_home": 2.01,
       "xg_away": 1.3,
-      "stake_pct": "0.3% @ 2.0",
+      "stake_pct": "0.2% @ 2.0",
       "ev_per_dollar": "+28.6c/$  ·  Edge +28.6%",
       "has_weak_flag": false,
       "has_thin_data": false,
@@ -833,7 +1037,7 @@
       "notes": [
         "Missed: Away goal volume (last 6) (scored 5, opp conceded 9); Away over 2.5 (last 6) (2/6) (+1 more)"
       ],
-      "reject_reason": "not today (2026-12-01)"
+      "reject_reason": "confidence 64.3% < 70.0%"
     },
     {
       "fixture": "San Jose vs Houston",
@@ -852,7 +1056,7 @@
       "has_thin_data": false,
       "profile_checks": "",
       "notes": [],
-      "reject_reason": "not today (2026-12-03)"
+      "reject_reason": "weak-ROI / poor-league-win-rate flag"
     },
     {
       "fixture": "Blackpool vs Luton",
@@ -865,7 +1069,7 @@
       "tier": "Solid",
       "xg_home": 1.15,
       "xg_away": 2.06,
-      "stake_pct": "0.3% @ 2.0",
+      "stake_pct": "0.2% @ 2.0",
       "ev_per_dollar": "+24.4c/$  ·  Edge +24.4%",
       "has_weak_flag": false,
       "has_thin_data": false,
@@ -873,7 +1077,7 @@
       "notes": [
         "Missed: Away over 2.5 (last 3) (1/3); Away over 2.5 (last 6) (3/6) (+1 more)"
       ],
-      "reject_reason": "not today (2026-12-01)"
+      "reject_reason": "confidence 62.2% < 70.0%"
     },
     {
       "fixture": "Cruz Azul vs Leon",
@@ -917,7 +1121,7 @@
         "H2H note: Away defence gate: best_v3/5_o7/10 (FAIL) · 2 H2H meetings logged",
         "Missed: Away goals conceded (6 < 10); Home recent form (1/2 < 2)"
       ],
-      "reject_reason": "not today (2026-12-02)"
+      "reject_reason": "tier Watchlist"
     },
     {
       "fixture": "St. Louis City SC vs Los Angeles FC",
@@ -939,7 +1143,7 @@
         "H2H note: 4 H2H meetings logged",
         "Missed: Away goal volume (last 6) (scored 7, opp conceded 9)"
       ],
-      "reject_reason": "not today (2026-12-03)"
+      "reject_reason": "weak-ROI / poor-league-win-rate flag"
     },
     {
       "fixture": "Burton vs Wigan",
@@ -960,7 +1164,7 @@
       "notes": [
         "Missed: Away goal volume (last 6) (scored 9, opp conceded 9); Home goal volume (last 6) (scored 8, opp conceded 9) (+2 more)"
       ],
-      "reject_reason": "not today (2026-12-01)"
+      "reject_reason": "confidence 60.3% < 70.0%"
     },
     {
       "fixture": "Rangers vs Dundee Utd",
@@ -981,7 +1185,7 @@
       "notes": [
         "Missed: Away BTTS (last 6 away) (2/6)"
       ],
-      "reject_reason": "not today (2026-12-02)"
+      "reject_reason": "confidence 60.3% < 70.0%"
     }
   ]
 }
