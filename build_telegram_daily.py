@@ -63,6 +63,7 @@ def build_daily_message(date, ou_body, btts_body, hw_body, oo05_body):
 
 _FIXTURE_RE = re.compile(r"^\s*\d+\.\s+(.+?)\s*$")
 _LEAGUE_RE = re.compile(r"^\s+League:\s*(.+?)\s*$")
+_DATE_RE = re.compile(r"^\s+Date:\s*(\d{4}-\d{2}-\d{2})\s*$")
 _PICK_RE = re.compile(
     r"^\s+Pick:\s+(.+?)\s*·\s*(High|Medium|Low)\s+confidence\s+\((\d+(?:\.\d+)?)\%\)\s*$"
 )
@@ -131,6 +132,7 @@ def parse_telegram_section(body, market):
                 "fixture": fixture.group(1).strip(),
                 "market": market,
                 "league": "",
+                "date": "",
                 "pick": "",
                 "label": "",
                 "pct": 0.0,
@@ -143,6 +145,10 @@ def parse_telegram_section(body, market):
         league = _LEAGUE_RE.match(line)
         if league:
             current["league"] = league.group(1).strip()
+            continue
+        date = _DATE_RE.match(line)
+        if date:
+            current["date"] = date.group(1)
             continue
         pick = _PICK_RE.match(line)
         if pick:
@@ -187,8 +193,13 @@ def _render_table(rows, headers, caps):
     return out
 
 
-def _render_conf_groups(subset, headers, caps):
-    """HIGH/MEDIUM/LOW blocks (each its own table) for one market or side."""
+def _render_conf_groups(subset, headers, caps, show_date=False):
+    """HIGH/MEDIUM/LOW blocks (each its own table) for one market or side.
+
+    ``show_date`` adds a Date column; the board sets it only when the picks span
+    several days (a multi-day publish window), so a single-day board keeps its
+    narrow columns.
+    """
     lines = []
     for title, label in _CONF_GROUPS:
         group = [p for p in subset if p["label"] == label]
@@ -202,13 +213,11 @@ def _render_conf_groups(subset, headers, caps):
             # display columns but count as one char, so keeping them last
             # stops the width mismatch from misaligning earlier columns.
             icon = _TIER_ICON.get(p["tier"], "•")
-            rows.append([
-                str(idx),
-                p["fixture"],
-                p["league"],
-                f"{p['pct']:.1f}%",
-                icon + ("⚠" if p["caution"] else ""),
-            ])
+            row = [str(idx), p["fixture"]]
+            if show_date:
+                row.append(p.get("date", ""))
+            row += [p["league"], f"{p['pct']:.1f}%", icon + ("⚠" if p["caution"] else "")]
+            rows.append(row)
         lines.extend(_render_table(rows, headers, caps))
         lines.append("")
     return lines
@@ -371,12 +380,21 @@ def build_vip_board(date, ou_body, btts_body, hw_body, oo05_body, results=None,
     for p in picks:
         counts[p["market"]] = counts.get(p["market"], 0) + 1
 
+    # A multi-day publish window (see the engines' --publish-days) shows more
+    # than one fixture date, so add a Date column and state the window.
+    dates = sorted({p["date"] for p in picks if p["date"]})
+    show_date = len(dates) > 1
+
     lines = [
         title or f"🏆 VIP BOARD · {date}",
         "Every fixture, split by market and side, grouped by confidence.",
         "",
         "📊 " + " · ".join(f"{m} {counts.get(m, 0)}" for m in _MARKETS),
         f"   Total: {len(picks)} picks",
+    ]
+    if show_date:
+        lines.append(f"   Window: {dates[0]} → {dates[-1]}")
+    lines += [
         "",
         "Tier: 🔥 Premium · ✅ Solid · 👀 Watchlist    ⚠ weak-ROI caution",
         "",
@@ -385,9 +403,14 @@ def build_vip_board(date, ou_body, btts_body, hw_body, oo05_body, results=None,
     lines.extend(build_yesterday_sections(results=results, details=details))
 
     # The pick itself is dropped from the table: the market, side and
-    # confidence headers already state it, so the columns stay narrow.
-    headers = ["#", "Match", "League", "Conf", "Tier"]
-    caps = [3, 32, 20, 7, 4]
+    # confidence headers already state it, so the columns stay narrow. The
+    # Date column appears only on multi-day boards.
+    if show_date:
+        headers = ["#", "Match", "Date", "League", "Conf", "Tier"]
+        caps = [3, 26, 10, 18, 7, 4]
+    else:
+        headers = ["#", "Match", "League", "Conf", "Tier"]
+        caps = [3, 32, 20, 7, 4]
 
     for market in _MARKETS:
         market_picks = [p for p in picks if p["market"] == market]
@@ -401,7 +424,7 @@ def build_vip_board(date, ou_body, btts_body, hw_body, oo05_body, results=None,
 
         variants = _VARIANT_ORDER.get(market, ())
         if not variants:
-            lines.extend(_render_conf_groups(market_picks, headers, caps))
+            lines.extend(_render_conf_groups(market_picks, headers, caps, show_date))
             continue
 
         for variant in variants:
@@ -409,7 +432,7 @@ def build_vip_board(date, ou_body, btts_body, hw_body, oo05_body, results=None,
             if not subset:
                 continue
             lines.append(f"── {_VARIANT_TITLES[variant]}  ({len(subset)}) ──")
-            lines.extend(_render_conf_groups(subset, headers, caps))
+            lines.extend(_render_conf_groups(subset, headers, caps, show_date))
 
     lines.append("───────────")
     lines.append("Info only · gamble responsibly")

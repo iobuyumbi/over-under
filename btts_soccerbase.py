@@ -110,6 +110,7 @@ from prediction_tracker import (
     format_confidence_label,
     describe_pick_categories,
     filter_pick_items_by_date,
+    filter_pick_items_by_dates,
     is_static_blocked_fixture,
     write_telegram_section,
     append_yesterday_section,
@@ -1836,7 +1837,7 @@ def build_report(yes_perfect, yes_qualified, yes_close,
                  no_perfect, no_qualified, no_close,
                  scanned_dates, odds_yes, odds_no, detailed=False, compact=False,
                  include_yesterday=True, include_header=True, include_footer=True,
-                 report_date=None):
+                 report_date=None, report_dates=None):
     included_yes = [
         item for item in (yes_perfect + yes_qualified + yes_close)
         if not is_static_blocked_fixture(item.get("match", {}))
@@ -1845,14 +1846,19 @@ def build_report(yes_perfect, yes_qualified, yes_close,
         item for item in (no_perfect + no_qualified + no_close)
         if not is_static_blocked_fixture(item.get("match", {}))
     ]
-    if report_date:
-        included_yes = filter_pick_items_by_date(included_yes, report_date)
-        included_no = filter_pick_items_by_date(included_no, report_date)
+    # The publish window: a list of dates for a multi-day board (see
+    # --publish-days), or the single report_date when only one day is published.
+    window = report_dates or ([report_date] if report_date else None)
+    if window:
+        included_yes = filter_pick_items_by_dates(included_yes, window)
+        included_no = filter_pick_items_by_dates(included_no, window)
     base_date = scanned_dates[0] if scanned_dates else datetime.now().strftime("%Y-%m-%d")
 
     lines = []
-    if report_date and not include_header and not compact:
-        lines.append(f"📅 Picks for {report_date}")
+    if window and not include_header and not compact:
+        lines.append(f"📅 Picks for {window[0]}")
+        if len(window) > 1:
+            lines.append(f"   Window: {window[0]} → {window[-1]}")
         lines.append("")
     if not compact:
         if include_header:
@@ -1992,6 +1998,13 @@ def main():
         default=None,
         help="Date for Telegram daily picks (default: today). Filters Telegram output only.",
     )
+    parser.add_argument(
+        "--publish-days",
+        type=int,
+        default=1,
+        help="Number of consecutive days to publish from --publish-date (default: 1). "
+             "Values >1 put picks from several upcoming days on one board.",
+    )
     args = parser.parse_args()
 
     if args.clear_cache:
@@ -1999,6 +2012,17 @@ def main():
 
     start_date = datetime.strptime(args.date, "%Y-%m-%d")
     scan_days = args.days if args.days is not None else (6 if start_date.weekday() >= 4 else 4)
+
+    # Publish window: the day(s) whose picks appear on the board. The scan always
+    # starts at args.date, so widen it to cover the whole window when needed.
+    publish_days = max(1, args.publish_days or 1)
+    publish_date = args.publish_date or datetime.now().strftime("%Y-%m-%d")
+    publish_start = datetime.strptime(publish_date, "%Y-%m-%d")
+    publish_dates = [
+        (publish_start + timedelta(days=i)).strftime("%Y-%m-%d")
+        for i in range(publish_days)
+    ]
+    scan_days = max(scan_days, (publish_start - start_date).days + publish_days)
 
     yes_perfect, yes_qualified, yes_close, yes_weak = [], [], [], []
     no_perfect, no_qualified, no_close, no_weak = [], [], [], []
@@ -2063,14 +2087,13 @@ def main():
         no_perfect, no_qualified, no_close,
         scanned_dates, args.odds_yes, args.odds_no, detailed=False,
     )
-    publish_date = args.publish_date or datetime.now().strftime("%Y-%m-%d")
     telegram_report, _, _, _ = build_report(
         yes_perfect, yes_qualified, yes_close,
         no_perfect, no_qualified, no_close,
         scanned_dates, args.odds_yes, args.odds_no,
         detailed=False, compact=False,
         include_yesterday=False, include_header=False, include_footer=False,
-        report_date=publish_date,
+        report_dates=publish_dates,
     )
     detailed_report, _, _, _ = build_report(
         yes_perfect, yes_qualified, yes_close,
@@ -2107,8 +2130,8 @@ def main():
         # statistically-blocked leagues are still recorded with published=false.
         # record_predictions() handles the published flag internally via
         # is_statistical_block_only() and fully skips only static/integrity blocks.
-        # Record only the picks advertised on the publish_date board (see oo05).
-        all_yes = filter_pick_items_by_date(yes_perfect + yes_qualified + yes_close, publish_date)
+        # Record only the picks advertised on the publish window (see oo05).
+        all_yes = filter_pick_items_by_dates(yes_perfect + yes_qualified + yes_close, publish_dates)
         for pick in all_yes:
             tier = pick["yes"].get("tier") or (
                 "perfect" if pick in yes_perfect else
@@ -2128,7 +2151,7 @@ def main():
                 "away_lambda": pick["poisson"]["away_lambda"],
                 "favourite_skew": favourite_skew,
             })
-        all_no = filter_pick_items_by_date(no_perfect + no_qualified + no_close, publish_date)
+        all_no = filter_pick_items_by_dates(no_perfect + no_qualified + no_close, publish_dates)
         for pick in all_no:
             tier = pick["no"].get("tier") or (
                 "perfect" if pick in no_perfect else

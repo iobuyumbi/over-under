@@ -104,6 +104,7 @@ from prediction_tracker import (
     format_confidence_label,
     describe_pick_categories,
     filter_pick_items_by_date,
+    filter_pick_items_by_dates,
     is_static_blocked_fixture,
     write_telegram_section,
     append_yesterday_section,
@@ -2351,7 +2352,7 @@ def build_report(over_perfect, over_qualified, over_close, over_weak,
                under_perfect, under_qualified, under_close, under_weak,
                scanned_dates, bankroll, odds_over, odds_under, detailed=False, compact=False,
                include_yesterday=True, include_header=True, include_footer=True,
-               report_date=None):
+               report_date=None, report_dates=None):
     """
     Build a clean, mobile-friendly report - both channels show all picks, free is simplified
     Returns: (report, base_date, included_over, included_under)
@@ -2364,16 +2365,21 @@ def build_report(over_perfect, over_qualified, over_close, over_weak,
         item for item in (under_perfect + under_qualified + under_close)
         if not is_static_blocked_fixture(item.get("match", {}))
     ]
-    if report_date:
-        included_over = filter_pick_items_by_date(included_over, report_date)
-        included_under = filter_pick_items_by_date(included_under, report_date)
+    # The publish window: a list of dates for a multi-day board (see
+    # --publish-days), or the single report_date when only one day is published.
+    window = report_dates or ([report_date] if report_date else None)
+    if window:
+        included_over = filter_pick_items_by_dates(included_over, window)
+        included_under = filter_pick_items_by_dates(included_under, window)
     included_dates = scanned_dates
     
     base_date = scanned_dates[0] if scanned_dates else datetime.now().strftime("%Y-%m-%d")
 
     lines = []
-    if report_date and not include_header and not compact:
-        lines.append(f"📅 Picks for {report_date}")
+    if window and not include_header and not compact:
+        lines.append(f"📅 Picks for {window[0]}")
+        if len(window) > 1:
+            lines.append(f"   Window: {window[0]} → {window[-1]}")
         lines.append("")
     if not compact:
         if detailed and include_header:
@@ -2559,6 +2565,13 @@ def main():
         default=None,
         help="Date for Telegram daily picks (default: today). Filters Telegram output only.",
     )
+    parser.add_argument(
+        "--publish-days",
+        type=int,
+        default=1,
+        help="Number of consecutive days to publish from --publish-date (default: 1). "
+             "Values >1 put picks from several upcoming days on one board.",
+    )
     args = parser.parse_args()
 
     if args.clear_cache:
@@ -2568,6 +2581,17 @@ def main():
     scan_days = args.days
     if scan_days is None:
         scan_days = 6 if start_date.weekday() >= 4 else 4
+
+    # Publish window: the day(s) whose picks appear on the board. The scan always
+    # starts at args.date, so widen it to cover the whole window when needed.
+    publish_days = max(1, args.publish_days or 1)
+    publish_date = args.publish_date or datetime.now().strftime("%Y-%m-%d")
+    publish_start = datetime.strptime(publish_date, "%Y-%m-%d")
+    publish_dates = [
+        (publish_start + timedelta(days=i)).strftime("%Y-%m-%d")
+        for i in range(publish_days)
+    ]
+    scan_days = max(scan_days, (publish_start - start_date).days + publish_days)
 
     # Over 2.5 buckets
     over_perfect, over_qualified, over_close, over_weak = [], [], [], []
@@ -2648,14 +2672,13 @@ def main():
         under_perfect, under_qualified, under_close, under_weak,
         scanned_dates, args.bankroll, args.odds_over, args.odds_under, detailed=False
     )
-    publish_date = args.publish_date or datetime.now().strftime("%Y-%m-%d")
     telegram_report, _, _, _ = build_report(
         over_perfect, over_qualified, over_close, over_weak,
         under_perfect, under_qualified, under_close, under_weak,
         scanned_dates, args.bankroll, args.odds_over, args.odds_under,
         detailed=False, compact=False,
         include_yesterday=False, include_header=False, include_footer=False,
-        report_date=publish_date,
+        report_dates=publish_dates,
     )
     detailed_report, _, _, _ = build_report(
         over_perfect, over_qualified, over_close, over_weak,
@@ -2713,8 +2736,8 @@ def main():
     # is_statistical_block_only() and fully skips only static/integrity blocks.
     try:
         ou_picks = []
-        # Record only the picks advertised on the publish_date board (see oo05).
-        all_over = filter_pick_items_by_date(over_perfect + over_qualified + over_close, publish_date)
+        # Record only the picks advertised on the publish window (see oo05).
+        all_over = filter_pick_items_by_dates(over_perfect + over_qualified + over_close, publish_dates)
         for pick in all_over:
             tier = pick["over"].get("tier") or (
                 "perfect" if pick in over_perfect else
@@ -2728,7 +2751,7 @@ def main():
                 "prediction": "over",
                 "confidence": tier,
             })
-        all_under = filter_pick_items_by_date(under_perfect + under_qualified + under_close, publish_date)
+        all_under = filter_pick_items_by_dates(under_perfect + under_qualified + under_close, publish_dates)
         for pick in all_under:
             tier = pick["under"].get("tier") or (
                 "perfect" if pick in under_perfect else

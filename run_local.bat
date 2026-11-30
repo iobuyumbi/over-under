@@ -16,6 +16,10 @@ REM  Power users can skip the menu by passing arguments:
 REM    run_local.bat [YYYY-MM-DD] [--no-send] [--no-push]
 REM      --no-send  build the board but let CI deliver it to Telegram
 REM      --no-push  build everything but do not commit or push
+REM
+REM  Menu option [11] "Predict ahead" asks for a number of days and publishes
+REM  one board covering the next N days (today included). The board then adds a
+REM  Date column. It applies to that run only.
 REM ============================================================
 
 REM ---- Run date: first non-flag argument, else today ----
@@ -40,6 +44,11 @@ if /i "%~3"=="--no-send" set "SKIP_SEND=1"
 if /i "%~1"=="--no-push" set "SKIP_PUSH=1"
 if /i "%~2"=="--no-push" set "SKIP_PUSH=1"
 if /i "%~3"=="--no-push" set "SKIP_PUSH=1"
+
+REM ---- Publish window: how many consecutive days the four engines publish ----
+REM 1 = today only (default). Menu option [11] sets it for one run so several
+REM upcoming days land on one board (the board then shows a Date column).
+set "PUBLISH_DAYS=1"
 
 REM ---- Load variables from .env (gitignored) into this cmd session ----
 REM Only sets a VAR if that VAR is not already defined in the environment,
@@ -81,6 +90,7 @@ echo    [7]  Consolidate reports only
 echo    [8]  Commit and push only
 echo    [9]  Run the test suite
 echo    [10] Open this folder
+echo    [11] Predict ahead      one board for the next N days
 echo    [0]  Exit
 echo ============================================================
 set "CHOICE="
@@ -97,6 +107,7 @@ if "!CHOICE!"=="7" goto m_consolidate
 if "!CHOICE!"=="8" goto m_git
 if "!CHOICE!"=="9" goto m_tests
 if "!CHOICE!"=="10" goto m_open
+if "!CHOICE!"=="11" goto m_multi
 if "!CHOICE!"=="0" exit /b 0
 goto menu
 
@@ -115,6 +126,28 @@ goto run_all
 :m_dry
 set "SKIP_SEND=1"
 set "SKIP_PUSH=1"
+set "INTERACTIVE=1"
+goto run_all
+
+:m_multi
+echo.
+echo === PREDICT AHEAD (publish window) ===
+echo   One board covering the next N days, today included.
+set "PDAYS="
+set /p "PDAYS=Days to publish (1-14, blank cancels): "
+for /f "delims=" %%D in ("!PDAYS!") do set "PDAYS=%%D"
+if not defined PDAYS goto menu
+echo(!PDAYS!| findstr /R "^[0-9][0-9]*$" >nul
+if errorlevel 1 (
+  echo   Please enter a whole number of days.
+  pause
+  goto menu
+)
+if !PDAYS! LSS 1 set "PDAYS=1"
+if !PDAYS! GTR 14 set "PDAYS=14"
+set "PUBLISH_DAYS=!PDAYS!"
+set "SKIP_SEND="
+set "SKIP_PUSH="
 set "INTERACTIVE=1"
 goto run_all
 
@@ -232,6 +265,8 @@ exit /b 0
 :menu_pause
 echo.
 pause
+REM A publish window chosen from option [11] applies to that run only.
+set "PUBLISH_DAYS=1"
 goto menu
 
 REM ============================================================
@@ -265,22 +300,22 @@ exit /b 0
 :step_engines
 echo.
 echo === OVER/UNDER 2.5 ===
-python over25_soccerbase.py %RUN_DATE% --publish-date %RUN_DATE% > ou.txt 2> ou_errors.txt
+python over25_soccerbase.py %RUN_DATE% --publish-date %RUN_DATE% --publish-days %PUBLISH_DAYS% > ou.txt 2> ou_errors.txt
 if errorlevel 1 exit /b 1
 echo --- done ---
 echo.
 echo === HOME WIN ===
-python home_win_soccerbase.py %RUN_DATE% --publish-date %RUN_DATE% > hw.txt 2> hw_errors.txt
+python home_win_soccerbase.py %RUN_DATE% --publish-date %RUN_DATE% --publish-days %PUBLISH_DAYS% > hw.txt 2> hw_errors.txt
 if errorlevel 1 exit /b 1
 echo --- done ---
 echo.
 echo === BTTS ===
-python btts_soccerbase.py %RUN_DATE% --publish-date %RUN_DATE% > btts.txt 2> btts_errors.txt
+python btts_soccerbase.py %RUN_DATE% --publish-date %RUN_DATE% --publish-days %PUBLISH_DAYS% > btts.txt 2> btts_errors.txt
 if errorlevel 1 exit /b 1
 echo --- done ---
 echo.
 echo === OVER 0.5 TEAM GOAL ===
-python oo05_soccerbase.py %RUN_DATE% --publish-date %RUN_DATE% > oo05.txt 2> oo05_errors.txt
+python oo05_soccerbase.py %RUN_DATE% --publish-date %RUN_DATE% --publish-days %PUBLISH_DAYS% > oo05.txt 2> oo05_errors.txt
 if errorlevel 1 exit /b 1
 echo --- done ---
 exit /b 0
@@ -296,7 +331,7 @@ exit /b 0
 :step_curated
 echo.
 echo === CURATED PICKS (research-calibrated filter) ===
-python curate_picks.py --date %RUN_DATE% --out-txt curated.txt --out-json curated.json
+python curate_picks.py --date %RUN_DATE% --publish-days %PUBLISH_DAYS% --out-txt curated.txt --out-json curated.json
 if errorlevel 1 (
   echo   WARNING: curate_picks.py returned non-zero ^(see above; optional step^)
 ) else (

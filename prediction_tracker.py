@@ -107,12 +107,22 @@ def pick_item_date(item):
     return str(match.get("date", ""))[:10]
 
 
+def filter_pick_items_by_dates(items, dates):
+    """Keep only picks whose fixture falls on one of the given dates.
+
+    Used by the engines' publish window: a single published day passes a
+    one-element list, while a multi-day board passes every day it advertises
+    (see --publish-days).  An empty/None ``dates`` keeps everything.
+    """
+    if not dates:
+        return list(items)
+    wanted = {str(d)[:10] for d in dates}
+    return [p for p in items if pick_item_date(p) in wanted]
+
+
 def filter_pick_items_by_date(items, target_date):
     """Keep only picks whose fixture falls on target_date."""
-    if not target_date:
-        return list(items)
-    td = str(target_date)[:10]
-    return [p for p in items if pick_item_date(p) == td]
+    return filter_pick_items_by_dates(items, [target_date] if target_date else None)
 
 
 def write_telegram_section(body, path):

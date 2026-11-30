@@ -88,6 +88,7 @@ from prediction_tracker import (
     format_confidence_label,
     describe_pick_categories,
     filter_pick_items_by_date,
+    filter_pick_items_by_dates,
     is_static_blocked_fixture,
     write_telegram_section,
     append_yesterday_section,
@@ -1019,7 +1020,7 @@ def process_single_match(match, target_date, default_odds=2.8):
 # REPORTING
 # =============================================================================
 def build_report(perfect, qualified, close_calls, scanned_dates, bankroll, odds, detailed=False, compact=False,
-                 include_yesterday=True, include_header=True, include_footer=True, report_date=None):
+                 include_yesterday=True, include_header=True, include_footer=True, report_date=None, report_dates=None):
     """
     Build a clean, mobile-friendly report with all qualifying picks across scanned days.
     Returns: (report, base_date, included_perfect, included_qualified, included_close)
@@ -1027,18 +1028,23 @@ def build_report(perfect, qualified, close_calls, scanned_dates, bankroll, odds,
     included_perfect = [item for item in perfect if not is_static_blocked_fixture(item.get("match", {}))]
     included_qualified = [item for item in qualified if not is_static_blocked_fixture(item.get("match", {}))]
     included_close = [item for item in close_calls if not is_static_blocked_fixture(item.get("match", {}))]
-    if report_date:
-        included_perfect = filter_pick_items_by_date(included_perfect, report_date)
-        included_qualified = filter_pick_items_by_date(included_qualified, report_date)
-        included_close = filter_pick_items_by_date(included_close, report_date)
+    # The publish window: a list of dates for a multi-day board (see
+    # --publish-days), or the single report_date when only one day is published.
+    window = report_dates or ([report_date] if report_date else None)
+    if window:
+        included_perfect = filter_pick_items_by_dates(included_perfect, window)
+        included_qualified = filter_pick_items_by_dates(included_qualified, window)
+        included_close = filter_pick_items_by_dates(included_close, window)
     included_dates = scanned_dates
 
     base_date = scanned_dates[0] if scanned_dates else datetime.now().strftime("%Y-%m-%d")
 
     # Clean report (mobile-friendly)
     lines = []
-    if report_date and not include_header and not compact:
-        lines.append(f"📅 Picks for {report_date}")
+    if window and not include_header and not compact:
+        lines.append(f"📅 Picks for {window[0]}")
+        if len(window) > 1:
+            lines.append(f"   Window: {window[0]} → {window[-1]}")
         lines.append("")
     if not compact:
         if detailed and include_header:
@@ -1205,6 +1211,13 @@ def main():
         default=None,
         help="Date for Telegram daily picks (default: today). Filters Telegram output only.",
     )
+    parser.add_argument(
+        "--publish-days",
+        type=int,
+        default=1,
+        help="Number of consecutive days to publish from --publish-date (default: 1). "
+             "Values >1 put picks from several upcoming days on one board.",
+    )
     args = parser.parse_args()
 
     if args.clear_cache:
@@ -1214,6 +1227,17 @@ def main():
     scan_days = args.days
     if scan_days is None:
         scan_days = 6 if start_date.weekday() >= 4 else 4
+
+    # Publish window: the day(s) whose picks appear on the board. The scan always
+    # starts at args.date, so widen it to cover the whole window when needed.
+    publish_days = max(1, args.publish_days or 1)
+    publish_date = args.publish_date or datetime.now().strftime("%Y-%m-%d")
+    publish_start = datetime.strptime(publish_date, "%Y-%m-%d")
+    publish_dates = [
+        (publish_start + timedelta(days=i)).strftime("%Y-%m-%d")
+        for i in range(publish_days)
+    ]
+    scan_days = max(scan_days, (publish_start - start_date).days + publish_days)
     perfect, qualified, close_calls = [], [], []
     scanned_dates = []
 
@@ -1279,12 +1303,11 @@ def main():
     free_report, base_date, included_perfect, included_qualified, included_close = build_report(
         perfect, qualified, close_calls, scanned_dates, args.bankroll, args.odds, detailed=False
     )
-    publish_date = args.publish_date or datetime.now().strftime("%Y-%m-%d")
     telegram_report, _, _, _, _ = build_report(
         perfect, qualified, close_calls, scanned_dates, args.bankroll, args.odds,
         detailed=False, compact=False,
         include_yesterday=False, include_header=False, include_footer=False,
-        report_date=publish_date,
+        report_dates=publish_dates,
     )
     detailed_report, _, _, _, _ = build_report(
         perfect, qualified, close_calls, scanned_dates, args.bankroll, args.odds, detailed=True
@@ -1324,8 +1347,8 @@ def main():
     # is_statistical_block_only() and fully skips only static/integrity blocks.
     try:
         hw_picks = []
-        # Record only the picks advertised on the publish_date board (see oo05).
-        all_hw = filter_pick_items_by_date(perfect + qualified + close_calls, publish_date)
+        # Record only the picks advertised on the publish window (see oo05).
+        all_hw = filter_pick_items_by_dates(perfect + qualified + close_calls, publish_dates)
         for pick in all_hw:
             tier = pick.get("tier") or (
                 "perfect" if pick in perfect else

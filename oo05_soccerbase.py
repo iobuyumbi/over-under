@@ -91,7 +91,7 @@ from scraping import (
 from prediction_tracker import (
     record_predictions, format_vip_extra_lines, format_pick_block,
     format_compact_pick_line, format_confidence_label, describe_pick_categories,
-    filter_pick_items_by_date, is_static_blocked_fixture, write_telegram_section,
+    filter_pick_items_by_date, filter_pick_items_by_dates, is_static_blocked_fixture, write_telegram_section,
     append_yesterday_section, format_vip_banner, format_vip_summary,
     PICK_TIER_PREMIUM, PICK_TIER_STRONG, PICK_TIER_VALUE,
     COMPACT_TIER_HEADER_PREMIUM, COMPACT_TIER_HEADER_STRONG, COMPACT_TIER_HEADER_WATCH,
@@ -712,16 +712,22 @@ def _append_pick(lines, idx, item, side, odds, detailed, compact=False):
 def build_report(home_perfect, home_qualified, home_close, home_weak,
                  away_perfect, away_qualified, away_close, away_weak,
                  scanned_dates, bankroll, odds_home, odds_away,
-                 detailed=False, compact=False, include_yesterday=True, include_header=True, include_footer=True, report_date=None):
+                 detailed=False, compact=False, include_yesterday=True, include_header=True, include_footer=True, report_date=None, report_dates=None):
     included_home = [item for item in (home_perfect + home_qualified + home_close) if not is_static_blocked_fixture(item.get("match", {}))]
     included_away = [item for item in (away_perfect + away_qualified + away_close) if not is_static_blocked_fixture(item.get("match", {}))]
-    if report_date:
-        included_home = filter_pick_items_by_date(included_home, report_date)
-        included_away = filter_pick_items_by_date(included_away, report_date)
+    # The publish window: a list of dates for a multi-day board (see
+    # --publish-days), or the single report_date when only one day is published.
+    window = report_dates or ([report_date] if report_date else None)
+    if window:
+        included_home = filter_pick_items_by_dates(included_home, window)
+        included_away = filter_pick_items_by_dates(included_away, window)
     base_date = scanned_dates[0] if scanned_dates else datetime.now().strftime("%Y-%m-%d")
     lines = []
-    if report_date and not include_header and not compact:
-        lines.append(f"📅 Picks for {report_date}"); lines.append("")
+    if window and not include_header and not compact:
+        lines.append(f"📅 Picks for {window[0]}")
+        if len(window) > 1:
+            lines.append(f"   Window: {window[0]} → {window[-1]}")
+        lines.append("")
     if not compact:
         if detailed and include_header:
             lines.extend(format_vip_banner("Team Goals Over 0.5", base_date, scanned_dates))
@@ -801,11 +807,29 @@ def main():
     parser.add_argument("--clear-cache", action="store_true")
     parser.add_argument("--days", type=int, default=None)
     parser.add_argument("--publish-date", default=None)
+    parser.add_argument(
+        "--publish-days",
+        type=int,
+        default=1,
+        help="Number of consecutive days to publish from --publish-date (default: 1). "
+             "Values >1 put picks from several upcoming days on one board.",
+    )
     args = parser.parse_args()
 
     if args.clear_cache: cache.clear()
     start_date = datetime.strptime(args.date, "%Y-%m-%d")
     scan_days = args.days if args.days is not None else (6 if start_date.weekday() >= 4 else 4)
+
+    # Publish window: the day(s) whose picks appear on the board. The scan always
+    # starts at args.date, so widen it to cover the whole window when needed.
+    publish_days = max(1, args.publish_days or 1)
+    publish_date = args.publish_date or datetime.now().strftime("%Y-%m-%d")
+    publish_start = datetime.strptime(publish_date, "%Y-%m-%d")
+    publish_dates = [
+        (publish_start + timedelta(days=i)).strftime("%Y-%m-%d")
+        for i in range(publish_days)
+    ]
+    scan_days = max(scan_days, (publish_start - start_date).days + publish_days)
 
     home_perfect, home_qualified, home_close, home_weak = [], [], [], []
     away_perfect, away_qualified, away_close, away_weak = [], [], [], []
@@ -856,12 +880,11 @@ def main():
         home_perfect, home_qualified, home_close, home_weak,
         away_perfect, away_qualified, away_close, away_weak,
         scanned_dates, args.bankroll, args.odds_home, args.odds_away, detailed=False)
-    publish_date = args.publish_date or datetime.now().strftime("%Y-%m-%d")
     telegram_report, _, _, _ = build_report(
         home_perfect, home_qualified, home_close, home_weak,
         away_perfect, away_qualified, away_close, away_weak,
         scanned_dates, args.bankroll, args.odds_home, args.odds_away,
-        detailed=False, compact=False, include_yesterday=False, include_header=False, include_footer=False, report_date=publish_date)
+        detailed=False, compact=False, include_yesterday=False, include_header=False, include_footer=False, report_dates=publish_dates)
     detailed_report, _, _, _ = build_report(
         home_perfect, home_qualified, home_close, home_weak,
         away_perfect, away_qualified, away_close, away_weak,
@@ -885,13 +908,13 @@ def main():
 
     try:
         picks = []
-        # Record only the picks advertised on the publish_date board. The scan
-        # window spans several days ahead, but only publish_date is shown, so
-        # recording the rest would surface never-advertised picks in results.
-        for pick in filter_pick_items_by_date(home_perfect + home_qualified + home_close, publish_date):
+        # Record only the picks advertised on the publish window. The scan
+        # window spans several days ahead, but only the publish window is shown,
+        # so recording the rest would surface never-advertised picks in results.
+        for pick in filter_pick_items_by_dates(home_perfect + home_qualified + home_close, publish_dates):
             tier = pick["home_team_goals"].get("tier") or ("perfect" if pick in home_perfect else "qualified" if pick in home_qualified else "close")
             picks.append({"league": pick["match"]["league"], "home": pick["match"]["home"], "away": pick["match"]["away"], "date": pick["match"]["date"], "prediction": "home_team_goals", "confidence": tier})
-        for pick in filter_pick_items_by_date(away_perfect + away_qualified + away_close, publish_date):
+        for pick in filter_pick_items_by_dates(away_perfect + away_qualified + away_close, publish_dates):
             tier = pick["away_team_goals"].get("tier") or ("perfect" if pick in away_perfect else "qualified" if pick in away_qualified else "close")
             picks.append({"league": pick["match"]["league"], "home": pick["match"]["home"], "away": pick["match"]["away"], "date": pick["match"]["date"], "prediction": "away_team_goals", "confidence": tier})
         # ``record_predictions`` stores this market under the oo05 section.

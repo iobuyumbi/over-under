@@ -5,7 +5,7 @@ import json
 import re
 import sys
 from dataclasses import dataclass, asdict, field
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 WEAK_FLAG_SUBSTRINGS = [
@@ -210,9 +210,9 @@ def parse_vip_report(path: Path, report_type: str) -> list[Pick]:
     return picks
 
 
-def filter_pick(p: Pick, today: str, rules: dict) -> str | None:
-    if p.date != today:
-        return f"not today ({p.date})"
+def filter_pick(p: Pick, publish_dates: set[str], rules: dict) -> str | None:
+    if p.date not in publish_dates:
+        return f"outside publish window ({p.date})"
     if p.tier == TIER_WATCHLIST and not rules.get("allow_watchlist", False):
         return "tier Watchlist"
     if p.has_weak_flag and not rules.get("allow_weak_league", False):
@@ -266,6 +266,13 @@ DEFAULT_RULES: dict = {
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description="Curate picks from VIP reports mirroring the 2026-08-30 28.56-odds winning filter")
     ap.add_argument("--date", help="Publish date (today) to filter picks against; default now-local")
+    ap.add_argument(
+        "--publish-days",
+        type=int,
+        default=1,
+        help="Number of consecutive days to curate from --date (default: 1). Mirrors the "
+             "engines' --publish-days so curated picks match the multi-day board.",
+    )
     ap.add_argument("--ou-report", help="Path to Over/Under VIP report txt")
     ap.add_argument("--btts-report", help="Path to BTTS VIP report txt")
     ap.add_argument("--hw-report", help="Path to Home Win VIP report txt")
@@ -276,6 +283,15 @@ def main(argv: list[str]) -> int:
     today = args.date
     if not today:
         today = datetime.now().strftime("%Y-%m-%d")
+
+    # The publish window mirrors the engines' --publish-days, so curated picks
+    # cover every day the multi-day board advertises (a single day by default).
+    publish_days = max(1, args.publish_days or 1)
+    _start = datetime.strptime(today, "%Y-%m-%d")
+    publish_dates = {
+        (_start + timedelta(days=i)).strftime("%Y-%m-%d") for i in range(publish_days)
+    }
+    window_end = (_start + timedelta(days=publish_days - 1)).strftime("%Y-%m-%d")
 
     def _find(candidate: str | None, pattern_glob: str) -> Path | None:
         if candidate and Path(candidate).exists():
@@ -306,7 +322,7 @@ def main(argv: list[str]) -> int:
     accepted: list[Pick] = []
     rejected: list[Pick] = []
     for p in parsed:
-        reason = filter_pick(p, today, rules)
+        reason = filter_pick(p, publish_dates, rules)
         if reason is None:
             accepted.append(p)
         else:
@@ -318,7 +334,10 @@ def main(argv: list[str]) -> int:
         by_market.setdefault(p.market, []).append(p)
 
     sections = []
-    sections.append(f"✦ CURATED PICKS · {today}")
+    sections.append(
+        f"✦ CURATED PICKS · {today}"
+        + (f" → {window_end}" if publish_days > 1 else "")
+    )
     sections.append("  Input reports:")
     if ou_path: sections.append(f"    OU   → {ou_path.name}")
     if btts_path: sections.append(f"    BTTS → {btts_path.name}")
@@ -331,7 +350,10 @@ def main(argv: list[str]) -> int:
     sections.append("    • Weak-ROI / poor-win-rate leagues → blocked")
     sections.append(f"    • Over 2.5 min xG sum ≥ {rules['ou_over_min_xg_sum']}")
     sections.append("    • Conservative league keywords (MLS / Mexican / Bulgarian / Conference N&S etc.) → blocked")
-    sections.append(f"    • Today only ({today})")
+    sections.append(
+        f"    • Publish window ({today} → {window_end})" if publish_days > 1
+        else f"    • Today only ({today})"
+    )
     sections.append("")
     total = 0
     for market, label in [
@@ -359,6 +381,7 @@ def main(argv: list[str]) -> int:
 
     data = {
         "date": today,
+        "publish_days": publish_days,
         "rules": {
             **{k: v for k, v in rules.items() if k != "min_pct"},
             "min_pct": rules["min_pct"],
