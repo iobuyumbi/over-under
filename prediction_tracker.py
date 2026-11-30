@@ -706,10 +706,11 @@ def describe_pick_categories(home, away, league, market=None, tier=None, weak_ro
         categories.append("League type: weak-ROI region (extra model caution)")
 
     if market in SUPPORTED_MARKETS and is_statistical_block_only(home, away, league, market):
+        name = (league or "").strip() or "this league"
         if _weak_roi_blocks_market(league, market):
-            categories.append("Auto-flag: weak ROI history on this market")
+            categories.append(f"Auto-flag: {name} — weak ROI history on this market")
         else:
-            categories.append("Auto-flag: poor league win rate on this market")
+            categories.append(f"Auto-flag: {name} — poor league win rate on this market")
 
     if is_static_blocked_match(home, away, league):
         if _is_static_blocked_league(league):
@@ -1509,6 +1510,19 @@ def get_yesterday_market_breakdown():
     return yesterday, rows
 
 
+# Market side (VIP_RESULT_GROUPS label) -> market key, so a results row can ask
+# whether its league is auto-blocked on the market that produced the pick.
+_LABEL_TO_MARKET = {
+    "Over 2.5": MARKET_OVER25,
+    "Under 2.5": MARKET_UNDER25,
+    "BTTS Yes": MARKET_BTTS_YES,
+    "BTTS No": MARKET_BTTS_NO,
+    "Home Win": MARKET_HOME_WIN,
+    "Home to Score": MARKET_OVER05_TG,
+    "Away to Score": MARKET_OVER05_TG,
+}
+
+
 def get_yesterday_pick_results():
     """Yesterday's individual picks with their final score, for the VIP board.
 
@@ -1517,7 +1531,9 @@ def get_yesterday_pick_results():
     row per market side, so the VIP board can show the actual results under
     its summary table.  Rows are grouped by VIP_RESULT_GROUPS so the detail
     lines up with the summary above it.  Each row is a dict with ``label``
-    (the market side), ``match``, ``result`` and ``score``.
+    (the market side), ``match``, ``league``, ``flag`` (True when the league
+    keeps failing and is auto-blocked on that market), ``result`` and
+    ``score``.
     """
     history = load_history()
     yesterday = (datetime.now() - timedelta(days=1)).strftime("%Y-%m-%d")
@@ -1527,18 +1543,27 @@ def get_yesterday_pick_results():
         result = resolve_pick_result(pick)
         home = pick.get("home_team", pick.get("home"))
         away = pick.get("away_team", pick.get("away"))
+        league = pick.get("league", "") or ""
+        # Flag leagues that keep failing on this market (auto-blocked), so the
+        # results table can point at the leagues that keep costing us.
+        market = _LABEL_TO_MARKET.get(label)
+        flag = bool(market and is_statistical_block_only(home, away, league, market))
+        base = {
+            "label": label,
+            "match": f"{home} vs {away}",
+            "league": league,
+            "flag": flag,
+        }
         if result in SETTLED_RESULTS:
             by_label[label].append({
-                "label": label,
-                "match": f"{home} vs {away}",
+                **base,
                 "result": result,
                 "score": str(pick.get("final_score") or "-"),
             })
         elif (pick.get("result") == "pending" and pick_is_overdue(pick)
               and not pick_is_stale_pending(pick)):
             by_label[label].append({
-                "label": label,
-                "match": f"{home} vs {away}",
+                **base,
                 "result": "pending",
                 "score": "-",
             })

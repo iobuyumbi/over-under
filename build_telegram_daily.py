@@ -279,29 +279,36 @@ def _render_results_block(rows):
 
 
 def _render_results_detail(rows):
-    """One line per pick: market side, match, result and final score.
+    """One line per pick: market side, league, match, result and final score.
 
     The summary table above says *how many* won; this says *which* picks and
-    with what score.  Emoji stay out of the rows (only the block headers use
-    them) so the fixed-width table stays aligned; the result is spelled out
-    instead.  Rows arrive grouped by market side, matching the summary.
+    with what score, naming the league so a failing league is identified.  A
+    trailing ⚠ marks a pick whose league keeps failing (auto-blocked on that
+    market).  Emoji stay out of the middle rows (only the block headers and the
+    final flag column use them) so the fixed-width table stays aligned; the
+    result is spelled out instead.  Rows arrive grouped by market side,
+    matching the summary.
     """
     if not rows:
         return []
 
-    headers = ["Market / Side", "Match", "Result", "Score"]
-    caps = [14, 30, 10, 6]
+    headers = ["Market / Side", "Match", "League", "Result", "Score", "Flag"]
+    caps = [14, 26, 16, 8, 6, 4]
     words = {"win": "Win", "loss": "Loss", "push": "Push", "pending": "Pending"}
     table = [
         [
             row["label"],
             row["match"],
+            row.get("league", ""),
             words.get(row["result"], row["result"]),
             row["score"],
+            "⚠" if row.get("flag") else "",
         ]
         for row in rows
     ]
     lines = _render_table(table, headers, caps)
+    lines.append("")
+    lines.append("⚠ = league keeps failing (auto-blocked on that market)")
     lines.append("")
     return lines
 
