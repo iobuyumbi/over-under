@@ -3190,6 +3190,86 @@ Gamble responsibly
   ✅ Independiente M vs Alianza Petrolera (Ecuador Liga Pro) — Away to Score · Medium 68.0%
 
 
+<!-- report: monthly 2026-11 -->
+## Monthly Report — 2026-11
+
+MONTHLY PERFORMANCE REPORT
+November 2026
+
+Home win picks
+Total picks: 220
+Wins: 151
+Losses: 65
+Pushes: 4
+Pending: 0
+Win Rate: 69.9%
+
+DOUBLE CHANCE (HOME OR DRAW)
+Total picks: 220
+Wins: 184
+Losses: 32
+Pending: 4
+Win Rate: 85.2%
+
+OVER 2.5 GOALS
+Total picks: 398
+Wins: 253
+Losses: 133
+Pushes: 12
+Pending: 0
+Win Rate: 65.5%
+
+OVER 1.5 GOALS
+Total picks: 398
+Wins: 316
+Losses: 70
+Pending: 12
+Win Rate: 81.9%
+
+UNDER 2.5 GOALS
+Total picks: 1
+Wins: 0
+Losses: 1
+Pushes: 0
+Pending: 0
+Win Rate: 0.0%
+
+UNDER 3.5 GOALS
+Total picks: 1
+Wins: 1
+Losses: 0
+Pending: 0
+Win Rate: 100.0%
+
+BTTS YES
+Total picks: 86
+Wins: 50
+Losses: 35
+Pushes: 1
+Pending: 0
+Win Rate: 58.8%
+
+BTTS NO
+Total picks: 16
+Wins: 7
+Losses: 9
+Pushes: 0
+Pending: 0
+Win Rate: 43.8%
+
+OVER 0.5 TEAM GOAL
+Total picks: 2190
+Wins: 1689
+Losses: 449
+Pushes: 44
+Pending: 7
+Win Rate: 79.0%
+
+---
+For informational purposes only
+Gamble responsibly
+
+
 <!-- report: weekly 2026-08-03 -->
 ## Weekly Report — 2026-08-03
 
