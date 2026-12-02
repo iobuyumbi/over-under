@@ -4,90 +4,55 @@ Consolidated archive of generated reports (newest first): weekly/monthly
 performance reports plus a compact per-day digest of the market picks.
 Maintained automatically by `consolidate_reports.py` -- do not edit by hand.
 
-<!-- report: weekly 2026-11-30 -->
-## Weekly Report — 2026-11-30
+<!-- report: daily 2026-12-02 -->
+## Daily Picks — 2026-12-02
 
-WEEKLY PERFORMANCE REPORT
-2026-11-23 to 2026-11-30
+### Over/Under 2.5  (6)
+  ✅ Chelsea vs C Palace (Premier League) — Over 2.5 · High 87.3%
+  ✅ Hearts vs Aberdeen (Scottish Premier) — Over 2.5 · High 82.5%
+  ✅ Rangers vs Dundee Utd (Scottish Premier) — Over 2.5 · High 60.3%
+  ✅ Dundee vs Celtic (Scottish Premier) — Over 2.5 · High 74.5%
+  ✅ Kilmarnock vs Hibernian (Scottish Premier) — Over 2.5 · High 65.6%
+  ✅ B Leverkusen vs RB Leipzig (German Cup) — Over 2.5 · High 80.3%
 
-Home win picks
-Total picks: 70
-Wins: 41
-Losses: 26
-Pushes: 2
-Pending: 0
-Win rate: 61.2%
+### Home Win  (2)
+  👀 Bournemouth vs Brighton (Premier League) — Home Win · High 86.5%
+  👀 Daegu vs Hwaseong (Korean K-League 2) — Home Win · Low 56.6%
 
-Performance by confidence:
-  close: 33/51 wins (64.7%)
-  perfect: 1/2 wins (50.0%)
-  qualified: 7/14 wins (50.0%)
-
-DOUBLE CHANCE (HOME OR DRAW)
-Total picks: 70
-Wins: 56
-Losses: 11
-Pending: 2
-Win rate: 83.6%
-
-OVER 2.5 GOALS
-Total picks: 115
-Wins: 74
-Losses: 32
-Pushes: 4
-Pending: 0
-Win rate: 69.8%
-
-Performance by confidence:
-  qualified: 74/106 wins (69.8%)
-
-OVER 1.5 GOALS
-Total picks: 115
-Wins: 90
-Losses: 16
-Pending: 4
-Win rate: 84.9%
-
-UNDER 2.5 GOALS
-Total picks: 0
-Wins: 0
-Losses: 0
-Pushes: 0
-Pending: 0
-
-UNDER 3.5 GOALS
-Total picks: 0
-Wins: 0
-Losses: 0
-Pending: 0
-
-BTTS YES
-Total picks: 26
-Wins: 14
-Losses: 10
-Pushes: 1
-Pending: 0
-Win rate: 58.3%
-
-BTTS NO
-Total picks: 4
-Wins: 1
-Losses: 3
-Pushes: 0
-Pending: 0
-Win rate: 25.0%
-
-OVER 0.5 TEAM GOAL
-Total picks: 673
-Wins: 508
-Losses: 123
-Pushes: 11
-Pending: 8
-Win rate: 80.5%
-
----
-For informational purposes only
-Gamble responsibly
+### Team Goals Over 0.5  (33)
+  🔥 Hearts vs Aberdeen (Scottish Premier) — Home to Score · High 87.4%
+  🔥 St Johnstone vs St Mirren (Scottish Premier) — Home to Score · High 87.4%
+  ✅ Hull vs Nottm Forest (Premier League) — Home to Score · High 85.9%
+  ✅ Chelsea vs C Palace (Premier League) — Home to Score · High 94.1%
+  ✅ Man City vs Leeds (Premier League) — Home to Score · High 87.1%
+  ✅ Liverpool vs Sunderland (Premier League) — Home to Score · High 87.6%
+  ✅ Brentford vs Arsenal (Premier League) — Home to Score · High 85.6%
+  ✅ Newcastle vs Man Utd (Premier League) — Home to Score · High 88.9%
+  ✅ Kilmarnock vs Hibernian (Scottish Premier) — Home to Score · Medium 77.2%
+  ✅ Falkirk vs Motherwell (Scottish Premier) — Home to Score · High 85.9%
+  ✅ Sociedad vs Real Madrid (Spanish La Liga) — Home to Score · Medium 73.8%
+  ✅ Dundee vs Celtic (Scottish Premier) — Home to Score · High 82.1%
+  ✅ Dynamo Kyiv vs Livyi Bereh (Ukrainian League) — Home to Score · Medium 75.6%
+  ✅ Slovan Liberec vs Banik Ostrava (Czech Liga) — Home to Score · Medium 75.3%
+  ✅ B Leverkusen vs RB Leipzig (German Cup) — Home to Score · High 89.2%
+  ✅ Bochum vs Augsburg (German Cup) — Home to Score · High 87.9%
+  ✅ AD Ceuta vs Cadiz (Copa del Rey) — Home to Score · Medium 68.3%
+  ✅ Eldense vs Tenerife (Copa del Rey) — Home to Score · High 91.0%
+  ✅ Seoul E-Land vs Busan IPark (Korean K-League 2) — Home to Score · Medium 77.2%
+  ✅ Deportivo Recoleta vs Sp Luqueno (Paraguay League Clausura) — Home to Score · High 78.1%
+  🔥 AD Ceuta vs Cadiz (Copa del Rey) — Away to Score · High 86.7%
+  ✅ Chelsea vs C Palace (Premier League) — Away to Score · High 84.3%
+  ✅ Man City vs Leeds (Premier League) — Away to Score · High 84.3%
+  ✅ Hearts vs Aberdeen (Scottish Premier) — Away to Score · High 90.2%
+  ✅ Sociedad vs Real Madrid (Spanish La Liga) — Away to Score · High 90.7%
+  ✅ Barcelona vs Atl Madrid (Spanish La Liga) — Away to Score · High 81.0%
+  ✅ Dundee vs Celtic (Scottish Premier) — Away to Score · High 88.1%
+  ✅ B Leverkusen vs RB Leipzig (German Cup) — Away to Score · High 85.3%
+  ✅ Bochum vs Augsburg (German Cup) — Away to Score · High 83.6%
+  ✅ E Frankfurt vs B Dortmund (German Cup) — Away to Score · Medium 65.4%
+  ✅ Eldense vs Tenerife (Copa del Rey) — Away to Score · High 77.2%
+  ✅ M. Haifa vs Beitar J'salem (Israeli League) — Away to Score · High 88.8%
+  ✅ Daegu vs Hwaseong (Korean K-League 2) — Away to Score · Low 57.3%
 
 
 <!-- report: daily 2026-11-30 -->
@@ -3188,86 +3153,6 @@ Gamble responsibly
   ✅ Independiente d V vs LDU Quito (Ecuador Liga Pro) — Away to Score · Medium 65.4%
   ✅ Atletico Grau vs Universitario de Deportes (Ecuador Liga Pro) — Away to Score · High 75.3%
   ✅ Independiente M vs Alianza Petrolera (Ecuador Liga Pro) — Away to Score · Medium 68.0%
-
-
-<!-- report: monthly 2026-11 -->
-## Monthly Report — 2026-11
-
-MONTHLY PERFORMANCE REPORT
-November 2026
-
-Home win picks
-Total picks: 220
-Wins: 151
-Losses: 65
-Pushes: 4
-Pending: 0
-Win Rate: 69.9%
-
-DOUBLE CHANCE (HOME OR DRAW)
-Total picks: 220
-Wins: 184
-Losses: 32
-Pending: 4
-Win Rate: 85.2%
-
-OVER 2.5 GOALS
-Total picks: 398
-Wins: 253
-Losses: 133
-Pushes: 12
-Pending: 0
-Win Rate: 65.5%
-
-OVER 1.5 GOALS
-Total picks: 398
-Wins: 316
-Losses: 70
-Pending: 12
-Win Rate: 81.9%
-
-UNDER 2.5 GOALS
-Total picks: 1
-Wins: 0
-Losses: 1
-Pushes: 0
-Pending: 0
-Win Rate: 0.0%
-
-UNDER 3.5 GOALS
-Total picks: 1
-Wins: 1
-Losses: 0
-Pending: 0
-Win Rate: 100.0%
-
-BTTS YES
-Total picks: 86
-Wins: 50
-Losses: 35
-Pushes: 1
-Pending: 0
-Win Rate: 58.8%
-
-BTTS NO
-Total picks: 16
-Wins: 7
-Losses: 9
-Pushes: 0
-Pending: 0
-Win Rate: 43.8%
-
-OVER 0.5 TEAM GOAL
-Total picks: 2190
-Wins: 1689
-Losses: 449
-Pushes: 44
-Pending: 7
-Win Rate: 79.0%
-
----
-For informational purposes only
-Gamble responsibly
 
 
 <!-- report: weekly 2026-08-03 -->
