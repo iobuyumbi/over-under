@@ -91,6 +91,7 @@ echo    [8]  Commit and push only
 echo    [9]  Run the test suite
 echo    [10] Open this folder
 echo    [11] Predict ahead      one board for the next N days
+echo    [12] Cross-check picks  vs Statarea / TotalCorner  (optional)
 echo    [0]  Exit
 echo ============================================================
 set "CHOICE="
@@ -108,6 +109,7 @@ if "!CHOICE!"=="8" goto m_git
 if "!CHOICE!"=="9" goto m_tests
 if "!CHOICE!"=="10" goto m_open
 if "!CHOICE!"=="11" goto m_multi
+if "!CHOICE!"=="12" goto m_crosscheck
 if "!CHOICE!"=="0" exit /b 0
 goto menu
 
@@ -150,6 +152,17 @@ set "SKIP_SEND="
 set "SKIP_PUSH="
 set "INTERACTIVE=1"
 goto run_all
+
+:m_crosscheck
+echo.
+echo === CROSS-CHECK vs OTHER SITES (optional, flag-only) ===
+echo   Compares the current board against Statarea + TotalCorner.
+echo   It NEVER changes, filters, or vetoes a pick - it only prints flags.
+call :refresh_date
+call :step_crosscheck
+echo.
+pause
+goto menu
 
 :m_board
 echo.
@@ -336,6 +349,17 @@ if errorlevel 1 (
   echo   WARNING: curate_picks.py returned non-zero ^(see above; optional step^)
 ) else (
   echo   --- done ^(curated.txt + curated.json saved^) ---
+)
+exit /b 0
+
+:step_crosscheck
+echo.
+echo === CROSS-CHECK vs OTHER SITES (Statarea + TotalCorner) ===
+python site_crosscheck.py --date %RUN_DATE%
+if errorlevel 1 (
+  echo   WARNING: site_crosscheck.py returned non-zero ^(optional step; picks unchanged^)
+) else (
+  echo   --- done ^(flag-only; no picks changed^) ---
 )
 exit /b 0
 

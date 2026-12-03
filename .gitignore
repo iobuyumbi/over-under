@@ -32,6 +32,9 @@ windows key inno*
 *.db
 soccerbase_cache*.db
 results_cache.db
+# Cross-check source caches (see site_crosscheck.py, 12h TTL)
+.statarea_cache/
+.totalcorner_cache/
 
 # --- Logs & debug output ---
 *.log
