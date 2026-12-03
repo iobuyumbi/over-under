@@ -35,6 +35,7 @@ results_cache.db
 # Cross-check source caches (see site_crosscheck.py, 12h TTL)
 .statarea_cache/
 .totalcorner_cache/
+.forebet_cache/
 
 # --- Logs & debug output ---
 *.log

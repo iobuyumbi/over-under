@@ -9,11 +9,15 @@ flag style as the in-board auto-flags (⚠).
 
 Sources (per market):
   Over / Under 2.5     -> statarea.com/predictions      (over >=70, under <=40)
-  Home Win             -> statarea.com/predictions      (home >=50)
+  Home Win             -> forebet.com (1X2 home %)      (home >=50)
+                          falls back to statarea if the browser fetch is unavailable
   BTTS                 -> statarea.com/predictions      (Yes >=55, No <=45)
   Over 0.5 Team Goal   -> totalcorner.com/match/today/featured
                           (team "scored goal(s) in all of their last N"  OR
                            opponent "conceded goal(s) in all of their last N")
+
+Home Win is fetched from Forebet with a headless Chrome/Edge (Forebet sits
+behind Cloudflare and rejects plain HTTP requests).
 
 Statarea fetch/parse and all team-name normalisation/fuzzy matching are reused
 from ``statarea_compare`` so the two tools never fork the matching logic.
@@ -29,6 +33,7 @@ from __future__ import annotations
 import argparse
 import difflib
 import json
+import os
 import re
 import sys
 import time
@@ -53,6 +58,10 @@ TOTALCORNER_URL = "https://www.totalcorner.com/match/today/featured"
 TC_CACHE_DIR = Path(".totalcorner_cache")
 TC_TTL_SECONDS = 12 * 3600
 
+FOREBET_URL = "https://www.forebet.com/en/football-tips-and-predictions-for-today"
+FB_CACHE_DIR = Path(".forebet_cache")
+FB_TTL_SECONDS = 12 * 3600
+
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -66,14 +75,24 @@ EMOJI_NA = "❔"
 AGREE, DIVERGE, NOT_FOUND = "AGREE", "DIVERGE", "NOT_FOUND"
 _EMOJI = {AGREE: EMOJI_AGREE, DIVERGE: EMOJI_DIVERGE, NOT_FOUND: EMOJI_NA}
 
-# Fixed market order mirrors the VIP board: Over/Under -> BTTS -> HW -> OO05.
+# Fixed order mirrors the VIP board: Over/Under -> BTTS -> Home Win -> OO05.
+# The two OO05 sides are listed separately (Home to Score / Away to Score).
 MARKET_ORDER = ["over", "under", "btts", "home_win", "oo05"]
+GROUP_ORDER = ["over", "under", "btts", "home_win", "oo05_home", "oo05_away"]
 MARKET_LABEL = {
     "over": "Over 2.5 goals",
     "under": "Under 2.5 goals",
     "btts": "BTTS",
     "home_win": "Home Win",
     "oo05": "Over 0.5 Team Goal",
+}
+GROUP_LABEL = {
+    "over": "Over 2.5 goals",
+    "under": "Under 2.5 goals",
+    "btts": "BTTS",
+    "home_win": "Home Win",
+    "oo05_home": "Home Team to Score",
+    "oo05_away": "Away Team to Score",
 }
 
 # Which telegram section file carries which market, and which source it maps to.
@@ -83,7 +102,7 @@ SECTION_FILES = [
     ("btts_telegram.txt", "btts"),
     ("oo05_telegram.txt", "oo05"),
 ]
-SOURCE_LABEL = {"over": "Statarea", "under": "Statarea", "home_win": "Statarea",
+SOURCE_LABEL = {"over": "Statarea", "under": "Statarea", "home_win": "Forebet",
                 "btts": "Statarea", "oo05": "TotalCorner"}
 
 
@@ -218,6 +237,106 @@ def parse_totalcorner(html: str) -> List[TCRow]:
 
 
 # ---------------------------------------------------------------------------
+# Forebet fetch + parse (Home Win).  Cloudflare blocks plain requests, so the
+# page is rendered with a headless Chrome/Edge via Playwright and cached.
+# ---------------------------------------------------------------------------
+@dataclass
+class ForebetRow:
+    home: str
+    away: str
+    home_pct: int = -1      # 1X2 "1" (home-win) probability, %
+
+
+def _fb_cache_path(date: str) -> Path:
+    FB_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    return FB_CACHE_DIR / f"{date}.html"
+
+
+def _playwright_html(url: str, *, wait_ms: int = 4000, timeout_ms: int = 60000) -> str:
+    from playwright.sync_api import sync_playwright
+
+    last: Optional[Exception] = None
+    with sync_playwright() as p:
+        for channel in ("chrome", "msedge", None):
+            try:
+                kw = {"headless": True}
+                if channel:
+                    kw["channel"] = channel
+                browser = p.chromium.launch(**kw)
+            except Exception as e:  # noqa: BLE001
+                last = e
+                continue
+            try:
+                page = browser.new_page(user_agent=USER_AGENT)
+                page.goto(url, timeout=timeout_ms, wait_until="domcontentloaded")
+                page.wait_for_timeout(wait_ms)
+                _load_all_matches(page)
+                return page.content()
+            finally:
+                browser.close()
+    raise RuntimeError(f"no usable browser (chrome/msedge/chromium): {last}")
+
+
+def _load_all_matches(page, *, max_clicks: int = 60) -> None:
+    """Click the page's "More" control until every fixture is loaded.
+
+    Forebet server-renders only the first batch of rows and appends the rest via
+    an AJAX call wired to ``<span onclick="ltodrows(...)">`` inside
+    ``<div id="mrows">``.  Without clicking it the page lists only ~40 matches.
+    """
+    prev = -1
+    for _ in range(max_clicks):
+        try:
+            n = page.eval_on_selector_all("div.rcnt", "els => els.length")
+        except Exception:  # noqa: BLE001
+            return
+        more = page.query_selector("#mrows span")
+        if more is None or n == prev:
+            break
+        prev = n
+        try:
+            more.click(timeout=5000)
+        except Exception:  # noqa: BLE001
+            try:
+                page.eval_on_selector("#mrows span", "el => el.click()")
+            except Exception:  # noqa: BLE001
+                return
+        page.wait_for_timeout(2500)
+
+
+def fetch_forebet(date: str, *, force: bool = False) -> str:
+    cpath = _fb_cache_path(date)
+    try:
+        age = time.time() - cpath.stat().st_mtime
+    except FileNotFoundError:
+        age = None
+    if not force and age is not None and age < FB_TTL_SECONDS:
+        return cpath.read_text(encoding="utf-8", errors="replace")
+    html = _playwright_html(FOREBET_URL)
+    cpath.write_text(html, encoding="utf-8")
+    return html
+
+
+def parse_forebet(html: str) -> List[ForebetRow]:
+    soup = BeautifulSoup(html, "html.parser")
+    rows: List[ForebetRow] = []
+    for div in soup.find_all("div", class_="rcnt"):
+        h = div.select_one("span.homeTeam span[itemprop=name]")
+        a = div.select_one("span.awayTeam span[itemprop=name]")
+        if not h or not a:
+            continue
+        pct = -1
+        spans = div.select("div.fprc span")   # order is 1 / X / 2
+        if spans:
+            t = spans[0].get_text(strip=True)
+            if t.isdigit():
+                pct = int(t)
+        rows.append(ForebetRow(home=h.get_text(strip=True), away=a.get_text(strip=True),
+                               home_pct=pct))
+    return rows
+
+
+# ---------------------------------------------------------------------------
 # Fixture matching (reuses statarea_compare normalisation + fuzzy matching)
 # ---------------------------------------------------------------------------
 def _is_swapped(row, home: str, away: str) -> bool:
@@ -253,6 +372,7 @@ class Verdict:
     home: str
     away: str
     market: str
+    side: str
     pick_text: str
     confidence: Optional[float]
     source: str
@@ -312,18 +432,43 @@ def _oo05_verdict(pick: OurPick, row, swapped: bool) -> Tuple[str, str, str]:
     return (AGREE if (scored or conceded) else DIVERGE), (" + ".join(bits) if bits else "no streak"), ""
 
 
-def build_verdicts(picks: List[OurPick], sa_rows: List, tc_rows: List) -> List[Verdict]:
+def _forebet_verdict(pick: OurPick, row) -> Tuple[str, str, str]:
+    if row is None:
+        return NOT_FOUND, "-", "fixture not on forebet page"
+    v = row.home_pct
+    if v < 0:
+        return NOT_FOUND, "-", "no 1X2 column"
+    return (AGREE if v >= THRESH_HOME else DIVERGE), f"{v}%", f"home {v}% (need >= {THRESH_HOME})"
+
+
+def build_verdicts(picks: List[OurPick], sa_rows: List, tc_rows: List,
+                   fb_rows: Optional[List] = None) -> List[Verdict]:
+    fb_rows = fb_rows or []
     out: List[Verdict] = []
     for p in picks:
-        if p.market == "oo05":
+        if p.market == "home_win":
+            # Prefer Forebet (1X2 home %).  Forebet's page does not always
+            # list a given fixture, so fall back to Statarea per pick.
+            status, value, detail = NOT_FOUND, "-", "fixture not found"
+            source = "Forebet"
+            if fb_rows:
+                row, _ = _match_fixture(fb_rows, p.home, p.away)
+                status, value, detail = _forebet_verdict(p, row)
+            if status == NOT_FOUND and sa_rows:
+                row, _ = _match_fixture(sa_rows, p.home, p.away)
+                status, value, detail = _statarea_verdict(p, row)
+                source = "Statarea"
+        elif p.market == "oo05":
             row, swapped = _match_fixture(tc_rows, p.home, p.away)
             status, value, detail = _oo05_verdict(p, row, swapped)
+            source = "TotalCorner"
         else:
             row, _ = _match_fixture(sa_rows, p.home, p.away)
             status, value, detail = _statarea_verdict(p, row)
+            source = "Statarea"
         out.append(Verdict(
-            home=p.home, away=p.away, market=p.market, pick_text=p.pick_text,
-            confidence=p.confidence, source=SOURCE_LABEL.get(p.market, "?"),
+            home=p.home, away=p.away, market=p.market, side=p.side, pick_text=p.pick_text,
+            confidence=p.confidence, source=source,
             site_value=value, status=status, emoji=_EMOJI[status], detail=detail,
         ))
     return out
@@ -348,6 +493,13 @@ def _table(headers: Sequence[str], widths: Sequence[int], aligns: Sequence[str],
     return lines
 
 
+def _group_key(v: Verdict) -> str:
+    """Group key for display; OO05 is split into home-score / away-score."""
+    if v.market == "oo05":
+        return "oo05_away" if v.side == "away" else "oo05_home"
+    return v.market
+
+
 def render(verdicts: List[Verdict], date: str) -> List[str]:
     lines: List[str] = []
     lines.append("=" * 72)
@@ -362,17 +514,18 @@ def render(verdicts: List[Verdict], date: str) -> List[str]:
     widths = [3, 34, 7, 11, 14]
     aligns = ["l", "l", "r", "r", "l"]
 
-    by_market = {}
+    by_group: dict = {}
     for v in verdicts:
-        by_market.setdefault(v.market, []).append(v)
+        by_group.setdefault(_group_key(v), []).append(v)
 
     idx = 0
-    for market in MARKET_ORDER:
-        group = by_market.get(market)
+    for group_name in GROUP_ORDER:
+        group = by_group.get(group_name)
         if not group:
             continue
         lines.append("")
-        lines.append(f"{MARKET_LABEL.get(market, market)}   ({SOURCE_LABEL.get(market, '?')})")
+        srcs = list(dict.fromkeys(v.source for v in group))
+        lines.append(f"{GROUP_LABEL.get(group_name, group_name)}   ({'/'.join(srcs)})")
         rows = []
         for v in group:
             idx += 1
@@ -397,14 +550,86 @@ def render(verdicts: List[Verdict], date: str) -> List[str]:
 
 
 # ---------------------------------------------------------------------------
+# Telegram digest — SEPARATE message. Only the picks that AGREE with the site
+# are listed (each tagged ✅); diverging picks are skipped.  Home-score and
+# away-score OO05 picks are shown in their own sections.  Never touches the
+# daily board (telegram.txt / *_telegram.txt).
+# ---------------------------------------------------------------------------
+def render_telegram(verdicts: List[Verdict], date: str) -> str:
+    agrees = [v for v in verdicts if v.status == AGREE]
+    lines = [f"🔎 Cross-check vs other sites  ·  {date}", ""]
+    if not agrees:
+        lines.append("no picks agreed with the sites today.")
+        return "\n".join(lines)
+
+    by_group: dict = {}
+    for v in agrees:
+        by_group.setdefault(_group_key(v), []).append(v)
+
+    for group_name in GROUP_ORDER:
+        group = by_group.get(group_name)
+        if not group:
+            continue
+        srcs = list(dict.fromkeys(v.source for v in group))
+        lines.append(f"{GROUP_LABEL.get(group_name, group_name)}  ({'/'.join(srcs)})")
+        for v in group:
+            match = _truncate(f"{v.home} vs {v.away}", 36)
+            yours = "-" if v.confidence is None else f"{v.confidence:.1f}%"
+            lines.append(
+                f"  {EMOJI_AGREE} {match.ljust(36)}  yours {yours:<6}  site {v.site_value}")
+        lines.append("")
+
+    lines.append(f"{len(agrees)} agreed  (of {len(verdicts)} checked)")
+    return "\n".join(lines)
+
+
+def _send_telegram(text: str, target: str = "both") -> bool:
+    """Post the digest as its own Telegram message, reusing the board sender.
+
+    ``target`` is one of ``free`` / ``vip`` / ``both`` — the same chats the
+    daily board is delivered to.
+    """
+    try:
+        import send_local_telegram as slt  # loads .env credentials on import
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! telegram sender unavailable: {e}", file=sys.stderr)
+        return False
+
+    token = os.getenv("TELEGRAM_BOT_TOKEN")
+    if not token:
+        print("  ! telegram not configured (TELEGRAM_BOT_TOKEN)", file=sys.stderr)
+        return False
+
+    targets = []
+    if target in ("free", "both") and os.getenv("TELEGRAM_CHAT_ID"):
+        targets.append(("CROSSCHECK-FREE", os.getenv("TELEGRAM_CHAT_ID")))
+    if target in ("vip", "both") and os.getenv("TELEGRAM_VIP_CHAT_ID"):
+        targets.append(("CROSSCHECK-VIP", os.getenv("TELEGRAM_VIP_CHAT_ID")))
+    if not targets:
+        print("  ! no telegram chat id configured (TELEGRAM_CHAT_ID / TELEGRAM_VIP_CHAT_ID)",
+              file=sys.stderr)
+        return False
+
+    ok = True
+    for label, chat in targets:
+        ok = slt._send(token, chat, text, label, as_pre=True) and ok
+    return ok
+
+
+# ---------------------------------------------------------------------------
 # CLI
 # ---------------------------------------------------------------------------
 def main(argv: Optional[Sequence[str]] = None) -> int:
     p = argparse.ArgumentParser(prog="site_crosscheck", description=__doc__)
     p.add_argument("--date", default=None, help="YYYY-MM-DD run date (default: today).")
     p.add_argument("--picks-dir", default=".", help="Folder holding the *_telegram.txt sections.")
-    p.add_argument("--fetch", action="store_true", help="Force-refresh both site caches.")
+    p.add_argument("--fetch", action="store_true",
+                   help="Force-refresh the site caches (statarea + totalcorner + forebet).")
     p.add_argument("--out", metavar="FILE", help="Write the report here as well as stdout.")
+    p.add_argument("--telegram", action="store_true",
+                   help="Also post an agree-only digest as its own Telegram message.")
+    p.add_argument("--telegram-target", choices=["free", "vip", "both"], default="both",
+                   help="Which chat(s) the digest goes to (default both).")
     args = p.parse_args(list(argv) if argv else None)
 
     try:
@@ -429,13 +654,27 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     except Exception as e:  # noqa: BLE001
         print(f"  ! totalcorner unavailable: {e}", file=sys.stderr)
 
-    verdicts = build_verdicts(picks, sa_rows, tc_rows)
+    fb_rows: List = []
+    try:
+        fb_rows = parse_forebet(fetch_forebet(date, force=args.fetch))
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! forebet unavailable: {e}", file=sys.stderr)
+
+    verdicts = build_verdicts(picks, sa_rows, tc_rows, fb_rows)
     report = "\n".join(render(verdicts, date)) + "\n"
     print(report, end="")
 
     if args.out:
         Path(args.out).write_text(report, encoding="utf-8")
         print(f"  report -> {args.out}", file=sys.stderr)
+
+    if args.telegram:
+        if not any(v.status == AGREE for v in verdicts):
+            print("  cross-check: no agreeing picks - telegram digest skipped", file=sys.stderr)
+        elif _send_telegram(render_telegram(verdicts, date), args.telegram_target):
+            print("  cross-check digest sent", file=sys.stderr)
+        else:
+            print("  ! cross-check digest NOT sent", file=sys.stderr)
 
     return 0
 
