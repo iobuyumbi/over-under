@@ -2898,7 +2898,7 @@ date,home_team,away_team,score
 2026-11-29,Degerfors,Orgryte IS,0-2
 2026-11-29,Den Haag,Utrecht,3-4
 2026-11-29,Deportivo,Barcelona,1-5
-2026-11-29,Deportivo Recoleta,Sp Luqueno,
+2026-11-29,Deportivo Recoleta,Sp Luqueno,1-3
 2026-11-29,Deportivo Tachira,Carabobo FC,2-1
 2026-11-29,Everton de Vina del Mar,O'Higgins,2-2
 2026-11-29,Eyupspor,Basaksehir,1-5
@@ -3044,32 +3044,32 @@ date,home_team,away_team,score
 2026-12-01,Stuttgart,Dyn Dresden,2-1
 2026-12-01,Warrington,Bury,2-3
 2026-12-01,York,Shrewsbury,4-1
-2026-12-02,AD Ceuta,Cadiz,
-2026-12-02,B Leverkusen,RB Leipzig,
-2026-12-02,Barcelona,Atl Madrid,
-2026-12-02,Bochum,Augsburg,
-2026-12-02,Bournemouth,Brighton,
-2026-12-02,Brentford,Arsenal,
-2026-12-02,Chelsea,C Palace,
-2026-12-02,Daegu,Hwaseong,
-2026-12-02,Deportivo Recoleta,Sp Luqueno,
-2026-12-02,Dundee,Celtic,
+2026-12-02,AD Ceuta,Cadiz,1-2
+2026-12-02,B Leverkusen,RB Leipzig,4-5
+2026-12-02,Barcelona,Atl Madrid,2-1
+2026-12-02,Bochum,Augsburg,1-2
+2026-12-02,Bournemouth,Brighton,0-0
+2026-12-02,Brentford,Arsenal,1-1
+2026-12-02,Chelsea,C Palace,2-1
+2026-12-02,Daegu,Hwaseong,1-1
+2026-12-02,Deportivo Recoleta,Sp Luqueno,1-3
+2026-12-02,Dundee,Celtic,1-3
 2026-12-02,Dynamo Kyiv,Livyi Bereh,
-2026-12-02,E Frankfurt,B Dortmund,
-2026-12-02,Eldense,Tenerife,
-2026-12-02,Falkirk,Motherwell,
-2026-12-02,Hearts,Aberdeen,
-2026-12-02,Hull,Nottm Forest,
-2026-12-02,Kilmarnock,Hibernian,
-2026-12-02,Liverpool,Sunderland,
-2026-12-02,M. Haifa,Beitar J'salem,
-2026-12-02,Man City,Leeds,
-2026-12-02,Newcastle,Man Utd,
-2026-12-02,Rangers,Dundee Utd,
-2026-12-02,Seoul E-Land,Busan IPark,
-2026-12-02,Slovan Liberec,Banik Ostrava,
-2026-12-02,Sociedad,Real Madrid,
-2026-12-02,St Johnstone,St Mirren,
+2026-12-02,E Frankfurt,B Dortmund,5-2
+2026-12-02,Eldense,Tenerife,1-2
+2026-12-02,Falkirk,Motherwell,1-1
+2026-12-02,Hearts,Aberdeen,4-1
+2026-12-02,Hull,Nottm Forest,1-1
+2026-12-02,Kilmarnock,Hibernian,1-2
+2026-12-02,Liverpool,Sunderland,2-1
+2026-12-02,M. Haifa,Beitar J'salem,2-2
+2026-12-02,Man City,Leeds,2-0
+2026-12-02,Newcastle,Man Utd,2-1
+2026-12-02,Rangers,Dundee Utd,3-0
+2026-12-02,Seoul E-Land,Busan IPark,1-1
+2026-12-02,Slovan Liberec,Banik Ostrava,3-1
+2026-12-02,Sociedad,Real Madrid,0-4
+2026-12-02,St Johnstone,St Mirren,1-4
 2026-12-03,Atletico Nacional,Santa Fe,
 2026-12-03,Chicago,Charlotte FC,
 2026-12-03,Cruzeiro,Internacional,
@@ -3117,3 +3117,5 @@ date,home_team,away_team,score
 2026-12-04,Wieczysta Krakow,Korona Kielce,
 2026-12-04,Wimborne T,Bradford,
 2026-12-04,Wycombe,MK Dons,
+2026-12-03,Varbergs Bois,Orgryte IS,
+2026-12-03,Toluca,Cruz Azul,

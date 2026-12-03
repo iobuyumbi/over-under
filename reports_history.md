@@ -4,6 +4,62 @@ Consolidated archive of generated reports (newest first): weekly/monthly
 performance reports plus a compact per-day digest of the market picks.
 Maintained automatically by `consolidate_reports.py` -- do not edit by hand.
 
+<!-- report: daily 2026-12-03 -->
+## Daily Picks — 2026-12-03
+
+### Over/Under 2.5  (4)
+  🔥 Chicago vs Charlotte FC (MLS) — Over 2.5 · High 80.1%
+  ✅ St. Louis City SC vs Los Angeles FC (MLS) — Over 2.5 · High 61.2%
+  ✅ Vasco vs Vitoria (Brazilian Serie A) — Over 2.5 · High 67.0%
+  ✅ Varbergs Bois vs Orgryte IS (Swedish Play-offs 1/2) — Over 2.5 · High 61.6%
+
+### BTTS  (2)
+  🔥 Chicago vs Charlotte FC (MLS) — BTTS Yes · High 79.0%
+  ✅ San Jose vs Houston (MLS) — BTTS Yes · High 62.7%
+
+### Home Win  (6)
+  🔥 Flamengo vs Chapecoense (Brazilian Serie A) — Home Win · High 83.1%
+  ✅ Ferencvaros vs Honved (Hungarian League) — Home Win · High 82.5%
+  👀 Juventus vs Sassuolo (Coppa Italia) — Home Win · High 91.5%
+  👀 Dallas vs Portland Timb. (MLS) — Home Win · High 79.1%
+  👀 Palmeiras vs Coritiba (Brazilian Serie A) — Home Win · Medium 59.6%
+  👀 Cruzeiro vs Internacional (Brazilian Serie A) — Home Win · High 87.6%
+
+### Team Goals Over 0.5  (32)
+  🔥 NK Celje vs NK Radomlje (Slovenian League) — Home to Score · High 88.6%
+  🔥 Chicago vs Charlotte FC (MLS) — Home to Score · High 86.7%
+  🔥 Vasco vs Vitoria (Brazilian Serie A) — Home to Score · High 85.8%
+  🔥 Flamengo vs Chapecoense (Brazilian Serie A) — Home to Score · High 87.3%
+  ✅ Levski Sofia vs Ludogorets (Bulgarian League) — Home to Score · Medium 71.3%
+  ✅ Tottenham vs Fulham (Premier League) — Home to Score · Medium 75.8%
+  ✅ Ferencvaros vs Honved (Hungarian League) — Home to Score · High 82.6%
+  ✅ Juventus vs Sassuolo (Coppa Italia) — Home to Score · High 94.4%
+  ✅ New England vs Philadelphia U (MLS) — Home to Score · Medium 77.2%
+  ✅ Dallas vs Portland Timb. (MLS) — Home to Score · High 87.4%
+  ✅ St. Louis City SC vs Los Angeles FC (MLS) — Home to Score · High 87.5%
+  ✅ Vancouver W vs Real Salt Lake (MLS) — Home to Score · High 89.8%
+  ✅ San Jose vs Houston (MLS) — Home to Score · High 85.6%
+  ✅ Gremio vs Mirassol (Brazilian Serie A) — Home to Score · Medium 68.0%
+  ✅ Paranaense vs Sao Paulo (Brazilian Serie A) — Home to Score · High 84.4%
+  ✅ Palmeiras vs Coritiba (Brazilian Serie A) — Home to Score · High 84.7%
+  ✅ Cruzeiro vs Internacional (Brazilian Serie A) — Home to Score · High 84.9%
+  ✅ Remo vs Corinthians (Brazilian Serie A) — Home to Score · High 79.0%
+  ✅ Atletico Nacional vs Santa Fe (Colombia Prim A Finalizacion) — Home to Score · High 78.6%
+  ✅ Toluca vs Cruz Azul (Mexican Primera Apertura) — Home to Score · High 82.1%
+  ✅ Varbergs Bois vs Orgryte IS (Swedish Play-offs 1/2) — Home to Score · High 86.1%
+  🔥 Chicago vs Charlotte FC (MLS) — Away to Score · High 91.2%
+  ✅ Levski Sofia vs Ludogorets (Bulgarian League) — Away to Score · High 84.3%
+  ✅ Rijeka vs Dinamo Zagreb (Croatian HNL) — Away to Score · High 81.0%
+  ✅ H Beer Sheva vs Bnei Sakhnin (Israeli League) — Away to Score · Medium 67.7%
+  ✅ St. Louis City SC vs Los Angeles FC (MLS) — Away to Score · High 75.6%
+  ✅ Vancouver W vs Real Salt Lake (MLS) — Away to Score · Medium 65.0%
+  ✅ San Jose vs Houston (MLS) — Away to Score · Medium 71.9%
+  ✅ Red Bull Bragantino vs Fluminense (Brazilian Serie A) — Away to Score · Medium 68.7%
+  ✅ Santos vs Botafogo (Brazilian Serie A) — Away to Score · Low 55.1%
+  ✅ Remo vs Corinthians (Brazilian Serie A) — Away to Score · Low 60.1%
+  ✅ Varbergs Bois vs Orgryte IS (Swedish Play-offs 1/2) — Away to Score · Medium 71.3%
+
+
 <!-- report: daily 2026-12-02 -->
 ## Daily Picks — 2026-12-02
 
