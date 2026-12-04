@@ -414,6 +414,13 @@ def _statarea_verdict(pick: OurPick, row) -> Tuple[str, str, str]:
 _OO05_SKIP = "skip"   # no scoring streak at all -> omitted from the report
 
 
+def _streak(facts: str, team: str, verb: str) -> Optional[int]:
+    """Return N for "<Team> team <verb> goal(s) in all of their last N matches"."""
+    m = re.search(
+        rf"{team} team {verb} goal\(s\) in all of their last (\d+) matches", facts)
+    return int(m.group(1)) if m else None
+
+
 def _oo05_verdict(pick: OurPick, row, swapped: bool) -> Tuple[str, str, str]:
     if row is None:
         return NOT_FOUND, "-", "fixture not on totalcorner featured list"
@@ -422,23 +429,23 @@ def _oo05_verdict(pick: OurPick, row, swapped: bool) -> Tuple[str, str, str]:
     home_pfx = "Away" if swapped else "Home"
     away_pfx = "Home" if swapped else "Away"
     facts = row.facts
-    scored = "team scored goal(s) in all of their last"
-    conceded = "team conceded goal(s) in all of their last"
     if pick.side == "home":
-        pos = [(f"{home_pfx} {scored}", "scored in all"),
-               (f"{away_pfx} {conceded}", "opp conceded in all")]
-        neg = [(f"{away_pfx} {scored}", "opp scored in all"),
-               (f"{home_pfx} {conceded}", "we conceded in all")]
+        pos = [(_streak(facts, home_pfx, "scored"), "scored"),
+               (_streak(facts, away_pfx, "conceded"), "opp conceded")]
+        neg = [(_streak(facts, away_pfx, "scored"), "opp scored"),
+               (_streak(facts, home_pfx, "conceded"), "we conceded")]
     else:
-        pos = [(f"{away_pfx} {scored}", "scored in all"),
-               (f"{home_pfx} {conceded}", "opp conceded in all")]
-        neg = [(f"{home_pfx} {scored}", "opp scored in all"),
-               (f"{away_pfx} {conceded}", "we conceded in all")]
+        pos = [(_streak(facts, away_pfx, "scored"), "scored"),
+               (_streak(facts, home_pfx, "conceded"), "opp conceded")]
+        neg = [(_streak(facts, home_pfx, "scored"), "opp scored"),
+               (_streak(facts, away_pfx, "conceded"), "we conceded")]
 
-    pos_bits = [label for needle, label in pos if needle in facts]
+    # Streak length N ("scored 7 in a row") is included so the reviewer can see
+    # how many matches back the record runs — most useful on the good side.
+    pos_bits = [f"{label} {n} in a row" for n, label in pos if n]
     if pos_bits:
         return AGREE, " + ".join(pos_bits), ""
-    neg_bits = [label for needle, label in neg if needle in facts]
+    neg_bits = [f"{label} {n} in a row" for n, label in neg if n]
     if neg_bits:
         return DIVERGE, " + ".join(neg_bits), ""
     return DIVERGE, "no streak", _OO05_SKIP
