@@ -16,8 +16,10 @@ Sources (per market):
                           (team "scored goal(s) in all of their last N"  OR
                            opponent "conceded goal(s) in all of their last N")
 
-Home Win is fetched from Forebet with a headless Chrome/Edge (Forebet sits
-behind Cloudflare and rejects plain HTTP requests).
+Home Win is fetched from Forebet.  Cloudflare blocks the site's "More" AJAX
+unless the client sends a real browser TLS fingerprint, so the request goes
+through ``curl_cffi`` (``impersonate="chrome"``).  That one endpoint returns the
+WHOLE fixture list as JSON (every league, not just the first ~40 rows).
 
 Statarea fetch/parse and all team-name normalisation/fuzzy matching are reused
 from ``statarea_compare`` so the two tools never fork the matching logic.
@@ -59,8 +61,12 @@ TC_CACHE_DIR = Path(".totalcorner_cache")
 TC_TTL_SECONDS = 12 * 3600
 
 FOREBET_URL = "https://www.forebet.com/en/football-tips-and-predictions-for-today"
+FOREBET_AJAX = "https://www.forebet.com/scripts/getrs.php"
 FB_CACHE_DIR = Path(".forebet_cache")
 FB_TTL_SECONDS = 12 * 3600
+# Latest profile only: pinned/older ones (chrome124/120, edge101) are themselves
+# a detection signal and Cloudflare answers them with 403.
+FB_IMPERSONATE = "chrome"
 
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -238,8 +244,9 @@ def parse_totalcorner(html: str) -> List[TCRow]:
 
 
 # ---------------------------------------------------------------------------
-# Forebet fetch + parse (Home Win).  Cloudflare blocks plain requests, so the
-# page is rendered with a headless Chrome/Edge via Playwright and cached.
+# Forebet fetch + parse (Home Win).  Cloudflare blocks the "More" AJAX unless
+# the client sends a real browser TLS fingerprint, so requests go through
+# curl_cffi (impersonate="chrome") and the JSON payload is cached.
 # ---------------------------------------------------------------------------
 @dataclass
 class ForebetRow:
@@ -250,59 +257,40 @@ class ForebetRow:
 
 def _fb_cache_path(date: str) -> Path:
     FB_CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    return FB_CACHE_DIR / f"{date}.html"
+    return FB_CACHE_DIR / f"{date}.json"
 
 
-def _playwright_html(url: str, *, wait_ms: int = 4000, timeout_ms: int = 60000) -> str:
-    from playwright.sync_api import sync_playwright
+def _fb_ajax_url(html: str) -> Optional[str]:
+    """Build the getrs.php URL from the page's "More" control.
 
-    last: Optional[Exception] = None
-    with sync_playwright() as p:
-        for channel in ("chrome", "msedge", None):
-            try:
-                kw = {"headless": True}
-                if channel:
-                    kw["channel"] = channel
-                browser = p.chromium.launch(**kw)
-            except Exception as e:  # noqa: BLE001
-                last = e
-                continue
-            try:
-                page = browser.new_page(user_agent=USER_AGENT)
-                page.goto(url, timeout=timeout_ms, wait_until="domcontentloaded")
-                page.wait_for_timeout(wait_ms)
-                _load_all_matches(page)
-                return page.content()
-            finally:
-                browser.close()
-    raise RuntimeError(f"no usable browser (chrome/msedge/chromium): {last}")
-
-
-def _load_all_matches(page, *, max_clicks: int = 60) -> None:
-    """Click the page's "More" control until every fixture is loaded.
-
-    Forebet server-renders only the first batch of rows and appends the rest via
-    an AJAX call wired to ``<span onclick="ltodrows(...)">`` inside
-    ``<div id="mrows">``.  Without clicking it the page lists only ~40 matches.
+    The control is ``<span onclick="ltodrows('1x2','YYYY-MM-DD','','0',tz,tzs,tze)">``
+    inside ``<div id="mrows">``; its args map straight onto the AJAX query.
     """
-    prev = -1
-    for _ in range(max_clicks):
-        try:
-            n = page.eval_on_selector_all("div.rcnt", "els => els.length")
-        except Exception:  # noqa: BLE001
-            return
-        more = page.query_selector("#mrows span")
-        if more is None or n == prev:
-            break
-        prev = n
-        try:
-            more.click(timeout=5000)
-        except Exception:  # noqa: BLE001
-            try:
-                page.eval_on_selector("#mrows span", "el => el.click()")
-            except Exception:  # noqa: BLE001
-                return
-        page.wait_for_timeout(2500)
+    soup = BeautifulSoup(html, "html.parser")
+    el = soup.select_one("#mrows span[onclick]")
+    if el is None:
+        return None
+    m = re.search(r"ltodrows\(([^)]*)\)", el.get("onclick", ""))
+    if not m:
+        return None
+    args = [a.strip().strip("'\"") for a in m.group(1).split(",")]
+    if len(args) < 7:
+        return None
+    tp, ind, _blank, order, tz, tzs, tze = args[:7]
+    return (f"{FOREBET_AJAX}?ln=en&tp={tp}&in={ind}"
+            f"&ord={order}&tz={tz}&tzs={tzs}&tze={tze}")
+
+
+def _fb_get(url: str, *, referer: Optional[str] = None) -> str:
+    from curl_cffi import requests as creq
+
+    headers = {"Accept-Language": "en-US,en;q=0.9"}
+    if referer:
+        headers["Referer"] = referer
+        headers["X-Requested-With"] = "XMLHttpRequest"
+    r = creq.get(url, impersonate=FB_IMPERSONATE, headers=headers, timeout=40)
+    r.raise_for_status()
+    return r.text
 
 
 def fetch_forebet(date: str, *, force: bool = False) -> str:
@@ -313,27 +301,36 @@ def fetch_forebet(date: str, *, force: bool = False) -> str:
         age = None
     if not force and age is not None and age < FB_TTL_SECONDS:
         return cpath.read_text(encoding="utf-8", errors="replace")
-    html = _playwright_html(FOREBET_URL)
-    cpath.write_text(html, encoding="utf-8")
-    return html
+    ajax = _fb_ajax_url(_fb_get(FOREBET_URL))
+    if ajax is None:
+        raise RuntimeError("could not locate forebet 'More' endpoint")
+    payload = _fb_get(ajax, referer=FOREBET_URL)
+    cpath.write_text(payload, encoding="utf-8")
+    return payload
 
 
-def parse_forebet(html: str) -> List[ForebetRow]:
-    soup = BeautifulSoup(html, "html.parser")
+def parse_forebet(payload: str) -> List[ForebetRow]:
+    """Parse the getrs.php JSON: [[{HOST_NAME, GUEST_NAME, Pred_1, ...}, ...]]."""
     rows: List[ForebetRow] = []
-    for div in soup.find_all("div", class_="rcnt"):
-        h = div.select_one("span.homeTeam span[itemprop=name]")
-        a = div.select_one("span.awayTeam span[itemprop=name]")
-        if not h or not a:
+    try:
+        data = json.loads(payload)
+    except json.JSONDecodeError:
+        return rows
+    recs = data[0] if isinstance(data, list) and data and isinstance(data[0], list) else data
+    if not isinstance(recs, list):
+        return rows
+    for rec in recs:
+        if not isinstance(rec, dict):
             continue
-        pct = -1
-        spans = div.select("div.fprc span")   # order is 1 / X / 2
-        if spans:
-            t = spans[0].get_text(strip=True)
-            if t.isdigit():
-                pct = int(t)
-        rows.append(ForebetRow(home=h.get_text(strip=True), away=a.get_text(strip=True),
-                               home_pct=pct))
+        home = str(rec.get("HOST_NAME") or "").strip()
+        away = str(rec.get("GUEST_NAME") or "").strip()
+        if not home or not away:
+            continue
+        try:
+            pct = int(rec.get("Pred_1", -1))
+        except (TypeError, ValueError):
+            pct = -1
+        rows.append(ForebetRow(home=home, away=away, home_pct=pct))
     return rows
 
 
