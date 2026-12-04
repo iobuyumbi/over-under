@@ -411,6 +411,9 @@ def _statarea_verdict(pick: OurPick, row) -> Tuple[str, str, str]:
     return NOT_FOUND, "-", ""
 
 
+_OO05_SKIP = "skip"   # no scoring streak at all -> omitted from the report
+
+
 def _oo05_verdict(pick: OurPick, row, swapped: bool) -> Tuple[str, str, str]:
     if row is None:
         return NOT_FOUND, "-", "fixture not on totalcorner featured list"
@@ -419,18 +422,26 @@ def _oo05_verdict(pick: OurPick, row, swapped: bool) -> Tuple[str, str, str]:
     home_pfx = "Away" if swapped else "Home"
     away_pfx = "Home" if swapped else "Away"
     facts = row.facts
+    scored = "team scored goal(s) in all of their last"
+    conceded = "team conceded goal(s) in all of their last"
     if pick.side == "home":
-        scored = f"{home_pfx} team scored goal(s) in all of their last" in facts
-        conceded = f"{away_pfx} team conceded goal(s) in all of their last" in facts
+        pos = [(f"{home_pfx} {scored}", "scored in all"),
+               (f"{away_pfx} {conceded}", "opp conceded in all")]
+        neg = [(f"{away_pfx} {scored}", "opp scored in all"),
+               (f"{home_pfx} {conceded}", "we conceded in all")]
     else:
-        scored = f"{away_pfx} team scored goal(s) in all of their last" in facts
-        conceded = f"{home_pfx} team conceded goal(s) in all of their last" in facts
-    bits = []
-    if scored:
-        bits.append("scored in all")
-    if conceded:
-        bits.append("opp conceded in all")
-    return (AGREE if (scored or conceded) else DIVERGE), (" + ".join(bits) if bits else "no streak"), ""
+        pos = [(f"{away_pfx} {scored}", "scored in all"),
+               (f"{home_pfx} {conceded}", "opp conceded in all")]
+        neg = [(f"{home_pfx} {scored}", "opp scored in all"),
+               (f"{away_pfx} {conceded}", "we conceded in all")]
+
+    pos_bits = [label for needle, label in pos if needle in facts]
+    if pos_bits:
+        return AGREE, " + ".join(pos_bits), ""
+    neg_bits = [label for needle, label in neg if needle in facts]
+    if neg_bits:
+        return DIVERGE, " + ".join(neg_bits), ""
+    return DIVERGE, "no streak", _OO05_SKIP
 
 
 def _forebet_verdict(pick: OurPick, row) -> Tuple[str, str, str]:
@@ -463,6 +474,10 @@ def build_verdicts(picks: List[OurPick], sa_rows: List, tc_rows: List,
             row, swapped = _match_fixture(tc_rows, p.home, p.away)
             status, value, detail = _oo05_verdict(p, row, swapped)
             source = "TotalCorner"
+            if detail == _OO05_SKIP:
+                # Neither side shows a scoring streak -> the site has nothing to
+                # say, so drop the pick entirely to keep the reports uncluttered.
+                continue
         else:
             row, _ = _match_fixture(sa_rows, p.home, p.away)
             status, value, detail = _statarea_verdict(p, row)
