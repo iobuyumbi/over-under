@@ -71,6 +71,7 @@ USER_AGENT = (
 EMOJI_AGREE = "✅"
 EMOJI_DIVERGE = "⚠"
 EMOJI_NA = "❔"
+EMOJI_OPPOSITE = "🟠"  # OO05 only: site expects the OTHER team to score
 
 AGREE, DIVERGE, NOT_FOUND = "AGREE", "DIVERGE", "NOT_FOUND"
 _EMOJI = {AGREE: EMOJI_AGREE, DIVERGE: EMOJI_DIVERGE, NOT_FOUND: EMOJI_NA}
@@ -550,20 +551,23 @@ def render(verdicts: List[Verdict], date: str) -> List[str]:
 
 
 # ---------------------------------------------------------------------------
-# Telegram digest — SEPARATE message. Only the picks that AGREE with the site
-# are listed (each tagged ✅); diverging picks are skipped.  Home-score and
-# away-score OO05 picks are shown in their own sections.  Never touches the
-# daily board (telegram.txt / *_telegram.txt).
+# Telegram digest — SEPARATE message. Agreeing picks are listed with ✅.  For
+# the OO05 "team to score" market a diverging pick means the site expects the
+# OTHER team to score, so those are shown too, marked amber (🟠) instead of
+# skipped.  All other markets remain agree-only.  Home-score and away-score
+# OO05 picks are shown in their own sections.  Never touches the daily board
+# (telegram.txt / *_telegram.txt).
 # ---------------------------------------------------------------------------
 def render_telegram(verdicts: List[Verdict], date: str) -> str:
-    agrees = [v for v in verdicts if v.status == AGREE]
+    shown = [v for v in verdicts
+             if v.status == AGREE or (v.market == "oo05" and v.status == DIVERGE)]
     lines = [f"🔎 Cross-check vs other sites  ·  {date}", ""]
-    if not agrees:
-        lines.append("no picks agreed with the sites today.")
+    if not shown:
+        lines.append("no picks to show for the sites today.")
         return "\n".join(lines)
 
     by_group: dict = {}
-    for v in agrees:
+    for v in shown:
         by_group.setdefault(_group_key(v), []).append(v)
 
     for group_name in GROUP_ORDER:
@@ -573,13 +577,19 @@ def render_telegram(verdicts: List[Verdict], date: str) -> str:
         srcs = list(dict.fromkeys(v.source for v in group))
         lines.append(f"{GROUP_LABEL.get(group_name, group_name)}  ({'/'.join(srcs)})")
         for v in group:
+            icon = EMOJI_AGREE if v.status == AGREE else EMOJI_OPPOSITE
             match = _truncate(f"{v.home} vs {v.away}", 36)
             yours = "-" if v.confidence is None else f"{v.confidence:.1f}%"
             lines.append(
-                f"  {EMOJI_AGREE} {match.ljust(36)}  yours {yours:<6}  site {v.site_value}")
+                f"  {icon} {match.ljust(36)}  yours {yours:<6}  site {v.site_value}")
         lines.append("")
 
-    lines.append(f"{len(agrees)} agreed  (of {len(verdicts)} checked)")
+    n_agree = sum(1 for v in verdicts if v.status == AGREE)
+    n_opp = sum(1 for v in shown if v.status == DIVERGE)
+    tail = f"{n_agree} agreed"
+    if n_opp:
+        tail += f"  ·  {n_opp} opposite (team to score)"
+    lines.append(f"{tail}  (of {len(verdicts)} checked)")
     return "\n".join(lines)
 
 
