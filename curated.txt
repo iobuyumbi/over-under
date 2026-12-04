@@ -1,8 +1,8 @@
-✦ CURATED PICKS · 2026-12-03
+✦ CURATED PICKS · 2026-12-04
   Input reports:
-    OU   → over_under_vip_report_2026-12-03.txt
-    BTTS → btts_vip_report_2026-12-03.txt
-    HW   → home_win_vip_report_2026-12-03.txt
+    OU   → over_under_vip_report_2026-12-04.txt
+    BTTS → btts_vip_report_2026-12-04.txt
+    HW   → home_win_vip_report_2026-12-04.txt
 
   Calibrated from the 30/08/2026 8/8 winning 28.56-odds accumulator:
     • Tier: Premium/Solid only (Watchlist dropped)
@@ -11,19 +11,35 @@
     • Weak-ROI / poor-win-rate leagues → blocked
     • Over 2.5 min xG sum ≥ 2.5
     • Conservative league keywords (MLS / Mexican / Bulgarian / Conference N&S etc.) → blocked
-    • Today only (2026-12-03)
+    • Today only (2026-12-04)
 
-━━━ OVER / UNDER 2.5  (0 accepted) ━━━
-  (none)
+━━━ OVER / UNDER 2.5  (5 accepted) ━━━
+   1. ✅ Telstar vs FC Groningen  (Netherlands League)
+      Over 2.5 · High 89.3% · xG 2.59–2.64
+      Stake 0.2% @ 2.0  ·  EV +78.6c/$  ·  Edge +78.6%
+   2. ✅ Bologna vs Roma  (Italian Serie A)
+      Over 2.5 · High 87.3% · xG 1.17–3.80
+      Stake 0.2% @ 2.0  ·  EV +74.6c/$  ·  Edge +74.6%
+   3. ✅ Toulouse vs PSG  (French Ligue 1)
+      Over 2.5 · High 86.4% · xG 1.07–3.80
+      Stake 0.2% @ 2.0  ·  EV +72.8c/$  ·  Edge +72.8%
+   4. ✅ Wealdstone vs Woking  (National League)
+      Over 2.5 · High 80.0% · xG 2.46–1.82
+      Stake 0.2% @ 2.0  ·  EV +60.0c/$  ·  Edge +60.0%
+   5. ✅ Molde vs Viking  (Norwegian Tippeligaen)
+      Over 2.5 · High 78.6% · xG 2.03–2.14
+      Stake 0.2% @ 2.0  ·  EV +57.2c/$  ·  Edge +57.2%
 
 ━━━ BTTS (Yes / No)  (0 accepted) ━━━
   (none)
 
-━━━ HOME WIN  (0 accepted) ━━━
-  (none)
+━━━ HOME WIN  (1 accepted) ━━━
+   1. 🔥 Connah's Q vs Holywell Town  (Welsh Premier)
+      Home Win · High 94.2%
+      Stake 5.4% @ 2.8  ·  EV +163.8c/$  ·  Edge +163.8%
 
-📊 Summary: 0 curated picks
-   Parsed total: 128   Rejected: 128   Accepted: 0
+📊 Summary: 6 curated picks
+   Parsed total: 144   Rejected: 138   Accepted: 6
 
 ---
 For informational purposes only · Gamble responsibly

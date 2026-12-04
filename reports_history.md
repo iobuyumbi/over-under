@@ -4,6 +4,56 @@ Consolidated archive of generated reports (newest first): weekly/monthly
 performance reports plus a compact per-day digest of the market picks.
 Maintained automatically by `consolidate_reports.py` -- do not edit by hand.
 
+<!-- report: daily 2026-12-04 -->
+## Daily Picks — 2026-12-04
+
+### Over/Under 2.5  (6)
+  ✅ Wealdstone vs Woking (National League) — Over 2.5 · High 80.0%
+  ✅ Bologna vs Roma (Italian Serie A) — Over 2.5 · High 87.3%
+  ✅ Toulouse vs PSG (French Ligue 1) — Over 2.5 · High 86.4%
+  ✅ Arminia vs Dyn Dresden (German Bundesliga 2) — Over 2.5 · High 66.6%
+  ✅ Molde vs Viking (Norwegian Tippeligaen) — Over 2.5 · High 78.6%
+  ✅ Telstar vs FC Groningen (Netherlands League) — Over 2.5 · High 89.3%
+
+### BTTS  (2)
+  🔥 Wimborne T vs Bradford (English FA Cup) — BTTS No · High 67.6%
+  🔥 Shakhtar vs Kryvbas (Ukrainian League) — BTTS No · High 75.1%
+
+### Home Win  (2)
+  🔥 Connah's Q vs Holywell Town (Welsh Premier) — Home Win · High 94.2%
+  👀 Banks o'Dee vs Buckie Thistle (Scottish Highland League) — Home Win · High 92.0%
+
+### Team Goals Over 0.5  (28)
+  🔥 Bologna vs Roma (Italian Serie A) — Home to Score · High 78.3%
+  🔥 Arminia vs Dyn Dresden (German Bundesliga 2) — Home to Score · High 87.9%
+  🔥 Sporting vs Maritimo (Portuguese Liga) — Home to Score · High 92.0%
+  🔥 Connah's Q vs Holywell Town (Welsh Premier) — Home to Score · High 87.9%
+  ✅ Wycombe vs MK Dons (English FA Cup) — Home to Score · Medium 75.6%
+  ✅ Wealdstone vs Woking (National League) — Home to Score · High 93.2%
+  ✅ Banks o'Dee vs Buckie Thistle (Scottish Highland League) — Home to Score · High 93.9%
+  ✅ B Munich vs Paderborn (German Bundesliga) — Home to Score · High 94.7%
+  ✅ Wieczysta Krakow vs Korona Kielce (Polish Ekstraklasa) — Home to Score · High 85.0%
+  ✅ Cottbus vs Osnabruck (German Bundesliga 2) — Home to Score · Low 65.0%
+  ✅ Farul Constanta vs FCSB (Romanian Liga 1) — Home to Score · High 83.6%
+  ✅ Molde vs Viking (Norwegian Tippeligaen) — Home to Score · High 93.0%
+  ✅ Telstar vs FC Groningen (Netherlands League) — Home to Score · High 90.6%
+  ✅ Altach vs RB Salzburg (Austrian Bundesliga) — Home to Score · High 80.2%
+  ✅ Monterrey vs Guadalajara (Mexican Primera Apertura) — Home to Score · Medium 71.3%
+  ✅ Olimpia vs Sp. San Lorenzo (Paraguay League Clausura) — Home to Score · High 84.1%
+  ✅ FC Tokyo vs Kawasaki F (Japanese J1 League) — Home to Score · High 91.0%
+  🔥 Alaves vs Espanyol (Spanish La Liga) — Away to Score · Medium 71.6%
+  🔥 Arminia vs Dyn Dresden (German Bundesliga 2) — Away to Score · Medium 72.5%
+  🔥 Trefelin vs Cardiff MU (Welsh Premier) — Away to Score · High 96.5%
+  ✅ Dumbarton vs Stranraer (Scottish League Two) — Away to Score · High 96.3%
+  ✅ Bologna vs Roma (Italian Serie A) — Away to Score · High 94.0%
+  ✅ Toulouse vs PSG (French Ligue 1) — Away to Score · High 95.0%
+  ✅ Pardubice vs Slavia Prague (Czech Liga) — Away to Score · High 84.3%
+  ✅ Dynamo Makhachkala vs Kryliya Sovetov (Russian Premier) — Away to Score · High 77.9%
+  ✅ Molde vs Viking (Norwegian Tippeligaen) — Away to Score · High 80.8%
+  ✅ Telstar vs FC Groningen (Netherlands League) — Away to Score · High 93.9%
+  ✅ Altach vs RB Salzburg (Austrian Bundesliga) — Away to Score · Medium 70.5%
+
+
 <!-- report: daily 2026-12-03 -->
 ## Daily Picks — 2026-12-03
 

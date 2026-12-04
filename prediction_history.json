@@ -3871,9 +3871,12 @@
       "home_team": "Flamengo",
       "away_team": "Chapecoense",
       "confidence": "perfect",
-      "result": "pending",
+      "result": "loss",
       "recorded_at": "2026-11-30T12:51:10.202953",
-      "published": false
+      "published": false,
+      "updated_at": "2026-12-04T05:19:25.665082",
+      "final_score": "0-0",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-04",
@@ -3893,9 +3896,12 @@
       "home_team": "Ferencvaros",
       "away_team": "Honved",
       "confidence": "qualified",
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-11-30T12:51:10.354377",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-04T05:19:25.672202",
+      "final_score": "1-0",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-01",
@@ -4016,9 +4022,12 @@
       "home_team": "Juventus",
       "away_team": "Sassuolo",
       "confidence": "close",
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-11-30T12:51:10.836506",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-04T05:19:25.684756",
+      "final_score": "2-1",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-03",
@@ -4038,9 +4047,12 @@
       "home_team": "Palmeiras",
       "away_team": "Coritiba",
       "confidence": "close",
-      "result": "pending",
+      "result": "loss",
       "recorded_at": "2026-11-30T12:51:10.993055",
-      "published": false
+      "published": false,
+      "updated_at": "2026-12-04T05:19:25.696833",
+      "final_score": "1-1",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-03",
@@ -4049,9 +4061,12 @@
       "home_team": "Cruzeiro",
       "away_team": "Internacional",
       "confidence": "close",
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-11-30T12:51:11.033993",
-      "published": false
+      "published": false,
+      "updated_at": "2026-12-04T05:19:25.722048",
+      "final_score": "3-2",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-04",
@@ -13330,9 +13345,12 @@
       "prediction": "over",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "loss",
       "recorded_at": "2026-11-30T12:47:59.057283",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-04T05:19:25.802157",
+      "final_score": "1-0",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-03",
@@ -13343,9 +13361,12 @@
       "prediction": "over",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-11-30T12:47:59.100448",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-04T05:19:25.881318",
+      "final_score": "3-0",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-04",
@@ -13434,9 +13455,12 @@
       "prediction": "over",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "loss",
       "recorded_at": "2026-12-03T05:51:21.058794",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-04T05:19:25.913085",
+      "final_score": "1-1",
+      "result_source": "soccerbase"
     }
   ],
   "btts": [
@@ -15752,9 +15776,12 @@
       "prediction": "yes",
       "prob": 62.7,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-11-30T12:57:25.604857",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-04T05:19:26.046218",
+      "final_score": "3-1",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-04",
@@ -15791,9 +15818,12 @@
       "prediction": "no",
       "prob": 66.4,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-11-30T12:57:25.740015",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-04T05:19:26.053258",
+      "final_score": "0-0",
+      "result_source": "soccerbase"
     }
   ],
   "oo05": [
@@ -55177,9 +55207,12 @@
       "prediction": "home_team_goals",
       "prob": null,
       "confidence": "perfect",
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-11-30T13:00:17.311670",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-04T05:19:26.063333",
+      "final_score": "5-1",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-03",
@@ -55203,9 +55236,12 @@
       "prediction": "home_team_goals",
       "prob": null,
       "confidence": "perfect",
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-11-30T13:00:17.401739",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-04T05:19:26.072630",
+      "final_score": "3-0",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-03",
@@ -55216,9 +55252,12 @@
       "prediction": "home_team_goals",
       "prob": null,
       "confidence": "perfect",
-      "result": "pending",
+      "result": "loss",
       "recorded_at": "2026-11-30T13:00:17.410248",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-04T05:19:26.080960",
+      "final_score": "0-0",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-04",
@@ -56040,9 +56079,12 @@
       "prediction": "home_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-11-30T13:00:19.218373",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-04T05:19:26.098940",
+      "final_score": "1-1",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-03",
@@ -56053,9 +56095,12 @@
       "prediction": "home_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "loss",
       "recorded_at": "2026-11-30T13:00:19.259806",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-04T05:19:26.103460",
+      "final_score": "0-1",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-03",
@@ -56066,9 +56111,12 @@
       "prediction": "home_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-11-30T13:00:19.300285",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-04T05:19:26.128685",
+      "final_score": "1-0",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-03",
@@ -56079,9 +56127,12 @@
       "prediction": "home_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-11-30T13:00:19.323418",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-04T05:19:26.131375",
+      "final_score": "2-1",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-03",
@@ -56092,9 +56143,12 @@
       "prediction": "home_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-11-30T13:00:19.335713",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-04T05:19:26.133375",
+      "final_score": "2-1",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-03",
@@ -56118,9 +56172,12 @@
       "prediction": "home_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-11-30T13:00:19.385578",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-04T05:19:26.135907",
+      "final_score": "1-0",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-03",
@@ -56144,9 +56201,12 @@
       "prediction": "home_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-11-30T13:00:19.421494",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-04T05:19:26.139970",
+      "final_score": "3-1",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-03",
@@ -56157,9 +56217,12 @@
       "prediction": "home_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-11-30T13:00:19.442430",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-04T05:19:26.145474",
+      "final_score": "1-0",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-03",
@@ -56170,9 +56233,12 @@
       "prediction": "home_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-11-30T13:00:19.473192",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-04T05:19:26.146479",
+      "final_score": "1-1",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-03",
@@ -56183,9 +56249,12 @@
       "prediction": "home_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-11-30T13:00:19.519484",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-04T05:19:26.148499",
+      "final_score": "1-1",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-03",
@@ -56196,9 +56265,12 @@
       "prediction": "home_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-11-30T13:00:19.542239",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-04T05:19:26.153022",
+      "final_score": "3-2",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-03",
@@ -56209,9 +56281,12 @@
       "prediction": "home_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "loss",
       "recorded_at": "2026-11-30T13:00:19.556551",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-04T05:19:26.166518",
+      "final_score": "0-3",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-03",
@@ -56222,9 +56297,12 @@
       "prediction": "home_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-11-30T13:00:19.588252",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-04T05:19:26.169533",
+      "final_score": "1-1",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-04",
@@ -57090,9 +57168,12 @@
       "prediction": "away_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-11-30T13:00:21.004963",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-04T05:19:26.181603",
+      "final_score": "0-1",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-03",
@@ -57103,9 +57184,12 @@
       "prediction": "away_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-11-30T13:00:21.018354",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-04T05:19:26.184106",
+      "final_score": "1-2",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-03",
@@ -57116,9 +57200,12 @@
       "prediction": "away_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "loss",
       "recorded_at": "2026-11-30T13:00:21.049849",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-04T05:19:26.216060",
+      "final_score": "0-0",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-03",
@@ -57129,9 +57216,12 @@
       "prediction": "away_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "loss",
       "recorded_at": "2026-11-30T13:00:21.073930",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-04T05:19:26.218617",
+      "final_score": "1-0",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-03",
@@ -57155,9 +57245,12 @@
       "prediction": "away_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-11-30T13:00:21.101729",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-04T05:19:26.240387",
+      "final_score": "3-1",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-03",
@@ -57168,9 +57261,12 @@
       "prediction": "away_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-11-30T13:00:21.114489",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-04T05:19:26.246111",
+      "final_score": "2-1",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-03",
@@ -57181,9 +57277,12 @@
       "prediction": "away_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "loss",
       "recorded_at": "2026-11-30T13:00:21.145158",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-04T05:19:26.252832",
+      "final_score": "4-0",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-03",
@@ -57194,9 +57293,12 @@
       "prediction": "away_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-11-30T13:00:21.189929",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-04T05:19:26.314804",
+      "final_score": "0-3",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-04",
@@ -57324,9 +57426,12 @@
       "prediction": "home_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-03T06:11:50.262264",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-04T05:19:26.335692",
+      "final_score": "2-1",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-03",
@@ -57337,9 +57442,12 @@
       "prediction": "home_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-03T06:11:50.289788",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-04T05:19:26.346335",
+      "final_score": "1-1",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-03",
@@ -57350,8 +57458,24 @@
       "prediction": "away_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-03T06:11:50.307825",
+      "published": true,
+      "updated_at": "2026-12-04T05:19:26.347841",
+      "final_score": "1-1",
+      "result_source": "soccerbase"
+    },
+    {
+      "date": "2026-12-04",
+      "type": "oo05",
+      "league": "Mexican Primera Apertura",
+      "home_team": "Monterrey",
+      "away_team": "Guadalajara",
+      "prediction": "home_team_goals",
+      "prob": null,
+      "confidence": "qualified",
+      "result": "pending",
+      "recorded_at": "2026-12-04T06:52:13.373349",
       "published": true
     }
   ],

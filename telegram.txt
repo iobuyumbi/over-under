@@ -1,172 +1,175 @@
-📅 Daily Soccer Picks · 2026-12-03
+📅 Daily Soccer Picks · 2026-12-04
 Every fixture, split by market and side, grouped by confidence.
 
-📊 Over/Under 2.5 4 · BTTS 2 · Home Win 6 · Over 0.5 Team Goal 32
-   Total: 44 picks
+📊 Over/Under 2.5 6 · BTTS 2 · Home Win 2 · Over 0.5 Team Goal 28
+   Total: 38 picks
 
 Tier: 🔥 Premium · ✅ Solid · 👀 Watchlist    ⚠ weak-ROI caution
 
 ═══════════════════════════
-📊 YESTERDAY · 2026-12-02
+📊 YESTERDAY · 2026-12-03
 ═══════════════════════════
-Market / Side  Tier       Tot  W   L  P  Pend  Win%
----------------------------------------------------
-Over 2.5       Solid      6    6   0  0  0     100.0%
-Home Win       Watchlist  2    0   2  0  0     0.0%
-Home to Score  Premium    2    2   0  0  0     100.0%
-Home to Score  Solid      18   16  1  0  1     94.1%
-Home to Score  ALL        20   18  1  0  1     94.7%
-Away to Score  Premium    1    1   0  0  0     100.0%
-Away to Score  Solid      12   11  1  0  0     91.7%
-Away to Score  ALL        13   12  1  0  0     92.3%
-TOTAL                     41   36  4  0  1     90.0%
+Market / Side  Tier       Tot  W   L   P  Pend  Win%
+----------------------------------------------------
+Over 2.5       Premium    1    0   0   0  1     -
+Over 2.5       Solid      3    1   2   0  0     33.3%
+Over 2.5       ALL        4    1   2   0  1     33.3%
+BTTS Yes       Premium    1    0   0   0  1     -
+BTTS Yes       Solid      1    1   0   0  0     100.0%
+BTTS Yes       ALL        2    1   0   0  1     100.0%
+BTTS No        Solid      1    1   0   0  0     100.0%
+Home Win       Premium    1    0   1   0  0     0.0%
+Home Win       Solid      1    1   0   0  0     100.0%
+Home Win       Watchlist  4    2   1   0  1     66.7%
+Home Win       ALL        6    3   2   0  1     60.0%
+Home to Score  Premium    4    2   1   0  1     66.7%
+Home to Score  Solid      17   13  2   0  2     86.7%
+Home to Score  ALL        21   15  3   0  3     83.3%
+Away to Score  Premium    1    0   0   0  1     -
+Away to Score  Solid      10   6   3   0  1     66.7%
+Away to Score  ALL        11   6   3   0  2     66.7%
+TOTAL                     45   27  10  0  8     73.0%
 
 Tot = picks · W-L-P = win-loss-push (void) · Pend awaits settlement · Win% = W/(W+L)
 
 ═══════════════════════════
-📋 YESTERDAY PICKS · 2026-12-02
+📋 YESTERDAY PICKS · 2026-12-03
 ═══════════════════════════
 Market / Side  Match                       League            Result   Score  Flag
 ---------------------------------------------------------------------------------
-Over 2.5       Chelsea vs C Palace         Premier League    Win      2-1
-Over 2.5       Hearts vs Aberdeen          Scottish Premier  Win      4-1
-Over 2.5       Rangers vs Dundee Utd       Scottish Premier  Win      3-0
-Over 2.5       Kilmarnock vs Hibernian     Scottish Premier  Win      1-2
-Over 2.5       Dundee vs Celtic            Scottish Premier  Win      1-3
-Over 2.5       B Leverkusen vs RB Leipzig  German Cup        Win      4-5
-Home Win       Bournemouth vs Brighton     Premier League    Loss     0-0
-Home Win       Daegu vs Hwaseong           Korean K-League…  Loss     1-1    ⚠
-Home to Score  Hearts vs Aberdeen          Scottish Premier  Win      4-1
-Home to Score  St Johnstone vs St Mirren   Scottish Premier  Win      1-4
-Home to Score  Chelsea vs C Palace         Premier League    Win      2-1
-Home to Score  Man City vs Leeds           Premier League    Win      2-0
-Home to Score  Liverpool vs Sunderland     Premier League    Win      2-1
-Home to Score  Hull vs Nottm Forest        Premier League    Win      1-1
-Home to Score  Newcastle vs Man Utd        Premier League    Win      2-1
-Home to Score  Brentford vs Arsenal        Premier League    Win      1-1
-Home to Score  Dundee vs Celtic            Scottish Premier  Win      1-3
-Home to Score  Kilmarnock vs Hibernian     Scottish Premier  Win      1-2
-Home to Score  Falkirk vs Motherwell       Scottish Premier  Win      1-1
-Home to Score  Sociedad vs Real Madrid     Spanish La Liga   Loss     0-4
-Home to Score  Slovan Liberec vs Banik O…  Czech Liga        Win      3-1
-Home to Score  Dynamo Kyiv vs Livyi Bereh  Ukrainian League  Pending  -
-Home to Score  B Leverkusen vs RB Leipzig  German Cup        Win      4-5
-Home to Score  AD Ceuta vs Cadiz           Copa del Rey      Win      1-2
-Home to Score  Bochum vs Augsburg          German Cup        Win      1-2
-Home to Score  Eldense vs Tenerife         Copa del Rey      Win      1-2
-Home to Score  Seoul E-Land vs Busan IPa…  Korean K-League…  Win      1-1
-Home to Score  Deportivo Recoleta vs Sp …  Paraguay League…  Win      1-3
-Away to Score  AD Ceuta vs Cadiz           Copa del Rey      Win      1-2
-Away to Score  Chelsea vs C Palace         Premier League    Win      2-1
-Away to Score  Man City vs Leeds           Premier League    Loss     2-0
-Away to Score  Hearts vs Aberdeen          Scottish Premier  Win      4-1
-Away to Score  Dundee vs Celtic            Scottish Premier  Win      1-3
-Away to Score  Sociedad vs Real Madrid     Spanish La Liga   Win      0-4
-Away to Score  Barcelona vs Atl Madrid     Spanish La Liga   Win      2-1
-Away to Score  B Leverkusen vs RB Leipzig  German Cup        Win      4-5
-Away to Score  E Frankfurt vs B Dortmund   German Cup        Win      5-2
-Away to Score  Bochum vs Augsburg          German Cup        Win      1-2
-Away to Score  Eldense vs Tenerife         Copa del Rey      Win      1-2
-Away to Score  M. Haifa vs Beitar J'salem  Israeli League    Win      2-2
-Away to Score  Daegu vs Hwaseong           Korean K-League…  Win      1-1
+Over 2.5       Chicago vs Charlotte FC     MLS               Pending  -
+Over 2.5       St. Louis City SC vs Los …  MLS               Loss     1-0
+Over 2.5       Vasco vs Vitoria            Brazilian Serie…  Win      3-0
+Over 2.5       Varbergs Bois vs Orgryte …  Swedish Play-of…  Loss     1-1
+BTTS Yes       Chicago vs Charlotte FC     MLS               Pending  -
+BTTS Yes       San Jose vs Houston         MLS               Win      3-1
+BTTS No        H Beer Sheva vs Bnei Sakh…  Israeli League    Win      0-0
+Home Win       Flamengo vs Chapecoense     Brazilian Serie…  Loss     0-0    ⚠
+Home Win       Ferencvaros vs Honved       Hungarian League  Win      1-0
+Home Win       Juventus vs Sassuolo        Coppa Italia      Win      2-1
+Home Win       Dallas vs Portland Timb.    MLS               Pending  -
+Home Win       Palmeiras vs Coritiba       Brazilian Serie…  Loss     1-1    ⚠
+Home Win       Cruzeiro vs Internacional   Brazilian Serie…  Win      3-2    ⚠
+Home to Score  NK Celje vs NK Radomlje     Slovenian League  Win      5-1
+Home to Score  Chicago vs Charlotte FC     MLS               Pending  -
+Home to Score  Vasco vs Vitoria            Brazilian Serie…  Win      3-0
+Home to Score  Flamengo vs Chapecoense     Brazilian Serie…  Loss     0-0
+Home to Score  Tottenham vs Fulham         Premier League    Win      1-1
+Home to Score  Levski Sofia vs Ludogorets  Bulgarian League  Loss     0-1
+Home to Score  Ferencvaros vs Honved       Hungarian League  Win      1-0
+Home to Score  Juventus vs Sassuolo        Coppa Italia      Win      2-1
+Home to Score  New England vs Philadelph…  MLS               Win      2-1
+Home to Score  Dallas vs Portland Timb.    MLS               Pending  -
+Home to Score  St. Louis City SC vs Los …  MLS               Win      1-0
+Home to Score  Vancouver W vs Real Salt …  MLS               Pending  -
+Home to Score  San Jose vs Houston         MLS               Win      3-1
+Home to Score  Gremio vs Mirassol          Brazilian Serie…  Win      1-0
+Home to Score  Paranaense vs Sao Paulo     Brazilian Serie…  Win      1-1
+Home to Score  Palmeiras vs Coritiba       Brazilian Serie…  Win      1-1
+Home to Score  Cruzeiro vs Internacional   Brazilian Serie…  Win      3-2
+Home to Score  Remo vs Corinthians         Brazilian Serie…  Loss     0-3
+Home to Score  Atletico Nacional vs Sant…  Colombia Prim A…  Win      1-1
+Home to Score  Toluca vs Cruz Azul         Mexican Primera…  Win      2-1
+Home to Score  Varbergs Bois vs Orgryte …  Swedish Play-of…  Win      1-1
+Away to Score  Chicago vs Charlotte FC     MLS               Pending  -
+Away to Score  Levski Sofia vs Ludogorets  Bulgarian League  Win      0-1
+Away to Score  Rijeka vs Dinamo Zagreb     Croatian HNL      Win      1-2
+Away to Score  H Beer Sheva vs Bnei Sakh…  Israeli League    Loss     0-0
+Away to Score  St. Louis City SC vs Los …  MLS               Loss     1-0
+Away to Score  Vancouver W vs Real Salt …  MLS               Pending  -
+Away to Score  San Jose vs Houston         MLS               Win      3-1
+Away to Score  Red Bull Bragantino vs Fl…  Brazilian Serie…  Win      2-1
+Away to Score  Santos vs Botafogo          Brazilian Serie…  Loss     4-0
+Away to Score  Remo vs Corinthians         Brazilian Serie…  Win      0-3
+Away to Score  Varbergs Bois vs Orgryte …  Swedish Play-of…  Win      1-1
 
 ⚠ = league keeps failing (auto-blocked on that market)
 
 ═══════════════════════════
-⚽️ OVER / UNDER 2.5  (4)
+⚽️ OVER / UNDER 2.5  (6)
 ═══════════════════════════
-── ⬆️ OVER 2.5  (4) ──
-━━━ 🟢 HIGH CONFIDENCE  (4) ━━━
-#  Match                             League                Conf   Tier
-----------------------------------------------------------------------
-1  Chicago vs Charlotte FC           MLS                   80.1%  🔥⚠
-2  Vasco vs Vitoria                  Brazilian Serie A     67.0%  ✅⚠
-3  Varbergs Bois vs Orgryte IS       Swedish Play-offs 1…  61.6%  ✅
-4  St. Louis City SC vs Los Angele…  MLS                   61.2%  ✅⚠
+── ⬆️ OVER 2.5  (6) ──
+━━━ 🟢 HIGH CONFIDENCE  (6) ━━━
+#  Match                    League                Conf   Tier
+-------------------------------------------------------------
+1  Telstar vs FC Groningen  Netherlands League    89.3%  ✅
+2  Bologna vs Roma          Italian Serie A       87.3%  ✅
+3  Toulouse vs PSG          French Ligue 1        86.4%  ✅
+4  Wealdstone vs Woking     National League       80.0%  ✅
+5  Molde vs Viking          Norwegian Tippeliga…  78.6%  ✅
+6  Arminia vs Dyn Dresden   German Bundesliga 2   66.6%  ✅
 
 ═══════════════════════════
 🎯 BTTS (YES / NO)  (2)
 ═══════════════════════════
-── ✅ BTTS YES  (2) ──
+── 🚫 BTTS NO  (2) ──
 ━━━ 🟢 HIGH CONFIDENCE  (2) ━━━
-#  Match                    League  Conf   Tier
------------------------------------------------
-1  Chicago vs Charlotte FC  MLS     79.0%  🔥⚠
-2  San Jose vs Houston      MLS     62.7%  ✅⚠
-
-═══════════════════════════
-🏠 HOME WIN  (6)
-═══════════════════════════
-━━━ 🟢 HIGH CONFIDENCE  (5) ━━━
-#  Match                      League             Conf   Tier
-------------------------------------------------------------
-1  Juventus vs Sassuolo       Coppa Italia       91.5%  👀
-2  Cruzeiro vs Internacional  Brazilian Serie A  87.6%  👀⚠
-3  Flamengo vs Chapecoense    Brazilian Serie A  83.1%  🔥⚠
-4  Ferencvaros vs Honved      Hungarian League   82.5%  ✅
-5  Dallas vs Portland Timb.   MLS                79.1%  👀⚠
-
-━━━ 🟡 MEDIUM CONFIDENCE  (1) ━━━
-#  Match                  League             Conf   Tier
+#  Match                   League            Conf   Tier
 --------------------------------------------------------
-1  Palmeiras vs Coritiba  Brazilian Serie A  59.6%  👀⚠
+1  Shakhtar vs Kryvbas     Ukrainian League  75.1%  🔥⚠
+2  Wimborne T vs Bradford  English FA Cup    67.6%  🔥
 
 ═══════════════════════════
-🎯 OVER 0.5 TEAM GOAL  (32)
+🏠 HOME WIN  (2)
 ═══════════════════════════
-── 🏠 HOME TO SCORE  (21) ──
-━━━ 🟢 HIGH CONFIDENCE  (17) ━━━
+━━━ 🟢 HIGH CONFIDENCE  (2) ━━━
+#  Match                          League                Conf   Tier
+-------------------------------------------------------------------
+1  Connah's Q vs Holywell Town    Welsh Premier         94.2%  🔥
+2  Banks o'Dee vs Buckie Thistle  Scottish Highland L…  92.0%  👀
+
+═══════════════════════════
+🎯 OVER 0.5 TEAM GOAL  (28)
+═══════════════════════════
+── 🏠 HOME TO SCORE  (17) ──
+━━━ 🟢 HIGH CONFIDENCE  (14) ━━━
 #   Match                             League                Conf   Tier
 -----------------------------------------------------------------------
-1   Juventus vs Sassuolo              Coppa Italia          94.4%  ✅
-2   Vancouver W vs Real Salt Lake     MLS                   89.8%  ✅
-3   NK Celje vs NK Radomlje           Slovenian League      88.6%  🔥
-4   St. Louis City SC vs Los Angele…  MLS                   87.5%  ✅
-5   Dallas vs Portland Timb.          MLS                   87.4%  ✅
-6   Flamengo vs Chapecoense           Brazilian Serie A     87.3%  🔥
-7   Chicago vs Charlotte FC           MLS                   86.7%  🔥
-8   Varbergs Bois vs Orgryte IS       Swedish Play-offs 1…  86.1%  ✅
-9   Vasco vs Vitoria                  Brazilian Serie A     85.8%  🔥
-10  San Jose vs Houston               MLS                   85.6%  ✅
-11  Cruzeiro vs Internacional         Brazilian Serie A     84.9%  ✅
-12  Palmeiras vs Coritiba             Brazilian Serie A     84.7%  ✅
-13  Paranaense vs Sao Paulo           Brazilian Serie A     84.4%  ✅
-14  Ferencvaros vs Honved             Hungarian League      82.6%  ✅
-15  Toluca vs Cruz Azul               Mexican Primera Ape…  82.1%  ✅
-16  Remo vs Corinthians               Brazilian Serie A     79.0%  ✅
-17  Atletico Nacional vs Santa Fe     Colombia Prim A Fin…  78.6%  ✅
+1   B Munich vs Paderborn             German Bundesliga     94.7%  ✅
+2   Banks o'Dee vs Buckie Thistle     Scottish Highland L…  93.9%  ✅
+3   Wealdstone vs Woking              National League       93.2%  ✅
+4   Molde vs Viking                   Norwegian Tippeliga…  93.0%  ✅
+5   Sporting vs Maritimo              Portuguese Liga       92.0%  🔥
+6   FC Tokyo vs Kawasaki F            Japanese J1 League    91.0%  ✅
+7   Telstar vs FC Groningen           Netherlands League    90.6%  ✅
+8   Arminia vs Dyn Dresden            German Bundesliga 2   87.9%  🔥
+9   Connah's Q vs Holywell Town       Welsh Premier         87.9%  🔥
+10  Wieczysta Krakow vs Korona Kiel…  Polish Ekstraklasa    85.0%  ✅
+11  Olimpia vs Sp. San Lorenzo        Paraguay League Cla…  84.1%  ✅
+12  Farul Constanta vs FCSB           Romanian Liga 1       83.6%  ✅
+13  Altach vs RB Salzburg             Austrian Bundesliga   80.2%  ✅
+14  Bologna vs Roma                   Italian Serie A       78.3%  🔥
 
-━━━ 🟡 MEDIUM CONFIDENCE  (4) ━━━
-#  Match                          League             Conf   Tier
-----------------------------------------------------------------
-1  New England vs Philadelphia U  MLS                77.2%  ✅
-2  Tottenham vs Fulham            Premier League     75.8%  ✅
-3  Levski Sofia vs Ludogorets     Bulgarian League   71.3%  ✅
-4  Gremio vs Mirassol             Brazilian Serie A  68.0%  ✅
+━━━ 🟡 MEDIUM CONFIDENCE  (2) ━━━
+#  Match                     League                Conf   Tier
+--------------------------------------------------------------
+1  Wycombe vs MK Dons        English FA Cup        75.6%  ✅
+2  Monterrey vs Guadalajara  Mexican Primera Ape…  71.3%  ✅
+
+━━━ 🔵 LOW CONFIDENCE  (1) ━━━
+#  Match                 League               Conf   Tier
+---------------------------------------------------------
+1  Cottbus vs Osnabruck  German Bundesliga 2  65.0%  ✅
 
 ── ✈️ AWAY TO SCORE  (11) ──
-━━━ 🟢 HIGH CONFIDENCE  (4) ━━━
-#  Match                             League            Conf   Tier
-------------------------------------------------------------------
-1  Chicago vs Charlotte FC           MLS               91.2%  🔥
-2  Levski Sofia vs Ludogorets        Bulgarian League  84.3%  ✅
-3  Rijeka vs Dinamo Zagreb           Croatian HNL      81.0%  ✅
-4  St. Louis City SC vs Los Angele…  MLS               75.6%  ✅
-
-━━━ 🟡 MEDIUM CONFIDENCE  (5) ━━━
+━━━ 🟢 HIGH CONFIDENCE  (8) ━━━
 #  Match                             League                Conf   Tier
 ----------------------------------------------------------------------
-1  San Jose vs Houston               MLS                   71.9%  ✅
-2  Varbergs Bois vs Orgryte IS       Swedish Play-offs 1…  71.3%  ✅
-3  Red Bull Bragantino vs Fluminen…  Brazilian Serie A     68.7%  ✅
-4  H Beer Sheva vs Bnei Sakhnin      Israeli League        67.7%  ✅
-5  Vancouver W vs Real Salt Lake     MLS                   65.0%  ✅
+1  Trefelin vs Cardiff MU            Welsh Premier         96.5%  🔥
+2  Dumbarton vs Stranraer            Scottish League Two   96.3%  ✅
+3  Toulouse vs PSG                   French Ligue 1        95.0%  ✅
+4  Bologna vs Roma                   Italian Serie A       94.0%  ✅
+5  Telstar vs FC Groningen           Netherlands League    93.9%  ✅
+6  Pardubice vs Slavia Prague        Czech Liga            84.3%  ✅
+7  Molde vs Viking                   Norwegian Tippeliga…  80.8%  ✅
+8  Dynamo Makhachkala vs Kryliya S…  Russian Premier       77.9%  ✅
 
-━━━ 🔵 LOW CONFIDENCE  (2) ━━━
-#  Match                League             Conf   Tier
-------------------------------------------------------
-1  Remo vs Corinthians  Brazilian Serie A  60.1%  ✅
-2  Santos vs Botafogo   Brazilian Serie A  55.1%  ✅
+━━━ 🟡 MEDIUM CONFIDENCE  (3) ━━━
+#  Match                   League               Conf   Tier
+-----------------------------------------------------------
+1  Arminia vs Dyn Dresden  German Bundesliga 2  72.5%  🔥
+2  Alaves vs Espanyol      Spanish La Liga      71.6%  🔥
+3  Altach vs RB Salzburg   Austrian Bundesliga  70.5%  ✅
 
 ───────────
 Info only · gamble responsibly
