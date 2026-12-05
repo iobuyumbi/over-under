@@ -11,7 +11,7 @@ Sources (per market):
   Over / Under 2.5     -> statarea.com/predictions      (over >=70, under <=40)
   Home Win             -> forebet.com + statarea.com    (either home >=50)
                           both percentages are shown side by side on the row,
-                          each flagged ✅ (>=50) / ⚠ (below) / ❔ (missing)
+                          each flagged ✅ (>=50) / 🟠 (below) / ❔ (missing)
   BTTS                 -> statarea.com/predictions      (Yes >=55, No <=45)
   Over 0.5 Team Goal   -> totalcorner.com/match/today/featured
                           (team "scored goal(s) in all of their last N"  OR
@@ -84,7 +84,7 @@ USER_AGENT = (
 EMOJI_AGREE = "✅"
 EMOJI_DIVERGE = "⚠"
 EMOJI_NA = "❔"
-EMOJI_OPPOSITE = "🟠"  # OO05 only: site expects the OTHER team to score
+EMOJI_BELOW = "🟠"     # Home Win source present but below threshold (amber)
 
 AGREE, DIVERGE, NOT_FOUND = "AGREE", "DIVERGE", "NOT_FOUND"
 _EMOJI = {AGREE: EMOJI_AGREE, DIVERGE: EMOJI_DIVERGE, NOT_FOUND: EMOJI_NA}
@@ -118,6 +118,122 @@ SECTION_FILES = [
 ]
 SOURCE_LABEL = {"over": "Statarea", "under": "Statarea", "home_win": "Forebet",
                 "btts": "Statarea", "oo05": "TotalCorner"}
+
+# Cross-check market -> the prediction_tracker market bucket that carries the
+# same bet, so a pick's league track record can be read straight out of
+# prediction_history.json.  BTTS splits by side (yes/no); OO05 has a single
+# tracker bucket covering both the home and away "to score" sides.
+_PT_MARKET = {
+    "over": "over25",
+    "under": "under25",
+    "home_win": "home_win",
+    "oo05": "over05_tg",
+}
+
+
+def _pt_market_for(market: str, side: str) -> Optional[str]:
+    if market == "btts":
+        return "btts_no" if side == "no" else "btts_yes"
+    return _PT_MARKET.get(market)
+
+
+def load_league_health():
+    """Load prediction_tracker's rolling per-market league stats.
+
+    Returns ``(stats, tracker)`` where ``stats`` is
+    ``{market: {bucket: {"win", "loss", "push"}}}`` over the tracker's rolling
+    window.  Best-effort: if the tracker cannot be imported the caller simply
+    renders no league-health column.
+    """
+    try:
+        import logging
+        # Quiet the tracker's INFO chatter (blacklist load at import time, then
+        # the auto-block summary); set on its own logger before importing so the
+        # import-time line is suppressed too.
+        logging.getLogger("prediction_tracker").setLevel(logging.WARNING)
+        import prediction_tracker as pt
+        return pt._ensure_bucket_stats(), pt
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! league health unavailable: {e}", file=sys.stderr)
+        return {}, None
+
+
+def league_health(league: str, market: str, side: str, health) -> Tuple[Optional[float], int, bool]:
+    """Return ``(win_pct, decided, below_bar)`` for a league on one market.
+
+    ``win_pct`` is ``None`` when the league has no settled history on the
+    market.  ``below_bar`` mirrors the tracker's own auto-block decision, so the
+    flag shown here is exactly the bar the board itself uses to drop a market.
+    """
+    stats, pt = health
+    if not stats or pt is None or not league:
+        return None, 0, False
+    pmarket = _pt_market_for(market, side)
+    if not pmarket:
+        return None, 0, False
+    bucket = pt._league_bucket_key(league)
+    counter = (stats.get(pmarket) or {}).get(bucket)
+    if not counter:
+        return None, 0, False
+    decided = int(counter.get("win", 0)) + int(counter.get("loss", 0))
+    if decided < 1:
+        return None, 0, False
+    win_pct = int(counter.get("win", 0)) / decided
+    try:
+        below = bool(pt.is_blocked_league(league, market=pmarket))
+    except Exception:  # noqa: BLE001
+        below = False
+    return win_pct, decided, below
+
+
+def _health_cell(win_pct: Optional[float], decided: int, below: bool) -> str:
+    """Compact league-health token: ``72% n25`` or ``🔴 38% n21`` (below bar)."""
+    if win_pct is None:
+        return "—"
+    mark = "🔴 " if below else ""
+    return f"{mark}{win_pct * 100:.0f}% n{decided}"
+
+
+AGREED_FILE = Path("crosscheck_agreed.json")
+
+
+def save_agreed(verdicts: List["Verdict"], date: str) -> int:
+    """Persist the cross-check-agreed picks so crosscheck_audit.py can grade them.
+
+    Records are keyed by (date, home, away, market, side) so re-running the same
+    day replaces rather than duplicates.  Returns the number of records written
+    for this date (0 when nothing agreed).
+    """
+    agreed = [v for v in verdicts if v.status == AGREE]
+    if not agreed:
+        return 0
+    existing: List[dict] = []
+    if AGREED_FILE.exists():
+        try:
+            existing = json.loads(AGREED_FILE.read_text(encoding="utf-8")).get("picks", [])
+        except (json.JSONDecodeError, OSError):
+            existing = []
+    today = [{
+        "date": date,
+        "home": v.home,
+        "away": v.away,
+        "league": v.league,
+        "market": v.market,
+        "side": v.side,
+        "pick_text": v.pick_text,
+        "source": v.source,
+        "confidence": v.confidence,
+        "site": _site_display(v),
+    } for v in agreed]
+    key = lambda r: (r.get("date"), r.get("home"), r.get("away"), r.get("market"), r.get("side"))
+    today_keys = {key(r) for r in today}
+    merged = [r for r in existing if key(r) not in today_keys] + today
+    merged.sort(key=key)
+    payload = {"updated": time.strftime("%Y-%m-%dT%H:%M:%S"), "picks": merged}
+    tmp = AGREED_FILE.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    os.replace(tmp, AGREED_FILE)
+    return len(today)
 
 
 # ---------------------------------------------------------------------------
@@ -419,6 +535,8 @@ class Verdict:
     emoji: str
     detail: str = ""
     alt_value: str = ""   # secondary site number (Home Win: Statarea beside Forebet)
+    league: str = ""
+    health: str = ""      # league rolling record for this market, e.g. "72% n25"
 
 
 def _statarea_verdict(pick: OurPick, row) -> Tuple[str, str, str]:
@@ -491,11 +609,11 @@ def _oo05_verdict(pick: OurPick, row, swapped: bool) -> Tuple[str, str, str]:
 
 def _home_win_src(label: str, pct: int) -> str:
     """One source's cell for a Home Win row, flagged so a weak/missing source
-    is visible at a glance: ``FB 62%✅`` (at/above threshold), ``FB 46%⚠``
-    (below threshold), ``FB ❔`` (fixture not carried by that source)."""
+    is visible at a glance: ``FB 62%✅`` (at/above threshold), ``FB 46%🟠``
+    (below threshold, amber), ``FB ❔`` (fixture not carried by that source)."""
     if pct < 0:
         return f"{label} {EMOJI_NA}"
-    flag = EMOJI_AGREE if pct >= THRESH_HOME else EMOJI_DIVERGE
+    flag = EMOJI_AGREE if pct >= THRESH_HOME else EMOJI_BELOW
     return f"{label} {pct}%{flag}"
 
 
@@ -503,7 +621,7 @@ def _home_win_verdict(pick: OurPick, fb_row, sa_row) -> Tuple[str, str, str, str
     """Return (status, site_value, alt_value, detail) for a Home Win pick.
 
     Forebet and Statarea are shown side by side, each with its own percentage
-    and a per-source emoji flag (✅ at/above threshold, ⚠ below, ❔ missing).
+    and a per-source emoji flag (✅ at/above threshold, 🟠 below, ❔ missing).
     The verdict is a UNION: the pick agrees when EITHER site puts home at or
     above the threshold, so a strong Statarea number is not discarded just
     because Forebet is lukewarm (and vice versa).  Only when neither site
@@ -525,8 +643,9 @@ def _home_win_verdict(pick: OurPick, fb_row, sa_row) -> Tuple[str, str, str, str
 
 
 def build_verdicts(picks: List[OurPick], sa_rows: List, tc_rows: List,
-                   fb_rows: Optional[List] = None) -> List[Verdict]:
+                   fb_rows: Optional[List] = None, health=None) -> List[Verdict]:
     fb_rows = fb_rows or []
+    health = health if health is not None else load_league_health()
     out: List[Verdict] = []
     for p in picks:
         alt_value = ""
@@ -554,6 +673,8 @@ def build_verdicts(picks: List[OurPick], sa_rows: List, tc_rows: List,
             confidence=p.confidence, source=source,
             site_value=value, status=status, emoji=_EMOJI[status], detail=detail,
             alt_value=alt_value,
+            league=p.league,
+            health=_health_cell(*league_health(p.league, p.market, p.side, health)),
         ))
     return out
 
@@ -599,9 +720,9 @@ def render(verdicts: List[Verdict], date: str) -> List[str]:
         lines.append("")
         return lines
 
-    headers = ["#", "Match", "Yours", "Site", "Result"]
-    widths = [3, 34, 7, 20, 14]
-    aligns = ["l", "l", "r", "r", "l"]
+    headers = ["#", "Match", "Yours", "Site", "League", "Result"]
+    widths = [3, 32, 7, 20, 13, 14]
+    aligns = ["l", "l", "r", "r", "l", "l"]
 
     by_group: dict = {}
     for v in verdicts:
@@ -621,7 +742,8 @@ def render(verdicts: List[Verdict], date: str) -> List[str]:
             match = _truncate(f"{v.home} vs {v.away}", widths[1])
             yours = "-" if v.confidence is None else f"{v.confidence:.1f}%"
             label = {AGREE: "agree", DIVERGE: "diverge", NOT_FOUND: "not found"}[v.status]
-            rows.append([str(idx), match, yours, _site_display(v), f"{v.emoji} {label}"])
+            rows.append([str(idx), match, yours, _site_display(v), v.health or "—",
+                         f"{v.emoji} {label}"])
         lines += _table(headers, widths, aligns, rows)
 
     counts = {AGREE: 0, DIVERGE: 0, NOT_FOUND: 0}
@@ -639,16 +761,14 @@ def render(verdicts: List[Verdict], date: str) -> List[str]:
 
 
 # ---------------------------------------------------------------------------
-# Telegram digest — SEPARATE message. Agreeing picks are listed with ✅.  For
-# the OO05 "team to score" market a diverging pick means the site expects the
-# OTHER team to score, so those are shown too, marked amber (🟠) instead of
-# skipped.  All other markets remain agree-only.  Home-score and away-score
-# OO05 picks are shown in their own sections.  Never touches the daily board
-# (telegram.txt / *_telegram.txt).
+# Telegram digest — SEPARATE message.  Agree-only: just the ✅ picks, to keep
+# the digest short.  Diverging picks (including the OO05 "opposite" ones) are
+# omitted here — they still appear in the full text cross-check report.
+# Home-score and away-score OO05 picks are shown in their own sections.  Never
+# touches the daily board (telegram.txt / *_telegram.txt).
 # ---------------------------------------------------------------------------
 def render_telegram(verdicts: List[Verdict], date: str) -> str:
-    shown = [v for v in verdicts
-             if v.status == AGREE or (v.market == "oo05" and v.status == DIVERGE)]
+    shown = [v for v in verdicts if v.status == AGREE]
     lines = [f"🔎 Cross-check vs other sites  ·  {date}", ""]
     if not shown:
         lines.append("no picks to show for the sites today.")
@@ -665,19 +785,14 @@ def render_telegram(verdicts: List[Verdict], date: str) -> str:
         srcs = list(dict.fromkeys(v.source for v in group))
         lines.append(f"{GROUP_LABEL.get(group_name, group_name)}  ({'/'.join(srcs)})")
         for v in group:
-            icon = EMOJI_AGREE if v.status == AGREE else EMOJI_OPPOSITE
             match = _truncate(f"{v.home} vs {v.away}", 36)
             yours = "-" if v.confidence is None else f"{v.confidence:.1f}%"
+            lg = f"  · {v.health}" if v.health and v.health != "—" else ""
             lines.append(
-                f"  {icon} {match.ljust(36)}  yours {yours:<6}  site {_site_display(v)}")
+                f"  {EMOJI_AGREE} {match.ljust(36)}  yours {yours:<6}  site {_site_display(v)}{lg}")
         lines.append("")
 
-    n_agree = sum(1 for v in verdicts if v.status == AGREE)
-    n_opp = sum(1 for v in shown if v.status == DIVERGE)
-    tail = f"{n_agree} agreed"
-    if n_opp:
-        tail += f"  ·  {n_opp} opposite (team to score)"
-    lines.append(f"{tail}  (of {len(verdicts)} checked)")
+    lines.append(f"{len(shown)} agreed  (of {len(verdicts)} checked)")
     return "\n".join(lines)
 
 
@@ -761,6 +876,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     verdicts = build_verdicts(picks, sa_rows, tc_rows, fb_rows)
     report = "\n".join(render(verdicts, date)) + "\n"
     print(report, end="")
+
+    try:
+        saved = save_agreed(verdicts, date)
+        if saved:
+            print(f"  agreed picks -> {AGREED_FILE} ({saved} for {date})", file=sys.stderr)
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! could not persist agreed picks: {e}", file=sys.stderr)
 
     if args.out:
         Path(args.out).write_text(report, encoding="utf-8")
