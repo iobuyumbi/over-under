@@ -9,9 +9,8 @@ flag style as the in-board auto-flags (⚠).
 
 Sources (per market):
   Over / Under 2.5     -> statarea.com/predictions      (over >=70, under <=40)
-  Home Win             -> forebet.com (1X2 home %)      (home >=50)
-                          shown side by side with statarea.com so both
-                          numbers can be compared on the same row
+  Home Win             -> forebet.com + statarea.com    (either home >=50)
+                          both percentages are shown side by side on the row
   BTTS                 -> statarea.com/predictions      (Yes >=55, No <=45)
   Over 0.5 Team Goal   -> totalcorner.com/match/today/featured
                           (team "scored goal(s) in all of their last N"  OR
@@ -54,7 +53,7 @@ import statarea_compare as sa
 # ---------------------------------------------------------------------------
 THRESH_OVER = 70        # statarea over-2.5 %  -> over  agrees
 THRESH_UNDER = 40       # statarea over-2.5 %  -> under agrees
-THRESH_HOME = 50        # statarea home-win %  -> home  agrees
+THRESH_HOME = 50        # forebet OR statarea home-win %  -> home agrees
 THRESH_BTTS = 55        # statarea BTTS %      -> BTTS Yes agrees (No mirrors)
 
 TOTALCORNER_URL = "https://www.totalcorner.com/match/today/featured"
@@ -481,22 +480,28 @@ def _oo05_verdict(pick: OurPick, row, swapped: bool) -> Tuple[str, str, str]:
 def _home_win_verdict(pick: OurPick, fb_row, sa_row) -> Tuple[str, str, str, str]:
     """Return (status, site_value, alt_value, detail) for a Home Win pick.
 
-    Forebet is the primary source (it decides the verdict); Statarea is shown
-    right beside it as a secondary number so the two can be compared directly.
-    If Forebet has no row/column for the fixture the verdict falls back to
-    Statarea and the Forebet slot stays empty.
+    Forebet and Statarea are shown side by side, each with its own percentage.
+    The verdict is a UNION: the pick agrees when EITHER site puts home at or
+    above the threshold, so a strong Statarea number is not discarded just
+    because Forebet is lukewarm (and vice versa).  Only when neither site
+    carries the fixture is the pick "not found".
     """
     fb = fb_row.home_pct if fb_row is not None else -1
     sa = sa_row.home_vote if sa_row is not None else -1
 
-    if fb >= 0:
-        status = AGREE if fb >= THRESH_HOME else DIVERGE
-        alt = f"SA {sa}%" if sa >= 0 else "SA -"
-        return status, f"FB {fb}%", alt, f"forebet {fb}% (need >= {THRESH_HOME})"
-    if sa >= 0:
-        status = AGREE if sa >= THRESH_HOME else DIVERGE
-        return status, f"SA {sa}%", "", f"statarea {sa}% (need >= {THRESH_HOME})"
-    return NOT_FOUND, "-", "", "fixture not on forebet or statarea"
+    if fb < 0 and sa < 0:
+        return NOT_FOUND, "-", "", "fixture not on forebet or statarea"
+
+    status = AGREE if (fb >= THRESH_HOME or sa >= THRESH_HOME) else DIVERGE
+    if fb >= 0 and sa >= 0:
+        value, alt = f"FB {fb}%", f"SA {sa}%"
+    elif fb >= 0:
+        value, alt = f"FB {fb}%", ""
+    else:
+        value, alt = f"SA {sa}%", ""
+    detail = (f"forebet {fb if fb >= 0 else '-'}% / "
+              f"statarea {sa if sa >= 0 else '-'}% (either >= {THRESH_HOME})")
+    return status, value, alt, detail
 
 
 def build_verdicts(picks: List[OurPick], sa_rows: List, tc_rows: List,
@@ -506,8 +511,8 @@ def build_verdicts(picks: List[OurPick], sa_rows: List, tc_rows: List,
     for p in picks:
         alt_value = ""
         if p.market == "home_win":
-            # Show Forebet AND Statarea side by side: Forebet decides the
-            # verdict, Statarea is the secondary number on the same row.
+            # Show Forebet AND Statarea side by side, each with its own %.
+            # Either source meeting the threshold makes the pick agree.
             fb_row, _ = _match_fixture(fb_rows, p.home, p.away)
             sa_row, _ = _match_fixture(sa_rows, p.home, p.away)
             status, value, alt_value, detail = _home_win_verdict(p, fb_row, sa_row)
