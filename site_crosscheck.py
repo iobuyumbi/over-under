@@ -301,24 +301,16 @@ def _fb_ajax_url(html: str) -> Optional[str]:
             f"&ord={order}&tz={tz}&tzs={tzs}&tze={tze}")
 
 
-def _fb_get(url: str, *, referer: Optional[str] = None) -> str:
-    from curl_cffi import requests as creq
-
+def _fb_get(session, url: str, *, referer: Optional[str] = None) -> str:
+    """One GET on an existing curl_cffi session; raises on non-200."""
     headers = {"Accept-Language": "en-US,en;q=0.9"}
     if referer:
         headers["Referer"] = referer
         headers["X-Requested-With"] = "XMLHttpRequest"
-    last = "no attempt"
-    for imp in FB_IMPERSONATE:
-        try:
-            r = creq.get(url, impersonate=imp, headers=headers, timeout=40)
-            if r.status_code == 200:
-                return r.text
-            last = f"{imp} -> HTTP {r.status_code}"
-        except Exception as e:  # noqa: BLE001
-            last = f"{imp} -> {type(e).__name__}: {e}"
-        time.sleep(1.5)
-    raise RuntimeError(f"forebet fetch failed ({last})")
+    r = session.get(url, headers=headers, timeout=40)
+    if r.status_code != 200:
+        raise RuntimeError(f"HTTP {r.status_code}")
+    return r.text
 
 
 def fetch_forebet(date: str, *, force: bool = False) -> str:
@@ -329,12 +321,27 @@ def fetch_forebet(date: str, *, force: bool = False) -> str:
         age = None
     if not force and age is not None and age < FB_TTL_SECONDS:
         return cpath.read_text(encoding="utf-8", errors="replace")
-    ajax = _fb_ajax_url(_fb_get(FOREBET_URL))
-    if ajax is None:
-        raise RuntimeError("could not locate forebet 'More' endpoint")
-    payload = _fb_get(ajax, referer=FOREBET_URL)
-    cpath.write_text(payload, encoding="utf-8")
-    return payload
+    from curl_cffi import requests as creq
+
+    last = "no attempt"
+    for imp in FB_IMPERSONATE:
+        try:
+            # One session per profile so the Cloudflare cookies set on the main
+            # page (__cf_bm / clearance) are sent on the getrs.php AJAX call.
+            # Without that cookie, Cloudflare answers the AJAX with HTTP 403 and
+            # the whole Home Win cross-check comes back with no Forebet data.
+            with creq.Session(impersonate=imp) as s:
+                ajax = _fb_ajax_url(_fb_get(s, FOREBET_URL))
+                if ajax is None:
+                    last = f"{imp} -> no 'More' endpoint"
+                    continue
+                payload = _fb_get(s, ajax, referer=FOREBET_URL)
+                cpath.write_text(payload, encoding="utf-8")
+                return payload
+        except Exception as e:  # noqa: BLE001
+            last = f"{imp} -> {type(e).__name__}: {e}"
+        time.sleep(1.5)
+    raise RuntimeError(f"forebet fetch failed ({last})")
 
 
 def parse_forebet(payload: str) -> List[ForebetRow]:
