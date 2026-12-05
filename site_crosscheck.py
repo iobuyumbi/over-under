@@ -10,7 +10,8 @@ flag style as the in-board auto-flags (⚠).
 Sources (per market):
   Over / Under 2.5     -> statarea.com/predictions      (over >=70, under <=40)
   Home Win             -> forebet.com (1X2 home %)      (home >=50)
-                          falls back to statarea if the browser fetch is unavailable
+                          shown side by side with statarea.com so both
+                          numbers can be compared on the same row
   BTTS                 -> statarea.com/predictions      (Yes >=55, No <=45)
   Over 0.5 Team Goal   -> totalcorner.com/match/today/featured
                           (team "scored goal(s) in all of their last N"  OR
@@ -387,6 +388,7 @@ class Verdict:
     status: str
     emoji: str
     detail: str = ""
+    alt_value: str = ""   # secondary site number (Home Win: Statarea beside Forebet)
 
 
 def _statarea_verdict(pick: OurPick, row) -> Tuple[str, str, str]:
@@ -457,13 +459,25 @@ def _oo05_verdict(pick: OurPick, row, swapped: bool) -> Tuple[str, str, str]:
     return DIVERGE, "no streak", _OO05_SKIP
 
 
-def _forebet_verdict(pick: OurPick, row) -> Tuple[str, str, str]:
-    if row is None:
-        return NOT_FOUND, "-", "fixture not on forebet page"
-    v = row.home_pct
-    if v < 0:
-        return NOT_FOUND, "-", "no 1X2 column"
-    return (AGREE if v >= THRESH_HOME else DIVERGE), f"{v}%", f"home {v}% (need >= {THRESH_HOME})"
+def _home_win_verdict(pick: OurPick, fb_row, sa_row) -> Tuple[str, str, str, str]:
+    """Return (status, site_value, alt_value, detail) for a Home Win pick.
+
+    Forebet is the primary source (it decides the verdict); Statarea is shown
+    right beside it as a secondary number so the two can be compared directly.
+    If Forebet has no row/column for the fixture the verdict falls back to
+    Statarea and the Forebet slot stays empty.
+    """
+    fb = fb_row.home_pct if fb_row is not None else -1
+    sa = sa_row.home_vote if sa_row is not None else -1
+
+    if fb >= 0:
+        status = AGREE if fb >= THRESH_HOME else DIVERGE
+        alt = f"SA {sa}%" if sa >= 0 else "SA -"
+        return status, f"FB {fb}%", alt, f"forebet {fb}% (need >= {THRESH_HOME})"
+    if sa >= 0:
+        status = AGREE if sa >= THRESH_HOME else DIVERGE
+        return status, f"SA {sa}%", "", f"statarea {sa}% (need >= {THRESH_HOME})"
+    return NOT_FOUND, "-", "", "fixture not on forebet or statarea"
 
 
 def build_verdicts(picks: List[OurPick], sa_rows: List, tc_rows: List,
@@ -471,18 +485,14 @@ def build_verdicts(picks: List[OurPick], sa_rows: List, tc_rows: List,
     fb_rows = fb_rows or []
     out: List[Verdict] = []
     for p in picks:
+        alt_value = ""
         if p.market == "home_win":
-            # Prefer Forebet (1X2 home %).  Forebet's page does not always
-            # list a given fixture, so fall back to Statarea per pick.
-            status, value, detail = NOT_FOUND, "-", "fixture not found"
-            source = "Forebet"
-            if fb_rows:
-                row, _ = _match_fixture(fb_rows, p.home, p.away)
-                status, value, detail = _forebet_verdict(p, row)
-            if status == NOT_FOUND and sa_rows:
-                row, _ = _match_fixture(sa_rows, p.home, p.away)
-                status, value, detail = _statarea_verdict(p, row)
-                source = "Statarea"
+            # Show Forebet AND Statarea side by side: Forebet decides the
+            # verdict, Statarea is the secondary number on the same row.
+            fb_row, _ = _match_fixture(fb_rows, p.home, p.away)
+            sa_row, _ = _match_fixture(sa_rows, p.home, p.away)
+            status, value, alt_value, detail = _home_win_verdict(p, fb_row, sa_row)
+            source = "Forebet/Statarea"
         elif p.market == "oo05":
             row, swapped = _match_fixture(tc_rows, p.home, p.away)
             status, value, detail = _oo05_verdict(p, row, swapped)
@@ -499,6 +509,7 @@ def build_verdicts(picks: List[OurPick], sa_rows: List, tc_rows: List,
             home=p.home, away=p.away, market=p.market, side=p.side, pick_text=p.pick_text,
             confidence=p.confidence, source=source,
             site_value=value, status=status, emoji=_EMOJI[status], detail=detail,
+            alt_value=alt_value,
         ))
     return out
 
@@ -508,6 +519,11 @@ def build_verdicts(picks: List[OurPick], sa_rows: List, tc_rows: List,
 # ---------------------------------------------------------------------------
 def _truncate(s: str, width: int) -> str:
     return s if len(s) <= width else s[: width - 1] + "…"
+
+
+def _site_display(v: Verdict) -> str:
+    """Site cell text; Home Win rows show both sources (Forebet and Statarea)."""
+    return f"{v.site_value}  {v.alt_value}".rstrip() if v.alt_value else v.site_value
 
 
 def _table(headers: Sequence[str], widths: Sequence[int], aligns: Sequence[str],
@@ -540,7 +556,7 @@ def render(verdicts: List[Verdict], date: str) -> List[str]:
         return lines
 
     headers = ["#", "Match", "Yours", "Site", "Result"]
-    widths = [3, 34, 7, 11, 14]
+    widths = [3, 34, 7, 16, 14]
     aligns = ["l", "l", "r", "r", "l"]
 
     by_group: dict = {}
@@ -561,7 +577,7 @@ def render(verdicts: List[Verdict], date: str) -> List[str]:
             match = _truncate(f"{v.home} vs {v.away}", widths[1])
             yours = "-" if v.confidence is None else f"{v.confidence:.1f}%"
             label = {AGREE: "agree", DIVERGE: "diverge", NOT_FOUND: "not found"}[v.status]
-            rows.append([str(idx), match, yours, v.site_value, f"{v.emoji} {label}"])
+            rows.append([str(idx), match, yours, _site_display(v), f"{v.emoji} {label}"])
         lines += _table(headers, widths, aligns, rows)
 
     counts = {AGREE: 0, DIVERGE: 0, NOT_FOUND: 0}
@@ -609,7 +625,7 @@ def render_telegram(verdicts: List[Verdict], date: str) -> str:
             match = _truncate(f"{v.home} vs {v.away}", 36)
             yours = "-" if v.confidence is None else f"{v.confidence:.1f}%"
             lines.append(
-                f"  {icon} {match.ljust(36)}  yours {yours:<6}  site {v.site_value}")
+                f"  {icon} {match.ljust(36)}  yours {yours:<6}  site {_site_display(v)}")
         lines.append("")
 
     n_agree = sum(1 for v in verdicts if v.status == AGREE)
