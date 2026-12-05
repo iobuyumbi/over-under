@@ -60,6 +60,11 @@ THRESH_BTTS = 55        # statarea BTTS %      -> BTTS Yes agrees (No mirrors)
 TOTALCORNER_URL = "https://www.totalcorner.com/match/today/featured"
 TC_CACHE_DIR = Path(".totalcorner_cache")
 TC_TTL_SECONDS = 12 * 3600
+# The featured list holds 300+ fixtures once the day is loaded, but TotalCorner
+# returns only a handful in the small hours before fixtures populate.  A page
+# below this floor is a partial snapshot, not a real card, so it must never be
+# cached (or served) for the full TTL - that starved the OO05 cross-check.
+TC_MIN_ROWS = 50
 
 FOREBET_URL = "https://www.forebet.com/en/football-tips-and-predictions-for-today"
 FOREBET_AJAX = "https://www.forebet.com/scripts/getrs.php"
@@ -204,6 +209,10 @@ def _tc_cache_path(date: str) -> Path:
     return TC_CACHE_DIR / f"{date}.html"
 
 
+def _tc_row_count(html: str) -> int:
+    return len(parse_totalcorner(html))
+
+
 def fetch_totalcorner(date: str, *, force: bool = False) -> str:
     cpath = _tc_cache_path(date)
     try:
@@ -211,15 +220,25 @@ def fetch_totalcorner(date: str, *, force: bool = False) -> str:
     except FileNotFoundError:
         age = None
     if not force and age is not None and age < TC_TTL_SECONDS:
-        return cpath.read_text(encoding="utf-8", errors="replace")
-    r = requests.get(
-        TOTALCORNER_URL,
-        headers={"User-Agent": USER_AGENT, "Accept-Language": "en-US,en;q=0.9"},
-        timeout=45,
-    )
-    r.raise_for_status()
-    cpath.write_text(r.text, encoding="utf-8")
-    return r.text
+        cached = cpath.read_text(encoding="utf-8", errors="replace")
+        # Ignore a cached partial snapshot and refetch instead (see TC_MIN_ROWS).
+        if _tc_row_count(cached) >= TC_MIN_ROWS:
+            return cached
+    last = ""
+    for _ in range(3):
+        r = requests.get(
+            TOTALCORNER_URL,
+            headers={"User-Agent": USER_AGENT, "Accept-Language": "en-US,en;q=0.9"},
+            timeout=45,
+        )
+        r.raise_for_status()
+        rows = _tc_row_count(r.text)
+        if rows >= TC_MIN_ROWS:
+            cpath.write_text(r.text, encoding="utf-8")
+            return r.text
+        last = f"{rows} rows in {len(r.text)} bytes"
+        time.sleep(3)
+    raise RuntimeError(f"totalcorner featured list looks partial ({last})")
 
 
 def parse_totalcorner(html: str) -> List[TCRow]:
