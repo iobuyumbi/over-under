@@ -11,10 +11,23 @@ failing surfaces even while the board keeps publishing it.
 With ``--telegram`` the report is posted only when something is flagged (a clean
 day stays silent).  Flag-only: it never changes picks, results, or history.
 
+``--all-leagues`` widens the lens beyond the agreed cohort: it scans EVERY
+league in ``prediction_history.json`` over the tracker's rolling window and
+reports the two failure modes that betray logic on a particular market:
+
+  A. below-bar win rate  — a league that under-performs on one market (using
+     the exact auto-block threshold prediction_tracker applies), and
+  B. strong-pick losses  — a league that loses even our ``perfect``-tier picks
+     on that market, and
+  C. teams that don't deliver — a specific team our pick leans on (the home
+     side expected to win, or the side expected to score) that keeps failing.
+
 Usage:
   python crosscheck_audit.py
   python crosscheck_audit.py --telegram
   python crosscheck_audit.py --min-sample 5 --bar 0.50 --out crosscheck_audit.txt
+  python crosscheck_audit.py --all-leagues
+  python crosscheck_audit.py --all-leagues --telegram
 """
 
 from __future__ import annotations
@@ -22,17 +35,24 @@ from __future__ import annotations
 import argparse
 import difflib
 import json
+import logging
 import sys
 import time
 from collections import defaultdict
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-import prediction_tracker as pt
-import statarea_compare as sa
+# Silence prediction_tracker's import-time INFO line (blocked-region count) so the
+# audit's stdout stays clean for redirects and Telegram previews.
+logging.getLogger("prediction_tracker").setLevel(logging.WARNING)
+import prediction_tracker as pt  # noqa: E402
+import statarea_compare as sa  # noqa: E402
 
 AGREED_FILE = Path("crosscheck_agreed.json")
 SETTLED = frozenset({"win", "loss", "push"})
+# "strongest picks" tier for the all-leagues scan (top confidence level stored).
+_HIGH_CONF = frozenset({"perfect"})
 
 # cross-check market -> (history section, expected "prediction" value or None)
 _SECTION = {
@@ -149,6 +169,217 @@ def _rate(c: dict) -> Tuple[float, int]:
     return (c["w"] / decided if decided else 0.0), decided
 
 
+# --------------------------------------------------------------------------- #
+# All-leagues whole-history scan (--all-leagues)
+# --------------------------------------------------------------------------- #
+
+def _pick_market(section: str, pick: dict) -> Tuple[Optional[str], str]:
+    """Map a history pick to our (market, side) vocabulary, or (None, "")."""
+    if section == "home_win":
+        return "home_win", ""
+    pred = str(pick.get("prediction", "")).strip().lower()
+    if section == "over_under":
+        if pred == "over":
+            return "over", ""
+        if pred == "under":
+            return "under", ""
+    elif section == "btts":
+        if pred in ("yes", "btts_yes", "btts yes"):
+            return "btts", "yes"
+        if pred in ("no", "btts_no", "btts no"):
+            return "btts", "no"
+    elif section == "oo05":
+        if pred == "home_team_goals":
+            return "oo05", "home"
+        if pred == "away_team_goals":
+            return "oo05", "away"
+    return None, ""
+
+
+def _team_expectation(section: str, market: str, side: str, pick: dict):
+    """(label, team) for the team our pick leans on, else (None, None).
+
+    Home Win -> the home team is expected to win; Home/Away to Score -> that
+    side's team is expected to score. Over/Under and BTTS have no subject team.
+    """
+    if market == "home_win":
+        return "Home Win", (pick.get("home_team") or None)
+    if market == "oo05":
+        team = pick.get("home_team") if side == "home" else pick.get("away_team")
+        return "To Score", (team or None)
+    return None, None
+
+
+TEAM_ORDER = ["Home Win", "To Score"]
+
+
+def scan_all_leagues(history: dict, today: str, window_days: int,
+                     team_min: int = 4, bar: float = 0.50, conf_loss_min: int = 2):
+    """Scan every league AND every subject team for the failure modes.
+
+    Returns ``(below_rows, conf_rows, team_rows)`` over the rolling ``window_days``:
+      below_rows: (market, side, league, w, l, rate, decided)
+      conf_rows:  (market, side, league, conf_w, conf_l)
+      team_rows:  (market, side, team, w, l, rate, decided, conf_w, conf_l)
+
+    A team is flagged when it has at least ``team_min`` decided picks and wins
+    under ``bar`` of them, OR it has burned at least ``conf_loss_min`` of our
+    perfect-tier picks.
+    """
+    cutoff = datetime.strptime(today[:10], "%Y-%m-%d").date() - timedelta(days=max(0, window_days))
+    agg = defaultdict(lambda: {"w": 0, "l": 0, "p": 0})
+    conf = defaultdict(lambda: {"w": 0, "l": 0})
+    tagg = defaultdict(lambda: {"w": 0, "l": 0, "p": 0})
+    tconf = defaultdict(lambda: {"w": 0, "l": 0})
+    for section in ("home_win", "over_under", "btts", "oo05"):
+        for pick in history.get(section) or []:
+            league = pick.get("league")
+            if not league:
+                continue
+            pick_date = pt._parse_pick_date(pick.get("date"))
+            if pick_date and pick_date < cutoff:
+                continue
+            market, side = _pick_market(section, pick)
+            if market is None:
+                continue
+            result = str(pt.resolve_pick_result(pick) or "").strip().lower()
+            if result not in SETTLED:
+                continue
+            strong = str(pick.get("confidence", "")).strip().lower() in _HIGH_CONF and result != "push"
+            agg[(market, side, league)][result[0]] += 1
+            if strong:
+                conf[(market, side, league)][result[0]] += 1
+            label, team = _team_expectation(section, market, side, pick)
+            if label and team:
+                tagg[(label, team)][result[0]] += 1
+                if strong:
+                    tconf[(label, team)][result[0]] += 1
+
+    below_rows = []
+    for (market, side, league), c in agg.items():
+        decided = c["w"] + c["l"]
+        if decided < 1:
+            continue
+        rate = c["w"] / decided
+        bucket = pt._league_bucket_key(league)
+        if pt._auto_block_threshold_hit(
+            decided, rate, is_weak_roi_bucket=pt._is_weak_roi_bucket_key(bucket)
+        ):
+            below_rows.append((market, side, league, c["w"], c["l"], rate, decided))
+
+    conf_rows = [
+        (market, side, league, c["w"], c["l"])
+        for (market, side, league), c in conf.items() if c["l"] >= 1
+    ]
+
+    team_rows = []
+    for (label, team), c in tagg.items():
+        decided = c["w"] + c["l"]
+        if decided < 1:
+            continue
+        rate = c["w"] / decided
+        tc = tconf.get((label, team), {"w": 0, "l": 0})
+        below = decided >= team_min and rate < bar
+        burned = tc["l"] >= conf_loss_min
+        if below or burned:
+            team_rows.append((label, team, c["w"], c["l"], rate, decided, tc["w"], tc["l"]))
+
+    return below_rows, conf_rows, team_rows
+
+
+def render_all_leagues(below_rows, conf_flagged, team_rows, date, window_days, conf_loss_min):
+    lines = [
+        "=" * 72,
+        f"  ALL-LEAGUES MARKET AUDIT  ·  {date}  ·  last {window_days}d",
+        "=" * 72,
+        "",
+        "  A. Below-bar win rate — a league under-performing on one market",
+        "     (flagged using the same rule prediction_tracker auto-blocks on)",
+        "",
+    ]
+    by_market = defaultdict(list)
+    for row in below_rows:
+        by_market[(row[0], row[1])].append(row)
+    if not below_rows:
+        lines.append("    (none — every league-market is above bar)")
+    else:
+        keys = ORDER + [k for k in by_market if k not in ORDER]
+        for key in keys:
+            rows = by_market.get(key)
+            if not rows:
+                continue
+            lines.append(f"  {market_label(*key)}")
+            for _, _, league, w, l, rate, decided in sorted(rows, key=lambda r: (r[5], -r[6])):
+                lines.append(f"    🔴 {league[:44].ljust(44)}  {w}-{l}  {rate * 100:3.0f}%  n{decided}")
+            lines.append("")
+    lines.append("")
+    lines.append(f"  B. Strong-pick (perfect-tier) losses by league-market  (≥ {conf_loss_min} lost)")
+    lines.append("")
+    if not conf_flagged:
+        lines.append("    (none)")
+    else:
+        by_conf = defaultdict(list)
+        for row in conf_flagged:
+            by_conf[(row[0], row[1])].append(row)
+        keys = ORDER + [k for k in by_conf if k not in ORDER]
+        for key in keys:
+            rows = by_conf.get(key)
+            if not rows:
+                continue
+            lines.append(f"  {market_label(*key)}")
+            for _, _, league, cw, cl in sorted(rows, key=lambda r: -r[4]):
+                lines.append(f"    🔴 {league[:44].ljust(44)}  {cw}W-{cl}L on perfect picks")
+            lines.append("")
+    lines.append("")
+    lines.append("  C. Teams that don't deliver when expected")
+    lines.append("     (our pick leans on this team — it's the home side expected to win,")
+    lines.append("      or the side expected to score — and it keeps failing)")
+    lines.append("")
+    if not team_rows:
+        lines.append("    (none)")
+    else:
+        by_team = defaultdict(list)
+        for row in team_rows:
+            by_team[row[0]].append(row)
+        keys = TEAM_ORDER + [k for k in by_team if k not in TEAM_ORDER]
+        for key in keys:
+            rows = by_team.get(key)
+            if not rows:
+                continue
+            lines.append(f"  {key} (expected)")
+            for _, team, w, l, rate, decided, cw, cl in sorted(rows, key=lambda r: (r[4], -r[5])):
+                extra = f"  · {cl}L on perfect" if cl else ""
+                lines.append(f"    🔴 {team[:44].ljust(44)}  {w}-{l}  {rate * 100:3.0f}%  "
+                             f"n{decided}{extra}")
+            lines.append("")
+    lines.append("")
+    return lines
+
+
+def render_telegram_all(below_rows, conf_flagged, team_rows, date, window_days) -> str:
+    lines = [f"🔎 All-leagues market audit  ·  {date}  ·  last {window_days}d", ""]
+    if below_rows:
+        lines.append(f"⚠ {len(below_rows)} league-market(s) below bar:")
+        for market, side, league, w, l, rate, decided in sorted(
+            below_rows, key=lambda r: (r[0], r[1], r[5])
+        ):
+            lines.append(f"  🔴 {market_label(market, side)} — {league}  "
+                         f"({w}-{l}, {rate * 100:.0f}% n{decided})")
+        lines.append("")
+    if conf_flagged:
+        lines.append(f"⚠ {len(conf_flagged)} league-market(s) losing our strongest picks:")
+        for market, side, league, cw, cl in sorted(conf_flagged, key=lambda r: (r[0], r[1], -r[4])):
+            lines.append(f"  🔴 {market_label(market, side)} — {league}  ({cw}W-{cl}L on perfect picks)")
+        lines.append("")
+    if team_rows:
+        lines.append(f"⚠ {len(team_rows)} team(s) not delivering when expected:")
+        for label, team, w, l, rate, decided, cw, cl in sorted(
+            team_rows, key=lambda r: (r[0], r[4])
+        ):
+            lines.append(f"  🔴 {label} — {team}  ({w}-{l}, {rate * 100:.0f}% n{decided})")
+    return "\n".join(lines).rstrip()
+
+
 def render(per, by_league, pending, missing, date, bar, min_sample):
     settled = sum(c["w"] + c["l"] + c["p"] for c in per.values())
     total = settled + pending + missing
@@ -215,6 +446,17 @@ def main(argv: Optional[List[str]] = None) -> int:
                    help="Post the report when something is below bar (silent otherwise).")
     p.add_argument("--telegram-target", choices=["free", "vip", "both"], default="both",
                    help="Which chat(s) the audit goes to (default both).")
+    p.add_argument("--all-leagues", action="store_true",
+                   help="Scan EVERY league in prediction_history (both metrics) "
+                        "instead of the agreed cohort.")
+    p.add_argument("--window-days", type=int, default=120,
+                   help="Rolling window for --all-leagues (default 120, mirrors the tracker).")
+    p.add_argument("--conf-loss-min", type=int, default=2,
+                   help="Perfect-tier losses a league needs before it is flagged in "
+                        "--all-leagues mode (default 2).")
+    p.add_argument("--team-min", type=int, default=4,
+                   help="Decided picks a TEAM needs before it can be flagged in "
+                        "--all-leagues mode (default 4).")
     args = p.parse_args(list(argv) if argv else None)
 
     try:
@@ -223,6 +465,34 @@ def main(argv: Optional[List[str]] = None) -> int:
         pass
 
     date = time.strftime("%Y-%m-%d")
+
+    if args.all_leagues:
+        below_rows, conf_rows, team_rows = scan_all_leagues(
+            pt.load_history(), date, args.window_days,
+            team_min=args.team_min, bar=args.bar, conf_loss_min=args.conf_loss_min)
+        conf_flagged = [r for r in conf_rows if r[4] >= args.conf_loss_min]
+        report = "\n".join(
+            render_all_leagues(below_rows, conf_flagged, team_rows, date,
+                               args.window_days, args.conf_loss_min)
+        ) + "\n"
+        print(report, end="")
+        if args.out:
+            Path(args.out).write_text(report, encoding="utf-8")
+            print(f"  report -> {args.out}", file=sys.stderr)
+        if args.telegram:
+            if not below_rows and not conf_flagged and not team_rows:
+                print("  audit: nothing flagged - telegram skipped", file=sys.stderr)
+            else:
+                from site_crosscheck import _send_telegram
+                if _send_telegram(
+                    render_telegram_all(below_rows, conf_flagged, team_rows, date, args.window_days),
+                    args.telegram_target,
+                ):
+                    print("  audit digest sent", file=sys.stderr)
+                else:
+                    print("  ! audit digest NOT sent", file=sys.stderr)
+        return 0
+
     agreed_path = Path(args.agreed)
     if not agreed_path.exists():
         print(f"  no agreed cohort file ({agreed_path}); run site_crosscheck first.",
