@@ -10,7 +10,8 @@ flag style as the in-board auto-flags (⚠).
 Sources (per market):
   Over / Under 2.5     -> statarea.com/predictions      (over >=70, under <=40)
   Home Win             -> forebet.com + statarea.com    (either home >=50)
-                          both percentages are shown side by side on the row
+                          both percentages are shown side by side on the row,
+                          each flagged ✅ (>=50) / ⚠ (below) / ❔ (missing)
   BTTS                 -> statarea.com/predictions      (Yes >=55, No <=45)
   Over 0.5 Team Goal   -> totalcorner.com/match/today/featured
                           (team "scored goal(s) in all of their last N"  OR
@@ -488,10 +489,21 @@ def _oo05_verdict(pick: OurPick, row, swapped: bool) -> Tuple[str, str, str]:
     return DIVERGE, "no streak", _OO05_SKIP
 
 
+def _home_win_src(label: str, pct: int) -> str:
+    """One source's cell for a Home Win row, flagged so a weak/missing source
+    is visible at a glance: ``FB 62%✅`` (at/above threshold), ``FB 46%⚠``
+    (below threshold), ``FB ❔`` (fixture not carried by that source)."""
+    if pct < 0:
+        return f"{label} {EMOJI_NA}"
+    flag = EMOJI_AGREE if pct >= THRESH_HOME else EMOJI_DIVERGE
+    return f"{label} {pct}%{flag}"
+
+
 def _home_win_verdict(pick: OurPick, fb_row, sa_row) -> Tuple[str, str, str, str]:
     """Return (status, site_value, alt_value, detail) for a Home Win pick.
 
-    Forebet and Statarea are shown side by side, each with its own percentage.
+    Forebet and Statarea are shown side by side, each with its own percentage
+    and a per-source emoji flag (✅ at/above threshold, ⚠ below, ❔ missing).
     The verdict is a UNION: the pick agrees when EITHER site puts home at or
     above the threshold, so a strong Statarea number is not discarded just
     because Forebet is lukewarm (and vice versa).  Only when neither site
@@ -500,19 +512,16 @@ def _home_win_verdict(pick: OurPick, fb_row, sa_row) -> Tuple[str, str, str, str
     fb = fb_row.home_pct if fb_row is not None else -1
     sa = sa_row.home_vote if sa_row is not None else -1
 
+    fb_cell = _home_win_src("FB", fb)
+    sa_cell = _home_win_src("SA", sa)
+
     if fb < 0 and sa < 0:
-        return NOT_FOUND, "-", "", "fixture not on forebet or statarea"
+        return NOT_FOUND, fb_cell, sa_cell, "fixture not on forebet or statarea"
 
     status = AGREE if (fb >= THRESH_HOME or sa >= THRESH_HOME) else DIVERGE
-    if fb >= 0 and sa >= 0:
-        value, alt = f"FB {fb}%", f"SA {sa}%"
-    elif fb >= 0:
-        value, alt = f"FB {fb}%", ""
-    else:
-        value, alt = f"SA {sa}%", ""
     detail = (f"forebet {fb if fb >= 0 else '-'}% / "
               f"statarea {sa if sa >= 0 else '-'}% (either >= {THRESH_HOME})")
-    return status, value, alt, detail
+    return status, fb_cell, sa_cell, detail
 
 
 def build_verdicts(picks: List[OurPick], sa_rows: List, tc_rows: List,
@@ -591,7 +600,7 @@ def render(verdicts: List[Verdict], date: str) -> List[str]:
         return lines
 
     headers = ["#", "Match", "Yours", "Site", "Result"]
-    widths = [3, 34, 7, 16, 14]
+    widths = [3, 34, 7, 20, 14]
     aligns = ["l", "l", "r", "r", "l"]
 
     by_group: dict = {}
