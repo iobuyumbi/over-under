@@ -37,6 +37,10 @@ results_cache.db
 .totalcorner_cache/
 .forebet_cache/
 
+# Cross-check generated reports (audit / back-test output; regenerate on demand)
+crosscheck_audit.txt
+crosscheck_failures.txt
+
 # --- Logs & debug output ---
 *.log
 debug.log

@@ -28,6 +28,8 @@ Usage:
   python crosscheck_audit.py --min-sample 5 --bar 0.50 --out crosscheck_audit.txt
   python crosscheck_audit.py --all-leagues
   python crosscheck_audit.py --all-leagues --telegram
+  python crosscheck_audit.py --failures --all-time            # match-level back-test
+  python crosscheck_audit.py --failures --team Stevenage      # one team only
 """
 
 from __future__ import annotations
@@ -224,9 +226,10 @@ def scan_all_leagues(history: dict, today: str, window_days: int,
 
     A team is flagged when it has at least ``team_min`` decided picks and wins
     under ``bar`` of them, OR it has burned at least ``conf_loss_min`` of our
-    perfect-tier picks.
+    perfect-tier picks. Pass ``window_days=None`` to scan the whole history.
     """
-    cutoff = datetime.strptime(today[:10], "%Y-%m-%d").date() - timedelta(days=max(0, window_days))
+    cutoff = (None if window_days is None else
+              datetime.strptime(today[:10], "%Y-%m-%d").date() - timedelta(days=max(0, window_days)))
     agg = defaultdict(lambda: {"w": 0, "l": 0, "p": 0})
     conf = defaultdict(lambda: {"w": 0, "l": 0})
     tagg = defaultdict(lambda: {"w": 0, "l": 0, "p": 0})
@@ -237,7 +240,7 @@ def scan_all_leagues(history: dict, today: str, window_days: int,
             if not league:
                 continue
             pick_date = pt._parse_pick_date(pick.get("date"))
-            if pick_date and pick_date < cutoff:
+            if cutoff and pick_date and pick_date < cutoff:
                 continue
             market, side = _pick_market(section, pick)
             if market is None:
@@ -288,9 +291,10 @@ def scan_all_leagues(history: dict, today: str, window_days: int,
 
 
 def render_all_leagues(below_rows, conf_flagged, team_rows, date, window_days, conf_loss_min):
+    wlabel = "all-time" if window_days is None else f"last {window_days}d"
     lines = [
         "=" * 72,
-        f"  ALL-LEAGUES MARKET AUDIT  ·  {date}  ·  last {window_days}d",
+        f"  ALL-LEAGUES MARKET AUDIT  ·  {date}  ·  {wlabel}",
         "=" * 72,
         "",
         "  A. Below-bar win rate — a league under-performing on one market",
@@ -357,7 +361,8 @@ def render_all_leagues(below_rows, conf_flagged, team_rows, date, window_days, c
 
 
 def render_telegram_all(below_rows, conf_flagged, team_rows, date, window_days) -> str:
-    lines = [f"🔎 All-leagues market audit  ·  {date}  ·  last {window_days}d", ""]
+    wlabel = "all-time" if window_days is None else f"last {window_days}d"
+    lines = [f"🔎 All-leagues market audit  ·  {date}  ·  {wlabel}", ""]
     if below_rows:
         lines.append(f"⚠ {len(below_rows)} league-market(s) below bar:")
         for market, side, league, w, l, rate, decided in sorted(
@@ -378,6 +383,85 @@ def render_telegram_all(below_rows, conf_flagged, team_rows, date, window_days) 
         ):
             lines.append(f"  🔴 {label} — {team}  ({w}-{l}, {rate * 100:.0f}% n{decided})")
     return "\n".join(lines).rstrip()
+
+
+# --------------------------------------------------------------------------- #
+# Match-level back-test: individual losses where a team was expected to deliver
+# --------------------------------------------------------------------------- #
+
+def scan_failures(history: dict, today: str, window_days: int,
+                  team: Optional[str] = None) -> List[dict]:
+    """Every settled LOSS on an expectation market, as one row per match.
+
+    These are the matches where our pick leaned on a team that then failed to
+    win (Home Win) or to score (Home/Away to Score). ``team`` optionally
+    narrows to a substring of the team name. Pass ``window_days=None`` for all-time.
+    """
+    cutoff = (None if window_days is None else
+              datetime.strptime(today[:10], "%Y-%m-%d").date() - timedelta(days=max(0, window_days)))
+    rows = []
+    for section in ("home_win", "oo05"):
+        for pick in history.get(section) or []:
+            league = pick.get("league")
+            if not league:
+                continue
+            pick_date = pt._parse_pick_date(pick.get("date"))
+            if cutoff and pick_date and pick_date < cutoff:
+                continue
+            market, side = _pick_market(section, pick)
+            if market is None:
+                continue
+            if str(pt.resolve_pick_result(pick) or "").strip().lower() != "loss":
+                continue
+            label, subject = _team_expectation(section, market, side, pick)
+            if not label or not subject:
+                continue
+            if team and team.lower() not in str(subject).lower():
+                continue
+            rows.append({
+                "date": str(pick.get("date", ""))[:10],
+                "league": league,
+                "home": pick.get("home_team", ""),
+                "away": pick.get("away_team", ""),
+                "label": label,
+                "team": subject,
+                "confidence": str(pick.get("confidence", "")).strip() or "?",
+                "score": pick.get("final_score") or "?",
+            })
+    return rows
+
+
+def render_failures(rows: List[dict], date: str, window_days: int,
+                    team: Optional[str] = None) -> List[str]:
+    dates = [r["date"] for r in rows if r["date"]]
+    span = f"{min(dates)} .. {max(dates)}" if dates else "-"
+    wlabel = "all-time" if window_days is None else f"window {window_days}d"
+    lines = [
+        "=" * 88,
+        f"  EXPECTED-WIN FAILURES  ·  {date}  ·  {wlabel}  ·  {span}",
+        "=" * 88,
+        f"  {len(rows)} settled loss(es) where our pick leaned on a team that then failed"
+        + (f"  ·  team~{team}" if team else ""),
+        "",
+    ]
+    by_label = defaultdict(list)
+    for row in rows:
+        by_label[row["label"]].append(row)
+    keys = [k for k in TEAM_ORDER if k in by_label] + [k for k in by_label if k not in TEAM_ORDER]
+    for label in keys:
+        sub = sorted(by_label[label], key=lambda r: r["date"], reverse=True)
+        lines.append(f"  {label} (expected)")
+        lines.append(f"    {'date':10}  {'league':22}  {'match':34}  "
+                     f"{'expected to deliver':24}  {'conf':9}  score")
+        for r in sub:
+            match = f"{r['home']} vs {r['away']}"
+            verb = "to win" if label == "Home Win" else "to score"
+            expects = f"{r['team']} {verb}"
+            lines.append(f"    {r['date']:10}  {r['league'][:22].ljust(22)}  "
+                         f"{match[:34].ljust(34)}  {expects[:24].ljust(24)}  "
+                         f"{r['confidence'][:9].ljust(9)}  {r['score']}")
+        lines.append("")
+    return lines
 
 
 def render(per, by_league, pending, missing, date, bar, min_sample):
@@ -457,6 +541,14 @@ def main(argv: Optional[List[str]] = None) -> int:
     p.add_argument("--team-min", type=int, default=4,
                    help="Decided picks a TEAM needs before it can be flagged in "
                         "--all-leagues mode (default 4).")
+    p.add_argument("--failures", action="store_true",
+                   help="Back-test mode: list every match where our pick leaned on a "
+                        "team that then failed to win / to score.")
+    p.add_argument("--team", metavar="NAME",
+                   help="With --failures, only matches where the subject team "
+                        "name contains NAME.")
+    p.add_argument("--all-time", action="store_true",
+                   help="Ignore --window-days and scan the entire history.")
     args = p.parse_args(list(argv) if argv else None)
 
     try:
@@ -465,6 +557,17 @@ def main(argv: Optional[List[str]] = None) -> int:
         pass
 
     date = time.strftime("%Y-%m-%d")
+    if args.all_time:
+        args.window_days = None
+
+    if args.failures:
+        rows = scan_failures(pt.load_history(), date, args.window_days, team=args.team)
+        report = "\n".join(render_failures(rows, date, args.window_days, team=args.team)) + "\n"
+        print(report, end="")
+        if args.out:
+            Path(args.out).write_text(report, encoding="utf-8")
+            print(f"  report -> {args.out}", file=sys.stderr)
+        return 0
 
     if args.all_leagues:
         below_rows, conf_rows, team_rows = scan_all_leagues(

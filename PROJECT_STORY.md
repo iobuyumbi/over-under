@@ -1,0 +1,243 @@
+# The `over-under` Story
+
+*A story about a small, self-running soccer-prediction system — how it makes picks,
+how it keeps itself honest, and what it has learned about the leagues that betray it.*
+
+---
+
+## 1. What this is
+
+`over-under` is an automated soccer-tipping system built for one purpose: publish a
+short, curated board of high-confidence picks to Telegram (a free channel and a VIP
+channel) every day, then **prove** — with real settled results — whether those picks
+were worth anything.
+
+It is not a model that just shouts predictions. Its defining idea is the opposite:
+*every pick is judged afterwards*, and any league or market that quietly stops
+working gets blocked, demoted to the shadows, or flagged until it earns its way back.
+
+The board covers five market families:
+
+| Market | Meaning |
+|---|---|
+| **Over 2.5** | 3 or more goals in the match |
+| **Under 2.5** | 2 or fewer goals |
+| **Home Win** | the home side wins |
+| **BTTS Yes / No** | both teams score / at least one is kept out |
+| **Over 0.5 Team Goal (OO05)** | the home (or away) side scores at least once |
+
+Picks are stored as confidence tiers, which are shown to readers as:
+
+`perfect → Premium 🔥`  ·  `qualified → Solid ✅`  ·  `close → Watchlist 👀`
+
+---
+
+## 2. How a pick is born
+
+Each morning the system walks a fixture list and pushes every candidate through a
+funnel:
+
+1. **Scrape** — data comes from Soccerbase, cached in a shared SQLite database
+   (`soccerbase_cache.db`) so nothing is fetched twice ([scraping.py](scraping.py)).
+2. **Model** — the four engines turn the raw form into a number and a tier.
+3. **Filter** — a pick must clear the static blocklist ([blacklist.json](blacklist.json)),
+   the head-to-head "bogey" vetoes, and the rolling auto-block gates.
+4. **Publish** — surviving picks are written to `prediction_history.json` with
+   `published: true` and rendered into the Telegram board.
+5. **Settle** — once games finish, results are fetched and written back; the pick
+   becomes a `win`, `loss`, or `push`.
+6. **Learn** — those settled results feed straight back into the auto-block gates
+   for tomorrow.
+
+That final arrow — results feeding back into selection — is the whole point. The
+system is a loop, not a one-way broadcast.
+
+---
+
+## 3. Chapter One — the engines
+
+Four engines, one per market family, each with its own philosophy:
+
+- [over25_soccerbase.py](over25_soccerbase.py) — Poisson goal model with a
+  Dixon-Coles correction for low-scoring correlation.
+- [home_win_soccerbase.py](home_win_soccerbase.py) — a rule system plus H2H vetoes
+  and Kelly-based stake sizing.
+- [btts_soccerbase.py](btts_soccerbase.py) — independent, asymmetric thresholds for
+  the Yes and No sides.
+- [oo05_soccerbase.py](oo05_soccerbase.py) — "will this team score at least once",
+  the highest-volume market by far.
+
+Across all of them sits a shared multi-factor weighting (roughly **0.40 rules /
+0.40 model / 0.20 edge**) and a data penalty that punishes thin samples, so a
+confident-looking pick built on two matches doesn't get mistaken for a real signal.
+
+---
+
+## 4. Chapter Two — keeping score
+
+[prediction_tracker.py](prediction_tracker.py) is the memory of the system and its
+accountant. It owns `prediction_history.json`, the single source of truth, and
+computes rolling per-league, per-market statistics.
+
+Two guardrails came out of this chapter:
+
+**The two-tier league filter.** A pick from a *static* block (region / integrity, via
+`blacklist.json`) is skipped entirely. A pick from a *statistical* block is still
+processed and settled, but stored as a **shadow entry** (`published: false`) — it
+never appears in public reports, yet its result still counts toward the stats. That
+way a struggling league keeps building evidence and can un-block itself when it
+improves.
+
+**The auto-block gates** (rolling 120-day window, per league-market):
+
+| Bucket | Blocked when |
+|---|---|
+| General poor league | ≥ 10 decided **and** win-rate < 50% |
+| Low-sample league | ≥ 3 decided **and** win-rate < 35% |
+| Weak-ROI region | blocked unless ≥ 2 decided **and** win-rate ≥ 60% |
+
+The weak-ROI list encodes hard-won knowledge: Ireland, Allsvenskan, Superettan,
+Belarus, K-League, Mexican Primera, Brazilian Serie A, MLS, Ecuador, Argentina,
+Chile. These are places where even the *safest* picks historically leak.
+
+`is_blocked_league(league, market)` is the authoritative "is this league below the
+bar on this market?" decision — and it's the same rule the audit leans on later.
+
+---
+
+## 5. Chapter Three — the outside opinion
+
+A model grading its own homework is dangerous. So [site_crosscheck.py](site_crosscheck.py)
+pulls three independent tippers — **Forebet**, **Statarea** and **TotalCorner** —
+and compares them against our board, pick by pick.
+
+- **Over 2.5** agrees when Statarea is > 70%.
+- **Under 2.5** agrees when Statarea is ≤ 40%.
+- **Home Win** agrees when **either** Forebet **or** Statarea is ≥ 50% (a union rule).
+- **Home / Away to Score** agrees when TotalCorner's goal streaks line up.
+
+Each row shows a per-source emoji — ✅ at/above the line, 🟠 below it, ❔ missing — so
+a pick that *looks* agreed can be seen for what it is when one source is actually
+soft on it. Every pick that both our board and the sites agree on is written to
+`crosscheck_agreed.json`: the **agreed cohort**, the picks meant to be safest of all.
+
+The cross-check is **advisory and flag-only**. It never changes a pick, a result, or
+a history file. It only speaks — and on Telegram it speaks *only* about agreement,
+so the daily digest stays decluttered.
+
+---
+
+## 6. Chapter Four — watching for betrayal
+
+When a league keeps failing despite everything lining up, that's not bad luck — it's
+a league that *betrays logic*. A scheduled task (`OverUnder-CrosscheckAudit-9am-EAT`,
+daily at 09:20 EAT) runs [crosscheck_audit.py](crosscheck_audit.py) to hunt exactly
+that.
+
+By default it grades the **agreed cohort** — the picks that were supposed to be
+bulletproof — and raises 🔴 if their hit-rate in any league-market falls below the
+bar. A clean day stays silent; the tool only pings when something is wrong.
+
+Then it grew a wider lens. `--all-leagues` scans **every** league in the history,
+not just the agreed cohort, and reports three failure modes side by side:
+
+- **A. Below-bar win rate** — a league under-performing on one specific market,
+  flagged with the very rule `prediction_tracker` blocks on.
+- **B. Strong-pick losses** — a league that loses even our `perfect`-tier picks.
+- **C. Teams that don't deliver** — not leagues, but *teams*. When our pick leans on
+  one team (the home side expected to win, or the side expected to score) and that
+  team keeps failing, it surfaces here — because the rot is sometimes in the club,
+  not the competition.
+
+A flag is only as trustworthy as its sample, so the rules demand volume: a team must
+show up at least 4 times and win under half, or have burned at least 2 perfect-tier
+picks, before it's named. (An early version flagged eight teams that were all 1–2 at
+n=3 — pure noise. The floor exists because of them.)
+
+---
+
+## 7. Chapter Five — going back in time
+
+The newest chapter is a memory of the past: a **match-level back-test**. `--failures`
+replays the entire history and lists every single match where our pick leaned on a
+team that then let us down — the date, the league, the fixture, **who we expected to
+deliver**, the confidence tier, and the final score.
+
+```
+2026-12-03  Brazilian Serie A   Flamengo vs Chapecoense   Flamengo to win   perfect   0-0
+2026-12-02  Premier League      Bournemouth vs Brighton     Bournemouth to win  close   0-0
+```
+
+`--all-time` removes the 120-day window; `--team NAME` zooms onto one club. It turns
+"we lose sometimes" into "here are the exact matches, row by row".
+
+One honest limit: `prediction_history.json` begins on **2026-09-09**. The rolling
+120-day window already covers essentially the whole life of the project, so the
+back-test can't reach further back — there simply isn't older data yet. Every
+tomorrow adds more.
+
+---
+
+## 8. What the system has learned
+
+The audit didn't just build a tool; it produced findings, and they've hardened into
+memory:
+
+- **Brazilian Serie A is the great logic-betrayer** — it under-performs on Over,
+  Home Win, BTTS-Yes *and* BTTS-No, and burns perfect picks on Home-to-Score.
+- **Mexico (Primera Apertura), MLS, Japanese J1 and Chile Primera** are confirmed
+  weak spots specifically for our *high-confidence* picks.
+- **English Championship** reliably under-delivers on Over 2.5 and Away-to-Score
+  relative to how confident we are — the exact "why didn't you warn me?" that
+  started this whole audit line of work.
+- **Win rate is a seductive but misleading metric.** OO05 posts glittering win rates
+  yet a comparatively modest ROI — the two numbers tell different stories.
+
+These lessons live in `project_memory.md` so they outlast any single session.
+
+---
+
+## 9. The map
+
+| Area | Files |
+|---|---|
+| **Engines** | `home_win_soccerbase.py`, `over25_soccerbase.py`, `btts_soccerbase.py`, `oo05_soccerbase.py` |
+| **Scrape + config** | `scraping.py`, `config.py`, `utils.py`, `team_data_manager.py` |
+| **Tracking + blocks** | `prediction_tracker.py`, `blacklist.json`, `prediction_history.json` |
+| **Results** | `fetch_results.py`, `update_results.py`, `update_manual_results.py`, `manual_results.csv` |
+| **Cross-check** | `site_crosscheck.py`, `statarea_compare.py`, `crosscheck_agreed.json` |
+| **Audit / back-test** | `crosscheck_audit.py` |
+| **Delivery** | `build_telegram_daily.py`, `send_daily_telegram.py`, `send_results_telegram.py`, `send_periodic_telegram.py` |
+| **Reports** | `generate_weekly_report.py`, `generate_monthly_report.py`, `consolidate_reports.py`, `reports_history.md` |
+| **Automation** | `.github/workflows/run_daily.yml`, `run_local.bat` |
+| **Tests** | `test_regressions.py` |
+
+---
+
+## 10. How it runs itself
+
+Two independent schedulers keep the loop turning:
+
+- **GitHub Actions** ([run_daily.yml](.github/workflows/run_daily.yml)) runs five
+  jobs: publish the committed board to Telegram (04:00 EAT), cross-check it against
+  the outside sites (09:00 EAT), settle results (10:00 EAT), and build the weekly
+  (Mondays) and monthly (1st) reports.
+- **Local Windows tasks** handle the time-sensitive pieces GitHub's scheduler is too
+  blunt for: `OverUnder-Crosscheck-9am-EAT` and `OverUnder-CrosscheckAudit-9am-EAT`.
+
+A human still runs `run_local.bat` to generate and commit each day's board; the CI
+then delivers it. Credentials (bot token, chat IDs, API keys) live only in `.env`
+locally and in GitHub Secrets in the cloud — never in the repository.
+
+---
+
+## 11. Where the story stands
+
+The system now does three things well: it **predicts**, it **keeps score honestly**,
+and it **tells on itself** when a league or a team stops deserving trust. The
+cross-check adds an outside opinion; the audit turns results into early warning; the
+back-test turns history into evidence.
+
+Every new settled match is another page. The point was never to be right all the
+time — it was to know, precisely and without ego, *where* we're wrong, and to stop
+publishing the things that don't work.
