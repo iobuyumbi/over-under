@@ -3,6 +3,7 @@ name: Daily Soccer Predictions + Results
 on:
   schedule:
     - cron: "0 1 * * *"   # 4:00 AM EAT: publish already-committed daily predictions to Telegram
+    - cron: "0 6 * * *"   # 9:00 AM EAT: cross-check committed picks vs other sites
     - cron: "0 7 * * *"   # 10:00 AM EAT: settle recent results
     - cron: "0 3 * * 1"   # 6:00 AM EAT Mondays: weekly report (settle + publish)
     - cron: "0 3 1 * *"   # 6:00 AM EAT on the 1st: monthly report (settle + publish)
@@ -16,6 +17,7 @@ on:
         options:
           - results
           - publish
+          - crosscheck
           - weekly
           - monthly
           - all
@@ -340,3 +342,41 @@ jobs:
             git commit -m "Monthly performance report (consolidated report history)"
             git push origin main
           fi
+
+  crosscheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    if: |
+      github.event.schedule == '0 6 * * *' ||
+      (github.event_name == 'workflow_dispatch' && (github.event.inputs.mode == 'crosscheck' || github.event.inputs.mode == 'all'))
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        timeout-minutes: 5
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: Sync with latest main
+        run: git pull --rebase origin main
+
+      - name: Determine cross-check date (EAT = UTC+3)
+        id: date
+        run: |
+          DATE="$(python -c "from datetime import datetime,timedelta; print((datetime.utcnow()+timedelta(hours=3)).strftime('%Y-%m-%d'))")"
+          echo "date=$DATE" >> "$GITHUB_OUTPUT"
+
+      - name: Cross-check committed picks vs Statarea / TotalCorner / Forebet
+        run: python site_crosscheck.py --date "${{ steps.date.outputs.date }}" --telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_VIP_CHAT_ID: ${{ secrets.TELEGRAM_VIP_CHAT_ID }}

@@ -64,9 +64,10 @@ FOREBET_URL = "https://www.forebet.com/en/football-tips-and-predictions-for-toda
 FOREBET_AJAX = "https://www.forebet.com/scripts/getrs.php"
 FB_CACHE_DIR = Path(".forebet_cache")
 FB_TTL_SECONDS = 12 * 3600
-# Latest profile only: pinned/older ones (chrome124/120, edge101) are themselves
-# a detection signal and Cloudflare answers them with 403.
-FB_IMPERSONATE = "chrome"
+# Ordered profile fallbacks. The bare "chrome" alias is NOT reliably the newest
+# preset and gets intermittently 403'd by Cloudflare, so a pinned recent Chrome
+# plus Safari presets are tried first.
+FB_IMPERSONATE = ("chrome136", "safari", "safari17_0", "chrome")
 
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -288,9 +289,17 @@ def _fb_get(url: str, *, referer: Optional[str] = None) -> str:
     if referer:
         headers["Referer"] = referer
         headers["X-Requested-With"] = "XMLHttpRequest"
-    r = creq.get(url, impersonate=FB_IMPERSONATE, headers=headers, timeout=40)
-    r.raise_for_status()
-    return r.text
+    last = "no attempt"
+    for imp in FB_IMPERSONATE:
+        try:
+            r = creq.get(url, impersonate=imp, headers=headers, timeout=40)
+            if r.status_code == 200:
+                return r.text
+            last = f"{imp} -> HTTP {r.status_code}"
+        except Exception as e:  # noqa: BLE001
+            last = f"{imp} -> {type(e).__name__}: {e}"
+        time.sleep(1.5)
+    raise RuntimeError(f"forebet fetch failed ({last})")
 
 
 def fetch_forebet(date: str, *, force: bool = False) -> str:
