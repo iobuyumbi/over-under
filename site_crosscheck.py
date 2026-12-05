@@ -386,6 +386,10 @@ def _match_fixture(rows, home: str, away: str):
         return row, False
     row = sa.fuzzy_find(rows, home, away)
     if row is None:
+        # Second chance for heavily abbreviated names ("Dag & Red" vs
+        # "Dagenham & Redbridge") the strict matcher rejects.  Additive only.
+        row = sa.fuzzy_find_loose(rows, home, away)
+    if row is None:
         return None, False
     return row, _is_swapped(row, home, away)
 

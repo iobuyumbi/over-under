@@ -489,6 +489,29 @@ def _norm(name: str) -> str:
     return s.strip()
 
 
+def _norm_raw(name: str) -> str:
+    """Like :func:`_norm` but WITHOUT stripping leading club prefixes.
+
+    ``_norm`` removes words such as "cska"/"lokomotiv"/"dynamo"; that is fine for
+    the primary matcher but it destroys distinguishing words in abbreviated or
+    transliterated fixtures ("CSKA 1948" collapses to "1948", so it can no longer
+    line up with our "CSKA").  This variant keeps those words so the loose
+    second-chance matcher can still compare them.  Punctuation, casing and
+    trailing club-type suffixes are normalised the same way as ``_norm``.
+    """
+    if not name:
+        return ""
+    s = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode("ascii")
+    s = s.lower()
+    s = re.sub(r"[^a-z0-9 ]", " ", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    words = s.split()
+    if len(words) > 1 and words[-1] in ("fc", "afc", "sc", "cf", "ac", "as", "cd", "sk", "ifk", "fk", "bsc"):
+        words = words[:-1]
+        s = " ".join(words)
+    return s.strip()
+
+
 def _key(home: str, away: str) -> Tuple[str, str]:
     return (_norm(home), _norm(away))
 
@@ -550,6 +573,81 @@ def fuzzy_find(
         combined = max(combined, (sx1 + sx2) / 2 - 0.03)
         if combined >= cutoff and (best is None or combined > best[0]):
             best = (combined, r)
+    return best[1] if best else None
+
+
+def _token_sim(a: str, b: str) -> float:
+    """Token similarity tolerant of abbreviations and subsets (0..1).
+
+    Scores each token of the shorter name against its closest counterpart in the
+    longer name: 1.0 for an exact token, 0.9 when one is a prefix of the other
+    (>=3 chars, e.g. "dag"~"dagenham", "zhy"~"zhitomir"), else the character
+    ratio.  Averaged over the shorter name's tokens, so a short abbreviation
+    ("Dag & Red") can still score high against its long form.
+    """
+    ta, tb = a.split(), b.split()
+    if not ta or not tb:
+        return 0.0
+    short, long = (ta, tb) if len(ta) <= len(tb) else (tb, ta)
+    total = 0.0
+    for t in short:
+        best = 0.0
+        for u in long:
+            if t == u:
+                best = 1.0
+                break
+            if len(t) >= 3 and (u.startswith(t) or t.startswith(u)):
+                best = max(best, 0.9)
+            else:
+                best = max(best, difflib.SequenceMatcher(None, t, u).ratio())
+        total += best
+    return total / len(short)
+
+
+def fuzzy_find_loose(
+    rows: Sequence[MatchRow],
+    home: str,
+    away: str,
+    *,
+    per_leg: float = 0.66,
+    anchor: float = 0.90,
+) -> Optional[MatchRow]:
+    """Second-chance match for heavily abbreviated or transliterated names.
+
+    Used only when :func:`fuzzy_find` returns nothing, so it can never change an
+    existing match.  A row is accepted only when BOTH legs are a decent
+    token-level match (>= ``per_leg``) and at least one leg is very strong
+    (>= ``anchor``); that lets "Dag & Red" line up with "Dagenham & Redbridge"
+    and "Polessya Zhitomir" with "Polissya Zhy" while rejecting cross-city
+    look-alikes such as "X United" vs "X City".
+    """
+    h = _resolve_alias(_norm(home))
+    a = _resolve_alias(_norm(away))
+    # Prefix-preserving forms: keeps "cska"/"lokomotiv" that _norm strips, so
+    # "CSKA" can still line up with Forebet's "CSKA 1948".
+    h_raw = _norm_raw(home)
+    a_raw = _norm_raw(away)
+    best: Optional[Tuple[float, MatchRow]] = None
+    for r in rows:
+        rh = _norm(r.home)
+        ra = _norm(r.away)
+        rh_raw = _norm_raw(r.home)
+        ra_raw = _norm_raw(r.away)
+        th = max(
+            difflib.SequenceMatcher(None, h, rh).ratio(),
+            _token_sim(h, rh),
+            _token_sim(h_raw, rh_raw),
+        )
+        ta = max(
+            difflib.SequenceMatcher(None, a, ra).ratio(),
+            _token_sim(a, ra),
+            _token_sim(a_raw, ra_raw),
+        )
+        if min(th, ta) < per_leg or max(th, ta) < anchor:
+            continue
+        score = (th + ta) / 2
+        if best is None or score > best[0]:
+            best = (score, r)
     return best[1] if best else None
 
 
