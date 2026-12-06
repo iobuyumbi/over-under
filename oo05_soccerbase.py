@@ -62,6 +62,8 @@ from config import (
     # OO.5 weak ROI
     OO05_WEAK_ROI_KEYWORDS,
     OO05_WEAK_ROI_MULTIPLIER,
+    OO05_AWAY_MIN_SCORE_BONUS,
+    OO05_DANGER_ROI_LEAGUE_KEYWORDS,
 
     # OO.5 tiers / weights
     OO05_WEIGHT_RULES,
@@ -134,6 +136,11 @@ def get_h2h_meetings(home_team_id, away_team_id, target_date_str=None, limit=8):
 
 def _is_weak_roi_league(league_name):
     return _shared_is_weak_roi_league(league_name, OO05_WEAK_ROI_KEYWORDS)
+
+def _is_danger_roi_league(league_name):
+    """Worst-ROI leagues for this market specifically (>=20 settled). These picks
+    still qualify, but the board flags them so the danger is visible."""
+    return _shared_is_weak_roi_league(league_name, OO05_DANGER_ROI_LEAGUE_KEYWORDS)
 
 
 # =============================================================================
@@ -600,7 +607,9 @@ def process_single_match(match, target_date, default_odds_home=OO05_DEFAULT_ODDS
         away_combined_gpg = (sum(gf+ga for gf,ga in (away_form_20[:6] or [])) + sum(gf+ga for gf,ga in (home_form_20[:6] or []))) / max(1, len(away_form_20[:6] or [])+len(home_form_20[:6] or []))
 
         away_conf_score = compute_confidence_score(away_score, OO05_MAX_SCORE, away_prob_pct, default_odds_away, away_final_mult)
-        away_min_score = home_min_score
+        # Away sides are blanked more often than home sides (all-time 77% vs
+        # 81%), so they must clear one extra rule pass (see OO05_AWAY_MIN_SCORE_BONUS).
+        away_min_score = home_min_score + OO05_AWAY_MIN_SCORE_BONUS
         away_qualifies = (
             away_passed is not None and away_score >= away_min_score
             and away_streak_pass and away_def_pass  # BOTH gates required
@@ -687,8 +696,13 @@ def _append_pick(lines, idx, item, side, odds, detailed, compact=False):
     tgt = item[f"{side}_team_goals"]
     label = MARKET_LABEL_HOME if side == "home" else MARKET_LABEL_AWAY
     short = SHORT_MARKET_HOME if side == "home" else SHORT_MARKET_AWAY
+    # Worst-ROI league for this market: keep the pick, but mark the danger.
+    danger = _is_danger_roi_league(m.get("league", ""))
     if compact:
-        lines.append(format_compact_pick_line(m["home"], m["away"], short, tgt.get("tier"), tgt["prob"], m.get("date")))
+        line = format_compact_pick_line(m["home"], m["away"], short, tgt.get("tier"), tgt["prob"], m.get("date"))
+        if danger:
+            line += "  ⚠ ROI-risk"
+        lines.append(line)
         return
     extra = None
     if detailed:
@@ -705,8 +719,11 @@ def _append_pick(lines, idx, item, side, odds, detailed, compact=False):
             rule_details=tgt.get("details"),
         )
     categories = describe_pick_categories(m["home"], m["away"], m.get("league", ""), market="team_goals", tier=tgt.get("tier"), weak_roi_league=bool(tgt.get("weak_league_mult", 1.0) < 1.0))
+    pick_line = f"{label} · {format_confidence_label(tgt['confidence'])} ({tgt['prob']}%)"
+    if danger:
+        pick_line += "  ⚠ ROI-risk league"
     lines.extend(format_pick_block(idx, m["home"], m["away"], m["date"],
-        f"{label} · {format_confidence_label(tgt['confidence'])} ({tgt['prob']}%)", extra, league=m.get("league"), categories=categories))
+        pick_line, extra, league=m.get("league"), categories=categories))
 
 
 def build_report(home_perfect, home_qualified, home_close, home_weak,

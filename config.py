@@ -231,6 +231,20 @@ OO05_WEAK_ROI_KEYWORDS = (
 )
 OO05_WEAK_ROI_MULTIPLIER = 0.85
 
+# Away teams are blanked materially more often than home teams on this market
+# (all-time O0.5TG: home 81% vs away 77%). The engine applies identical
+# qualifiers to both sides, so this raises the away side's rule-count bar by
+# one to close the systematic gap.
+OO05_AWAY_MIN_SCORE_BONUS = 1
+
+# Worst-ROI leagues for O0.5TG (>=20 settled, at realistic 1.45/1.55 odds).
+# Picks here still qualify, but the board marks them so a reader sees the
+# danger: historically break-even-to-losing for this market specifically.
+OO05_DANGER_ROI_LEAGUE_KEYWORDS = (
+    "romanian liga 1", "chile primera", "russian premier",
+    "mexican primera", "italian serie a",
+)
+
 OO05_WEIGHT_RULES = 0.45
 OO05_WEIGHT_MODEL = 0.35
 OO05_WEIGHT_EDGE = 0.20
