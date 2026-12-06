@@ -1,482 +1,586 @@
-📅 Daily Soccer Picks · 2026-12-05
+📅 Daily Soccer Picks · 2026-12-06
 Every fixture, split by market and side, grouped by confidence.
 
-📊 Over/Under 2.5 44 · BTTS 12 · Home Win 23 · Over 0.5 Team Goal 271
-   Total: 350 picks
+📊 Over/Under 2.5 15 · BTTS 1 · Home Win 13 · Over 0.5 Team Goal 112
+   Total: 141 picks
 
 Tier: 🔥 Premium · ✅ Solid · 👀 Watchlist    ⚠ weak-ROI caution
 
 ═══════════════════════════
-📊 YESTERDAY · 2026-12-04
+📊 YESTERDAY · 2026-12-05
 ═══════════════════════════
-Market / Side  Tier       Tot  W   L   P  Pend  Win%
-----------------------------------------------------
-Over 2.5       Solid      6    2   4   0  0     33.3%
-BTTS No        Premium    2    2   0   0  0     100.0%
-Home Win       Premium    1    1   0   0  0     100.0%
-Home Win       Watchlist  1    0   1   0  0     0.0%
-Home Win       ALL        2    1   1   0  0     50.0%
-Home to Score  Premium    4    3   1   0  0     75.0%
-Home to Score  Solid      13   9   4   0  0     69.2%
-Home to Score  ALL        17   12  5   0  0     70.6%
-Away to Score  Premium    2    2   0   0  0     100.0%
-Away to Score  Solid      9    7   2   0  0     77.8%
-Away to Score  ALL        11   9   2   0  0     81.8%
-TOTAL                     38   26  12  0  0     68.4%
+Market / Side  Tier       Tot  W    L   P  Pend  Win%
+-----------------------------------------------------
+Over 2.5       Solid      44   26   16  1  1     61.9%
+BTTS Yes       Solid      12   6    6   0  0     50.0%
+Home Win       Solid      2    1    1   0  0     50.0%
+Home Win       Watchlist  21   11   10  0  0     52.4%
+Home Win       ALL        23   12   11  0  0     52.2%
+Home to Score  Premium    29   24   4   1  0     85.7%
+Home to Score  Solid      116  90   18  1  7     83.3%
+Home to Score  ALL        145  114  22  2  7     83.8%
+Away to Score  Premium    11   8    2   0  1     80.0%
+Away to Score  Solid      115  88   20  2  5     81.5%
+Away to Score  ALL        126  96   22  2  6     81.4%
+TOTAL                     350  254  77  5  14    76.7%
 
 Tot = picks · W-L-P = win-loss-push (void) · Pend awaits settlement · Win% = W/(W+L)
 
 ═══════════════════════════
-📋 YESTERDAY PICKS · 2026-12-04
+📋 YESTERDAY PICKS · 2026-12-05
 ═══════════════════════════
-Market / Side  Match                       League            Result  Score  Flag
---------------------------------------------------------------------------------
-Over 2.5       Wealdstone vs Woking        National League   Win     2-1
-Over 2.5       Bologna vs Roma             Italian Serie A   Loss    1-0    ⚠
-Over 2.5       Toulouse vs PSG             French Ligue 1    Loss    0-2
-Over 2.5       Arminia vs Dyn Dresden      German Bundesli…  Loss    0-0
-Over 2.5       Molde vs Viking             Norwegian Tippe…  Win     3-5
-Over 2.5       Telstar vs FC Groningen     Netherlands Lea…  Loss    1-1
-BTTS No        Wimborne T vs Bradford      English FA Cup    Win     0-2
-BTTS No        Shakhtar vs Kryvbas         Ukrainian League  Win     0-0    ⚠
-Home Win       Connah's Q vs Holywell To…  Welsh Premier     Win     3-0
-Home Win       Banks o'Dee vs Buckie Thi…  Scottish Highla…  Loss    0-1
-Home to Score  Bologna vs Roma             Italian Serie A   Win     1-0
-Home to Score  Arminia vs Dyn Dresden      German Bundesli…  Loss    0-0
-Home to Score  Sporting vs Maritimo        Portuguese Liga   Win     3-2
-Home to Score  Connah's Q vs Holywell To…  Welsh Premier     Win     3-0
-Home to Score  Wealdstone vs Woking        National League   Win     2-1
-Home to Score  Wycombe vs MK Dons          English FA Cup    Loss    0-2
-Home to Score  Banks o'Dee vs Buckie Thi…  Scottish Highla…  Loss    0-1
-Home to Score  B Munich vs Paderborn       German Bundesli…  Win     1-0
-Home to Score  Wieczysta Krakow vs Koron…  Polish Ekstrakl…  Win     2-3
-Home to Score  Cottbus vs Osnabruck        German Bundesli…  Win     2-1
-Home to Score  Molde vs Viking             Norwegian Tippe…  Win     3-5
-Home to Score  Farul Constanta vs FCSB     Romanian Liga 1   Loss    0-2
-Home to Score  Telstar vs FC Groningen     Netherlands Lea…  Win     1-1
-Home to Score  Altach vs RB Salzburg       Austrian Bundes…  Win     1-6
-Home to Score  FC Tokyo vs Kawasaki F      Japanese J1 Lea…  Win     1-0
-Home to Score  Olimpia vs Sp. San Lorenzo  Paraguay League…  Win     3-1
-Home to Score  Monterrey vs Guadalajara    Mexican Primera…  Loss    0-0
-Away to Score  Alaves vs Espanyol          Spanish La Liga   Win     2-2
-Away to Score  Trefelin vs Cardiff MU      Welsh Premier     Win     0-1
-Away to Score  Bologna vs Roma             Italian Serie A   Loss    1-0
-Away to Score  Dumbarton vs Stranraer      Scottish League…  Win     0-2
-Away to Score  Toulouse vs PSG             French Ligue 1    Win     0-2
-Away to Score  Pardubice vs Slavia Prague  Czech Liga        Win     0-1
-Away to Score  Dynamo Makhachkala vs Kry…  Russian Premier   Win     1-2
-Away to Score  Arminia vs Dyn Dresden      German Bundesli…  Loss    0-0
-Away to Score  Molde vs Viking             Norwegian Tippe…  Win     3-5
-Away to Score  Telstar vs FC Groningen     Netherlands Lea…  Win     1-1
-Away to Score  Altach vs RB Salzburg       Austrian Bundes…  Win     1-6
+Market / Side  Match                       League            Result   Score   Flag
+----------------------------------------------------------------------------------
+Over 2.5       Man Utd vs Coventry         Premier League    Win      3-1
+Over 2.5       Chelsea vs Liverpool        Premier League    Win      3-0
+Over 2.5       Gateshead vs Hornchurch     National League   Win      3-2
+Over 2.5       Southend vs Harrogate       National League   Loss     1-1
+Over 2.5       Yeovil vs Hartlepool        National League   Win      0-3
+Over 2.5       Tamworth vs Altrincham      National League   Loss     1-1
+Over 2.5       Shrewsbury vs Burton        English FA Cup    Win      3-2
+Over 2.5       Port Vale vs Leyton Orient  English FA Cup    Win      2-2
+Over 2.5       Celtic vs St Johnstone      Scottish Premier  Win      5-1
+Over 2.5       Dundee vs Falkirk           Scottish Premier  Loss     1-0
+Over 2.5       Ross County vs East Fife    Scottish League…  Loss     2-0
+Over 2.5       Forfar vs Clyde             Scottish League…  Win      1-4
+Over 2.5       Forres Mech vs Inverurie …  Scottish Highla…  Win      6-7
+Over 2.5       Strathspey T vs Wick Acad…  Scottish Highla…  Win      3-0
+Over 2.5       Turriff U vs Deveronvale    Scottish Highla…  Win      2-4
+Over 2.5       Brora Rangers vs Formarti…  Scottish Highla…  Loss     1-1
+Over 2.5       Largs Thistle vs Edusport…  Scottish Lowlan…  Loss     1-0
+Over 2.5       Augsburg vs Cologne         German Bundesli…  Loss     2-0
+Over 2.5       RB Leipzig vs Mainz         German Bundesli…  Win      1-3
+Over 2.5       B Leverkusen vs B M'gladb…  German Bundesli…  Win      3-1
+Over 2.5       Racing vs Deportivo         Spanish La Liga   Pending  -
+Over 2.5       Paris FC vs Le Mans         French Ligue 1    Loss     0-0
+Over 2.5       Lens vs Le Havre            French Ligue 1    Loss     0-1
+Over 2.5       FC Andorra vs Real Oviedo   Spanish Segunda   Loss     1-0
+Over 2.5       Cracovia vs Widzew Lodz     Polish Ekstrakl…  Win      3-1
+Over 2.5       Motor Lublin vs Lech Pozn…  Polish Ekstrakl…  Win      2-2
+Over 2.5       Synot vs Jablonec           Czech Liga        Win      1-2
+Over 2.5       Sp. Rotterdam vs NEC Nijm…  Netherlands Lea…  Win      0-3
+Over 2.5       Willem II vs Feyenoord      Netherlands Lea…  Loss     1-0
+Over 2.5       AZ Alkmaar vs PSV Eindhov…  Netherlands Lea…  Win      1-2
+Over 2.5       Thun vs Lucerne             Swiss Super Lea…  Win      3-3
+Over 2.5       Airbus UK vs Briton Ferry…  Welsh Premier     Loss     1-1
+Over 2.5       CSKA vs Lokomotiv Sofia     Bulgarian League  Win      2-3
+Over 2.5       Bedford vs Morecambe        Football Confer…  Win      3-3
+Over 2.5       Wingate & F vs Cheshunt     Ryman Premier     Loss     2-0     ⚠
+Over 2.5       Carshalton vs Burgess Hill  Ryman Premier     Loss     0-1     ⚠
+Over 2.5       St Albans vs Dulwich H      Ryman Premier     Loss     1-1     ⚠
+Over 2.5       Eastbourne vs AFC Whytele…  Ryman Premier     Win      3-0     ⚠
+Over 2.5       Uxbridge vs Plymouth P      Southern League…  Push     POSTP…
+Over 2.5       Gosport Bor vs Berkhamsted  Southern League…  Win      2-2
+Over 2.5       Chertsey Town vs Bracknell  Southern League…  Loss     1-1
+Over 2.5       Hanworth Villa vs Malvern…  Southern League…  Win      3-0
+Over 2.5       Whitby vs Ashton Utd        Unibond Premier   Win      0-3
+Over 2.5       Quorn vs Rylands            Unibond Premier   Win      3-3
+BTTS Yes       Chelsea vs Liverpool        Premier League    Loss     3-0
+BTTS Yes       Southend vs Harrogate       National League   Win      1-1
+BTTS Yes       Yeovil vs Hartlepool        National League   Loss     0-3
+BTTS Yes       B Leverkusen vs B M'gladb…  German Bundesli…  Win      3-1
+BTTS Yes       Cracovia vs Widzew Lodz     Polish Ekstrakl…  Win      3-1
+BTTS Yes       F. Sittard vs PEC Zwolle    Netherlands Lea…  Loss     0-0
+BTTS Yes       Bedford vs Morecambe        Football Confer…  Win      3-3
+BTTS Yes       Chelmsford vs Slough        Football Confer…  Win      4-1
+BTTS Yes       Wingate & F vs Cheshunt     Ryman Premier     Loss     2-0
+BTTS Yes       St Albans vs Dulwich H      Ryman Premier     Win      1-1
+BTTS Yes       Anyang vs Gwangju           Korean K-League…  Loss     1-0     ⚠
+BTTS Yes       Seoul E-Land vs Daegu       Korean K-League…  Loss     0-2     ⚠
+Home Win       Slovan Liberec vs FC Brno   Czech Liga        Loss     0-0
+Home Win       Polessya Zhitomir vs Epit…  Ukrainian League  Win      6-0
+Home Win       Aston Villa vs C Palace     Premier League    Loss     3-3
+Home Win       Leeds vs Ipswich            Premier League    Win      2-1
+Home Win       Middlesbrough vs Derby      Football League…  Loss     1-1
+Home Win       Stoke vs QPR                Football League…  Win      1-0
+Home Win       Chesterfield vs Cheltenham  English FA Cup    Win      3-1
+Home Win       Wigan vs Barnsley           English FA Cup    Win      2-1
+Home Win       Celtic vs St Johnstone      Scottish Premier  Win      5-1
+Home Win       Airdrieonians vs Peterhead  Scottish League…  Win      3-0
+Home Win       Fraserburgh vs Rothes       Scottish Highla…  Win      4-0
+Home Win       Napoli vs Lecce             Italian Serie A   Loss     0-1
+Home Win       E Frankfurt vs W Bremen     German Bundesli…  Win      2-1
+Home Win       Paris FC vs Le Mans         French Ligue 1    Loss     0-0
+Home Win       Monaco vs Angers            French Ligue 1    Win      2-1
+Home Win       Amedspor vs Alanyaspor      Turkish Super L…  Loss     1-1
+Home Win       Aarhus vs Randers           Danish SAS Liga…  Loss     2-2
+Home Win       Hartberg vs GAK             Austrian Bundes…  Loss     1-2
+Home Win       Debrecen vs Kisvarda        Hungarian League  Win      2-0
+Home Win       CSKA vs Lokomotiv Sofia     Bulgarian League  Loss     2-3
+Home Win       Hednesford vs Darlington    Football Confer…  Loss     1-2
+Home Win       Dag & Red vs Folkestone     Football Confer…  Win      3-1
+Home Win       Havant & W vs Chippenham    Southern League…  Loss     1-1
+Home to Score  Portsmouth vs West Brom     Football League…  Loss     0-2
+Home to Score  Yeovil vs Hartlepool        National League   Loss     0-3
+Home to Score  Chesterfield vs Cheltenham  English FA Cup    Win      3-1
+Home to Score  Hamilton vs East Kilbride   Scottish League…  Win      1-1
+Home to Score  Strathspey T vs Wick Acad…  Scottish Highla…  Win      3-0
+Home to Score  Albion vs Newton S          Scottish Lowlan…  Win      4-2
+Home to Score  Freiburg vs Hoffenheim      German Bundesli…  Win      1-1
+Home to Score  E Frankfurt vs W Bremen     German Bundesli…  Win      2-1
+Home to Score  Lens vs Le Havre            French Ligue 1    Loss     0-1
+Home to Score  FC Andorra vs Real Oviedo   Spanish Segunda   Win      1-0
+Home to Score  Cracovia vs Widzew Lodz     Polish Ekstrakl…  Win      3-1
+Home to Score  Synot vs Jablonec           Czech Liga        Win      1-2
+Home to Score  Sp. Rotterdam vs NEC Nijm…  Netherlands Lea…  Loss     0-3
+Home to Score  Hartberg vs GAK             Austrian Bundes…  Win      1-2
+Home to Score  FC Zurich vs Lugano         Swiss Super Lea…  Win      1-1
+Home to Score  Karpaty Lvov vs Obolon Ki…  Ukrainian League  Win      1-0
+Home to Score  Airbus UK vs Briton Ferry…  Welsh Premier     Win      1-1
+Home to Score  M Tel Aviv vs Ironi Tiber…  Israeli League    Win      2-0
+Home to Score  Hednesford vs Darlington    Football Confer…  Win      1-2
+Home to Score  Tonbridge vs Dorking W      Football Confer…  Win      5-2
+Home to Score  Horsham vs Weston S-M.      Football Confer…  Win      2-1
+Home to Score  Ramsgate vs Three Bridges   Ryman Premier     Win      4-2
+Home to Score  Aveley vs Welling           Ryman Premier     Win      1-1
+Home to Score  St Albans vs Dulwich H      Ryman Premier     Win      1-1
+Home to Score  Uxbridge vs Plymouth P      Southern League…  Push     POSTP…
+Home to Score  Gosport Bor vs Berkhamsted  Southern League…  Win      2-2
+Home to Score  Havant & W vs Chippenham    Southern League…  Win      1-1
+Home to Score  Warrington vs Ilkeston      Unibond Premier   Win      3-2
+Home to Score  JEF United vs Kashima Ant…  Japanese J1 Lea…  Win      3-2
+Home to Score  Chelsea vs Liverpool        Premier League    Win      3-0
+Home to Score  Aston Villa vs C Palace     Premier League    Win      3-3
+Home to Score  Bournemouth vs Hull         Premier League    Loss     0-2
+Home to Score  Leeds vs Ipswich            Premier League    Win      2-1
+Home to Score  Brentford vs Man City       Premier League    Win      1-1
+Home to Score  Middlesbrough vs Derby      Football League…  Win      1-1
+Home to Score  Norwich vs Wrexham          Football League…  Win      1-1
+Home to Score  Wolves vs Southampton       Football League…  Win      4-1
+Home to Score  Stoke vs QPR                Football League…  Win      1-0
+Home to Score  Tranmere vs Salford         Football League…  Win      2-1
+Home to Score  Gateshead vs Hornchurch     National League   Win      3-2
+Home to Score  Southend vs Harrogate       National League   Win      1-1
+Home to Score  Worthing vs Boston Utd      National League   Win      2-0
+Home to Score  Aldershot vs Forest Green   National League   Win      2-5
+Home to Score  Solihull M vs Eastleigh     National League   Win      2-1
+Home to Score  Shrewsbury vs Burton        English FA Cup    Win      3-2
+Home to Score  Tamworth vs Altrincham      National League   Win      1-1
+Home to Score  Port Vale vs Leyton Orient  English FA Cup    Win      2-2
+Home to Score  Rochdale vs Newport Co      English FA Cup    Win      2-3
+Home to Score  Wigan vs Barnsley           English FA Cup    Win      2-1
+Home to Score  Dover vs Leicester          English FA Cup    Loss     0-5
+Home to Score  Celtic vs St Johnstone      Scottish Premier  Win      5-1
+Home to Score  Motherwell vs Kilmarnock    Scottish Premier  Loss     0-1
+Home to Score  Dundee vs Falkirk           Scottish Premier  Win      1-0
+Home to Score  Airdrieonians vs Peterhead  Scottish League…  Win      3-0
+Home to Score  Queen of Sth vs Montrose    Scottish League…  Win      1-1
+Home to Score  Ross County vs East Fife    Scottish League…  Win      2-0
+Home to Score  Forfar vs Clyde             Scottish League…  Win      1-4
+Home to Score  Stirling vs Edinburgh C     Scottish League…  Win      1-2
+Home to Score  Forres Mech vs Inverurie …  Scottish Highla…  Win      6-7
+Home to Score  Nairn County vs Keith       Scottish Highla…  Win      1-1
+Home to Score  Fraserburgh vs Rothes       Scottish Highla…  Win      4-0
+Home to Score  Turriff U vs Deveronvale    Scottish Highla…  Win      2-4
+Home to Score  Clachnacuddin vs Huntly     Scottish Highla…  Loss     0-2
+Home to Score  Musselburgh Ath vs Civil …  Scottish Lowlan…  Win      2-1
+Home to Score  Largs Thistle vs Edusport…  Scottish Lowlan…  Win      1-0
+Home to Score  Brora Rangers vs Formarti…  Scottish Highla…  Win      1-1
+Home to Score  Monza vs Como               Italian Serie A   Win      2-0
+Home to Score  Napoli vs Lecce             Italian Serie A   Loss     0-1
+Home to Score  Union Berlin vs Hamburg     German Bundesli…  Win      1-2
+Home to Score  RB Leipzig vs Mainz         German Bundesli…  Win      1-3
+Home to Score  Augsburg vs Cologne         German Bundesli…  Win      2-0
+Home to Score  B Leverkusen vs B M'gladb…  German Bundesli…  Win      3-1
+Home to Score  Racing vs Deportivo         Spanish La Liga   Pending  -
+Home to Score  Rayo Vallecano vs Levante   Spanish La Liga   Win      2-1
+Home to Score  Villarreal vs Sociedad      Spanish La Liga   Win      3-1
+Home to Score  Barcelona vs Celta Vigo     Spanish La Liga   Win      4-1
+Home to Score  Lille vs Auxerre            French Ligue 1    Win      1-1
+Home to Score  Paris FC vs Le Mans         French Ligue 1    Loss     0-0
+Home to Score  Monaco vs Angers            French Ligue 1    Win      2-1
+Home to Score  Nuremberg vs Bochum         German Bundesli…  Win      1-3
+Home to Score  Amedspor vs Alanyaspor      Turkish Super L…  Win      1-1
+Home to Score  Kaiserslautern vs Greuthe…  German Bundesli…  Win      3-2
+Home to Score  Real Sociedad B vs Leganes  Spanish Segunda   Win      2-0
+Home to Score  Tenerife vs Eldense         Spanish Segunda   Win      1-1
+Home to Score  Motor Lublin vs Lech Pozn…  Polish Ekstrakl…  Win      2-2
+Home to Score  Nafta Lendava vs Brinje G…  Slovenian League  Win      1-0
+Home to Score  Slovan Liberec vs FC Brno   Czech Liga        Loss     0-0
+Home to Score  NK Rudes vs NK Istra        Croatian HNL      Push     POSTP…
+Home to Score  Sparta Prague vs Mlada Bo…  Czech Liga        Win      2-2
+Home to Score  CFR Cluj vs Rapid Buch.     Romanian Liga 1   Loss     0-1
+Home to Score  Willem II vs Feyenoord      Netherlands Lea…  Win      1-0
+Home to Score  AZ Alkmaar vs PSV Eindhov…  Netherlands Lea…  Win      1-2
+Home to Score  F. Sittard vs PEC Zwolle    Netherlands Lea…  Loss     0-0
+Home to Score  Nacional vs Benfica         Portuguese Liga   Loss     0-4
+Home to Score  Rapid Vienna vs LASK Linz   Austrian Bundes…  Loss     0-1
+Home to Score  Thun vs Lucerne             Swiss Super Lea…  Win      3-3
+Home to Score  Olympiakos vs AEK Athens    Greek Super Lea…  Pending  -       ⚠
+Home to Score  LNZ Cherkasy vs Kolos Kov…  Ukrainian League  Win      4-0
+Home to Score  Polessya Zhitomir vs Epit…  Ukrainian League  Win      6-0
+Home to Score  The New Saints vs Penybont  Welsh Premier     Win      4-2
+Home to Score  Caernarfon vs Haverfordwe…  Welsh Premier     Pending  -
+Home to Score  H. Haifa vs M. Haifa        Israeli League    Loss     0-2
+Home to Score  CSKA vs Lokomotiv Sofia     Bulgarian League  Win      2-3
+Home to Score  Debrecen vs Kisvarda        Hungarian League  Win      2-0
+Home to Score  CSKA Sofia vs PFC Septemv…  Bulgarian League  Win      1-0
+Home to Score  Nyiregyhaza vs MTK          Hungarian League  Win      4-0
+Home to Score  Worksop vs Radcliffe Boro   Football Confer…  Win      3-1
+Home to Score  Macclesfield vs Chorley     Football Confer…  Loss     0-1
+Home to Score  Southport vs Merthyr        Football Confer…  Win      1-1
+Home to Score  Spalding Utd vs Buxton      Football Confer…  Win      3-1
+Home to Score  Chester vs Oxford C         Football Confer…  Loss     0-0
+Home to Score  Brackley vs Marine          Football Confer…  Win      2-2
+Home to Score  Hereford vs Hebburn Town    Football Confer…  Win      2-0
+Home to Score  Bedford vs Morecambe        Football Confer…  Win      3-3
+Home to Score  Chelmsford vs Slough        Football Confer…  Win      4-1
+Home to Score  AFC Totton vs Maidstone     Football Confer…  Loss     0-1
+Home to Score  Maidenhead vs Braintree     Football Confer…  Win      1-3
+Home to Score  Dag & Red vs Folkestone     Football Confer…  Win      3-1
+Home to Score  Stanway vs Dartford         Ryman Premier     Win      1-0
+Home to Score  Wingate & F vs Cheshunt     Ryman Premier     Win      2-0
+Home to Score  Cray W vs Chatham Town      Ryman Premier     Win      3-3
+Home to Score  Whitehawk vs Leatherhead    Ryman Premier     Win      2-2
+Home to Score  Enfield T vs Maldon & T     Ryman Premier     Win      5-1
+Home to Score  Eastbourne vs AFC Whytele…  Ryman Premier     Win      3-0
+Home to Score  Frome vs Yate               Southern League…  Win      2-1
+Home to Score  Lewes vs Brentwood T        Ryman Premier     Win      1-1
+Home to Score  Sholing vs Basingstoke      Southern League…  Win      5-2
+Home to Score  Chertsey Town vs Bracknell  Southern League…  Win      1-1
+Home to Score  Hanworth Villa vs Malvern…  Southern League…  Win      3-0
+Home to Score  Workington vs Avro          Unibond Premier   Win      2-6
+Home to Score  AFC Emley vs Leek           Unibond Premier   Win      1-3
+Home to Score  Lancaster vs Redcar Athle…  Unibond Premier   Loss     0-2
+Home to Score  Stockton T vs Gainsborough  Unibond Premier   Win      3-2
+Home to Score  Whitby vs Ashton Utd        Unibond Premier   Loss     0-3
+Home to Score  Quorn vs Rylands            Unibond Premier   Win      3-3
+Home to Score  Urawa Red Diamonds vs Nag…  Japanese J1 Lea…  Loss     0-0
+Home to Score  V-Varen Nagasaki vs Shimi…  Japanese J1 Lea…  Win      2-2
+Home to Score  Jeju United vs Bucheon      Korean K-League…  Win      3-0
+Home to Score  Cerezo Osaka vs Mito Holl…  Japanese J1 Lea…  Win      1-1
+Home to Score  Gimcheon Sangmu vs Pohang…  Korean K-League…  Win      4-1
+Home to Score  Anyang vs Gwangju           Korean K-League…  Win      1-0
+Home to Score  Aucas vs Universidad Cato…  Ecuador Liga Pro  Pending  -
+Home to Score  Palestino vs Everton de V…  Chile Primera     Pending  -
+Home to Score  La Serena vs Audax Italia…  Chile Primera     Pending  -
+Home to Score  Sportivo Ameliano vs Libe…  Paraguay League…  Pending  -
+Away to Score  Bristol C vs Swansea        Football League…  Win      2-4
+Away to Score  Peterborough vs Oxford      Football League…  Win      1-1
+Away to Score  Port Vale vs Leyton Orient  English FA Cup    Win      2-2
+Away to Score  St Mirren vs Hearts         Scottish Premier  Win      0-5
+Away to Score  Augsburg vs Cologne         German Bundesli…  Loss     2-0
+Away to Score  Hannover vs Hertha Berlin   German Bundesli…  Win      3-3
+Away to Score  Cracovia vs Widzew Lodz     Polish Ekstrakl…  Win      3-1
+Away to Score  Brackley vs Marine          Football Confer…  Win      2-2
+Away to Score  Wingate & F vs Cheshunt     Ryman Premier     Loss     2-0
+Away to Score  Seoul E-Land vs Daegu       Korean K-League…  Win      0-2
+Away to Score  Palestino vs Everton de V…  Chile Primera     Pending  -
+Away to Score  Chelsea vs Liverpool        Premier League    Loss     3-0
+Away to Score  Aston Villa vs C Palace     Premier League    Win      3-3
+Away to Score  Man Utd vs Coventry         Premier League    Win      3-1
+Away to Score  Bolton vs Blackburn         Football League…  Win      3-1
+Away to Score  Portsmouth vs West Brom     Football League…  Win      0-2
+Away to Score  Charlton vs Birmingham      Football League…  Win      2-1
+Away to Score  Norwich vs Wrexham          Football League…  Win      1-1
+Away to Score  Tranmere vs Salford         Football League…  Win      2-1
+Away to Score  Gateshead vs Hornchurch     National League   Win      3-2
+Away to Score  Southend vs Harrogate       National League   Win      1-1
+Away to Score  Yeovil vs Hartlepool        National League   Win      0-3
+Away to Score  Solihull M vs Eastleigh     National League   Win      2-1
+Away to Score  Tamworth vs Altrincham      National League   Win      1-1
+Away to Score  Reading vs Stockport        English FA Cup    Win      2-1
+Away to Score  Grimsby vs Oldham           English FA Cup    Win      3-2
+Away to Score  Rochdale vs Newport Co      English FA Cup    Win      2-3
+Away to Score  Celtic vs St Johnstone      Scottish Premier  Win      5-1
+Away to Score  Motherwell vs Kilmarnock    Scottish Premier  Win      0-1
+Away to Score  Aberdeen vs Dundee Utd      Scottish Premier  Win      1-2
+Away to Score  Dundee vs Falkirk           Scottish Premier  Loss     1-0
+Away to Score  Stenh'semuir vs Ayr         Scottish Champi…  Loss     1-0
+Away to Score  Ross County vs East Fife    Scottish League…  Loss     2-0
+Away to Score  Alloa vs Cove Rangers       Scottish League…  Win      1-3
+Away to Score  Hamilton vs East Kilbride   Scottish League…  Win      1-1
+Away to Score  Forfar vs Clyde             Scottish League…  Win      1-4
+Away to Score  Elgin City vs Annan         Scottish League…  Loss     1-0
+Away to Score  Kelty Hearts vs Spartans    Scottish League…  Win      2-1
+Away to Score  Forres Mech vs Inverurie …  Scottish Highla…  Win      6-7
+Away to Score  Turriff U vs Deveronvale    Scottish Highla…  Win      2-4
+Away to Score  Brora Rangers vs Formarti…  Scottish Highla…  Win      1-1
+Away to Score  Renfrew vs Gretna           Scottish Lowlan…  Win      6-1
+Away to Score  Monza vs Como               Italian Serie A   Loss     2-0
+Away to Score  Freiburg vs Hoffenheim      German Bundesli…  Win      1-1
+Away to Score  RB Leipzig vs Mainz         German Bundesli…  Win      1-3
+Away to Score  E Frankfurt vs W Bremen     German Bundesli…  Win      2-1
+Away to Score  B Leverkusen vs B M'gladb…  German Bundesli…  Win      3-1
+Away to Score  Racing vs Deportivo         Spanish La Liga   Pending  -
+Away to Score  Rayo Vallecano vs Levante   Spanish La Liga   Win      2-1
+Away to Score  Lille vs Auxerre            French Ligue 1    Win      1-1
+Away to Score  Lens vs Le Havre            French Ligue 1    Win      0-1
+Away to Score  Zenit vs Baltika            Russian Premier   Win      1-1
+Away to Score  Terek Grozny vs Lok. Mosc…  Russian Premier   Win      2-2
+Away to Score  Rodina Moscow vs CSKA Mos…  Russian Premier   Win      7-3
+Away to Score  Basaksehir vs Fenerbahce    Turkish Super L…  Win      2-2
+Away to Score  Nuremberg vs Bochum         German Bundesli…  Win      1-3
+Away to Score  Real Sociedad B vs Leganes  Spanish Segunda   Loss     2-0
+Away to Score  FC Andorra vs Real Oviedo   Spanish Segunda   Loss     1-0
+Away to Score  Motor Lublin vs Lech Pozn…  Polish Ekstrakl…  Win      2-2
+Away to Score  GKS Katowice vs Legia War…  Polish Ekstrakl…  Win      1-1
+Away to Score  NK Rudes vs NK Istra        Croatian HNL      Push     POSTP…
+Away to Score  Synot vs Jablonec           Czech Liga        Win      1-2
+Away to Score  Slaven vs Hajduk Split      Croatian HNL      Push     POSTP…
+Away to Score  Aalesund vs Bodo Glimt      Norwegian Tippe…  Win      1-4
+Away to Score  Valerenga vs Rosenborg      Norwegian Tippe…  Win      3-3
+Away to Score  CFR Cluj vs Rapid Buch.     Romanian Liga 1   Win      0-1
+Away to Score  Willem II vs Feyenoord      Netherlands Lea…  Loss     1-0
+Away to Score  Sp. Rotterdam vs NEC Nijm…  Netherlands Lea…  Win      0-3
+Away to Score  AZ Alkmaar vs PSV Eindhov…  Netherlands Lea…  Win      1-2
+Away to Score  F. Sittard vs PEC Zwolle    Netherlands Lea…  Loss     0-0
+Away to Score  Thun vs Lucerne             Swiss Super Lea…  Win      3-3
+Away to Score  Vaduz vs Young Boys         Swiss Super Lea…  Win      0-1
+Away to Score  FC Zurich vs Lugano         Swiss Super Lea…  Win      1-1
+Away to Score  LNZ Cherkasy vs Kolos Kov…  Ukrainian League  Loss     4-0
+Away to Score  Llandudno vs Cambrian Uni…  Welsh Premier     Win      2-4
+Away to Score  Airbus UK vs Briton Ferry…  Welsh Premier     Win      1-1
+Away to Score  Barry Town vs Colwyn Bay    Welsh Premier     Win      1-1
+Away to Score  H. Haifa vs M. Haifa        Israeli League    Win      0-2
+Away to Score  M Tel Aviv vs Ironi Tiber…  Israeli League    Loss     2-0
+Away to Score  Ujpest Dozsa vs Paksi SE    Hungarian League  Win      2-1
+Away to Score  CSKA vs Lokomotiv Sofia     Bulgarian League  Win      2-3
+Away to Score  Nyiregyhaza vs MTK          Hungarian League  Loss     4-0
+Away to Score  Macclesfield vs Chorley     Football Confer…  Win      0-1
+Away to Score  Southport vs Merthyr        Football Confer…  Win      1-1
+Away to Score  Spalding Utd vs Buxton      Football Confer…  Win      3-1
+Away to Score  Chester vs Oxford C         Football Confer…  Loss     0-0
+Away to Score  Spennymoor vs Telford       Football Confer…  Win      1-3
+Away to Score  Hereford vs Hebburn Town    Football Confer…  Loss     2-0
+Away to Score  Harborough T vs Scarborou…  Football Confer…  Win      1-1
+Away to Score  Bedford vs Morecambe        Football Confer…  Win      3-3
+Away to Score  Chelmsford vs Slough        Football Confer…  Win      4-1
+Away to Score  AFC Totton vs Maidstone     Football Confer…  Win      0-1
+Away to Score  Maidenhead vs Braintree     Football Confer…  Win      1-3
+Away to Score  Walton & H vs Billericay    Football Confer…  Win      1-4
+Away to Score  Farnborough vs Truro City   Football Confer…  Win      1-2
+Away to Score  Hampton & R vs Farnham To…  Football Confer…  Win      0-2
+Away to Score  Carshalton vs Burgess Hill  Ryman Premier     Win      0-1
+Away to Score  Whitehawk vs Leatherhead    Ryman Premier     Win      2-2
+Away to Score  Eastbourne vs AFC Whytele…  Ryman Premier     Loss     3-0
+Away to Score  St Albans vs Dulwich H      Ryman Premier     Win      1-1
+Away to Score  Lewes vs Brentwood T        Ryman Premier     Win      1-1
+Away to Score  Gloucester vs Chichester C  Southern League…  Win      1-4
+Away to Score  Gosport Bor vs Berkhamsted  Southern League…  Win      2-2
+Away to Score  Sholing vs Basingstoke      Southern League…  Win      5-2
+Away to Score  Chertsey Town vs Bracknell  Southern League…  Win      1-1
+Away to Score  Evesham vs Poole Town       Southern League…  Win      0-3
+Away to Score  Hanworth Villa vs Malvern…  Southern League…  Loss     3-0
+Away to Score  Havant & W vs Chippenham    Southern League…  Win      1-1
+Away to Score  Warrington vs Ilkeston      Unibond Premier   Win      3-2
+Away to Score  Bamber Br. vs Curzon A      Unibond Premier   Win      2-4
+Away to Score  Alfreton vs Cleethorpes T   Unibond Premier   Win      0-5
+Away to Score  Lancaster vs Redcar Athle…  Unibond Premier   Win      0-2
+Away to Score  Stockton T vs Gainsborough  Unibond Premier   Win      3-2
+Away to Score  Whitby vs Ashton Utd        Unibond Premier   Win      0-3
+Away to Score  Quorn vs Rylands            Unibond Premier   Win      3-3
+Away to Score  Tokyo Verdy vs Kyoto Sanga  Japanese J1 Lea…  Loss     1-0
+Away to Score  Urawa Red Diamonds vs Nag…  Japanese J1 Lea…  Loss     0-0
+Away to Score  Anyang vs Gwangju           Korean K-League…  Loss     1-0
+Away to Score  Ventforet Kofu vs Sagan T…  Japanese J2 Lea…  Win      1-3
+Away to Score  Tochigi City vs Tegevajar…  Japanese J2 Lea…  Win      0-1
+Away to Score  Tokushima Vortis vs Jubil…  Japanese J2 Lea…  Win      1-1
+Away to Score  Manta vs Mushuc Runa        Ecuador Liga Pro  Win      3-4
+Away to Score  Aucas vs Universidad Cato…  Ecuador Liga Pro  Pending  -
+Away to Score  La Serena vs Audax Italia…  Chile Primera     Pending  -
+Away to Score  Sportivo Ameliano vs Libe…  Paraguay League…  Pending  -
+Away to Score  Deportivo Tachira vs Cara…  Venezuela Prime…  Pending  -
 
 ⚠ = league keeps failing (auto-blocked on that market)
 
 ═══════════════════════════
-⚽️ OVER / UNDER 2.5  (44)
+⚽️ OVER / UNDER 2.5  (15)
 ═══════════════════════════
-── ⬆️ OVER 2.5  (44) ──
-━━━ 🟢 HIGH CONFIDENCE  (44) ━━━
-#   Match                            League                Conf   Tier
-----------------------------------------------------------------------
-1   B Leverkusen vs B M'gladbach     German Bundesliga     91.0%  ✅
-2   Airbus UK vs Briton Ferry Ath    Welsh Premier         90.9%  ✅
-3   Quorn vs Rylands                 Unibond Premier       89.6%  ✅
-4   Yeovil vs Hartlepool             National League       88.8%  ✅
-5   St Albans vs Dulwich H           Ryman Premier         88.7%  ✅⚠
-6   Chelsea vs Liverpool             Premier League        86.0%  ✅
-7   Man Utd vs Coventry              Premier League        85.6%  ✅
-8   Brora Rangers vs Formartine Utd  Scottish Highland L…  85.4%  ✅
-9   CSKA vs Lokomotiv Sofia          Bulgarian League      84.1%  ✅
-10  Forres Mech vs Inverurie Locos   Scottish Highland L…  83.8%  ✅
-11  Celtic vs St Johnstone           Scottish Premier      81.8%  ✅
-12  RB Leipzig vs Mainz              German Bundesliga     81.0%  ✅
-13  Hanworth Villa vs Malvern Town   Southern League Pre…  79.9%  ✅
-14  Strathspey T vs Wick Academy     Scottish Highland L…  79.1%  ✅
-15  Lens vs Le Havre                 French Ligue 1        78.8%  ✅
-16  Dundee vs Falkirk                Scottish Premier      78.2%  ✅
-17  Willem II vs Feyenoord           Netherlands League    77.5%  ✅
-18  Sp. Rotterdam vs NEC Nijmegen    Netherlands League    77.3%  ✅
-19  Wingate & F vs Cheshunt          Ryman Premier         77.1%  ✅⚠
-20  AZ Alkmaar vs PSV Eindhoven      Netherlands League    76.3%  ✅
-21  Carshalton vs Burgess Hill       Ryman Premier         76.3%  ✅⚠
-22  Bedford vs Morecambe             Football Conference…  76.2%  ✅
-23  Port Vale vs Leyton Orient       English FA Cup        76.2%  ✅
-24  Chertsey Town vs Bracknell       Southern League Pre…  75.0%  ✅
-25  Eastbourne vs AFC Whyteleafe     Ryman Premier         74.7%  ✅⚠
-26  Tamworth vs Altrincham           National League       74.5%  ✅
-27  FC Andorra vs Real Oviedo        Spanish Segunda       72.0%  ✅
-28  Forfar vs Clyde                  Scottish League Two   71.3%  ✅
-29  Uxbridge vs Plymouth P           Southern League Pre…  71.1%  ✅
-30  Whitby vs Ashton Utd             Unibond Premier       71.1%  ✅
-31  Thun vs Lucerne                  Swiss Super League    70.9%  ✅
-32  Cracovia vs Widzew Lodz          Polish Ekstraklasa    70.6%  ✅
-33  Paris FC vs Le Mans              French Ligue 1        70.3%  ✅
-34  Largs Thistle vs Edusport Acad   Scottish Lowland Le…  69.7%  ✅
-35  Gosport Bor vs Berkhamsted       Southern League Pre…  69.5%  ✅
-36  Synot vs Jablonec                Czech Liga            68.6%  ✅
-37  Racing vs Deportivo              Spanish La Liga       67.9%  ✅
-38  Augsburg vs Cologne              German Bundesliga     67.0%  ✅
-39  Motor Lublin vs Lech Poznan      Polish Ekstraklasa    66.6%  ✅
-40  Southend vs Harrogate            National League       65.1%  ✅
-41  Turriff U vs Deveronvale         Scottish Highland L…  64.1%  ✅
-42  Ross County vs East Fife         Scottish League One   61.4%  ✅
-43  Shrewsbury vs Burton             English FA Cup        61.2%  ✅
-44  Gateshead vs Hornchurch          National League       60.3%  ✅
-
-═══════════════════════════
-🎯 BTTS (YES / NO)  (12)
-═══════════════════════════
-── ✅ BTTS YES  (12) ──
-━━━ 🟢 HIGH CONFIDENCE  (10) ━━━
-#   Match                         League                Conf   Tier
--------------------------------------------------------------------
-1   B Leverkusen vs B M'gladbach  German Bundesliga     87.5%  ✅
-2   Yeovil vs Hartlepool          National League       85.4%  ✅
-3   St Albans vs Dulwich H        Ryman Premier         82.9%  ✅
-4   Chelsea vs Liverpool          Premier League        77.7%  ✅
-5   Wingate & F vs Cheshunt       Ryman Premier         74.4%  ✅
-6   Cracovia vs Widzew Lodz       Polish Ekstraklasa    68.4%  ✅
-7   Bedford vs Morecambe          Football Conference…  67.8%  ✅
-8   Southend vs Harrogate         National League       65.8%  ✅
-9   Chelmsford vs Slough          Football Conference…  62.1%  ✅
-10  Anyang vs Gwangju             Korean K-League 1     60.7%  ✅⚠
-
-━━━ 🟡 MEDIUM CONFIDENCE  (2) ━━━
-#  Match                     League              Conf   Tier
-------------------------------------------------------------
-1  F. Sittard vs PEC Zwolle  Netherlands League  56.9%  ✅
-2  Seoul E-Land vs Daegu     Korean K-League 2   56.8%  ✅⚠
-
-═══════════════════════════
-🏠 HOME WIN  (23)
-═══════════════════════════
-━━━ 🟢 HIGH CONFIDENCE  (23) ━━━
-#   Match                           League                Conf   Tier
----------------------------------------------------------------------
-1   Hednesford vs Darlington        Football Conference…  95.3%  👀
-2   Middlesbrough vs Derby          Football League Cha…  92.0%  👀
-3   CSKA vs Lokomotiv Sofia         Bulgarian League      89.3%  👀
-4   Hartberg vs GAK                 Austrian Bundesliga   88.9%  👀
-5   Polessya Zhitomir vs Epitsentr  Ukrainian League      88.9%  ✅
-6   E Frankfurt vs W Bremen         German Bundesliga     88.7%  👀
-7   Paris FC vs Le Mans             French Ligue 1        88.3%  👀
-8   Havant & W vs Chippenham        Southern League Pre…  88.2%  👀
-9   Aarhus vs Randers               Danish SAS Ligaen     88.1%  👀
-10  Slovan Liberec vs FC Brno       Czech Liga            88.0%  ✅
-11  Fraserburgh vs Rothes           Scottish Highland L…  87.3%  👀
-12  Airdrieonians vs Peterhead      Scottish League One   86.4%  👀
-13  Stoke vs QPR                    Football League Cha…  86.0%  👀
-14  Chesterfield vs Cheltenham      English FA Cup        85.8%  👀
-15  Amedspor vs Alanyaspor          Turkish Super Lig     84.1%  👀
-16  Dag & Red vs Folkestone         Football Conference…  83.9%  👀
-17  Debrecen vs Kisvarda            Hungarian League      83.9%  👀
-18  Napoli vs Lecce                 Italian Serie A       83.8%  👀
-19  Wigan vs Barnsley               English FA Cup        83.7%  👀
-20  Leeds vs Ipswich                Premier League        83.5%  👀
-21  Aston Villa vs C Palace         Premier League        81.8%  👀
-22  Celtic vs St Johnstone          Scottish Premier      79.9%  👀
-23  Monaco vs Angers                French Ligue 1        77.9%  👀
-
-═══════════════════════════
-🎯 OVER 0.5 TEAM GOAL  (271)
-═══════════════════════════
-── 🏠 HOME TO SCORE  (145) ──
-━━━ 🟢 HIGH CONFIDENCE  (114) ━━━
-#    Match                             League                Conf   Tier
-------------------------------------------------------------------------
-1    CSKA vs Lokomotiv Sofia           Bulgarian League      97.0%  ✅
-2    Fraserburgh vs Rothes             Scottish Highland L…  97.0%  ✅
-3    St Albans vs Dulwich H            Ryman Premier         95.7%  🔥
-4    Brora Rangers vs Formartine Utd   Scottish Highland L…  95.5%  ✅
-5    B Leverkusen vs B M'gladbach      German Bundesliga     95.4%  ✅
-6    RB Leipzig vs Mainz               German Bundesliga     95.0%  ✅
-7    Hanworth Villa vs Malvern Town    Southern League Pre…  94.6%  ✅
-8    Yeovil vs Hartlepool              National League       94.4%  🔥
-9    Airbus UK vs Briton Ferry Ath     Welsh Premier         94.3%  🔥
-10   Chesterfield vs Cheltenham        English FA Cup        94.0%  🔥
-11   Ramsgate vs Three Bridges         Ryman Premier         94.0%  🔥
-12   Hartberg vs GAK                   Austrian Bundesliga   93.5%  🔥
-13   Rapid Vienna vs LASK Linz         Austrian Bundesliga   92.9%  ✅
-14   Clachnacuddin vs Huntly           Scottish Highland L…  92.6%  ✅
-15   Nairn County vs Keith             Scottish Highland L…  92.2%  ✅
-16   Albion vs Newton S                Scottish Lowland Le…  92.0%  🔥
-17   Paris FC vs Le Mans               French Ligue 1        92.0%  ✅
-18   Port Vale vs Leyton Orient        English FA Cup        92.0%  ✅
-19   Chertsey Town vs Bracknell        Southern League Pre…  91.9%  ✅
-20   Celtic vs St Johnstone            Scottish Premier      91.7%  ✅
-21   Amedspor vs Alanyaspor            Turkish Super Lig     91.4%  ✅
-22   Strathspey T vs Wick Academy      Scottish Highland L…  91.3%  🔥
-23   Aston Villa vs C Palace           Premier League        91.2%  ✅
-24   Uxbridge vs Plymouth P            Southern League Pre…  91.2%  🔥
-25   FC Zurich vs Lugano               Swiss Super League    91.0%  🔥
-26   Middlesbrough vs Derby            Football League Cha…  91.0%  ✅
-27   Hednesford vs Darlington          Football Conference…  90.9%  🔥
-28   Enfield T vs Maldon & T           Ryman Premier         90.7%  ✅
-29   Olympiakos vs AEK Athens          Greek Super League    90.7%  ✅
-30   Wingate & F vs Cheshunt           Ryman Premier         90.7%  ✅
-31   Karpaty Lvov vs Obolon Kiev       Ukrainian League      90.5%  🔥
-32   Airdrieonians vs Peterhead        Scottish League One   90.2%  ✅
-33   Brentford vs Man City             Premier League        89.9%  ✅
-34   E Frankfurt vs W Bremen           German Bundesliga     89.8%  🔥
-35   Quorn vs Rylands                  Unibond Premier       89.5%  ✅
-36   Havant & W vs Chippenham          Southern League Pre…  89.4%  🔥
-37   Monaco vs Angers                  French Ligue 1        89.2%  ✅
-38   Worthing vs Boston Utd            National League       89.1%  ✅
-39   Augsburg vs Cologne               German Bundesliga     89.0%  ✅
-40   Leeds vs Ipswich                  Premier League        88.9%  ✅
-41   Cracovia vs Widzew Lodz           Polish Ekstraklasa    88.8%  🔥
-42   Napoli vs Lecce                   Italian Serie A       88.8%  ✅
-43   M Tel Aviv vs Ironi Tiberias      Israeli League        88.6%  🔥
-44   Ross County vs East Fife          Scottish League One   88.4%  ✅
-45   The New Saints vs Penybont        Welsh Premier         88.2%  ✅
-46   Sholing vs Basingstoke            Southern League Pre…  87.9%  ✅
-47   Eastbourne vs AFC Whyteleafe      Ryman Premier         87.6%  ✅
-48   Slovan Liberec vs FC Brno         Czech Liga            87.3%  ✅
-49   Thun vs Lucerne                   Swiss Super League    86.9%  ✅
-50   V-Varen Nagasaki vs Shimizu S-P…  Japanese J1 League    86.9%  ✅
-51   AZ Alkmaar vs PSV Eindhoven       Netherlands League    86.7%  ✅
-52   Maidenhead vs Braintree           Football Conference…  86.5%  ✅
-53   Barcelona vs Celta Vigo           Spanish La Liga       86.2%  ✅
-54   Cray W vs Chatham Town            Ryman Premier         86.1%  ✅
-55   Brackley vs Marine                Football Conference…  85.9%  ✅
-56   Warrington vs Ilkeston            Unibond Premier       85.9%  🔥
-57   Lille vs Auxerre                  French Ligue 1        85.5%  ✅
-58   Dag & Red vs Folkestone           Football Conference…  85.2%  ✅
-59   Nyiregyhaza vs MTK                Hungarian League      85.2%  ✅
-60   Wigan vs Barnsley                 English FA Cup        85.0%  ✅
-61   Forfar vs Clyde                   Scottish League Two   84.9%  ✅
-62   Real Sociedad B vs Leganes        Spanish Segunda       84.9%  ✅
-63   Chelmsford vs Slough              Football Conference…  84.7%  ✅
-64   Kaiserslautern vs Greuther Furth  German Bundesliga 2   84.7%  ✅
-65   Synot vs Jablonec                 Czech Liga            84.7%  🔥
-66   Aveley vs Welling                 Ryman Premier         84.3%  🔥
-67   JEF United vs Kashima Antlers     Japanese J1 League    83.8%  🔥
-68   La Serena vs Audax Italiano       Chile Primera         83.8%  ✅
-69   Union Berlin vs Hamburg           German Bundesliga     83.8%  ✅
-70   Polessya Zhitomir vs Epitsentr    Ukrainian League      83.5%  ✅
-71   Southend vs Harrogate             National League       83.5%  ✅
-72   Tamworth vs Altrincham            National League       83.5%  ✅
-73   Caernarfon vs Haverfordwest       Welsh Premier         83.3%  ✅
-74   Forres Mech vs Inverurie Locos    Scottish Highland L…  83.3%  ✅
-75   Frome vs Yate                     Southern League Pre…  83.3%  ✅
-76   Bournemouth vs Hull               Premier League        83.1%  ✅
-77   Largs Thistle vs Edusport Acad    Scottish Lowland Le…  83.0%  ✅
-78   Lens vs Le Havre                  French Ligue 1        83.0%  🔥
-79   Jeju United vs Bucheon            Korean K-League 1     82.8%  ✅
-80   Gateshead vs Hornchurch           National League       82.6%  ✅
-81   Monza vs Como                     Italian Serie A       82.6%  ✅
-82   Sp. Rotterdam vs NEC Nijmegen     Netherlands League    82.6%  🔥
-83   Dover vs Leicester                English FA Cup        82.4%  ✅
-84   Musselburgh Ath vs Civil Serv S…  Scottish Lowland Le…  82.4%  ✅
-85   Nuremberg vs Bochum               German Bundesliga 2   82.4%  ✅
-86   Racing vs Deportivo               Spanish La Liga       82.3%  ✅
-87   Macclesfield vs Chorley           Football Conference…  81.9%  ✅
-88   Palestino vs Everton de Vina de…  Chile Primera         81.9%  ✅
-89   Motor Lublin vs Lech Poznan       Polish Ekstraklasa    81.7%  ✅
-90   Freiburg vs Hoffenheim            German Bundesliga     81.5%  🔥
-91   Nafta Lendava vs Brinje Grosupl…  Slovenian League      81.5%  ✅
-92   Horsham vs Weston S-M.            Football Conference…  81.4%  🔥
-93   Stirling vs Edinburgh C           Scottish League Two   81.4%  ✅
-94   FC Andorra vs Real Oviedo         Spanish Segunda       81.0%  🔥
-95   AFC Emley vs Leek                 Unibond Premier       80.8%  ✅
-96   Bedford vs Morecambe              Football Conference…  80.8%  ✅
-97   Spalding Utd vs Buxton            Football Conference…  80.8%  ✅
-98   CSKA Sofia vs PFC Septemvri Sof…  Bulgarian League      80.6%  ✅
-99   Chelsea vs Liverpool              Premier League        80.6%  ✅
-100  Shrewsbury vs Burton              English FA Cup        80.4%  ✅
-101  Stockton T vs Gainsborough        Unibond Premier       80.2%  ✅
-102  Urawa Red Diamonds vs Nagoya Gr…  Japanese J1 League    80.0%  ✅
-103  CFR Cluj vs Rapid Buch.           Romanian Liga 1       79.8%  ✅
-104  Queen of Sth vs Montrose          Scottish League One   79.8%  ✅
-105  Solihull M vs Eastleigh           National League       79.8%  ✅
-106  Worksop vs Radcliffe Boro         Football Conference…  79.8%  ✅
-107  Chester vs Oxford C               Football Conference…  79.4%  ✅
-108  Willem II vs Feyenoord            Netherlands League    79.0%  ✅
-109  Wolves vs Southampton             Football League Cha…  79.0%  ✅
-110  Gosport Bor vs Berkhamsted        Southern League Pre…  78.6%  🔥
-111  Nacional vs Benfica               Portuguese Liga       78.6%  ✅
-112  Stanway vs Dartford               Ryman Premier         78.6%  ✅
-113  Hereford vs Hebburn Town          Football Conference…  78.3%  ✅
-114  Stoke vs QPR                      Football League Cha…  78.3%  ✅
-
-━━━ 🟡 MEDIUM CONFIDENCE  (28) ━━━
-#   Match                            League                Conf   Tier
-----------------------------------------------------------------------
-1   Whitehawk vs Leatherhead         Ryman Premier         77.9%  ✅
-2   Cerezo Osaka vs Mito HollyHock   Japanese J1 League    77.7%  ✅
-3   Debrecen vs Kisvarda             Hungarian League      77.2%  ✅
-4   Portsmouth vs West Brom          Football League Cha…  77.2%  🔥
-5   Tonbridge vs Dorking W           Football Conference…  77.2%  🔥
-6   Anyang vs Gwangju                Korean K-League 1     76.8%  ✅
-7   Motherwell vs Kilmarnock         Scottish Premier      76.8%  ✅
-8   Villarreal vs Sociedad           Spanish La Liga       76.8%  ✅
-9   Southport vs Merthyr             Football Conference…  75.8%  ✅
-10  Tranmere vs Salford              Football League Two   75.8%  ✅
-11  Norwich vs Wrexham               Football League Cha…  75.6%  ✅
-12  Workington vs Avro               Unibond Premier       75.1%  ✅
-13  Sparta Prague vs Mlada Boleslav  Czech Liga            74.8%  ✅
-14  Aldershot vs Forest Green        National League       74.6%  ✅
-15  Lancaster vs Redcar Athletic     Unibond Premier       74.6%  ✅
-16  Rayo Vallecano vs Levante        Spanish La Liga       74.6%  ✅
-17  Tenerife vs Eldense              Spanish Segunda       74.6%  ✅
-18  LNZ Cherkasy vs Kolos Kovalivka  Ukrainian League      74.3%  ✅
-19  Dundee vs Falkirk                Scottish Premier      73.8%  ✅
-20  Hamilton vs East Kilbride        Scottish League One   73.8%  🔥
-21  Rochdale vs Newport Co           English FA Cup        73.6%  ✅
-22  Turriff U vs Deveronvale         Scottish Highland L…  73.6%  ✅
-23  Whitby vs Ashton Utd             Unibond Premier       73.6%  ✅
-24  Gimcheon Sangmu vs Pohang S      Korean K-League 1     73.0%  ✅
-25  H. Haifa vs M. Haifa             Israeli League        72.5%  ✅
-26  NK Rudes vs NK Istra             Croatian HNL          71.9%  ✅
-27  F. Sittard vs PEC Zwolle         Netherlands League    70.5%  ✅
-28  Lewes vs Brentwood T             Ryman Premier         69.0%  ✅
-
-━━━ 🔵 LOW CONFIDENCE  (3) ━━━
-#  Match                          League                Conf   Tier
--------------------------------------------------------------------
-1  Aucas vs Universidad Catolica  Ecuador Liga Pro      67.4%  ✅
-2  Sportivo Ameliano vs Libertad  Paraguay League Cla…  66.4%  ✅
-3  AFC Totton vs Maidstone        Football Conference…  59.7%  ✅
-
-── ✈️ AWAY TO SCORE  (126) ──
-━━━ 🟢 HIGH CONFIDENCE  (80) ━━━
+── ⬆️ OVER 2.5  (14) ──
+━━━ 🟢 HIGH CONFIDENCE  (14) ━━━
 #   Match                             League                Conf   Tier
 -----------------------------------------------------------------------
-1   Aalesund vs Bodo Glimt            Norwegian Tippeliga…  97.0%  ✅
-2   Barry Town vs Colwyn Bay          Welsh Premier         96.8%  ✅
-3   St Mirren vs Hearts               Scottish Premier      94.2%  🔥
-4   Chelsea vs Liverpool              Premier League        94.0%  ✅
-5   Quorn vs Rylands                  Unibond Premier       93.9%  ✅
-6   Dundee vs Falkirk                 Scottish Premier      93.6%  ✅
-7   Forres Mech vs Inverurie Locos    Scottish Highland L…  93.5%  ✅
-8   Monza vs Como                     Italian Serie A       93.5%  ✅
-9   Evesham vs Poole Town             Southern League Pre…  93.1%  ✅
-10  Farnborough vs Truro City         Football Conference…  93.1%  ✅
-11  Willem II vs Feyenoord            Netherlands League    92.6%  ✅
-12  Hampton & R vs Farnham Town       Football Conference…  92.5%  ✅
-13  Real Sociedad B vs Leganes        Spanish Segunda       92.0%  ✅
-14  Renfrew vs Gretna                 Scottish Lowland Le…  91.9%  ✅
-15  Elgin City vs Annan               Scottish League Two   90.7%  ✅
-16  Peterborough vs Oxford            Football League One   90.5%  🔥
-17  Sp. Rotterdam vs NEC Nijmegen     Netherlands League    90.5%  ✅
-18  Lens vs Le Havre                  French Ligue 1        89.4%  ✅
-19  B Leverkusen vs B M'gladbach      German Bundesliga     89.2%  ✅
-20  Man Utd vs Coventry               Premier League        88.8%  ✅
-21  CFR Cluj vs Rapid Buch.           Romanian Liga 1       88.7%  ✅
-22  Tochigi City vs Tegevajaro Miya…  Japanese J2 League    88.6%  ✅
-23  Whitby vs Ashton Utd              Unibond Premier       88.6%  ✅
-24  Aucas vs Universidad Catolica     Ecuador Liga Pro      88.0%  ✅
-25  Bedford vs Morecambe              Football Conference…  87.5%  ✅
-26  Carshalton vs Burgess Hill        Ryman Premier         87.3%  ✅
-27  Yeovil vs Hartlepool              National League       87.3%  ✅
-28  Vaduz vs Young Boys               Swiss Super League    87.1%  ✅
-29  Airbus UK vs Briton Ferry Ath     Welsh Premier         87.0%  ✅
-30  AZ Alkmaar vs PSV Eindhoven       Netherlands League    86.7%  ✅
-31  Basaksehir vs Fenerbahce          Turkish Super Lig     86.7%  ✅
-32  Valerenga vs Rosenborg            Norwegian Tippeliga…  86.7%  ✅
-33  FC Andorra vs Real Oviedo         Spanish Segunda       86.3%  ✅
-34  Lancaster vs Redcar Athletic      Unibond Premier       86.2%  ✅
-35  Bolton vs Blackburn               Football League Cha…  85.9%  ✅
-36  Tamworth vs Altrincham            National League       85.8%  ✅
-37  Nyiregyhaza vs MTK                Hungarian League      85.5%  ✅
-38  Turriff U vs Deveronvale          Scottish Highland L…  85.2%  ✅
-39  Celtic vs St Johnstone            Scottish Premier      84.6%  ✅
-40  Gosport Bor vs Berkhamsted        Southern League Pre…  84.4%  ✅
-41  St Albans vs Dulwich H            Ryman Premier         84.4%  ✅
-42  Stockton T vs Gainsborough        Unibond Premier       84.4%  ✅
-43  Spennymoor vs Telford             Football Conference…  84.3%  ✅
-44  FC Zurich vs Lugano               Swiss Super League    84.1%  ✅
-45  Palestino vs Everton de Vina de…  Chile Primera         84.0%  🔥
-46  Walton & H vs Billericay          Football Conference…  83.3%  ✅
-47  Llandudno vs Cambrian United      Welsh Premier         83.1%  ✅
-48  Racing vs Deportivo               Spanish La Liga       83.1%  ✅
-49  Rochdale vs Newport Co            English FA Cup        82.6%  ✅
-50  Hannover vs Hertha Berlin         German Bundesliga 2   82.4%  🔥
-51  Eastbourne vs AFC Whyteleafe      Ryman Premier         82.1%  ✅
-52  F. Sittard vs PEC Zwolle          Netherlands League    81.9%  ✅
-53  Motor Lublin vs Lech Poznan       Polish Ekstraklasa    81.7%  ✅
-54  Whitehawk vs Leatherhead          Ryman Premier         81.7%  ✅
-55  Bamber Br. vs Curzon A            Unibond Premier       81.5%  ✅
-56  NK Rudes vs NK Istra              Croatian HNL          81.4%  ✅
-57  Portsmouth vs West Brom           Football League Cha…  81.2%  ✅
-58  Brackley vs Marine                Football Conference…  80.8%  🔥
-59  Forfar vs Clyde                   Scottish League Two   80.8%  ✅
-60  Synot vs Jablonec                 Czech Liga            80.6%  ✅
-61  Anyang vs Gwangju                 Korean K-League 1     80.2%  ✅
-62  Wingate & F vs Cheshunt           Ryman Premier         80.2%  🔥
-63  Reading vs Stockport              English FA Cup        79.6%  ✅
-64  Thun vs Lucerne                   Swiss Super League    79.4%  ✅
-65  Southend vs Harrogate             National League       79.2%  ✅
-66  Ventforet Kofu vs Sagan Tosu      Japanese J2 League    79.2%  ✅
-67  Kelty Hearts vs Spartans          Scottish League Two   78.8%  ✅
-68  Warrington vs Ilkeston            Unibond Premier       78.8%  ✅
-69  Rodina Moscow vs CSKA Mosc.       Russian Premier       78.6%  ✅
-70  Tokyo Verdy vs Kyoto Sanga        Japanese J1 League    78.6%  ✅
-71  Urawa Red Diamonds vs Nagoya Gr…  Japanese J1 League    77.9%  ✅
-72  Hamilton vs East Kilbride         Scottish League One   77.2%  ✅
-73  Aberdeen vs Dundee Utd            Scottish Premier      77.0%  ✅
-74  Macclesfield vs Chorley           Football Conference…  76.8%  ✅
-75  Bristol C vs Swansea              Football League Cha…  76.1%  🔥
-76  H. Haifa vs M. Haifa              Israeli League        76.1%  ✅
-77  Alloa vs Cove Rangers             Scottish League One   75.8%  ✅
-78  Seoul E-Land vs Daegu             Korean K-League 2     75.8%  🔥
-79  Cracovia vs Widzew Lodz           Polish Ekstraklasa    75.6%  🔥
-80  Port Vale vs Leyton Orient        English FA Cup        75.6%  🔥
+1   Dynamo Kyiv vs Metalist           Ukrainian League      82.7%  ✅
+2   Midtjylland vs Silkeborg          Danish SAS Ligaen     82.0%  ✅
+3   Cruz Azul vs Toluca               Mexican Primera Ape…  75.3%  ✅⚠
+4   Sturm Graz vs Aus. Vienna         Austrian Bundesliga   74.8%  ✅
+5   Milan vs Parma                    Italian Serie A       73.9%  ✅⚠
+6   FK Rad vs Partizan                Serbian League        70.8%  ✅
+7   Daejeon Hana Citizen vs Ulsan H…  Korean K-League 1     66.8%  ✅⚠
+8   Lazio vs Atalanta                 Italian Serie A       66.8%  ✅⚠
+9   Universidad de Concepcion vs Un…  Chile Primera         66.2%  ✅⚠
+10  Cobresal vs Colo-Colo             Chile Primera         66.0%  ✅⚠
+11  Crewe vs Plymouth                 English FA Cup        66.0%  ✅
+12  Juventus vs Udinese               Italian Serie A       66.0%  ✅⚠
+13  Tromso vs IK Start                Norwegian Tippeliga…  63.5%  ✅
+14  Besiktas vs Samsunspor            Turkish Super Lig     61.8%  ✅
 
-━━━ 🟡 MEDIUM CONFIDENCE  (39) ━━━
+── ⬇️ UNDER 2.5  (1) ──
+━━━ 🟢 HIGH CONFIDENCE  (1) ━━━
+#  Match                          League            Conf   Tier
+---------------------------------------------------------------
+1  Loko. Plovdiv vs Levski Sofia  Bulgarian League  80.9%  ✅
+
+═══════════════════════════
+🎯 BTTS (YES / NO)  (1)
+═══════════════════════════
+── ✅ BTTS YES  (1) ──
+━━━ 🟢 HIGH CONFIDENCE  (1) ━━━
+#  Match              League           Conf   Tier
+--------------------------------------------------
+1  Lazio vs Atalanta  Italian Serie A  65.9%  ✅
+
+═══════════════════════════
+🏠 HOME WIN  (13)
+═══════════════════════════
+━━━ 🟢 HIGH CONFIDENCE  (13) ━━━
+#   Match                             League               Conf   Tier
+----------------------------------------------------------------------
+1   PAOK Salonika vs Volos NFC        Greek Super League   93.9%  ✅
+2   Deportivo Cuenca vs Delfin        Ecuador Liga Pro     91.5%  👀
+3   Sydney FC vs Melbourne Vic        Australian A-League  91.3%  👀
+4   Juventus vs Udinese               Italian Serie A      90.8%  👀
+5   Daejeon Hana Citizen vs Ulsan H…  Korean K-League 1    89.1%  👀⚠
+6   Panathinaikos vs Aris Salonika    Greek Super League   87.5%  👀
+7   Besiktas vs Samsunspor            Turkish Super Lig    85.8%  👀
+8   Nordsjaelland vs Lyngby           Danish SAS Ligaen    83.9%  👀
+9   Dallas vs St. Louis City SC       MLS                  81.7%  👀⚠
+10  Arda vs Dunav Ruse                Bulgarian League     77.8%  👀
+11  Piast Gliwice vs Jagiellonia      Polish Ekstraklasa   75.0%  👀
+12  Ajax vs Utrecht                   Netherlands League   74.3%  👀
+13  Salisbury FC vs Blackpool         English FA Cup       74.3%  👀
+
+═══════════════════════════
+🎯 OVER 0.5 TEAM GOAL  (112)
+═══════════════════════════
+── 🏠 HOME TO SCORE  (65) ──
+━━━ 🟢 HIGH CONFIDENCE  (40) ━━━
 #   Match                             League                Conf   Tier
 -----------------------------------------------------------------------
-1   Zenit vs Baltika                  Russian Premier       74.8%  ✅
-2   Chertsey Town vs Bracknell        Southern League Pre…  74.6%  ✅
-3   Manta vs Mushuc Runa              Ecuador Liga Pro      74.6%  ✅
-4   RB Leipzig vs Mainz               German Bundesliga     74.6%  ✅
-5   Alfreton vs Cleethorpes T         Unibond Premier       74.3%  ✅
-6   E Frankfurt vs W Bremen           German Bundesliga     74.3%  ✅
-7   Motherwell vs Kilmarnock          Scottish Premier      74.3%  ✅
-8   Tranmere vs Salford               Football League Two   74.3%  ✅
-9   Gateshead vs Hornchurch           National League       74.1%  ✅
-10  Slaven vs Hajduk Split            Croatian HNL          73.8%  ✅
-11  Southport vs Merthyr              Football Conference…  73.8%  ✅
-12  Stenh'semuir vs Ayr               Scottish Championsh…  73.8%  ✅
-13  Tokushima Vortis vs Jubilo Iwata  Japanese J2 League    73.8%  ✅
-14  Lille vs Auxerre                  French Ligue 1        72.7%  ✅
-15  Hanworth Villa vs Malvern Town    Southern League Pre…  72.5%  ✅
-16  Chelmsford vs Slough              Football Conference…  71.9%  ✅
-17  Brora Rangers vs Formartine Utd   Scottish Highland L…  71.6%  ✅
-18  M Tel Aviv vs Ironi Tiberias      Israeli League        71.6%  ✅
-19  Sportivo Ameliano vs Libertad     Paraguay League Cla…  71.6%  ✅
-20  Augsburg vs Cologne               German Bundesliga     71.3%  🔥
-21  GKS Katowice vs Legia Warsaw      Polish Ekstraklasa    71.3%  ✅
-22  Gloucester vs Chichester C        Southern League Pre…  71.1%  ✅
-23  La Serena vs Audax Italiano       Chile Primera         71.1%  ✅
-24  AFC Totton vs Maidstone           Football Conference…  70.2%  ✅
-25  Terek Grozny vs Lok. Moscow       Russian Premier       70.2%  ✅
-26  Nuremberg vs Bochum               German Bundesliga 2   69.9%  ✅
-27  Spalding Utd vs Buxton            Football Conference…  69.6%  ✅
-28  Chester vs Oxford C               Football Conference…  69.0%  ✅
-29  Solihull M vs Eastleigh           National League       69.0%  ✅
-30  Maidenhead vs Braintree           Football Conference…  68.3%  ✅
-31  Sholing vs Basingstoke            Southern League Pre…  68.3%  ✅
-32  Lewes vs Brentwood T              Ryman Premier         67.7%  ✅
-33  Charlton vs Birmingham            Football League Cha…  67.4%  ✅
-34  Deportivo Tachira vs Carabobo FC  Venezuela Primera D…  67.4%  ✅
-35  LNZ Cherkasy vs Kolos Kovalivka   Ukrainian League      66.4%  ✅
-36  Freiburg vs Hoffenheim            German Bundesliga     65.0%  ✅
-37  Grimsby vs Oldham                 English FA Cup        65.0%  ✅
-38  Hereford vs Hebburn Town          Football Conference…  65.0%  ✅
-39  Ross County vs East Fife          Scottish League One   65.0%  ✅
+1   Vancouver W vs San Jose           MLS                   94.7%  🔥
+2   Ajax vs Utrecht                   Netherlands League    94.6%  ✅
+3   Wolfsburg vs FC Magdeburg         German Bundesliga 2   93.9%  🔥
+4   Maribor vs NK Radomlje            Slovenian League      93.5%  ✅
+5   Nordsjaelland vs Lyngby           Danish SAS Ligaen     92.3%  ✅
+6   Genclerbirligi vs Eyupspor        Turkish Super Lig     92.0%  ✅
+7   Cruz Azul vs Toluca               Mexican Primera Ape…  91.9%  🔥
+8   Milan vs Parma                    Italian Serie A       91.5%  ✅
+9   St Gallen vs Grasshoppers         Swiss Super League    90.8%  ✅
+10  Beitar J'salem vs H Beer Sheva    Israeli League        90.4%  ✅
+11  Midtjylland vs Silkeborg          Danish SAS Ligaen     90.3%  ✅
+12  Daejeon Hana Citizen vs Ulsan H…  Korean K-League 1     89.9%  ✅
+13  Besiktas vs Samsunspor            Turkish Super Lig     89.2%  🔥
+14  PAOK Salonika vs Volos NFC        Greek Super League    89.2%  ✅
+15  Den Haag vs Excelsior             Netherlands League    89.1%  ✅
+16  Kashiwa Reysol vs Avispa Fukuoka  Japanese J1 League    89.1%  ✅
+17  Vegalta Sendai vs Shonan Bellma…  Japanese J2 League    88.8%  🔥
+18  Juventus vs Udinese               Italian Serie A       88.7%  ✅
+19  Sturm Graz vs Aus. Vienna         Austrian Bundesliga   88.7%  🔥
+20  Panathinaikos vs Aris Salonika    Greek Super League    87.1%  ✅
+21  KFUM Oslo vs Fredrikstad          Norwegian Tippeliga…  86.7%  ✅
+22  St Pauli vs Heidenheim            German Bundesliga 2   86.7%  ✅
+23  Deportivo Cuenca vs Delfin        Ecuador Liga Pro      85.6%  🔥
+24  Heerenveen vs Cambuur             Netherlands League    85.2%  ✅
+25  UT Arad vs Voluntari              Romanian Liga 1       85.2%  ✅
+26  Lazio vs Atalanta                 Italian Serie A       84.7%  ✅
+27  Crewe vs Plymouth                 English FA Cup        84.4%  🔥
+28  Trabzonspor vs Corum              Turkish Super Lig     84.1%  ✅
+29  Darmstadt vs Braunschweig         German Bundesliga 2   83.5%  ✅
+30  FK Rad vs Partizan                Serbian League        83.3%  🔥
+31  Cobresal vs Colo-Colo             Chile Primera         83.1%  ✅
+32  Castellon vs Almeria              Spanish Segunda       82.3%  ✅
+33  FK Krasnodar vs Rubin             Russian Premier       82.3%  ✅
+34  Piast Gliwice vs Jagiellonia      Polish Ekstraklasa    81.7%  ✅
+35  NK Celje vs Bravo Publikum        Slovenian League      80.6%  ✅
+36  Arda vs Dunav Ruse                Bulgarian League      80.4%  🔥
+37  Dinamo Zagreb vs Osijek           Croatian HNL          79.6%  ✅
+38  Dynamo Kyiv vs Metalist           Ukrainian League      78.8%  ✅
+39  Plymouth P vs Barnet              English FA Cup        78.8%  ✅
+40  Troyes vs Lyon                    French Ligue 1        78.1%  ✅
 
-━━━ 🔵 LOW CONFIDENCE  (7) ━━━
-#  Match                          League                Conf   Tier
--------------------------------------------------------------------
-1  CSKA vs Lokomotiv Sofia        Bulgarian League      64.3%  ✅
-2  Rayo Vallecano vs Levante      Spanish La Liga       63.9%  ✅
-3  Norwich vs Wrexham             Football League Cha…  61.7%  ✅
-4  Havant & W vs Chippenham       Southern League Pre…  60.1%  ✅
-5  Aston Villa vs C Palace        Premier League        58.5%  ✅
-6  Ujpest Dozsa vs Paksi SE       Hungarian League      58.1%  ✅
-7  Harborough T vs Scarborough A  Football Conference…  53.2%  ✅
+━━━ 🟡 MEDIUM CONFIDENCE  (21) ━━━
+#   Match                             League                Conf   Tier
+-----------------------------------------------------------------------
+1   Viktoria Plzen vs Teplice         Czech Liga            77.7%  ✅
+2   Tecnico Universitario vs Orense   Ecuador Liga Pro      76.8%  ✅
+3   Newcastle vs Sunderland           Premier League        76.5%  ✅
+4   Girona vs Valladolid              Spanish Segunda       75.8%  ✅
+5   NK Varazdin vs HNK Gorica         Croatian HNL          75.8%  ✅
+6   Estrela vs Gil Vicente            Portuguese Liga       75.6%  ✅
+7   Marseille vs Nice                 French Ligue 1        75.1%  ✅
+8   Ried vs Swarovski Wattens         Austrian Bundesliga   75.1%  ✅
+9   B. vs Zlin                        Czech Liga            74.3%  ✅
+10  Puskas FA FC vs Vasas             Hungarian League      74.3%  ✅
+11  Everton vs Fulham                 Premier League        73.6%  ✅
+12  AD Ceuta vs Albacete              Spanish Segunda       73.3%  ✅
+13  River Plate vs Independiente      Liga Prof Argentina…  73.3%  ✅
+14  Salisbury FC vs Blackpool         English FA Cup        73.3%  ✅
+15  Zalaegerszeg vs Gyori ETO         Hungarian League      72.5%  ✅
+16  Burnley vs Preston                Football League Cha…  71.6%  ✅
+17  Macva Sabac vs Radnik Surdulica   Serbian League        71.6%  ✅
+18  Bukovyna Chernivtsi vs Ch. Odes…  Ukrainian League      71.1%  ✅
+19  Genoa vs Torino                   Italian Serie A       71.1%  ✅
+20  Kataller Toyama vs Omiya Ardija   Japanese J2 League    69.3%  ✅
+21  Gangwon vs FC Seoul               Korean K-League 1     68.3%  ✅
+
+━━━ 🔵 LOW CONFIDENCE  (4) ━━━
+#  Match                             League                Conf   Tier
+----------------------------------------------------------------------
+1  Celta de Vigo B vs Mallorca       Spanish Segunda       66.0%  ✅
+2  Once Caldas vs Santa Fe           Colombia Prim A Fin…  64.3%  ✅
+3  Independiente M vs Atletico Nac…  Colombia Prim A Fin…  62.5%  ✅
+4  Famalicao vs Academico de Viseu   Portuguese Liga       58.9%  ✅
+
+── ✈️ AWAY TO SCORE  (47) ──
+━━━ 🟢 HIGH CONFIDENCE  (27) ━━━
+#   Match                             League                Conf   Tier
+-----------------------------------------------------------------------
+1   Lausanne vs FC Sion               Swiss Super League    93.7%  ✅
+2   Sarpsborg vs Brann                Norwegian Tippeliga…  93.1%  ✅
+3   Estrela vs Gil Vicente            Portuguese Liga       92.0%  ✅
+4   Botosani vs Uni Cluj              Romanian Liga 1       89.7%  ✅
+5   Getafe vs Valencia                Spanish La Liga       88.8%  ✅
+6   Go A Eagles vs FC Twente          Netherlands League    88.4%  ✅
+7   Midtjylland vs Silkeborg          Danish SAS Ligaen     86.3%  ✅
+8   New England vs Columbus Crew      MLS                   85.2%  ✅
+9   Sp. Gijon vs Granada              Spanish Segunda       85.2%  ✅
+10  AD Ceuta vs Albacete              Spanish Segunda       82.8%  ✅
+11  Gangwon vs FC Seoul               Korean K-League 1     82.4%  ✅
+12  Sturm Graz vs Aus. Vienna         Austrian Bundesliga   82.3%  ✅
+13  Barcelona de G vs Macara          Ecuador Liga Pro      81.9%  🔥
+14  Cobresal vs Colo-Colo             Chile Primera         81.9%  ✅
+15  Universidad de Concepcion vs Un…  Chile Primera         81.7%  ✅
+16  Cruz Azul vs Toluca               Mexican Primera Ape…  80.2%  ✅
+17  KFUM Oslo vs Fredrikstad          Norwegian Tippeliga…  79.6%  ✅
+18  Radomiak Radom vs Rakow Czestoc…  Polish Ekstraklasa    79.6%  ✅
+19  Spartak Varna vs Botev Plovdiv    Bulgarian League      79.6%  ✅
+20  Wolfsberger vs Austria Lustenau   Austrian Bundesliga   79.6%  🔥
+21  Kristiansund vs Lillestrom        Norwegian Tippeliga…  79.4%  ✅
+22  Gamba Osaka vs Yokohama F. Mari…  Japanese J1 League    79.2%  🔥
+23  Orgryte IS vs Varbergs Bois       Swedish Play-offs 1…  79.2%  ✅
+24  Basel vs Servette                 Swiss Super League    78.8%  ✅
+25  Ried vs Swarovski Wattens         Austrian Bundesliga   77.9%  ✅
+26  Honved vs Ferencvaros             Hungarian League      77.7%  ✅
+27  Fylde vs Luton                    English FA Cup        75.6%  ✅
+
+━━━ 🟡 MEDIUM CONFIDENCE  (16) ━━━
+#   Match                             League               Conf   Tier
+----------------------------------------------------------------------
+1   Brondby vs OB Odense              Danish SAS Ligaen    74.1%  ✅
+2   Kataller Toyama vs Omiya Ardija   Japanese J2 League   73.6%  ✅
+3   Daejeon Hana Citizen vs Ulsan H…  Korean K-League 1    73.0%  ✅
+4   Lazio vs Atalanta                 Italian Serie A      72.7%  ✅
+5   Nordsjaelland vs Lyngby           Danish SAS Ligaen    71.9%  ✅
+6   Asteras T. vs Kifisia             Greek Super League   71.3%  ✅
+7   Celta de Vigo B vs Mallorca       Spanish Segunda      71.1%  ✅
+8   Charlotte FC vs Cincinnati        MLS                  70.2%  ✅
+9   Imabari vs Oita Trinita           Japanese J2 League   69.6%  ✅
+10  O'Higgins vs Coquimbo Unido       Chile Primera        68.0%  ✅
+11  Arda vs Dunav Ruse                Bulgarian League     67.7%  ✅
+12  Vancouver W vs San Jose           MLS                  67.7%  ✅
+13  FK Krasnodar vs Rubin             Russian Premier      66.4%  ✅
+14  Rennes vs Brest                   French Ligue 1       66.4%  ✅
+15  Darmstadt vs Braunschweig         German Bundesliga 2  66.0%  ✅
+16  Everton vs Fulham                 Premier League       66.0%  ✅
+
+━━━ 🔵 LOW CONFIDENCE  (4) ━━━
+#  Match                             League                Conf   Tier
+----------------------------------------------------------------------
+1  Atletico Bucaramanga vs Millona…  Colombia Prim A Fin…  61.7%  ✅
+2  Jeonbuk H M vs Incheon United     Korean K-League 1     57.7%  ✅
+3  Univ de Chile vs Union La Calera  Chile Primera         57.3%  ✅
+4  Girona vs Valladolid              Spanish Segunda       56.4%  ✅
 
 ───────────
 Info only · gamble responsibly

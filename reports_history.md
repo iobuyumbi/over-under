@@ -4,6 +4,159 @@ Consolidated archive of generated reports (newest first): weekly/monthly
 performance reports plus a compact per-day digest of the market picks.
 Maintained automatically by `consolidate_reports.py` -- do not edit by hand.
 
+<!-- report: daily 2026-12-06 -->
+## Daily Picks — 2026-12-06
+
+### Over/Under 2.5  (15)
+  ✅ Crewe vs Plymouth (English FA Cup) — Over 2.5 · High 66.0%
+  ✅ Lazio vs Atalanta (Italian Serie A) — Over 2.5 · High 66.8%
+  ✅ Juventus vs Udinese (Italian Serie A) — Over 2.5 · High 66.0%
+  ✅ Milan vs Parma (Italian Serie A) — Over 2.5 · High 73.9%
+  ✅ Besiktas vs Samsunspor (Turkish Super Lig) — Over 2.5 · High 61.8%
+  ✅ Midtjylland vs Silkeborg (Danish SAS Ligaen) — Over 2.5 · High 82.0%
+  ✅ Tromso vs IK Start (Norwegian Tippeligaen) — Over 2.5 · High 63.5%
+  ✅ Sturm Graz vs Aus. Vienna (Austrian Bundesliga) — Over 2.5 · High 74.8%
+  ✅ Dynamo Kyiv vs Metalist (Ukrainian League) — Over 2.5 · High 82.7%
+  ✅ FK Rad vs Partizan (Serbian League) — Over 2.5 · High 70.8%
+  ✅ Cruz Azul vs Toluca (Mexican Primera Apertura) — Over 2.5 · High 75.3%
+  ✅ Daejeon Hana Citizen vs Ulsan Hyundai (Korean K-League 1) — Over 2.5 · High 66.8%
+  ✅ Cobresal vs Colo-Colo (Chile Primera) — Over 2.5 · High 66.0%
+  ✅ Universidad de Concepcion vs Univ Catolica (Chile Primera) — Over 2.5 · High 66.2%
+  ✅ Loko. Plovdiv vs Levski Sofia (Bulgarian League) — Under 2.5 · High 80.9%
+
+### BTTS  (1)
+  ✅ Lazio vs Atalanta (Italian Serie A) — BTTS Yes · High 65.9%
+
+### Home Win  (13)
+  ✅ PAOK Salonika vs Volos NFC (Greek Super League) — Home Win · High 93.9%
+  👀 Salisbury FC vs Blackpool (English FA Cup) — Home Win · High 74.3%
+  👀 Juventus vs Udinese (Italian Serie A) — Home Win · High 90.8%
+  👀 Besiktas vs Samsunspor (Turkish Super Lig) — Home Win · High 85.8%
+  👀 Ajax vs Utrecht (Netherlands League) — Home Win · High 74.3%
+  👀 Piast Gliwice vs Jagiellonia (Polish Ekstraklasa) — Home Win · High 75.0%
+  👀 Nordsjaelland vs Lyngby (Danish SAS Ligaen) — Home Win · High 83.9%
+  👀 Panathinaikos vs Aris Salonika (Greek Super League) — Home Win · High 87.5%
+  👀 Sydney FC vs Melbourne Vic (Australian A-League) — Home Win · High 91.3%
+  👀 Arda vs Dunav Ruse (Bulgarian League) — Home Win · High 77.8%
+  👀 Dallas vs St. Louis City SC (MLS) — Home Win · High 81.7%
+  👀 Daejeon Hana Citizen vs Ulsan Hyundai (Korean K-League 1) — Home Win · High 89.1%
+  👀 Deportivo Cuenca vs Delfin (Ecuador Liga Pro) — Home Win · High 91.5%
+
+### Team Goals Over 0.5  (112)
+  🔥 Crewe vs Plymouth (English FA Cup) — Home to Score · High 84.4%
+  🔥 Besiktas vs Samsunspor (Turkish Super Lig) — Home to Score · High 89.2%
+  🔥 Wolfsburg vs FC Magdeburg (German Bundesliga 2) — Home to Score · High 93.9%
+  🔥 Sturm Graz vs Aus. Vienna (Austrian Bundesliga) — Home to Score · High 88.7%
+  🔥 Arda vs Dunav Ruse (Bulgarian League) — Home to Score · High 80.4%
+  🔥 FK Rad vs Partizan (Serbian League) — Home to Score · High 83.3%
+  🔥 Vancouver W vs San Jose (MLS) — Home to Score · High 94.7%
+  🔥 Cruz Azul vs Toluca (Mexican Primera Apertura) — Home to Score · High 91.9%
+  🔥 Vegalta Sendai vs Shonan Bellmare (Japanese J2 League) — Home to Score · High 88.8%
+  🔥 Deportivo Cuenca vs Delfin (Ecuador Liga Pro) — Home to Score · High 85.6%
+  ✅ Everton vs Fulham (Premier League) — Home to Score · Medium 73.6%
+  ✅ Newcastle vs Sunderland (Premier League) — Home to Score · Medium 76.5%
+  ✅ Burnley vs Preston (Football League Championship) — Home to Score · Medium 71.6%
+  ✅ Salisbury FC vs Blackpool (English FA Cup) — Home to Score · Medium 73.3%
+  ✅ Plymouth P vs Barnet (English FA Cup) — Home to Score · High 78.8%
+  ✅ Genoa vs Torino (Italian Serie A) — Home to Score · Medium 71.1%
+  ✅ Juventus vs Udinese (Italian Serie A) — Home to Score · High 88.7%
+  ✅ Lazio vs Atalanta (Italian Serie A) — Home to Score · High 84.7%
+  ✅ Milan vs Parma (Italian Serie A) — Home to Score · High 91.5%
+  ✅ Troyes vs Lyon (French Ligue 1) — Home to Score · High 78.1%
+  ✅ Marseille vs Nice (French Ligue 1) — Home to Score · Medium 75.1%
+  ✅ Trabzonspor vs Corum (Turkish Super Lig) — Home to Score · High 84.1%
+  ✅ Heerenveen vs Cambuur (Netherlands League) — Home to Score · High 85.2%
+  ✅ Genclerbirligi vs Eyupspor (Turkish Super Lig) — Home to Score · High 92.0%
+  ✅ Den Haag vs Excelsior (Netherlands League) — Home to Score · High 89.1%
+  ✅ Ajax vs Utrecht (Netherlands League) — Home to Score · High 94.6%
+  ✅ Piast Gliwice vs Jagiellonia (Polish Ekstraklasa) — Home to Score · High 81.7%
+  ✅ B. vs Zlin (Czech Liga) — Home to Score · Medium 74.3%
+  ✅ FK Krasnodar vs Rubin (Russian Premier) — Home to Score · High 82.3%
+  ✅ Viktoria Plzen vs Teplice (Czech Liga) — Home to Score · Medium 77.7%
+  ✅ St Pauli vs Heidenheim (German Bundesliga 2) — Home to Score · High 86.7%
+  ✅ Darmstadt vs Braunschweig (German Bundesliga 2) — Home to Score · High 83.5%
+  ✅ Nordsjaelland vs Lyngby (Danish SAS Ligaen) — Home to Score · High 92.3%
+  ✅ UT Arad vs Voluntari (Romanian Liga 1) — Home to Score · High 85.2%
+  ✅ Midtjylland vs Silkeborg (Danish SAS Ligaen) — Home to Score · High 90.3%
+  ✅ Panathinaikos vs Aris Salonika (Greek Super League) — Home to Score · High 87.1%
+  ✅ PAOK Salonika vs Volos NFC (Greek Super League) — Home to Score · High 89.2%
+  ✅ Celta de Vigo B vs Mallorca (Spanish Segunda) — Home to Score · Low 66.0%
+  ✅ St Gallen vs Grasshoppers (Swiss Super League) — Home to Score · High 90.8%
+  ✅ Castellon vs Almeria (Spanish Segunda) — Home to Score · High 82.3%
+  ✅ AD Ceuta vs Albacete (Spanish Segunda) — Home to Score · Medium 73.3%
+  ✅ Girona vs Valladolid (Spanish Segunda) — Home to Score · Medium 75.8%
+  ✅ KFUM Oslo vs Fredrikstad (Norwegian Tippeligaen) — Home to Score · High 86.7%
+  ✅ Ried vs Swarovski Wattens (Austrian Bundesliga) — Home to Score · Medium 75.1%
+  ✅ Maribor vs NK Radomlje (Slovenian League) — Home to Score · High 93.5%
+  ✅ NK Celje vs Bravo Publikum (Slovenian League) — Home to Score · High 80.6%
+  ✅ NK Varazdin vs HNK Gorica (Croatian HNL) — Home to Score · Medium 75.8%
+  ✅ Dinamo Zagreb vs Osijek (Croatian HNL) — Home to Score · High 79.6%
+  ✅ Estrela vs Gil Vicente (Portuguese Liga) — Home to Score · Medium 75.6%
+  ✅ Famalicao vs Academico de Viseu (Portuguese Liga) — Home to Score · Low 58.9%
+  ✅ Dynamo Kyiv vs Metalist (Ukrainian League) — Home to Score · High 78.8%
+  ✅ Bukovyna Chernivtsi vs Ch. Odessa (Ukrainian League) — Home to Score · Medium 71.1%
+  ✅ Macva Sabac vs Radnik Surdulica (Serbian League) — Home to Score · Medium 71.6%
+  ✅ Zalaegerszeg vs Gyori ETO (Hungarian League) — Home to Score · Medium 72.5%
+  ✅ Puskas FA FC vs Vasas (Hungarian League) — Home to Score · Medium 74.3%
+  ✅ Beitar J'salem vs H Beer Sheva (Israeli League) — Home to Score · High 90.4%
+  ✅ Independiente M vs Atletico Nacional (Colombia Prim A Finalizacion) — Home to Score · Low 62.5%
+  ✅ Once Caldas vs Santa Fe (Colombia Prim A Finalizacion) — Home to Score · Low 64.3%
+  ✅ Kataller Toyama vs Omiya Ardija (Japanese J2 League) — Home to Score · Medium 69.3%
+  ✅ Kashiwa Reysol vs Avispa Fukuoka (Japanese J1 League) — Home to Score · High 89.1%
+  ✅ Daejeon Hana Citizen vs Ulsan Hyundai (Korean K-League 1) — Home to Score · High 89.9%
+  ✅ Gangwon vs FC Seoul (Korean K-League 1) — Home to Score · Medium 68.3%
+  ✅ Cobresal vs Colo-Colo (Chile Primera) — Home to Score · High 83.1%
+  ✅ Tecnico Universitario vs Orense (Ecuador Liga Pro) — Home to Score · Medium 76.8%
+  ✅ River Plate vs Independiente (Liga Prof Argentina Torneo) — Home to Score · Medium 73.3%
+  🔥 Wolfsberger vs Austria Lustenau (Austrian Bundesliga) — Away to Score · High 79.6%
+  🔥 Gamba Osaka vs Yokohama F. Marinos (Japanese J1 League) — Away to Score · High 79.2%
+  🔥 Barcelona de G vs Macara (Ecuador Liga Pro) — Away to Score · High 81.9%
+  ✅ Everton vs Fulham (Premier League) — Away to Score · Medium 66.0%
+  ✅ Fylde vs Luton (English FA Cup) — Away to Score · High 75.6%
+  ✅ Lazio vs Atalanta (Italian Serie A) — Away to Score · Medium 72.7%
+  ✅ Getafe vs Valencia (Spanish La Liga) — Away to Score · High 88.8%
+  ✅ Rennes vs Brest (French Ligue 1) — Away to Score · Medium 66.4%
+  ✅ Go A Eagles vs FC Twente (Netherlands League) — Away to Score · High 88.4%
+  ✅ Radomiak Radom vs Rakow Czestochowa (Polish Ekstraklasa) — Away to Score · High 79.6%
+  ✅ FK Krasnodar vs Rubin (Russian Premier) — Away to Score · Medium 66.4%
+  ✅ Darmstadt vs Braunschweig (German Bundesliga 2) — Away to Score · Medium 66.0%
+  ✅ Botosani vs Uni Cluj (Romanian Liga 1) — Away to Score · High 89.7%
+  ✅ Nordsjaelland vs Lyngby (Danish SAS Ligaen) — Away to Score · Medium 71.9%
+  ✅ Midtjylland vs Silkeborg (Danish SAS Ligaen) — Away to Score · High 86.3%
+  ✅ Brondby vs OB Odense (Danish SAS Ligaen) — Away to Score · Medium 74.1%
+  ✅ Asteras T. vs Kifisia (Greek Super League) — Away to Score · Medium 71.3%
+  ✅ Basel vs Servette (Swiss Super League) — Away to Score · High 78.8%
+  ✅ Lausanne vs FC Sion (Swiss Super League) — Away to Score · High 93.7%
+  ✅ Celta de Vigo B vs Mallorca (Spanish Segunda) — Away to Score · Medium 71.1%
+  ✅ Sp. Gijon vs Granada (Spanish Segunda) — Away to Score · High 85.2%
+  ✅ AD Ceuta vs Albacete (Spanish Segunda) — Away to Score · High 82.8%
+  ✅ Girona vs Valladolid (Spanish Segunda) — Away to Score · Low 56.4%
+  ✅ Sarpsborg vs Brann (Norwegian Tippeligaen) — Away to Score · High 93.1%
+  ✅ KFUM Oslo vs Fredrikstad (Norwegian Tippeligaen) — Away to Score · High 79.6%
+  ✅ Kristiansund vs Lillestrom (Norwegian Tippeligaen) — Away to Score · High 79.4%
+  ✅ Ried vs Swarovski Wattens (Austrian Bundesliga) — Away to Score · High 77.9%
+  ✅ Sturm Graz vs Aus. Vienna (Austrian Bundesliga) — Away to Score · High 82.3%
+  ✅ Estrela vs Gil Vicente (Portuguese Liga) — Away to Score · High 92.0%
+  ✅ Arda vs Dunav Ruse (Bulgarian League) — Away to Score · Medium 67.7%
+  ✅ Spartak Varna vs Botev Plovdiv (Bulgarian League) — Away to Score · High 79.6%
+  ✅ Honved vs Ferencvaros (Hungarian League) — Away to Score · High 77.7%
+  ✅ New England vs Columbus Crew (MLS) — Away to Score · High 85.2%
+  ✅ Charlotte FC vs Cincinnati (MLS) — Away to Score · Medium 70.2%
+  ✅ Vancouver W vs San Jose (MLS) — Away to Score · Medium 67.7%
+  ✅ Atletico Bucaramanga vs Millonarios (Colombia Prim A Finalizacion) — Away to Score · Low 61.7%
+  ✅ Cruz Azul vs Toluca (Mexican Primera Apertura) — Away to Score · High 80.2%
+  ✅ Kataller Toyama vs Omiya Ardija (Japanese J2 League) — Away to Score · Medium 73.6%
+  ✅ Imabari vs Oita Trinita (Japanese J2 League) — Away to Score · Medium 69.6%
+  ✅ Jeonbuk H M vs Incheon United (Korean K-League 1) — Away to Score · Low 57.7%
+  ✅ Daejeon Hana Citizen vs Ulsan Hyundai (Korean K-League 1) — Away to Score · Medium 73.0%
+  ✅ Gangwon vs FC Seoul (Korean K-League 1) — Away to Score · High 82.4%
+  ✅ Cobresal vs Colo-Colo (Chile Primera) — Away to Score · High 81.9%
+  ✅ O'Higgins vs Coquimbo Unido (Chile Primera) — Away to Score · Medium 68.0%
+  ✅ Universidad de Concepcion vs Univ Catolica (Chile Primera) — Away to Score · High 81.7%
+  ✅ Orgryte IS vs Varbergs Bois (Swedish Play-offs 1/2) — Away to Score · High 79.2%
+  ✅ Univ de Chile vs Union La Calera (Chile Primera) — Away to Score · Low 57.3%
+
+
 <!-- report: daily 2026-12-05 -->
 ## Daily Picks — 2026-12-05
 
