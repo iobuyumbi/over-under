@@ -63,7 +63,8 @@ from config import (
     OO05_WEAK_ROI_KEYWORDS,
     OO05_WEAK_ROI_MULTIPLIER,
     OO05_AWAY_MIN_SCORE_BONUS,
-    OO05_DANGER_ROI_LEAGUE_KEYWORDS,
+    OO05_DANGER_ROI_HOME_LEAGUES,
+    OO05_DANGER_ROI_AWAY_LEAGUES,
 
     # OO.5 tiers / weights
     OO05_WEIGHT_RULES,
@@ -137,10 +138,12 @@ def get_h2h_meetings(home_team_id, away_team_id, target_date_str=None, limit=8):
 def _is_weak_roi_league(league_name):
     return _shared_is_weak_roi_league(league_name, OO05_WEAK_ROI_KEYWORDS)
 
-def _is_danger_roi_league(league_name):
-    """Worst-ROI leagues for this market specifically (>=20 settled). These picks
-    still qualify, but the board flags them so the danger is visible."""
-    return _shared_is_weak_roi_league(league_name, OO05_DANGER_ROI_LEAGUE_KEYWORDS)
+def _is_danger_roi_league(league_name, side):
+    """Worst-ROI leagues for this market, per side (>=15 settled). Home and away
+    leak in different leagues, so the flag is side-aware. These picks still
+    qualify, but the board flags them so the danger is visible."""
+    keywords = OO05_DANGER_ROI_HOME_LEAGUES if side == "home" else OO05_DANGER_ROI_AWAY_LEAGUES
+    return _shared_is_weak_roi_league(league_name, keywords)
 
 
 # =============================================================================
@@ -696,8 +699,8 @@ def _append_pick(lines, idx, item, side, odds, detailed, compact=False):
     tgt = item[f"{side}_team_goals"]
     label = MARKET_LABEL_HOME if side == "home" else MARKET_LABEL_AWAY
     short = SHORT_MARKET_HOME if side == "home" else SHORT_MARKET_AWAY
-    # Worst-ROI league for this market: keep the pick, but mark the danger.
-    danger = _is_danger_roi_league(m.get("league", ""))
+    # Worst-ROI league for this market (side-aware): keep the pick, mark the danger.
+    danger = _is_danger_roi_league(m.get("league", ""), side)
     if compact:
         line = format_compact_pick_line(m["home"], m["away"], short, tgt.get("tier"), tgt["prob"], m.get("date"))
         if danger:

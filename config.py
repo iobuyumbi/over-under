@@ -237,12 +237,17 @@ OO05_WEAK_ROI_MULTIPLIER = 0.85
 # one to close the systematic gap.
 OO05_AWAY_MIN_SCORE_BONUS = 1
 
-# Worst-ROI leagues for O0.5TG (>=20 settled, at realistic 1.45/1.55 odds).
-# Picks here still qualify, but the board marks them so a reader sees the
-# danger: historically break-even-to-losing for this market specifically.
-OO05_DANGER_ROI_LEAGUE_KEYWORDS = (
-    "romanian liga 1", "chile primera", "russian premier",
-    "mexican primera", "italian serie a",
+# Worst-ROI leagues for O0.5TG, split by side (>=15 settled, realistic 1.45/1.55
+# odds). Picks here still qualify, but the board marks them so the danger is
+# visible. Home and away leak in DIFFERENT leagues, so they are listed apart:
+# home blanks most in Romanian Liga 1 / Spanish La Liga / Mexican Primera;
+# away blanks most in Chile Primera / Italian Serie A / Spanish Segunda / FA Cup.
+OO05_DANGER_ROI_HOME_LEAGUES = (
+    "romanian liga 1", "spanish la liga", "mexican primera",
+)
+OO05_DANGER_ROI_AWAY_LEAGUES = (
+    "romanian liga 1", "chile primera", "italian serie a",
+    "spanish segunda", "english fa cup",
 )
 
 OO05_WEIGHT_RULES = 0.45

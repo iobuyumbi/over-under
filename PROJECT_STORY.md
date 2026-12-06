@@ -211,15 +211,19 @@ leaking, driven by one losing day across every market:
    (last 3 away) have scored 7+ goals, even if the rule count fell short — but the
    λ gate and every safety veto still apply, so it adds volume without loosening
    the net.
-4. **Team-scoring (O0.5TG) — the away side was the leak.** Every one of the 572
-   settled losses is the picked team getting blanked, and the away side blanks
-   materially more often than home (all-time 77% vs 81%). The engine now requires
-   an away pick to clear one extra rule pass (`OO05_AWAY_MIN_SCORE_BONUS` in
-   config.py). Its *worst-ROI leagues* — Romanian Liga 1, Chile Primera, Russian
-   Premier, Mexican Primera, Italian Serie A — are no longer hidden: the board
-   tags their picks `⚠ ROI-risk league` (`OO05_DANGER_ROI_LEAGUE_KEYWORDS`). The
-   market's ceiling is ~82% (its own perfect tier), so 100% is not a target — the
-   aim is to close the away gap and make the danger visible.
+4. **Team-scoring (O0.5TG) — both sides leak, in different leagues.** Every one of
+   the 572 settled losses is the picked team getting blanked, and the away side
+   blanks materially more often than home (all-time 77% vs 81%). Two fixes:
+   - The engine now requires an away pick to clear one extra rule pass
+     (`OO05_AWAY_MIN_SCORE_BONUS` in config.py).
+   - The *worst-ROI leagues* are no longer hidden. They are **side-aware**, because
+     home and away blank in different places: home worst in Romanian Liga 1 /
+     Spanish La Liga / Mexican Primera; away worst in Romanian Liga 1 / Chile
+     Primera / Italian Serie A / Spanish Segunda / FA Cup. The board tags those
+     picks `⚠ ROI-risk league` (`OO05_DANGER_ROI_HOME_LEAGUES` /
+     `OO05_DANGER_ROI_AWAY_LEAGUES`, applied by `_is_danger_roi_league(league, side)`).
+   The market's ceiling is ~82% (its own perfect tier), so 100% is not a target — the
+   aim is to close the away gap and make the danger visible on whichever side it sits.
 
 The lesson repeated here: when a market has no profitable tier, *cut it* rather than
 keep re-tuning it; when you want more volume, *widen the value gate*, not the vetoes;
