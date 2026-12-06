@@ -113,7 +113,7 @@ and compares them against our board, pick by pick.
 
 - **Over 2.5** agrees when Statarea is > 70%.
 - **Under 2.5** agrees when Statarea is ≤ 40%.
-- **Home Win** agrees when **either** Forebet **or** Statarea is ≥ 50% (a union rule).
+- **Home Win** agrees when **either** Forebet **or** Statarea is ≥ 60% (a union rule).
 - **Home / Away to Score** agrees when TotalCorner's goal streaks line up.
 
 Each row shows a per-source emoji — ✅ at/above the line, 🟠 below it, ❔ missing — so
