@@ -28,6 +28,7 @@ from config import (
     # BTTS scoring ranges
     MAX_BTTS_YES_SCORE,
     MAX_BTTS_NO_SCORE,
+    BTTS_PUBLISH_NO,
 
     # BTTS mini-gates (reused from OU section)
     BTTS_MIN_6,
@@ -2078,6 +2079,12 @@ def main():
                     no_close.append(data)
                 elif data["no"]["score"] >= max(1, MAX_BTTS_NO_SCORE - 4):
                     no_weak.append(data)
+
+    # Market cut: BTTS No has never been profitable (see BTTS_PUBLISH_NO in
+    # config.py). Clearing the buckets here removes it from the free/VIP/Telegram
+    # boards AND from the tracked picks, in one place.
+    if not BTTS_PUBLISH_NO:
+        no_perfect, no_qualified, no_close, no_weak = [], [], [], []
 
     apply_portfolio_kelly(yes_perfect + yes_qualified + yes_close, "yes", args.bankroll, MAX_TOTAL_EXPOSURE / 2)
     apply_portfolio_kelly(no_perfect + no_qualified + no_close, "no", args.bankroll, MAX_TOTAL_EXPOSURE / 2)

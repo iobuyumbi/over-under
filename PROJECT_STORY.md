@@ -195,6 +195,26 @@ memory:
 
 These lessons live in `project_memory.md` so they outlast any single session.
 
+**The December tuning pass.** Three changes came out of an honest look at what was
+leaking, driven by one losing day across every market:
+
+1. **BTTS No was cut.** It was the *only* market with a structurally losing record
+   (all-time ~15-17, ~47%, and no confidence tier above 50%). Raise-bar attempts
+   never found a profitable slice, so `BTTS_PUBLISH_NO = False` (config.py) removes
+   it from the boards and the tracked picks in one place. It can be revived by
+   flipping the flag once it proves positive.
+2. **The Over λ gate eased 3.10 → 2.95** to claw back volume culled by the earlier
+   3.10 tightening, while staying above the 2.75 that was too loose. Premium Over
+   stays strict at 3.30, so the top tier is untouched.
+3. **A two-legged Over rule** (over25tips H1+A1, `_both_teams_hot_goal_form`) lets
+   an Over through when *both* the home side (last 3 at home) and the away side
+   (last 3 away) have scored 7+ goals, even if the rule count fell short — but the
+   λ gate and every safety veto still apply, so it adds volume without loosening
+   the net.
+
+The lesson repeated here: when a market has no profitable tier, *cut it* rather than
+keep re-tuning it; when you want more volume, *widen the value gate*, not the vetoes.
+
 ---
 
 ## 9. The map

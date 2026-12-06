@@ -203,6 +203,17 @@ def _one_sided_goal_volume(team_form, opp_form, team_len, opp_len):
     return scored, opp_conceded, scored >= scored_min or opp_conceded >= conceded_min
 
 
+def _both_teams_hot_goal_form(home_3, away_3):
+    """over25tips-style two-legged rule: BOTH the home side (last 3 at home)
+    and the away side (last 3 away) have scored 7+ goals — i.e. both legs are
+    in hot goal-scoring form, not just one. Needs 3 games each to fire."""
+    h = home_3 or []
+    a = away_3 or []
+    if len(h) < 3 or len(a) < 3:
+        return False
+    return sum(gf for gf, _ in h) >= 7 and sum(gf for gf, _ in a) >= 7
+
+
 def _count_under_25_overall(form):
     return sum(1 for gf, ga in form[:6] if gf + ga < 2.5)
 
@@ -1966,8 +1977,15 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
             over_min_score += 1
             under_min_score += 1
 
+        # Two-legged goal-volume fast-path (over25tips H1+A1): when BOTH legs
+        # are in hot scoring form, let the pick through even if the rule count
+        # fell short — but every gate/veto below still applies, and the lambda
+        # gate still decides value. This adds Over volume without loosening the
+        # safety net.
+        both_teams_hot = _both_teams_hot_goal_form(home_3, away_3)
+
         over_qualifies = (
-            bool(over_passed) and over_score >= over_min_score and over_gate
+            bool(over_passed) and (over_score >= over_min_score or both_teams_hot) and over_gate
             and btts_gate and venue_over_gate and not recent_cold_over_block
             and not h2h_over_blocked and not h2h_over_blocked_2
             and not scoring_drought_veto and not defensive_wall_veto

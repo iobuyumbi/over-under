@@ -92,11 +92,12 @@ NON_BTTS_MIN_6 = 3
 OVER_SCORED_OR_CONCEDED_MIN_6 = 10
 
 # Lambda thresholds
-# Over gate raised 2.75 -> 3.10 (combined-lambda equivalent of a ~60% model
-# Over probability). Settled Over 2.5 picks at >=60% model probability have
-# historically performed better than the sub-60% tail, and this mirrors the
-# hard Over model bar used in the v3/v4 engines. Costs ~25% of Over volume.
-MIN_COMBINED_LAMBDA_OVER = 3.10
+# Over gate 2.75 -> 3.10 -> 2.95. 3.10 (~60% model Over prob) cut ~25% of
+# volume for a modest hit-rate gain; 2.95 restores a chunk of that volume
+# while staying above the 2.75 that was too loose. Premium Over stays strict
+# at 3.30 so the top tier is unaffected. Track the hit-rate delta against the
+# back-test before moving this again.
+MIN_COMBINED_LAMBDA_OVER = 2.95
 MAX_COMBINED_LAMBDA_UNDER = 2.15
 PREMIUM_COMBINED_LAMBDA_OVER = 3.30
 PREMIUM_COMBINED_LAMBDA_UNDER = 2.00
@@ -157,6 +158,12 @@ HW_H2H_MIN_AWAY_WINS_FOR_ADVANTAGE = 2
 MAX_BTTS_YES_SCORE = 14
 MAX_BTTS_NO_SCORE = 14
 # (BTTS_MIN_6 / NON_BTTS_MIN_6 already defined in OU section above)
+
+# BTTS No is the one market with a structurally losing record (all-time
+# ~15-17, ~47%, and no confidence tier above 50%). Raise-bar attempts did not
+# find a profitable slice, so stop publishing/recording it until it proves
+# positive. Flip to True to revive it.
+BTTS_PUBLISH_NO = False
 
 MIN_COMBINED_LAMBDA_BTTS_YES = 2.50
 MAX_COMBINED_LAMBDA_BTTS_NO = 2.80
