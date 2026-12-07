@@ -367,6 +367,27 @@ was leaking, driven by one losing day across every market:
    (oo05/home ≈93%, oo05/away ≈91%) — the moderate keep-≈50% band documented here is
    the deliberate compromise.
 
+10. **BTTS No was net-losing — until you stop trusting its recent-form premise.**
+    BTTS No had been left off-limits because it settled at only **46.9%** (n=32) — a
+    loss-making market. Replaying its 32 settled picks against the reconstructed
+    feature set showed *where* it loses: the losses cluster in games where **both**
+    sides had lately been on a blanking run. That is exactly the low-scoring
+    recency the No model over-trusts, and — like the oo05 story above — that recency
+    **mean-reverts**: two teams that just stopped scoring are not reliably about to
+    keep it up. The fix is a single symmetric veto
+    (`_combined_blanking_run_btts_no_veto`): block No when the two sides' **combined
+    failed-to-score count over their last 10 overall games reaches 7** (both sides
+    need ≥ 5 games in-window so a short sample cannot trip it). **46.9% → 81.8%**
+    (keeps 11/32; the vetoed 21/32 won only 28.6%). Split-half stable (vetoed-half
+    H1 18.2 / H2 40.0). Before shipping it I ruled out the obvious artefacts: the
+    signal is **symmetric** (home-side and away-side blank counts both separate on
+    their own), **not team-clustered** (19 distinct away teams across the 20 vetoed
+    picks), survives **within-month** (Sep: vetoed 0% vs kept 83%; Nov: 27% vs 80%),
+    and behaves **consistently in the mirror population** (in BTTS Yes, away blank
+    ≥ 4 lifts Yes to 83% and drops No to 25%). **Honest caveat:** this is the
+    smallest sample of any shipped veto (n=32, 21 vetoed) and tuned on the same data
+    it is scored on, so treat 81.8% as a direction, not a number.
+
 The lesson repeated here: when a market has no profitable tier, *cut it* rather than
 keep re-tuning it; when you want more volume, *widen the value gate*, not the vetoes;
 when a market cannot be made perfect, *re-tighten the weak side and label the weak
