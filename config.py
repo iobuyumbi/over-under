@@ -260,6 +260,22 @@ BTTS_AWAY_OVERALL_WINS_VETO = 3
 BTTS_AWAY_CLEAN_SHEETS_VETO = 3
 BTTS_AWAY_CLEAN_SHEETS_MIN = 10
 
+# BTTS No combined-blanking veto (2026-12-08). BTTS No is the engine's weakest
+# published market (46.9% on 32 settled picks, no profitable tier). Rebuilding the
+# settled picks showed the losses cluster in ONE regime: games where the two
+# sides had recently been on a blanking run — i.e. exactly the low-scoring form
+# the No model leans on. Those recency reads mean-revert, so the model's most
+# "confident-looking" No picks were its worst. The veto fires when the two sides'
+# combined failed-to-score count over their last BTTS_NO_BLANK_WINDOW overall
+# games reaches BTTS_NO_BLANK_VETO, and it is SYMMETRIC (home and away each show
+# the effect) and not driven by a few repeat teams (19 distinct away teams across
+# the 20 vetoed picks). 46.9% -> 81.8% (keeps 11/32), stable in both date-halves.
+# Both sides need BTTS_NO_BLANK_MIN_GAMES in-window so a short sample cannot trip
+# it. HONEST CAVEAT: this rests on 32 settled picks — direction, not precision.
+BTTS_NO_BLANK_WINDOW = 10
+BTTS_NO_BLANK_VETO = 7
+BTTS_NO_BLANK_MIN_GAMES = 5
+
 # =============================================================================
 # OO.5 Team Goals (Over 0.5 Team Goal)
 # =============================================================================

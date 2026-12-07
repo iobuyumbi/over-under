@@ -657,6 +657,45 @@ class BttsAwayDefenceVetoTests(unittest.TestCase):
         self.assertFalse(btts_soccerbase._away_defensive_solidity_btts_veto([])[0])
 
 
+class BttsNoCombinedBlankVetoTests(unittest.TestCase):
+    """BTTS No combined-blanking veto (added 2026-12-08).
+
+    The No market's losses cluster in games where BOTH sides had recently been on
+    a blanking run. The veto fires once the two sides' combined failed-to-score
+    count over their last 10 overall games hits the threshold.
+    """
+
+    def test_combined_blanking_run_is_vetoed(self):
+        home = [(0, 1)] * 4 + [(1, 1)] * 6   # 4 blanks
+        away = [(0, 2)] * 3 + [(1, 0)] * 7   # 3 blanks  => combined 7
+        blocked, reason = btts_soccerbase._combined_blanking_run_btts_no_veto(home, away)
+        self.assertTrue(blocked)
+        self.assertEqual(reason, "combined_blanking_7_over_10+10")
+
+    def test_one_blank_short_is_kept(self):
+        home = [(0, 1)] * 4 + [(1, 1)] * 6   # 4 blanks
+        away = [(1, 1), (0, 2), (1, 0)] + [(1, 0)] * 7  # 2 blanks => combined 6
+        blocked, _ = btts_soccerbase._combined_blanking_run_btts_no_veto(home, away)
+        self.assertFalse(blocked)
+
+    def test_low_scoring_form_either_side_is_kept(self):
+        blocked, _ = btts_soccerbase._combined_blanking_run_btts_no_veto(
+            [(1, 0)] * 10, [(1, 1)] * 10
+        )
+        self.assertFalse(blocked)
+
+    def test_short_sample_never_trips_the_veto(self):
+        # 5 blanks but only 4 away games in-window => guard blocks the veto.
+        blocked, _ = btts_soccerbase._combined_blanking_run_btts_no_veto(
+            [(0, 1)] * 5 + [(1, 1)] * 5, [(0, 1)] * 4
+        )
+        self.assertFalse(blocked)
+
+    def test_empty_form_never_trips_the_veto(self):
+        self.assertFalse(btts_soccerbase._combined_blanking_run_btts_no_veto(None, None)[0])
+        self.assertFalse(btts_soccerbase._combined_blanking_run_btts_no_veto([], [])[0])
+
+
 class ConflictResolverTests(unittest.TestCase):
     """resolve_git_conflicts.py must union-merge the append-only data files.
 

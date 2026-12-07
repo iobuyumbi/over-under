@@ -72,6 +72,11 @@ from config import (
     BTTS_AWAY_OVERALL_WINS_VETO,
     BTTS_AWAY_CLEAN_SHEETS_VETO,
     BTTS_AWAY_CLEAN_SHEETS_MIN,
+
+    # BTTS No combined-blanking veto (2026-12-08)
+    BTTS_NO_BLANK_WINDOW,
+    BTTS_NO_BLANK_VETO,
+    BTTS_NO_BLANK_MIN_GAMES,
 )
 
 # Shared scraping/caching/date/staking helpers (see utils.py) — do not
@@ -374,6 +379,29 @@ def _away_defensive_solidity_btts_veto(away_overall_10):
         clean_sheets = sum(1 for _, ga in ao if ga == 0)
         if clean_sheets >= BTTS_AWAY_CLEAN_SHEETS_VETO:
             return True, f"away_clean_sheets_{clean_sheets}_of_{len(ao)}_overall"
+    return False, None
+
+
+def _combined_blanking_run_btts_no_veto(home_overall_10, away_overall_10):
+    """Combined-blanking veto for BTTS No (added 2026-12-08).
+
+    BTTS No is the weakest published market, and its losses cluster in one
+    regime: games where both sides had recently been on a blanking run — the
+    very low-scoring recency the No model leans on. That recency mean-reverts, so
+    the veto removes the model's most over-trusted-looking No picks. It fires
+    when the two sides' combined failed-to-score count over their last
+    BTTS_NO_BLANK_WINDOW overall games reaches BTTS_NO_BLANK_VETO. Both sides
+    must have BTTS_NO_BLANK_MIN_GAMES in-window so a short sample cannot trip it.
+    """
+    ho = (home_overall_10 or [])[:BTTS_NO_BLANK_WINDOW]
+    ao = (away_overall_10 or [])[:BTTS_NO_BLANK_WINDOW]
+    if len(ho) < BTTS_NO_BLANK_MIN_GAMES or len(ao) < BTTS_NO_BLANK_MIN_GAMES:
+        return False, None
+    home_blanks = sum(1 for gf, _ in ho if gf == 0)
+    away_blanks = sum(1 for gf, _ in ao if gf == 0)
+    combined = home_blanks + away_blanks
+    if combined >= BTTS_NO_BLANK_VETO:
+        return True, f"combined_blanking_{combined}_over_{len(ho)}+{len(ao)}"
     return False, None
 
 
@@ -1587,6 +1615,12 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
         away_hot_veto, away_hot_reason = _away_hot_form_btts_veto(away_overall_6)
         away_overall_10 = get_team_overall_form(match["away_team_id"], BTTS_AWAY_CLEAN_SHEETS_MIN, target_date)
         away_solid_def_veto, away_solid_def_reason = _away_defensive_solidity_btts_veto(away_overall_10)
+        home_overall_10 = get_team_overall_form(
+            match["home_team_id"], max(BTTS_NO_BLANK_WINDOW, BTTS_AWAY_CLEAN_SHEETS_MIN), target_date
+        )
+        combined_blank_veto, combined_blank_reason = _combined_blanking_run_btts_no_veto(
+            home_overall_10, away_overall_10
+        )
         shutout_freq_veto, shutout_freq_reason = _overall_shutout_frequency_veto(
             home_overall_6, away_overall_6
         )
@@ -1659,7 +1693,7 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
             and not overall_btts_no_veto
             and not mutual_active_veto and not h2h_btts_no_2g_veto
             and not last_2_scored_veto and not even_leaky_veto
-            and not heavy_blowout_veto
+            and not heavy_blowout_veto and not combined_blank_veto
         )
 
         min_venue = min(len(home_6 or []), len(away_6 or []))
@@ -1762,6 +1796,8 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
             regressions.append(f"last 2 matches both scored ({last_2_scored_reason})")
         if even_leaky_veto:
             regressions.append(f"even matchup leaky defences ({even_leaky_reason})")
+        if combined_blank_veto:
+            regressions.append(f"combined blanking run ({combined_blank_reason})")
         if yes_tier == "qualified" and last_2_scored_reason:
             regressions.append(f"perfect tier downgrade ({last_2_scored_reason})")
         if h2h_btts_no_blocked:
