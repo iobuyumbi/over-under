@@ -255,6 +255,32 @@ was leaking, driven by one losing day across every market:
      (Home Win 50% n16, Over 44% n9); only agreed **Away to Score** stands out
      (23-1, 95.8% n24).
 
+7. **A loss retrospective → four conservative recent-form vetoes.** The history
+   stores only the final score and confidence, so this pass *rebuilt* every pick's
+   pre-match form from the Soccerbase cache (99.97% of 3090 settled picks were
+   reconstructable) and looked for what the losers had in common — the user's own
+   hunch (home side failing to win recently, or blanking, or a strong road form on
+   the away side). The sharpest shared marker was **home-side recent form**, plus
+   **away-side road resilience**. Four single-axis vetoes were added, deliberately
+   *conservative* (each drops ≤~26% of volume, never the whole board):
+   - **Home Win** (`_home_recent_form_veto`) — veto if the home side WON ≤ 2 of its
+     last 6 overall, or was BLANKED in its most recent match. Lifts the retained
+     board from 66.9% → 71.6% (n236, −26% volume).
+   - **Home to Score** (`_home_scoring_form_veto`) — veto if the home side scored in
+     ≤ 3 of its last 6 overall, or the away side LOST ≤ 1 of its last 6 away games.
+     80.9% → 82.4% (n1222, −24% volume).
+   - **Over 2.5** (`_home_low_scoring_over_veto`) — veto if the home side was BLANKED
+     in ≥ 2 of its last 6 home games, or scored in ≤ 3 of its last 6 overall.
+     64.1% → 66.3% (n516, −17% volume).
+   - **BTTS Yes** (`_home_poor_form_btts_veto`) — veto if the home side LOST ≥ 3 of
+     its last 6 overall. 59.5% → 60.4% (n96, −24% volume); mild on purpose, the BTTS
+     sample is small.
+   **Away to Score had no viable veto** (the best rule moved it only +0.4%), so it is
+   left *un-gated* on purpose rather than gated for the sake of symmetry. The rules
+   were chosen in-sample, so the live lift will be smaller than the figures above and
+   the 90% the user is chasing is only reachable at very small volume; the honest
+   targets are ~78% Home Win / ~85% Home to Score / ~81% Away to Score.
+
 The lesson repeated here: when a market has no profitable tier, *cut it* rather than
 keep re-tuning it; when you want more volume, *widen the value gate*, not the vetoes;
 when a market cannot be made perfect, *re-tighten the weak side and label the weak

@@ -584,6 +584,28 @@ def _last_home_match_veto(home_data_6):
     return False, None
 
 
+def _home_recent_form_veto(home_overall_6):
+    """Conservative recent-form veto for Home Win (added 2026-12-07).
+
+    A retrospective over every settled Home Win pick — rebuilding each team's
+    pre-match form from the Soccerbase cache — showed the home side's own
+    recent form is the sharpest common failure signal. Picks where the home
+    team had WON <= 2 of its last 6 overall, or was BLANKED in its most recent
+    match, won only ~46-57% versus a ~67% board baseline. Vetoing that pocket
+    lifts the retained board to ~72% while dropping ~26% of volume. This is the
+    conservative, single-axis version of that finding.
+    """
+    h = (home_overall_6 or [])[:6]
+    if len(h) < 4:
+        return False, None
+    wins = sum(1 for m in h if m.get("result") == "W")
+    if wins <= 2:
+        return True, f"home_won_only_{wins}_of_{len(h)}"
+    if h[0].get("gf", 0) == 0:
+        return True, "home_blanked_most_recent_match"
+    return False, None
+
+
 def _overall_form_symmetry_veto(home_overall_5, home_overall_6, away_overall_5, away_overall_6):
     """
     Block Home Win unless home is good overall AND away is bad overall.
@@ -871,6 +893,7 @@ def process_single_match(match, target_date, default_odds=2.8):
         draw_streak_veto, draw_streak_reason = _home_draw_streak_veto(home_form)
         away_cs_streak_veto, away_cs_streak_reason = _away_clean_sheet_streak_veto(away_form)
         last_home_veto, last_home_reason = _last_home_match_veto(home_form)
+        recent_form_veto, recent_form_reason = _home_recent_form_veto(home_overall_6)
         symmetry_veto, symmetry_reason = _overall_form_symmetry_veto(
             home_overall_5, home_overall_6, away_overall_5, away_overall_6
         )
@@ -891,6 +914,7 @@ def process_single_match(match, target_date, default_odds=2.8):
             and not away_strength_veto and not draw_risk_veto
             and not draw_streak_veto and not away_cs_streak_veto
             and not last_home_veto and not symmetry_veto
+            and not recent_form_veto
             and not cold_attack_veto and not leaky_hot_veto
             and not road_wins_veto and not non_league_veto and away_def_pass
         )
@@ -928,6 +952,8 @@ def process_single_match(match, target_date, default_odds=2.8):
             regressions.append(f"away clean sheet streak ({away_cs_streak_reason})")
         if last_home_veto:
             regressions.append(f"last home match not win ({last_home_reason})")
+        if recent_form_veto:
+            regressions.append(f"home recent form ({recent_form_reason})")
         if symmetry_veto:
             regressions.append(f"symmetry fail ({symmetry_reason})")
         if cold_attack_veto:
@@ -969,6 +995,8 @@ def process_single_match(match, target_date, default_odds=2.8):
                 "away_cs_streak_reason": away_cs_streak_reason,
                 "last_home_veto": last_home_veto,
                 "last_home_reason": last_home_reason,
+                "recent_form_veto": recent_form_veto,
+                "recent_form_reason": recent_form_reason,
                 "symmetry_veto": symmetry_veto,
                 "symmetry_reason": symmetry_reason,
                 "cold_attack_veto": cold_attack_veto,
@@ -997,6 +1025,8 @@ def process_single_match(match, target_date, default_odds=2.8):
                     "away_cs_streak_reason": away_cs_streak_reason,
                     "last_home_veto": last_home_veto,
                     "last_home_reason": last_home_reason,
+                    "recent_form_veto": recent_form_veto,
+                    "recent_form_reason": recent_form_reason,
                     "symmetry_veto": symmetry_veto,
                     "symmetry_reason": symmetry_reason,
                     "cold_attack_veto": cold_attack_veto,

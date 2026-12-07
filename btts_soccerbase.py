@@ -310,6 +310,23 @@ def _defensive_wall_veto(home_3, away_3):
     return False, None
 
 
+def _home_poor_form_btts_veto(home_overall_6):
+    """Conservative recent-form veto for BTTS Yes (added 2026-12-07).
+
+    Retrospective over every settled BTTS Yes pick (form rebuilt from the
+    Soccerbase cache): a home side in outright poor form — losing >= 3 of its
+    last 6 overall — won only ~56% of BTTS Yes picks versus a ~60% baseline.
+    Deliberately mild single-axis cut (~24% volume); the BTTS sample is small
+    so this signal is weaker than the Home Win / Over findings.
+    """
+    ho = (home_overall_6 or [])[:6]
+    if len(ho) >= 6:
+        losses = sum(1 for gf, ga in ho if gf < ga)
+        if losses >= 3:
+            return True, f"home_lost_{losses}_of_6"
+    return False, None
+
+
 def _lambda_mismatch_veto(home_lambda, away_lambda):
     """Block BTTS Yes when one attack is expected to dominate the other.
 
@@ -1514,6 +1531,7 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
         home_crisis_veto, home_crisis_reason = _home_winless_scoreless_crisis_veto(
             home_overall_6, away_overall_6, home_6, away_6
         )
+        home_poor_form_veto, home_poor_form_reason = _home_poor_form_btts_veto(home_overall_6)
         shutout_freq_veto, shutout_freq_reason = _overall_shutout_frequency_veto(
             home_overall_6, away_overall_6
         )
@@ -1574,6 +1592,7 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
             and not elite_def_veto and not tight_mismatch_veto
             and not heavy_blowout_veto and not dom_fav_cs_veto
             and not extreme_shutout_veto and not venue_h2h_veto
+            and not home_poor_form_veto
         )
         no_qualifies = (
             bool(no_passed) and no_score >= no_min and no_gate
@@ -1662,6 +1681,8 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
             regressions.append(f"overall non-BTTS symmetry ({overall_btts_no_reason})")
         if home_crisis_veto:
             regressions.append(f"winless/scoreless crisis ({home_crisis_reason})")
+        if home_poor_form_veto:
+            regressions.append(f"home recent form ({home_poor_form_reason})")
         if shutout_freq_veto:
             regressions.append(f"overall shutout frequency ({shutout_freq_reason})")
         if elite_def_veto:

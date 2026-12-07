@@ -704,6 +704,30 @@ def _scoring_consistency_veto(home_6, away_6):
     return False, None
 
 
+def _home_low_scoring_over_veto(home_6, home_overall_6):
+    """Conservative recent-form veto for Over 2.5 (added 2026-12-07).
+
+    Retrospective over every settled Over 2.5 pick (form rebuilt from the
+    Soccerbase cache): the home side's own recent scoring is the sharpest
+    common failure signal. Picks where the home team was blanked in >= 2 of its
+    last 6 home games, or scored in <= 3 of its last 6 overall, hit only
+    ~55-63% versus a ~64% baseline; vetoing that pocket lifts the retained
+    board to ~66% for a ~17% volume cost — the conservative single-axis
+    version of the finding.
+    """
+    h6 = (home_6 or [])[:6]
+    ho = (home_overall_6 or [])[:6]
+    if len(h6) >= 6:
+        home_blanks = sum(1 for gf, _ in h6 if gf == 0)
+        if home_blanks >= 2:
+            return True, f"home_blanked_{home_blanks}_of_6_at_home"
+    if len(ho) >= 6:
+        scored_in = sum(1 for gf, _ in ho if gf > 0)
+        if scored_in <= 3:
+            return True, f"home_scored_in_{scored_in}_of_6"
+    return False, None
+
+
 def _overall_scoring_symmetry_veto(home_overall_6, away_overall_6):
     """
     Block Over 2.5 if EITHER team's OVERALL scoring is too weak.
@@ -1918,6 +1942,9 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
         one_sided_blank_veto, one_sided_blank_reason = _one_sided_home_blank_away_midrange_veto(
             home_3, away_3
         )
+        home_low_scoring_veto, home_low_scoring_reason = _home_low_scoring_over_veto(
+            home_6, home_overall_6
+        )
 
         under3_result = apply_under_algorithm(home_3, away_3)
         if under3_result[0] is None:
@@ -2000,6 +2027,7 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
             and not h2h_zero_bogey_veto and not borderline_one_veto
             and not one_sided_blank_veto and not venue_h2h_veto
             and not opponent_elite_defense_veto
+            and not home_low_scoring_veto
         )
         under_qualifies = (
             bool(under_passed) and under_score >= under_min_score and under_gate
