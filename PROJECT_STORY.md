@@ -307,6 +307,24 @@ was leaking, driven by one losing day across every market:
    volume; the honest targets are ~78% Home Win / ~85% Home to Score / ~81% Away to
    Score, and the measured backtests above sit just under those.
 
+8. **A cross-market common-weakness scan → cup fixtures cut from Home Win.**
+   Rather than re-tuning one market, this pass *pooled every settled pick across all
+   four markets* and split by competition type and confidence, hunting for a weakness
+   that recurs everywhere. One stood out as both large and **split-half stable**:
+   **cup ties in the Home Win market.** Cup picks settle at **50.0% (15W-15L)** and,
+   in the close tier specifically, at **35.0% (7W-13L)** against 69.1% for the same
+   close tier in leagues — a gap that holds in both date-halves (H1 38.5%, H2 28.6%).
+   The failure shape is the classic cup upset: a lower/part-time **home** side hosting
+   a stronger league side (Stenh'semuir vs Hearts, Hornchurch vs Blackpool, Stafford
+   vs Grimsby) is read as an ordinary home edge because cup venue form is thin and
+   cross-competition. Every other market behaves differently in cups — Over 2.5 is
+   actually *better* (+9.2pt) and BTTS Yes already carries `_cup_mismatch_veto` — so
+   this is Home-Win-specific, not a global cup exclusion. A new single-axis veto
+   (`_cup_competition_veto`, keywords in `HW_CUP_VETO_KEYWORDS`) blocks Home Win in
+   cup competitions outright: **66.9% → 68.6%** (−30 picks, −9.4% of Home Win volume),
+   with zero false positives on league names. Smaller lift than the recent-form
+   vetoes, but it is the one cut that removes a whole *category* of loss.
+
 The lesson repeated here: when a market has no profitable tier, *cut it* rather than
 keep re-tuning it; when you want more volume, *widen the value gate*, not the vetoes;
 when a market cannot be made perfect, *re-tighten the weak side and label the weak

@@ -171,6 +171,20 @@ HW_WEAK_ROI_LEAGUE_KEYWORDS = (
     "peru", "paraguay", "venezuela", "colombia",
 )
 HW_WEAK_ROI_MULTIPLIER = 0.82
+# Home Win cup veto (2026-12-08). Pooling every settled pick across all four
+# markets and splitting by competition type + confidence surfaced one weakness
+# that is both large and split-half stable: cup ties in the Home Win market.
+# Cup picks settle at 46.7% (14W-16L) overall and just 35.0% (7W-13L) in the
+# close tier, against 69.1% for the same close tier in leagues — a gap that
+# holds in both date-halves (H1 38.5%, H2 28.6%). Cup venue form is thin and
+# cross-competition, so a lower/part-time home side hosting a stronger league
+# side is read as a normal home edge. Over 2.5 is the opposite (better in
+# cups) and BTTS Yes already has its own cup veto, so this block is
+# Home-Win-specific rather than a global cup exclusion.
+HW_CUP_VETO_KEYWORDS = (
+    "cup", "copa", "trophy", "coupe", "pokal", "beker",
+    "taca", "trofeo", "challenge", "shield",
+)
 HW_REGRESSION_WIN_STREAK = 5
 HW_REGRESSION_PENALTY = 0.08
 HW_H2H_MIN_MEETINGS = 2

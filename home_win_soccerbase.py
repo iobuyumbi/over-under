@@ -41,6 +41,7 @@ from config import (
     # Home Win weak ROI / regression / H2H
     HW_WEAK_ROI_LEAGUE_KEYWORDS,
     HW_WEAK_ROI_MULTIPLIER,
+    HW_CUP_VETO_KEYWORDS,
     HW_REGRESSION_WIN_STREAK,
     HW_REGRESSION_PENALTY,
     HW_H2H_MIN_MEETINGS,
@@ -749,6 +750,27 @@ def _away_recent_road_wins_veto(away_data_6):
     return False, None
 
 
+def _cup_competition_veto(league_name):
+    """Block Home Win in cup competitions.
+
+    Added 2026-12-08. Pooling every settled pick across all four markets and
+    splitting by competition type + confidence surfaced one weakness that is
+    both large and split-half stable: cup ties in the Home Win market settle
+    at 46.7% (14W-16L) overall and just 35.0% (7W-13L) in the close tier,
+    against 69.1% for the same close tier in leagues — a gap that holds in
+    both date-halves (H1 38.5%, H2 28.6%). Cup venue form is thin and
+    cross-competition, so a lower/part-time home side hosting a stronger
+    league side reads as a normal home edge (Stenh'semuir vs Hearts,
+    Hornchurch vs Blackpool, Stafford vs Grimsby all lost). Over 2.5 is the
+    opposite (better in cups) and BTTS Yes already has its own cup veto, so
+    this stays Home-Win-specific rather than a global cup exclusion.
+    """
+    league = str(league_name or "").lower()
+    if any(k in league for k in HW_CUP_VETO_KEYWORDS):
+        return True, "cup_competition"
+    return False, None
+
+
 def _opponent_concession_gate(opp_venue_form, opp_overall_form):
     """Hard gate: away opponent must concede frequently for home win to be viable.
 
@@ -910,6 +932,7 @@ def process_single_match(match, target_date, default_odds=2.8):
         )
         road_wins_veto, road_wins_reason = _away_recent_road_wins_veto(away_form)
         non_league_veto, non_league_reason = non_league_reliability_veto(league_name, home_form, away_form)
+        cup_veto, cup_reason = _cup_competition_veto(league_name)
         away_def_pass, away_def_label = _opponent_concession_gate(away_form, away_overall_10)
 
         weak_league = is_weak_roi_league(league_name, HW_WEAK_ROI_LEAGUE_KEYWORDS)
@@ -921,7 +944,8 @@ def process_single_match(match, target_date, default_odds=2.8):
             and not last_home_veto and not symmetry_veto
             and not recent_form_veto
             and not cold_attack_veto and not leaky_hot_veto
-            and not road_wins_veto and not non_league_veto and away_def_pass
+            and not road_wins_veto and not non_league_veto and not cup_veto
+            and away_def_pass
         )
 
         league_mult = HW_WEAK_ROI_MULTIPLIER if weak_league else 1.0
@@ -969,6 +993,8 @@ def process_single_match(match, target_date, default_odds=2.8):
             regressions.append(f"away recent road wins ({road_wins_reason})")
         if non_league_veto:
             regressions.append(f"non-league thin data ({non_league_reason})")
+        if cup_veto:
+            regressions.append(f"cup competition ({cup_reason})")
 
         return {
             "status": "success",

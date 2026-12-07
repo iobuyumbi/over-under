@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 import fetch_results
 import generate_weekly_report
+import home_win_soccerbase
 import over25_soccerbase
 import prediction_tracker
 import resolve_git_conflicts
@@ -527,6 +528,32 @@ class OverLambdaGateTests(unittest.TestCase):
         # 2.10 combined clears the Under ceiling (2.15) but not the Over bar.
         self.assertTrue(over25_soccerbase.lambda_gate_passes(1.05, 1.05, "under"))
         self.assertFalse(over25_soccerbase.lambda_gate_passes(1.05, 1.05, "over"))
+
+
+class HomeWinCupVetoTests(unittest.TestCase):
+    """Home Win skips cup competitions (2026-12-08). Pooling every settled
+    pick across markets showed cup ties settle at 46.7% overall / 35.0% in the
+    close tier against ~69% for the same league tier — a gap stable in both
+    date-halves — so cup fixtures are vetoed outright.
+    """
+
+    def test_cup_competitions_are_vetoed(self):
+        for league in ("English FA Cup", "FA Trophy", "Copa del Rey",
+                       "Scottish League Cup", "Football League Trophy",
+                       "Scottish League Challenge Cup"):
+            blocked, reason = home_win_soccerbase._cup_competition_veto(league)
+            self.assertTrue(blocked, league)
+            self.assertEqual(reason, "cup_competition")
+
+    def test_plain_leagues_are_not_vetoed(self):
+        for league in ("Premier League", "Italian Serie A", "MLS",
+                       "Swedish Allsvenskan", "Mexican Primera Apertura"):
+            blocked, _ = home_win_soccerbase._cup_competition_veto(league)
+            self.assertFalse(blocked, league)
+
+    def test_missing_league_is_not_vetoed(self):
+        self.assertFalse(home_win_soccerbase._cup_competition_veto(None)[0])
+        self.assertFalse(home_win_soccerbase._cup_competition_veto("")[0])
 
 
 class ConflictResolverTests(unittest.TestCase):
