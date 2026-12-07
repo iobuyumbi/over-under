@@ -132,8 +132,14 @@ HW_MIN_DATA_GAMES = 3
 HW_WEIGHT_RULES = 0.40
 HW_WEIGHT_MODEL = 0.40
 HW_WEIGHT_EDGE = 0.20
-HW_TIER_PREMIUM_CUTOFF = 0.62
-HW_TIER_SOLID_CUTOFF = 0.53
+# Tiers are driven by the MODEL PROBABILITY, not the blended confidence score.
+# The old composite cutoffs never separated outcomes (perfect 66.7% ≈ close
+# 67.2%) because every qualifying pick already clears the same gates. The model
+# probability is a monotonic function of the strength gap and IS calibrated
+# (Home Win wins ~67% against an average implied prob of ~67%), so tiering on it
+# makes Premium a genuinely stronger favourite and orders the tiers by outcome.
+HW_TIER_PREMIUM_PROB = 0.72   # clear favourite: strength gap ≳ 0.25
+HW_TIER_SOLID_PROB = 0.66     # the gate floor (gap 0.16) lands at ~65.5%
 # Draws are 52% of all Home Win losses. The engine already vetoes the obvious
 # draw traps, so the remaining lever is to demand a CLEARER favourite: a wider
 # strength gap and a higher model probability. Both are AND'd in

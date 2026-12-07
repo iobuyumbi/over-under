@@ -195,8 +195,8 @@ memory:
 
 These lessons live in `project_memory.md` so they outlast any single session.
 
-**The December tuning pass.** Three changes came out of an honest look at what was
-leaking, driven by one losing day across every market:
+**The December tuning pass.** A series of changes came out of an honest look at what
+was leaking, driven by one losing day across every market:
 
 1. **BTTS No was cut.** It was the *only* market with a structurally losing record
    (all-time ~15-17, ~47%, and no confidence tier above 50%). Raise-bar attempts
@@ -238,6 +238,22 @@ leaking, driven by one losing day across every market:
      and Ryman Premier bleed the Over market (down to −24%) but were unflagged, so
      they now carry the `⚠ ROI-risk league` marker on the board
      (`OU_DANGER_ROI_OVER_LEAGUES`, applied by `_is_danger_roi_over_league`).
+6. **Home Win tiers reworked, and an acca shortlist added.** Two follow-ups once the
+   goal shifted to *more wins on accumulators*:
+   - **Home Win tiers now order by outcome.** The blended confidence score never
+     separated them (perfect 66.7% ≈ close 67.2%), so tiers are computed from the
+     model probability instead — a monotonic function of the strength gap that is
+     itself calibrated (Home Win wins ~67% against an implied ~67%).
+     `HW_TIER_PREMIUM_PROB = 0.72` / `HW_TIER_SOLID_PROB = 0.66` replace the old
+     composite cutoffs; the tier now comes from `hw_tier_from_prob`.
+   - **A daily "🏦 ACCA BANKERS" shortlist** (`build_banker_section` in
+     build_telegram_daily.py) ranks the day's legs by our own *settled* hit-rate per
+     market/side/tier and lists only the few at ≥ 74% — in practice the team-to-score
+     legs (home 81%, away 76–83%), the one market reliable enough to anchor
+     accumulators. It is advisory: it never adds, drops, or changes a pick. The
+     cross-check "agreed" cohort was checked first and is *not* uniformly better
+     (Home Win 50% n16, Over 44% n9); only agreed **Away to Score** stands out
+     (23-1, 95.8% n24).
 
 The lesson repeated here: when a market has no profitable tier, *cut it* rather than
 keep re-tuning it; when you want more volume, *widen the value gate*, not the vetoes;

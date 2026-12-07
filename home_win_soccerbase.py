@@ -32,8 +32,8 @@ from config import (
     HW_WEIGHT_RULES,
     HW_WEIGHT_MODEL,
     HW_WEIGHT_EDGE,
-    HW_TIER_PREMIUM_CUTOFF,
-    HW_TIER_SOLID_CUTOFF,
+    HW_TIER_PREMIUM_PROB,
+    HW_TIER_SOLID_PROB,
     HW_MIN_MODEL_PROB,
     HW_MIN_STRENGTH_GAP,
     HW_HALFLIFE,
@@ -786,10 +786,17 @@ def hw_compute_confidence_score(rule_score, max_score, model_prob_pct, decimal_o
     return max(0.0, min(1.0, raw * data_mult))
 
 
-def hw_tier_from_confidence(score, gate_passes, is_perfect=True):
-    if score >= HW_TIER_PREMIUM_CUTOFF and gate_passes and is_perfect:
+def hw_tier_from_prob(home_win_prob, gate_passes, is_perfect=True):
+    """Tier from the model probability, so the labels order by outcome.
+
+    ``home_win_prob`` is a percentage. Premium demands a clear favourite (a
+    widened strength gap → high probability) on a pick with every rule passed;
+    Solid is the rest of the qualified board.
+    """
+    prob = home_win_prob / 100.0
+    if prob >= HW_TIER_PREMIUM_PROB and gate_passes and is_perfect:
         return "perfect"
-    if score >= HW_TIER_SOLID_CUTOFF:
+    if prob >= HW_TIER_SOLID_PROB:
         return "qualified"
     return "close"
 
@@ -895,7 +902,7 @@ def process_single_match(match, target_date, default_odds=2.8):
         conf_score = hw_compute_confidence_score(
             score, MAX_HOME_WIN_SCORE, home_win_prob, default_odds, final_mult
         )
-        tier = hw_tier_from_confidence(conf_score, gate_passes, is_perfect) if qualifies else None
+        tier = hw_tier_from_prob(home_win_prob, gate_passes, is_perfect) if qualifies else None
 
         if not qualifies:
             tier = None

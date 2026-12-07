@@ -97,6 +97,25 @@ _VARIANT_TITLES = {
     "Away to Score": "✈️ AWAY TO SCORE",
 }
 
+# Expected hit-rate of a leg, taken from our OWN settled tracking. Keyed by
+# (market, side/variant, tier) and listing only buckets with a real sample so
+# the numbers mean something. It is used to rank and shortlist the day's safest
+# legs for accumulators -- it never adds, drops, or changes a pick. To-score is
+# by far our most reliable market, so it naturally fills the shortlist; if
+# another market earns its way up, it appears automatically.
+_BANKER_RATES = {
+    ("Over 0.5 Team Goal", "Away to Score", "Premium"): 0.83,
+    ("Over 0.5 Team Goal", "Home to Score", "Premium"): 0.82,
+    ("Over 0.5 Team Goal", "Home to Score", "Solid"): 0.81,
+    ("Over 0.5 Team Goal", "Away to Score", "Solid"): 0.76,
+    ("Home Win", "", "Solid"): 0.69,
+    ("Home Win", "", "Watchlist"): 0.67,
+    ("Over/Under 2.5", "Over 2.5", "Solid"): 0.64,
+    ("BTTS", "BTTS Yes", "Solid"): 0.58,
+}
+_BANKER_MIN_RATE = 0.74   # only genuinely high-hit-rate legs make the shortlist
+_BANKER_MAX = 6           # keep the acca shortlist small
+
 
 def _variant_label(market, pick):
     text = (pick or "").lower()
@@ -220,6 +239,44 @@ def _render_conf_groups(subset, headers, caps, show_date=False):
             rows.append(row)
         lines.extend(_render_table(rows, headers, caps))
         lines.append("")
+    return lines
+
+
+def build_banker_section(picks):
+    """The day's highest-hit-rate legs, for building accumulators.
+
+    Ranked by our own settled hit-rate for that market / side / tier
+    ([`_BANKER_RATES`]), then by the pick's own confidence. Only legs at or
+    above ``_BANKER_MIN_RATE`` are listed and the list is capped at
+    ``_BANKER_MAX`` so it stays a shortlist, not another full board. Advisory
+    only: it never adds, drops, or changes a pick.
+    """
+    rows = []
+    for p in picks:
+        variant = _variant_label(p["market"], p["pick"])
+        est = _BANKER_RATES.get((p["market"], variant, p["tier"]))
+        if est is None or est < _BANKER_MIN_RATE:
+            continue
+        label = variant or p["market"]
+        rows.append((est, p["pct"], p["fixture"], label))
+    if not rows:
+        return []
+    rows.sort(key=lambda r: (-r[0], -r[1], r[2]))
+    rows = rows[:_BANKER_MAX]
+    table = [
+        [str(i), fixture, label, f"{pct:.1f}%", f"{est * 100:.0f}%"]
+        for i, (est, pct, fixture, label) in enumerate(rows, 1)
+    ]
+    lines = [
+        "═══════════════════════════",
+        f"🏦 ACCA BANKERS · highest hit-rate legs  ({len(table)})",
+        "═══════════════════════════",
+    ]
+    lines.extend(_render_table(table, ["#", "Match", "Market / Side", "Conf", "Est"],
+                               [2, 30, 16, 6, 4]))
+    lines.append("")
+    lines.append("Est = our settled hit-rate for that market/side/tier · build a treble from 3")
+    lines.append("")
     return lines
 
 
@@ -399,6 +456,8 @@ def build_vip_board(date, ou_body, btts_body, hw_body, oo05_body, results=None,
         "Tier: 🔥 Premium · ✅ Solid · 👀 Watchlist    ⚠ weak-ROI caution",
         "",
     ]
+
+    lines.extend(build_banker_section(picks))
 
     lines.extend(build_yesterday_sections(results=results, details=details))
 
