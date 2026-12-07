@@ -270,12 +270,16 @@ BTTS_H2H_MIN_MEETINGS = 3
 BTTS_H2H_YES_BLOCK_RATE = 0.33
 BTTS_H2H_NO_BLOCK_RATE = 0.67
 
-# Recent-form veto (2026-12-08): fade a strong (winning-form) away side.
-# BTTS Yes picks where the away team WON >= this many of its last 6 OVERALL
-# games hit 73.5% vs a 60.9% base-kept set (~51% volume cost). Winning away
-# sides tend to control games / win to nil, so it is the HOME goal that goes
-# missing and the both-teams-score leg fails.
-BTTS_AWAY_OVERALL_WINS_VETO = 3
+# Recent-form veto (2026-12-08, RE-TUNED 2026-12-08 for PROFIT): fade a strong
+# (winning-form) away side. BTTS Yes picks where the away team WON >= this many
+# of its last 6 OVERALL games. Winning away sides tend to control games / win to
+# nil, so it is the HOME goal that goes missing and the both-teams-score leg
+# fails. Retuned 3 -> 4 under the profit lens: at >=4 the vetoed cohort is
+# 44.1% (breakeven 52.6%) and P&L-negative, while the picks the old >=3 cut was
+# also deleting sat at/above breakeven and were profit-accretive. The home-side
+# BTTS Yes axes (_home_poor_form_btts_veto) were removed in the same retune —
+# they were at/above breakeven and only deleted profit.
+BTTS_AWAY_OVERALL_WINS_VETO = 4
 
 # Away-defence veto (2026-12-08): the mirror image of the veto above. BTTS Yes
 # needs BOTH sides to score, so a defensively solid away side is the failure
@@ -301,6 +305,16 @@ BTTS_AWAY_CLEAN_SHEETS_MIN = 10
 BTTS_NO_BLANK_WINDOW = 10
 BTTS_NO_BLANK_VETO = 7
 BTTS_NO_BLANK_MIN_GAMES = 5
+
+# BTTS No away-side confirmation (2026-12-08 follow-up). The combined-blank veto
+# above fires on the two sides' SUMMED blanking run; requiring the AWAY side to
+# own most of it tightens the fade to the higher-conviction cases. Veto only when
+# combined blanks >= BTTS_NO_BLANK_VETO AND the away side itself blanked >= this
+# many of its last BTTS_NO_BLANK_WINDOW overall games. On the 32 settled No picks
+# this lifts the kept rate 81.8% -> 85.7% AND the kept P&L +5.65u -> +8.20u while
+# keeping MORE volume (11 -> 14 picks); the vetoed group sits at 16.7% and is
+# below the kept rate in BOTH date halves. HONEST CAVEAT: still a 32-pick sample.
+BTTS_NO_AWAY_BLANK_VETO = 4
 
 # =============================================================================
 # OO.5 Team Goals (Over 0.5 Team Goal)

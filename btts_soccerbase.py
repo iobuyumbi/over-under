@@ -77,6 +77,7 @@ from config import (
     BTTS_NO_BLANK_WINDOW,
     BTTS_NO_BLANK_VETO,
     BTTS_NO_BLANK_MIN_GAMES,
+    BTTS_NO_AWAY_BLANK_VETO,
 )
 
 # Shared scraping/caching/date/staking helpers (see utils.py) — do not
@@ -320,40 +321,17 @@ def _defensive_wall_veto(home_3, away_3):
     return False, None
 
 
-def _home_poor_form_btts_veto(home_overall_6, home_6):
-    """Aggressive recent-form veto for BTTS Yes (updated 2026-12-07).
-
-    Retrospective over every settled BTTS Yes pick (form rebuilt from the
-    Soccerbase cache): the market-native cut (vetoing when either side is
-    blank-prone at its venue) did nothing — it dropped ~24% of volume for a
-    flat win-rate. The lift only appears when home *overall* form is folded in:
-    picks where the home team WON <= 2 of its last 6 overall, or was BLANKED in
-    >= 2 of its last 6 home games, hit 65.0% versus a 59.5% baseline for a ~52%
-    volume cost — the aggressive band (<= ~55% drop). The BTTS sample is small
-    (n~126), so this signal is weaker than the Home Win / team-to-score ones.
-    """
-    ho = (home_overall_6 or [])[:6]
-    h6 = (home_6 or [])[:6]
-    if len(ho) >= 4:
-        wins = sum(1 for gf, ga in ho if gf > ga)
-        if wins <= 2:
-            return True, f"home_won_only_{wins}_of_{len(ho)}"
-    if len(h6) >= 3:
-        blanks = sum(1 for gf, _ in h6 if gf == 0)
-        if blanks >= 2:
-            return True, f"home_blanked_{blanks}_of_{len(h6)}_at_home"
-    return False, None
-
-
 def _away_hot_form_btts_veto(away_overall_6):
-    """Recent-form veto for BTTS Yes (added 2026-12-08).
+    """Recent-form veto for BTTS Yes (added 2026-12-08, retuned for profit).
 
     Retrospective over every settled BTTS Yes pick (form rebuilt from the
     Soccerbase cache): a strong (winning-form) away side is the market-native
-    failure signal. Picks where the away team WON >= BTTS_AWAY_OVERALL_WINS_VETO
-    of its last 6 OVERALL games hit 73.5% versus a 60.9% base-kept win rate for
-    a ~51% volume cost. Winning away sides tend to control games and win to nil,
-    so it is the HOME goal that goes missing and the both-teams-score leg fails.
+    failure signal. Retuned 3 -> 4 under the profit lens — picks where the away
+    team WON >= BTTS_AWAY_OVERALL_WINS_VETO of its last 6 OVERALL games sit at
+    44.1% (breakeven 52.6%) and are P&L-negative, while the picks the old >=3
+    cut was deleting as well sat at/above breakeven and were profit-accretive.
+    Winning away sides tend to control games and win to nil, so it is the HOME
+    goal that goes missing and the both-teams-score leg fails.
     """
     ao = (away_overall_6 or [])[:6]
     if len(ao) >= 3:
@@ -383,15 +361,18 @@ def _away_defensive_solidity_btts_veto(away_overall_10):
 
 
 def _combined_blanking_run_btts_no_veto(home_overall_10, away_overall_10):
-    """Combined-blanking veto for BTTS No (added 2026-12-08).
+    """Combined-blanking veto for BTTS No (added 2026-12-08, tightened 2026-12-08).
 
     BTTS No is the weakest published market, and its losses cluster in one
     regime: games where both sides had recently been on a blanking run — the
     very low-scoring recency the No model leans on. That recency mean-reverts, so
     the veto removes the model's most over-trusted-looking No picks. It fires
     when the two sides' combined failed-to-score count over their last
-    BTTS_NO_BLANK_WINDOW overall games reaches BTTS_NO_BLANK_VETO. Both sides
-    must have BTTS_NO_BLANK_MIN_GAMES in-window so a short sample cannot trip it.
+    BTTS_NO_BLANK_WINDOW overall games reaches BTTS_NO_BLANK_VETO AND the away
+    side itself owns most of that run (>= BTTS_NO_AWAY_BLANK_VETO blanks) — the
+    away-side confirmation lifts the kept rate 81.8% -> 85.7% while keeping more
+    picks. Both sides must have BTTS_NO_BLANK_MIN_GAMES in-window so a short
+    sample cannot trip it.
     """
     ho = (home_overall_10 or [])[:BTTS_NO_BLANK_WINDOW]
     ao = (away_overall_10 or [])[:BTTS_NO_BLANK_WINDOW]
@@ -400,8 +381,8 @@ def _combined_blanking_run_btts_no_veto(home_overall_10, away_overall_10):
     home_blanks = sum(1 for gf, _ in ho if gf == 0)
     away_blanks = sum(1 for gf, _ in ao if gf == 0)
     combined = home_blanks + away_blanks
-    if combined >= BTTS_NO_BLANK_VETO:
-        return True, f"combined_blanking_{combined}_over_{len(ho)}+{len(ao)}"
+    if combined >= BTTS_NO_BLANK_VETO and away_blanks >= BTTS_NO_AWAY_BLANK_VETO:
+        return True, f"away_blanking_{away_blanks}_combined_{combined}_over_{len(ho)}+{len(ao)}"
     return False, None
 
 
@@ -1609,9 +1590,6 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
         home_crisis_veto, home_crisis_reason = _home_winless_scoreless_crisis_veto(
             home_overall_6, away_overall_6, home_6, away_6
         )
-        home_poor_form_veto, home_poor_form_reason = _home_poor_form_btts_veto(
-            home_overall_6, home_6
-        )
         away_hot_veto, away_hot_reason = _away_hot_form_btts_veto(away_overall_6)
         away_overall_10 = get_team_overall_form(match["away_team_id"], BTTS_AWAY_CLEAN_SHEETS_MIN, target_date)
         away_solid_def_veto, away_solid_def_reason = _away_defensive_solidity_btts_veto(away_overall_10)
@@ -1681,7 +1659,6 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
             and not elite_def_veto and not tight_mismatch_veto
             and not heavy_blowout_veto and not dom_fav_cs_veto
             and not extreme_shutout_veto and not venue_h2h_veto
-            and not home_poor_form_veto
             and not away_hot_veto
             and not away_solid_def_veto
         )
@@ -1772,8 +1749,6 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
             regressions.append(f"overall non-BTTS symmetry ({overall_btts_no_reason})")
         if home_crisis_veto:
             regressions.append(f"winless/scoreless crisis ({home_crisis_reason})")
-        if home_poor_form_veto:
-            regressions.append(f"home recent form ({home_poor_form_reason})")
         if away_hot_veto:
             regressions.append(f"away winning form ({away_hot_reason})")
         if away_solid_def_veto:

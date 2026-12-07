@@ -714,6 +714,33 @@ class Oo05OpponentVenueDefenceVetoTests(unittest.TestCase):
             form, oo05_soccerbase.OO05_OPP_VENUE_GA6_VETO_AWAY)[0])
 
 
+class BttsAwayHotFormVetoTests(unittest.TestCase):
+    """BTTS Yes away winning-form veto (retuned 3 -> 4 for profit, 2026-12-08).
+
+    A strong (winning-form) away side is the market-native BTTS Yes failure
+    signal; the profit lens lifts the cut to >= 4 wins of the last 6 overall.
+    """
+
+    def test_four_wins_of_six_is_vetoed(self):
+        form = [(2, 0), (1, 0), (3, 1), (2, 1), (0, 0), (1, 1)]
+        blocked, reason = btts_soccerbase._away_hot_form_btts_veto(form)
+        self.assertTrue(blocked)
+        self.assertEqual(reason, "away_won_4_of_6_overall")
+
+    def test_three_wins_of_six_is_now_kept(self):
+        form = [(2, 0), (1, 0), (3, 1), (0, 0), (1, 1), (1, 2)]
+        blocked, _ = btts_soccerbase._away_hot_form_btts_veto(form)
+        self.assertFalse(blocked)
+
+    def test_short_sample_never_trips_the_veto(self):
+        blocked, _ = btts_soccerbase._away_hot_form_btts_veto([(2, 0), (1, 0)])
+        self.assertFalse(blocked)
+
+    def test_empty_form_never_trips_the_veto(self):
+        self.assertFalse(btts_soccerbase._away_hot_form_btts_veto(None)[0])
+        self.assertFalse(btts_soccerbase._away_hot_form_btts_veto([])[0])
+
+
 class BttsAwayDefenceVetoTests(unittest.TestCase):
     """BTTS Yes away-defence veto (added 2026-12-08).
 
@@ -746,19 +773,29 @@ class BttsAwayDefenceVetoTests(unittest.TestCase):
 
 
 class BttsNoCombinedBlankVetoTests(unittest.TestCase):
-    """BTTS No combined-blanking veto (added 2026-12-08).
+    """BTTS No combined-blanking veto (added 2026-12-08, tightened 2026-12-08).
 
     The No market's losses cluster in games where BOTH sides had recently been on
     a blanking run. The veto fires once the two sides' combined failed-to-score
-    count over their last 10 overall games hits the threshold.
+    count over their last 10 overall games hits the threshold AND the away side
+    itself owns most of that run (>= 4 of its last 10 blanks).
     """
 
     def test_combined_blanking_run_is_vetoed(self):
         home = [(0, 1)] * 4 + [(1, 1)] * 6   # 4 blanks
-        away = [(0, 2)] * 3 + [(1, 0)] * 7   # 3 blanks  => combined 7
+        away = [(0, 2)] * 4 + [(1, 0)] * 6   # 4 blanks  => combined 8
         blocked, reason = btts_soccerbase._combined_blanking_run_btts_no_veto(home, away)
         self.assertTrue(blocked)
-        self.assertEqual(reason, "combined_blanking_7_over_10+10")
+        self.assertEqual(reason, "away_blanking_4_combined_8_over_10+10")
+
+    def test_combined_blank_but_away_light_is_kept(self):
+        # combined 8 clears the sum threshold, but the away side owns only 3 of
+        # them -> the away-side confirmation holds the veto back (chosen 2026-12-08
+        # because it lifts the kept rate while keeping more picks).
+        home = [(0, 1)] * 5 + [(1, 1)] * 5   # 5 blanks
+        away = [(0, 2)] * 3 + [(1, 0)] * 7   # 3 blanks  => combined 8
+        blocked, _ = btts_soccerbase._combined_blanking_run_btts_no_veto(home, away)
+        self.assertFalse(blocked)
 
     def test_one_blank_short_is_kept(self):
         home = [(0, 1)] * 4 + [(1, 1)] * 6   # 4 blanks

@@ -279,9 +279,9 @@ was leaking, driven by one losing day across every market:
      ≤ 3 of its last 6 overall **OR** the away side WON ≥ 3 of its last 6.
      64.1% → **66.7%** (−53% volume). Over has a low ceiling: even aggressive cuts
      only reach ~67%.
-   - **BTTS Yes** (`_home_poor_form_btts_veto`) — veto if the home side WON ≤ 2 of its
-     last 6 overall **OR** was blanked in ≥ 2 of its last 6 home games.
-     59.5% → **65.0%** (−52% volume).
+   - **BTTS Yes** (`_home_poor_form_btts_veto`, *retired 2026-12-08 — see item 12*) —
+     veto if the home side WON ≤ 2 of its last 6 overall **OR** was blanked in ≥ 2 of
+     its last 6 home games. 59.5% → **65.0%** (−52% volume).
    **Follow-up — 2026-12-08 (Over 2.5 + BTTS Yes, re-scanned).** A second pass on
    exactly the two markets the user flagged reused the same cache-rebuild method —
    form reconstructed as-of each pick's date across all 763 settled Over-2.5 /
@@ -387,6 +387,12 @@ was leaking, driven by one losing day across every market:
     ≥ 4 lifts Yes to 83% and drops No to 25%). **Honest caveat:** this is the
     smallest sample of any shipped veto (n=32, 21 vetoed) and tuned on the same data
     it is scored on, so treat 81.8% as a direction, not a number.
+    **Follow-up (2026-12-08, profit re-tune — see item 12).** The user still found
+    BTTS No's rate too low. Requiring the **away side to own the blanking run**
+    (away blanked ≥ 4 of its last 10, on top of the combined sum ≥ 7) lifts the kept
+    rate to **85.7%** *and* the kept P&L +5.65u → **+8.20u** while keeping *more*
+    picks (11 → 14); the vetoed group sits at 16.7% and stays below the kept rate in
+    both date-halves. Config `BTTS_NO_AWAY_BLANK_VETO = 4`.
 
 11. **Home Win — the away side's road-attack VOLUME was the last uncovered axis.**
     Home Win already carried ten-plus vetoes, but every one that touched the
@@ -407,6 +413,42 @@ was leaking, driven by one losing day across every market:
     **split-half stable**. **Honest caveat:** in-sample on n=320, and it
     overlaps the recent-form veto on ~56% of the picks it removes — the mean
     "away is a live threat" is real, but the exact lift is optimistic.
+
+12. **Profit re-tune (2026-12-08): replaying the shipped vetoes showed three of them
+    were deleting *profit*, not losses.** A counterfactual replayed every campaign
+    form-veto over the full settled history (`tempfile/counterfactual.py`; flat 1u at
+    the engine's DEFAULT odds, excluding the strength/H2H/prob-gated cuts that were
+    already applied at publish time). It exposed a systematic error: the vetoes were
+    built to raise **win rate**, but the default odds set very different breakevens —
+    Home Win 2.80 → 35.7%, Over 2.5 1.95 → 51.3%, oo05 home 1.45 → **69.0%**, oo05
+    away 1.55 → **64.5%**. Where the breakeven is low (oo05) a pick can be a "loser"
+    on the win-rate lens and still be strongly +EV, so vetoing it *removed money*.
+    Under the user's **profit-optimised** objective (veto only sub-breakeven cohorts;
+    keep volume) four changes shipped:
+    - **O0.5TG re-tune** (`OO05_OPP_VENUE_GA6_VETO_HOME` 11→5, `…_AWAY` 9→3). The old
+      cuts deleted ~+243u of *still-profitable* picks; the retuned cuts keep
+      **+281.4u / +243.6u** (home/away) instead of +152.1u / +129.3u, and the volume
+      cost falls −57.6%→**−3.7%** and −53.4%→**−0.5%**.
+    - **Over 2.5 new veto** (`_home_draw_heavy_over_veto`): veto when the **home side
+      DREW ≥ 3 of its last 5 all-venue games**. That cohort hit 40.5% (breakeven
+      51.3%) and was P&L-negative; stable in both date-halves. 62.5% → **64.1%**,
+      ROI 24.3 → **27.3%**, volume −6.6%.
+    - **BTTS Yes retuned to away-only axes** (`BTTS_AWAY_OVERALL_WINS_VETO` 3→4;
+      `_home_poor_form_btts_veto` removed). The home-side axes sat at/above breakeven
+      and only deleted profit; only the away-side cuts are profit-accretive.
+      59.1% → **68.1%**, and P&L **+21.3u** (vs +10.6u at the old cut) at a volume
+      cost of −86.6%→**−45.7%**.
+    - **BTTS No away-side confirmation** (`BTTS_NO_AWAY_BLANK_VETO = 4`; see item
+      10's follow-up): **85.7%** and +8.20u while keeping *more* picks.
+    - **Under 2.5 / Home Win — deliberately unchanged.** Under 2.5 has only 6 settled
+      picks (nothing usable). Home Win: a profit scan found *no* cohort below its
+      35.7% breakeven — the weakest candidate still cleared it (42.9%) — i.e. every HW
+      veto deletes profit — but the user chose to **keep** the HW win-rate vetoes, so
+      they stand. Net book total: **73.5% → 75.5%**, P&L +969.7u → +837.4u at −10.1%
+      volume (vs −49.2% volume / +572.8u under the pre-retune vetoes).
+    **Honest caveat.** Same in-sample caveat as above — thresholds chosen on the data
+    they are scored on. The oo05 figures rest on large n (1657/1306), but the BTTS No
+    confirmation is still a 32-pick sample: direction, not precision.
 
 The lesson repeated here: when a market has no profitable tier, *cut it* rather than
 keep re-tuning it; when you want more volume, *widen the value gate*, not the vetoes;
