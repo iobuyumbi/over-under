@@ -67,6 +67,9 @@ from config import (
     BTTS_H2H_MIN_MEETINGS,
     BTTS_H2H_YES_BLOCK_RATE,
     BTTS_H2H_NO_BLOCK_RATE,
+
+    # BTTS recent-form veto (2026-12-08)
+    BTTS_AWAY_OVERALL_WINS_VETO,
 )
 
 # Shared scraping/caching/date/staking helpers (see utils.py) — do not
@@ -332,6 +335,24 @@ def _home_poor_form_btts_veto(home_overall_6, home_6):
         blanks = sum(1 for gf, _ in h6 if gf == 0)
         if blanks >= 2:
             return True, f"home_blanked_{blanks}_of_{len(h6)}_at_home"
+    return False, None
+
+
+def _away_hot_form_btts_veto(away_overall_6):
+    """Recent-form veto for BTTS Yes (added 2026-12-08).
+
+    Retrospective over every settled BTTS Yes pick (form rebuilt from the
+    Soccerbase cache): a strong (winning-form) away side is the market-native
+    failure signal. Picks where the away team WON >= BTTS_AWAY_OVERALL_WINS_VETO
+    of its last 6 OVERALL games hit 73.5% versus a 60.9% base-kept win rate for
+    a ~51% volume cost. Winning away sides tend to control games and win to nil,
+    so it is the HOME goal that goes missing and the both-teams-score leg fails.
+    """
+    ao = (away_overall_6 or [])[:6]
+    if len(ao) >= 3:
+        wins = sum(1 for gf, ga in ao if gf > ga)
+        if wins >= BTTS_AWAY_OVERALL_WINS_VETO:
+            return True, f"away_won_{wins}_of_{len(ao)}_overall"
     return False, None
 
 
@@ -1542,6 +1563,7 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
         home_poor_form_veto, home_poor_form_reason = _home_poor_form_btts_veto(
             home_overall_6, home_6
         )
+        away_hot_veto, away_hot_reason = _away_hot_form_btts_veto(away_overall_6)
         shutout_freq_veto, shutout_freq_reason = _overall_shutout_frequency_veto(
             home_overall_6, away_overall_6
         )
@@ -1603,6 +1625,7 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
             and not heavy_blowout_veto and not dom_fav_cs_veto
             and not extreme_shutout_veto and not venue_h2h_veto
             and not home_poor_form_veto
+            and not away_hot_veto
         )
         no_qualifies = (
             bool(no_passed) and no_score >= no_min and no_gate
@@ -1693,6 +1716,8 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
             regressions.append(f"winless/scoreless crisis ({home_crisis_reason})")
         if home_poor_form_veto:
             regressions.append(f"home recent form ({home_poor_form_reason})")
+        if away_hot_veto:
+            regressions.append(f"away winning form ({away_hot_reason})")
         if shutout_freq_veto:
             regressions.append(f"overall shutout frequency ({shutout_freq_reason})")
         if elite_def_veto:

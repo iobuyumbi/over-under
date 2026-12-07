@@ -120,6 +120,13 @@ OU_H2H_MIN_MEETINGS = 3
 OU_H2H_OVER_BLOCK_RATE = 0.33
 OU_H2H_UNDER_BLOCK_RATE = 0.67
 
+# Recent-form veto (2026-12-08): fade an extreme recent away-side goal leak.
+# Over 2.5 picks where the away team conceded >= this many goals across its
+# last 6 AWAY (venue) games hit 71.1% vs a 64.7% base-kept set (~42% volume
+# cost). Extreme venue leakiness mean-reverts, and those games are the ones
+# that come up short of three goals.
+OVER_AWAY_VENUE_GA_VETO = 12
+
 # =============================================================================
 # Home Win
 # =============================================================================
@@ -220,6 +227,13 @@ BTTS_H2H_MAX_LOOKBACK = 6
 BTTS_H2H_MIN_MEETINGS = 3
 BTTS_H2H_YES_BLOCK_RATE = 0.33
 BTTS_H2H_NO_BLOCK_RATE = 0.67
+
+# Recent-form veto (2026-12-08): fade a strong (winning-form) away side.
+# BTTS Yes picks where the away team WON >= this many of its last 6 OVERALL
+# games hit 73.5% vs a 60.9% base-kept set (~51% volume cost). Winning away
+# sides tend to control games / win to nil, so it is the HOME goal that goes
+# missing and the both-teams-score leg fails.
+BTTS_AWAY_OVERALL_WINS_VETO = 3
 
 # =============================================================================
 # OO.5 Team Goals (Over 0.5 Team Goal)
