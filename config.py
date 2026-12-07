@@ -318,14 +318,20 @@ OO05_OPP_OVERALL_ELITE_10 = (10, 10)
 # HOW MANY the opponent ships. A side can concede in most games yet still be
 # stingy — that leakage severity is the missing axis. This veto adds it using
 # the opponent's cumulative goals-conceded over its last 6 games AT THE
-# RELEVANT VENUE (away side's away record; home side's home record); picks whose
-# opponent shipped <= the threshold are vetoed. Home-to-Score 84.9%->88.3% (keep
-# 49%), Away-to-Score 79.4%->81.2% (keep 49%); both stable in both date-halves.
-# The home side's threshold is looser because home teams score more, so a
-# moderately-solid away defence is still beatable; the away side is the more
-# fragile market so it needs the tighter cut.
-OO05_OPP_VENUE_GA6_VETO_HOME = 11   # Home-to-Score: away side conceded <= 11 in last 6 away
-OO05_OPP_VENUE_GA6_VETO_AWAY = 9    # Away-to-Score: home side conceded <= 9 in last 6 home
+# RELEVANT VENUE (away side's away record; home side's home record).
+#
+# RE-TUNED 2026-12-08 for PROFIT, not win rate. The first cut (home 11, away 9)
+# lifted win rate but a full-history P&L replay showed it removed ~1,650 O0.5TG
+# picks that were still worth ~+243u at the engine's 1.45/1.55 prices — i.e. it
+# deleted profit, because those odds imply a low 69.0% / 64.5% breakeven and the
+# discarded picks sat well above it. The veto now only fires on cohorts whose
+# win rate falls TO the breakeven or below: Home-to-Score opp conceded <= 5 in
+# last 6 away (cohort ~69%, breakeven 69%), keeping ~96% of volume and nudging
+# ROI 17.0%->17.6%; Away-to-Score opp conceded <= 3 in last 6 home (cohort
+# ~57%, breakeven 64.5%), which is all but inert — the away market is already
+# strongly profitable and should not be filtered.
+OO05_OPP_VENUE_GA6_VETO_HOME = 5    # Home-to-Score: veto only when away side conceded <= 5 in last 6 away
+OO05_OPP_VENUE_GA6_VETO_AWAY = 3    # Away-to-Score: veto only when home side conceded <= 3 in last 6 home
 OO05_OPP_VENUE_GA6_MIN = 6          # opponent must have 6 venue games for the sum to be meaningful
 
 OO05_WEAK_ROI_KEYWORDS = (

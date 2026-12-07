@@ -621,12 +621,12 @@ class Oo05OpponentVenueDefenceVetoTests(unittest.TestCase):
     """
 
     def test_stingy_opponent_is_vetoed(self):
-        # 6 venue games, one goal shipped. Home-to-Score threshold is 11.
+        # 6 venue games, 5 goals shipped. Home-to-Score threshold is 5.
         blocked, reason = oo05_soccerbase._opponent_venue_solidity_veto(
-            [(1, 1)] * 6, oo05_soccerbase.OO05_OPP_VENUE_GA6_VETO_HOME
+            [(1, 1)] * 5 + [(1, 0)], oo05_soccerbase.OO05_OPP_VENUE_GA6_VETO_HOME
         )
         self.assertTrue(blocked)
-        self.assertEqual(reason, "opp_venue_conceded_6_of_6")
+        self.assertEqual(reason, "opp_venue_conceded_5_of_6")
 
     def test_leaky_opponent_is_kept(self):
         blocked, _ = oo05_soccerbase._opponent_venue_solidity_veto(
@@ -635,14 +635,14 @@ class Oo05OpponentVenueDefenceVetoTests(unittest.TestCase):
         self.assertFalse(blocked)
 
     def test_threshold_boundary_is_inclusive(self):
-        # Exactly at the threshold (11) is vetoed; one goal more is kept.
+        # Exactly at the threshold (5) is vetoed; one goal more is kept.
         blocked, _ = oo05_soccerbase._opponent_venue_solidity_veto(
-            [(0, 2), (0, 2), (0, 2), (0, 2), (0, 2), (0, 1)],  # 11
+            [(0, 1)] * 5 + [(0, 0)],  # 5
             oo05_soccerbase.OO05_OPP_VENUE_GA6_VETO_HOME,
         )
         self.assertTrue(blocked)
         kept, _ = oo05_soccerbase._opponent_venue_solidity_veto(
-            [(0, 2)] * 6,  # 12
+            [(0, 1)] * 6,  # 6
             oo05_soccerbase.OO05_OPP_VENUE_GA6_VETO_HOME,
         )
         self.assertFalse(kept)
@@ -661,12 +661,12 @@ class Oo05OpponentVenueDefenceVetoTests(unittest.TestCase):
             [], oo05_soccerbase.OO05_OPP_VENUE_GA6_VETO_HOME)[0])
 
     def test_away_side_uses_the_tighter_home_venue_threshold(self):
-        # The away market's threshold (9) is tighter than the home market's (11),
-        # so it vetoes strictly more: a 10-goal opponent read is vetoed for the
+        # The away market's threshold (3) is tighter than the home market's (5),
+        # so it vetoes strictly less: a 4-goal opponent read is vetoed for the
         # home market but sits above the away market's cut.
         self.assertLess(oo05_soccerbase.OO05_OPP_VENUE_GA6_VETO_AWAY,
                         oo05_soccerbase.OO05_OPP_VENUE_GA6_VETO_HOME)
-        form = [(0, 2), (0, 2), (0, 2), (0, 2), (0, 1), (0, 1)]  # 10
+        form = [(0, 1), (0, 1), (0, 1), (0, 1), (0, 0), (0, 0)]  # 4
         self.assertTrue(oo05_soccerbase._opponent_venue_solidity_veto(
             form, oo05_soccerbase.OO05_OPP_VENUE_GA6_VETO_HOME)[0])
         self.assertFalse(oo05_soccerbase._opponent_venue_solidity_veto(
