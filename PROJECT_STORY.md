@@ -282,6 +282,22 @@ was leaking, driven by one losing day across every market:
    - **BTTS Yes** (`_home_poor_form_btts_veto`) — veto if the home side WON ≤ 2 of its
      last 6 overall **OR** was blanked in ≥ 2 of its last 6 home games.
      59.5% → **65.0%** (−52% volume).
+   **Follow-up — 2026-12-08 (Over 2.5 + BTTS Yes, re-scanned).** A second pass on
+   exactly the two markets the user flagged reused the same cache-rebuild method —
+   form reconstructed as-of each pick's date across all 763 settled Over-2.5 /
+   BTTS-Yes picks — and swept every form field for a veto that lifts the
+   post-Dec-7 board (no rule from the published over25tips/BTTS sites moved it, so
+   the lift had to come from the losses). Two more single-axis vetoes shipped:
+   - **Over 2.5** (`_away_extreme_leak_over_veto`) — veto if the away side conceded
+     ≥ 12 goals across its last 6 away games. 64.7% → **71.1%** on the retained base
+     (−42% of it). Extreme venue leakiness mean-reverts; those are the games that
+     stall below three goals.
+   - **BTTS Yes** (`_away_hot_form_btts_veto`) — veto if the away side WON ≥ 3 of its
+     last 6 overall. 60.9% → **73.5%** on the retained base (−51% of it). A winning
+     away side tends to control games / win to nil, so the *home* goal is the one
+     that goes missing.
+   Both were chosen because they also held across a date-split (first-half vs
+   second-half picks), preferred over higher-lift but unstable cuts.
    **Honest caveat.** The rules were chosen *on the same settled data they are scored
    on*, so the live lift will be smaller than the figures above, and BTTS is
    small-sample (n~126). A genuine finding from the pass: the **BTTS "market-native"
