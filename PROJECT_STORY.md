@@ -329,11 +329,51 @@ was leaking, driven by one losing day across every market:
    is a smaller lift than the recent-form vetoes, but it removes a whole *category*
    of loss without discarding the cup picks that were working.
 
+9. **Chasing 90% on O0.5TG → the opponent's leakage SEVERITY was the missing
+   axis (and one requested filter that did NOT replicate).** A third pass drove the
+   two team-goal markets from the reconstructed 4,087-pick feature set. The
+   structural gap was clear once the funnel was replayed in code: every shipped
+   O0.5TG gate is **COUNT** based — the streak gate counts games the team scored in,
+   the defence gate counts games the opponent conceded in (≥ 4/5 venue or 8/10
+   overall). None of them weigh *how many* the opponent actually ships, so a side
+   that concedes exactly one most weeks passes the gate while still being a stingy,
+   hard-to-score-against defence. One new single-axis veto closes it
+   (`_opponent_venue_solidity_veto`): veto Home/Away-to-Score when the **opponent's
+   cumulative goals conceded over its last 6 games at the relevant venue** is low.
+   - **Home to Score** — away side conceded ≤ 11 across its last 6 away games:
+     84.9% → **88.3%** (keeps 49%). Threshold is the looser of the two because home
+     sides score more, so a moderately-solid visiting defence is still beatable.
+   - **Away to Score** — home side conceded ≤ 9 across its last 6 home games:
+     79.4% → **81.2%** (keeps 49%). Tighter cut: the away market is the more fragile
+     side.
+   Both are split-half stable (home vetoed-half H1 82.6 / H2 80.7; away H1 75.5 /
+   H2 80.3), and a full 6-game opponent sample is required so a two-game blip cannot
+   trip them.
+   - **BTTS Yes** (`_away_defensive_solidity_btts_veto`) — the requested
+     away-defence filter: veto when the away side kept ≥ 3 clean sheets in its last
+     10 overall games. 65.5% → **70.5%** (keeps 76%), stable in both halves
+     (vetoed-half 42.9% / 57.1%). Small sample (n=14 vetoed) — treated as a
+     direction, not a precise figure.
+   - **Over 2.5 — the requested away-output filter did NOT replicate, so it was NOT
+     shipped.** Both candidate cuts (away blanked ≥ 2 of last 6; away scored ≤ 3 of
+     last 5) looked strong in the pooled sweep (+5pt) but their vetoed group was
+     *above* the kept rate in the first date-half (H1 82.6% / H2 62.0% for the
+     blank cut) — a one-half artefact that would have removed winners. Over also has
+     a low ceiling and only ~27% of the post-existing-veto base survives, so no
+     extra cut was worth it.
+   **Honest caveat.** As before, every threshold was chosen *on the same settled
+   data it is scored on*, so the live lift will be smaller; the BTTS cut rests on a
+   small n. The 90%+ the user asked about is only reachable at ~15% of volume
+   (oo05/home ≈93%, oo05/away ≈91%) — the moderate keep-≈50% band documented here is
+   the deliberate compromise.
+
 The lesson repeated here: when a market has no profitable tier, *cut it* rather than
 keep re-tuning it; when you want more volume, *widen the value gate*, not the vetoes;
 when a market cannot be made perfect, *re-tighten the weak side and label the weak
 leagues*; and when several markets leak at once, *look for the one shared match type
 they all lose to* rather than treating each in isolation.
+
+
 
 ---
 

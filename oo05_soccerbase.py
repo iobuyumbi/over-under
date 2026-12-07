@@ -58,6 +58,9 @@ from config import (
     OO05_OPP_OVERALL_LEAK_10,
     OO05_OPP_VENUE_ELITE_5,
     OO05_OPP_OVERALL_ELITE_10,
+    OO05_OPP_VENUE_GA6_VETO_HOME,
+    OO05_OPP_VENUE_GA6_VETO_AWAY,
+    OO05_OPP_VENUE_GA6_MIN,
 
     # OO.5 weak ROI
     OO05_WEAK_ROI_KEYWORDS,
@@ -549,6 +552,28 @@ def _away_scoring_form_veto(away_form_20):
     return False, None
 
 
+def _opponent_venue_solidity_veto(opp_venue_20, ga_threshold, min_games=OO05_OPP_VENUE_GA6_MIN):
+    """Opponent venue-defence veto for O0.5TG (added 2026-12-08).
+
+    The shipped defence gate is COUNT based — it only asks whether the opponent
+    conceded in 4/5 venue or 8/10 overall — so a side that ships exactly one goal
+    most weeks passes it while still being a stingy, hard-to-score-against
+    defence. Rebuilding every settled O0.5TG pick from the Soccerbase cache
+    surfaced this missing SEVERITY axis: picks whose opponent had shipped very
+    few goals across its last 6 games at the relevant venue failed far more
+    often. The opponent's cumulative venue goals-conceded is compared against
+    `ga_threshold`; a full 6-game sample is required so a two-game blip cannot
+    trip it.
+    """
+    om = (opp_venue_20 or [])[:6]
+    if len(om) < min_games:
+        return False, None
+    conceded = sum(ga for _, ga in om)
+    if conceded <= ga_threshold:
+        return True, f"opp_venue_conceded_{conceded}_of_{len(om)}"
+    return False, None
+
+
 def _derby_veto(match):
     derby_pairs = {
         ("watford", "west ham"), ("west ham", "watford"),
@@ -614,6 +639,9 @@ def process_single_match(match, target_date, default_odds_home=OO05_DEFAULT_ODDS
         home_drought_veto, home_drought_reason = _scoring_drought_veto(home_form_20[:3])
         home_opp_wall_veto, home_opp_wall_reason = _opponent_defensive_wall_veto(away_form_20[:3])
         home_form_veto, home_form_reason = _home_scoring_form_veto(home_overall_20, away_form_20)
+        home_opp_solid_veto, home_opp_solid_reason = _opponent_venue_solidity_veto(
+            away_form_20, OO05_OPP_VENUE_GA6_VETO_HOME
+        )
         derby_veto, derby_reason = _derby_veto(match)
 
         home_data_mult = data_volume_penalty(home_form_20, away_form_20[:6], home_overall_20, away_overall_20[:10])
@@ -631,7 +659,7 @@ def process_single_match(match, target_date, default_odds_home=OO05_DEFAULT_ODDS
             and home_streak_pass and home_def_pass  # BOTH gates required
             and not home_h2h_veto and not home_cold_veto
             and not home_drought_veto and not home_opp_wall_veto and not derby_veto
-            and not home_form_veto
+            and not home_form_veto and not home_opp_solid_veto
         )
         home_tier = tier_from_confidence(home_conf_score, home_is_perfect, home_streak_label, home_combined_gpg, home_def_elite) if home_qualifies else None
         home_kelly = calculate_kelly(home_prob_pct / 100, default_odds_home, use_half=True) if home_qualifies else 0.0
@@ -653,6 +681,9 @@ def process_single_match(match, target_date, default_odds_home=OO05_DEFAULT_ODDS
         away_drought_veto, away_drought_reason = _scoring_drought_veto(away_form_20[:3])
         away_opp_wall_veto, away_opp_wall_reason = _opponent_defensive_wall_veto(home_form_20[:3])
         away_form_veto, away_form_reason = _away_scoring_form_veto(away_form_20)
+        away_opp_solid_veto, away_opp_solid_reason = _opponent_venue_solidity_veto(
+            home_form_20, OO05_OPP_VENUE_GA6_VETO_AWAY
+        )
 
         away_data_mult = data_volume_penalty(away_form_20, home_form_20[:6], away_overall_20, home_overall_20[:10])
         away_final_mult = away_data_mult * home_league_mult * home_early_mult
@@ -668,7 +699,7 @@ def process_single_match(match, target_date, default_odds_home=OO05_DEFAULT_ODDS
             and away_streak_pass and away_def_pass  # BOTH gates required
             and not away_h2h_veto and not away_cold_veto
             and not away_drought_veto and not away_opp_wall_veto and not derby_veto
-            and not away_form_veto
+            and not away_form_veto and not away_opp_solid_veto
         )
         away_tier = tier_from_confidence(away_conf_score, away_is_perfect, away_streak_label, away_combined_gpg, away_def_elite) if away_qualifies else None
         away_kelly = calculate_kelly(away_prob_pct / 100, default_odds_away, use_half=True) if away_qualifies else 0.0
@@ -682,6 +713,7 @@ def process_single_match(match, target_date, default_odds_home=OO05_DEFAULT_ODDS
         if home_drought_veto: home_regressions.append(f"drought ({home_drought_reason})")
         if home_opp_wall_veto: home_regressions.append(f"opp wall ({home_opp_wall_reason})")
         if home_form_veto: home_regressions.append(f"home scoring form ({home_form_reason})")
+        if home_opp_solid_veto: home_regressions.append(f"opponent venue defence ({home_opp_solid_reason})")
         if derby_veto: home_regressions.append(f"derby ({derby_reason})")
         if home_early_mult < 1.0: home_regressions.append(f"early-season (x{home_early_mult})")
 
@@ -693,6 +725,7 @@ def process_single_match(match, target_date, default_odds_home=OO05_DEFAULT_ODDS
         if away_drought_veto: away_regressions.append(f"drought ({away_drought_reason})")
         if away_opp_wall_veto: away_regressions.append(f"opp wall ({away_opp_wall_reason})")
         if away_form_veto: away_regressions.append(f"away scoring form ({away_form_reason})")
+        if away_opp_solid_veto: away_regressions.append(f"opponent venue defence ({away_opp_solid_reason})")
         if derby_veto: away_regressions.append(f"derby ({derby_reason})")
         if home_early_mult < 1.0: away_regressions.append(f"early-season (x{home_early_mult})")
 
@@ -713,6 +746,7 @@ def process_single_match(match, target_date, default_odds_home=OO05_DEFAULT_ODDS
                     "cold_veto": home_cold_veto, "cold_reason": home_cold_reason,
                     "drought_veto": home_drought_veto, "drought_reason": home_drought_reason,
                     "opp_wall_veto": home_opp_wall_veto, "opp_wall_reason": home_opp_wall_reason,
+                    "opp_solid_veto": home_opp_solid_veto, "opp_solid_reason": home_opp_solid_reason,
                     "derby_veto": derby_veto, "derby_reason": derby_reason,
                     "early_season_mult": round(home_early_mult, 2),
                     "data_mult": round(home_data_mult, 2), "weak_league_mult": round(home_league_mult, 2),
@@ -731,6 +765,7 @@ def process_single_match(match, target_date, default_odds_home=OO05_DEFAULT_ODDS
                     "cold_veto": away_cold_veto, "cold_reason": away_cold_reason,
                     "drought_veto": away_drought_veto, "drought_reason": away_drought_reason,
                     "opp_wall_veto": away_opp_wall_veto, "opp_wall_reason": away_opp_wall_reason,
+                    "opp_solid_veto": away_opp_solid_veto, "opp_solid_reason": away_opp_solid_reason,
                     "derby_veto": derby_veto, "derby_reason": derby_reason,
                     "early_season_mult": round(home_early_mult, 2),
                     "data_mult": round(away_data_mult, 2), "weak_league_mult": round(home_league_mult, 2),

@@ -17,6 +17,8 @@ import scraping
 import send_daily_telegram
 import send_local_telegram
 import build_telegram_daily
+import oo05_soccerbase
+import btts_soccerbase
 
 
 class ResultTrackingTests(unittest.TestCase):
@@ -561,6 +563,98 @@ class HomeWinCupVetoTests(unittest.TestCase):
         self.assertFalse(home_win_soccerbase._cup_competition_veto(None, 60.0)[0])
         self.assertFalse(home_win_soccerbase._cup_competition_veto("", 60.0)[0])
         self.assertFalse(home_win_soccerbase._cup_competition_veto("English FA Cup", None)[0])
+
+
+class Oo05OpponentVenueDefenceVetoTests(unittest.TestCase):
+    """The O0.5TG opponent venue-defence veto (added 2026-12-08).
+
+    It adds a leakage-SEVERITY axis on top of the count-based defence gate: a
+    stingy opponent (few cumulative goals conceded across its last 6 venue
+    games) must be vetoed even though it passes the "conceded in 4/5" gate.
+    """
+
+    def test_stingy_opponent_is_vetoed(self):
+        # 6 venue games, one goal shipped. Home-to-Score threshold is 11.
+        blocked, reason = oo05_soccerbase._opponent_venue_solidity_veto(
+            [(1, 1)] * 6, oo05_soccerbase.OO05_OPP_VENUE_GA6_VETO_HOME
+        )
+        self.assertTrue(blocked)
+        self.assertEqual(reason, "opp_venue_conceded_6_of_6")
+
+    def test_leaky_opponent_is_kept(self):
+        blocked, _ = oo05_soccerbase._opponent_venue_solidity_veto(
+            [(1, 3)] * 6, oo05_soccerbase.OO05_OPP_VENUE_GA6_VETO_HOME
+        )
+        self.assertFalse(blocked)
+
+    def test_threshold_boundary_is_inclusive(self):
+        # Exactly at the threshold (11) is vetoed; one goal more is kept.
+        blocked, _ = oo05_soccerbase._opponent_venue_solidity_veto(
+            [(0, 2), (0, 2), (0, 2), (0, 2), (0, 2), (0, 1)],  # 11
+            oo05_soccerbase.OO05_OPP_VENUE_GA6_VETO_HOME,
+        )
+        self.assertTrue(blocked)
+        kept, _ = oo05_soccerbase._opponent_venue_solidity_veto(
+            [(0, 2)] * 6,  # 12
+            oo05_soccerbase.OO05_OPP_VENUE_GA6_VETO_HOME,
+        )
+        self.assertFalse(kept)
+
+    def test_short_sample_never_trips_the_veto(self):
+        # Three clean sheets are not a 6-game venue read, so no veto.
+        blocked, _ = oo05_soccerbase._opponent_venue_solidity_veto(
+            [(0, 0), (0, 0), (0, 0)], oo05_soccerbase.OO05_OPP_VENUE_GA6_VETO_HOME
+        )
+        self.assertFalse(blocked)
+
+    def test_empty_form_never_trips_the_veto(self):
+        self.assertFalse(oo05_soccerbase._opponent_venue_solidity_veto(
+            None, oo05_soccerbase.OO05_OPP_VENUE_GA6_VETO_HOME)[0])
+        self.assertFalse(oo05_soccerbase._opponent_venue_solidity_veto(
+            [], oo05_soccerbase.OO05_OPP_VENUE_GA6_VETO_HOME)[0])
+
+    def test_away_side_uses_the_tighter_home_venue_threshold(self):
+        # The away market's threshold (9) is tighter than the home market's (11),
+        # so it vetoes strictly more: a 10-goal opponent read is vetoed for the
+        # home market but sits above the away market's cut.
+        self.assertLess(oo05_soccerbase.OO05_OPP_VENUE_GA6_VETO_AWAY,
+                        oo05_soccerbase.OO05_OPP_VENUE_GA6_VETO_HOME)
+        form = [(0, 2), (0, 2), (0, 2), (0, 2), (0, 1), (0, 1)]  # 10
+        self.assertTrue(oo05_soccerbase._opponent_venue_solidity_veto(
+            form, oo05_soccerbase.OO05_OPP_VENUE_GA6_VETO_HOME)[0])
+        self.assertFalse(oo05_soccerbase._opponent_venue_solidity_veto(
+            form, oo05_soccerbase.OO05_OPP_VENUE_GA6_VETO_AWAY)[0])
+
+
+class BttsAwayDefenceVetoTests(unittest.TestCase):
+    """BTTS Yes away-defence veto (added 2026-12-08).
+
+    BTTS Yes needs both sides to score, so a defensively solid away side is a
+    risk; picks where it kept >= 3 clean sheets in its last 10 overall games
+    lost far more often.
+    """
+
+    def test_solid_away_defence_is_vetoed(self):
+        form = [(1, 0), (0, 0), (2, 0), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1)]
+        blocked, reason = btts_soccerbase._away_defensive_solidity_btts_veto(form)
+        self.assertTrue(blocked)
+        self.assertEqual(reason, "away_clean_sheets_3_of_10_overall")
+
+    def test_porous_away_defence_is_kept(self):
+        blocked, _ = btts_soccerbase._away_defensive_solidity_btts_veto(
+            [(1, 1), (1, 2), (0, 1), (2, 2), (1, 1), (1, 3), (0, 2), (1, 1), (0, 1), (1, 1)]
+        )
+        self.assertFalse(blocked)
+
+    def test_short_window_never_trips_the_veto(self):
+        blocked, _ = btts_soccerbase._away_defensive_solidity_btts_veto(
+            [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0)]
+        )
+        self.assertFalse(blocked)
+
+    def test_empty_form_never_trips_the_veto(self):
+        self.assertFalse(btts_soccerbase._away_defensive_solidity_btts_veto(None)[0])
+        self.assertFalse(btts_soccerbase._away_defensive_solidity_btts_veto([])[0])
 
 
 class ConflictResolverTests(unittest.TestCase):

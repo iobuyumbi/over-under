@@ -251,6 +251,15 @@ BTTS_H2H_NO_BLOCK_RATE = 0.67
 # missing and the both-teams-score leg fails.
 BTTS_AWAY_OVERALL_WINS_VETO = 3
 
+# Away-defence veto (2026-12-08): the mirror image of the veto above. BTTS Yes
+# needs BOTH sides to score, so a defensively solid away side is the failure
+# signal — it can shut the home side out and break the both-score leg. BTTS Yes
+# picks where the away team kept >= 3 clean sheets in its last 10 OVERALL games
+# won only 50.0% versus a 65.5% base-kept rate (n=14 vetoed; stable in both
+# date-halves). Modest volume cost (~24% of the post-existing-veto set).
+BTTS_AWAY_CLEAN_SHEETS_VETO = 3
+BTTS_AWAY_CLEAN_SHEETS_MIN = 10
+
 # =============================================================================
 # OO.5 Team Goals (Over 0.5 Team Goal)
 # =============================================================================
@@ -272,6 +281,21 @@ OO05_OPP_VENUE_LEAK_5 = (4, 5)
 OO05_OPP_OVERALL_LEAK_10 = (8, 10)
 OO05_OPP_VENUE_ELITE_5 = (5, 5)
 OO05_OPP_OVERALL_ELITE_10 = (10, 10)
+
+# Opponent venue-defence veto (2026-12-08): the defence gate above is COUNT
+# based (did the opponent concede in 4/5 venue or 8/10 overall); it never weighs
+# HOW MANY the opponent ships. A side can concede in most games yet still be
+# stingy — that leakage severity is the missing axis. This veto adds it using
+# the opponent's cumulative goals-conceded over its last 6 games AT THE
+# RELEVANT VENUE (away side's away record; home side's home record); picks whose
+# opponent shipped <= the threshold are vetoed. Home-to-Score 84.9%->88.3% (keep
+# 49%), Away-to-Score 79.4%->81.2% (keep 49%); both stable in both date-halves.
+# The home side's threshold is looser because home teams score more, so a
+# moderately-solid away defence is still beatable; the away side is the more
+# fragile market so it needs the tighter cut.
+OO05_OPP_VENUE_GA6_VETO_HOME = 11   # Home-to-Score: away side conceded <= 11 in last 6 away
+OO05_OPP_VENUE_GA6_VETO_AWAY = 9    # Away-to-Score: home side conceded <= 9 in last 6 home
+OO05_OPP_VENUE_GA6_MIN = 6          # opponent must have 6 venue games for the sum to be meaningful
 
 OO05_WEAK_ROI_KEYWORDS = (
     "youth", "u17", "u19", "u20", "u21", "amateur", "friendly",
