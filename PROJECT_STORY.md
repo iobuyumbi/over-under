@@ -388,6 +388,26 @@ was leaking, driven by one losing day across every market:
     smallest sample of any shipped veto (n=32, 21 vetoed) and tuned on the same data
     it is scored on, so treat 81.8% as a direction, not a number.
 
+11. **Home Win — the away side's road-attack VOLUME was the last uncovered axis.**
+    Home Win already carried ten-plus vetoes, but every one that touched the
+    away team was **count/streak/rate** based — "away unbeaten ≥ 4 of 6", "away
+    scored in ≥ 3 of 6", "away won ≥ 2 of last 3 away", "away clean sheets".
+    None weight *how many* the away side scores on the road, so a team that
+    scores 2–3 a game away yet loses as often as it wins slips through every
+    gate and turns a "safe" home pick into a shootout (the same
+    count-vs-severity gap the O0.5TG opponent veto closed). Reading the 39
+    losses that survive the recent-form veto, the dominant residual pattern is
+    exactly that. One new single-axis veto
+    (`_away_road_attack_volume_veto`): block Home Win when the away team's
+    **total goals across its last up to 10 away games reaches 10**, a full
+    6-game sample required. Replaying the settled board: **66.9% → 71.9%** on
+    the full history (vetoes 36.6%), and **73.6% → 80.4%** on the
+    post-recent-form base (vetoes 34.5%). The signal is **monotonic in the
+    threshold** (each notch tighter lowers the vetoed win rate) and
+    **split-half stable**. **Honest caveat:** in-sample on n=320, and it
+    overlaps the recent-form veto on ~56% of the picks it removes — the mean
+    "away is a live threat" is real, but the exact lift is optimistic.
+
 The lesson repeated here: when a market has no profitable tier, *cut it* rather than
 keep re-tuning it; when you want more volume, *widen the value gate*, not the vetoes;
 when a market cannot be made perfect, *re-tighten the weak side and label the weak
