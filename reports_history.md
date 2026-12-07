@@ -4,6 +4,36 @@ Consolidated archive of generated reports (newest first): weekly/monthly
 performance reports plus a compact per-day digest of the market picks.
 Maintained automatically by `consolidate_reports.py` -- do not edit by hand.
 
+<!-- report: daily 2026-12-07 -->
+## Daily Picks — 2026-12-07
+
+### Home Win  (1)
+  👀 Chelmsford vs Hemel (Football Conference South) — Home Win · High 88.7%
+
+### Team Goals Over 0.5  (21)
+  🔥 M. Netanya vs M. Petah Tikva (Israeli League) — Home to Score · High 83.3%
+  ✅ Sevilla vs Malaga (Spanish La Liga) — Home to Score · Low 60.5%
+  ✅ Din. Bucharest vs Otelul Galati (Romanian Liga 1) — Home to Score · High 87.1%
+  ✅ Burgos vs Cadiz (Spanish Segunda) — Home to Score · Low 65.0%
+  ✅ Cordoba vs Las Palmas (Spanish Segunda) — Home to Score · High 84.3%
+  ✅ Rijeka vs Loko. Zagreb (Croatian HNL) — Home to Score · High 83.6%
+  ✅ Viborg vs SonderjyskE (Danish SAS Ligaen) — Home to Score · High 86.9%
+  ✅ Alverca vs Moreirense (Portuguese Liga) — Home to Score · Low 65.7%
+  ✅ Chelmsford vs Hemel (Football Conference South) — Home to Score · High 92.5%
+  ✅ Once Caldas vs Santa Fe (Colombia Prim A Finalizacion) — Home to Score · Low 64.3%
+  ✅ Guiseley vs Notts Co (English FA Cup) — Away to Score · Medium 66.0%
+  ✅ Hibernian vs Rangers (Scottish Premier) — Away to Score · High 86.2%
+  ✅ Burgos vs Cadiz (Spanish Segunda) — Away to Score · Medium 65.4%
+  ✅ Kasimpasa vs Goztepe (Turkish Super Lig) — Away to Score · High 81.9%
+  ✅ Panetolikos vs Atromitos (Greek Super League) — Away to Score · Low 57.7%
+  ✅ Wisla Plock vs Slask Wroclaw (Polish Ekstraklasa) — Away to Score · Medium 71.1%
+  ✅ Zorya vs Kudrivka (Ukrainian League) — Away to Score · Medium 74.6%
+  ✅ NK Veres Livne vs Livyi Bereh (Ukrainian League) — Away to Score · High 88.9%
+  ✅ Alverca vs Moreirense (Portuguese Liga) — Away to Score · Medium 71.1%
+  ✅ Radnicki Nis vs IMT New Belgrade (Serbian League) — Away to Score · High 78.3%
+  ✅ OFK Belgrade vs Cukaricki (Serbian League) — Away to Score · High 83.5%
+
+
 <!-- report: daily 2026-12-06 -->
 ## Daily Picks — 2026-12-06
 

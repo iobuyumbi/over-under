@@ -1,386 +1,193 @@
-📅 Daily Soccer Picks · 2026-12-06
+📅 Daily Soccer Picks · 2026-12-07
 Every fixture, split by market and side, grouped by confidence.
 
-📊 Over/Under 2.5 15 · BTTS 1 · Home Win 13 · Over 0.5 Team Goal 99
-   Total: 128 picks
+📊 Over/Under 2.5 15 · BTTS 0 · Home Win 1 · Over 0.5 Team Goal 17
+   Total: 33 picks
+   Window: 2026-12-06 → 2026-12-07
 
 Tier: 🔥 Premium · ✅ Solid · 👀 Watchlist    ⚠ weak-ROI caution
 
 ═══════════════════════════
-📊 YESTERDAY · 2026-12-05
+🏦 ACCA BANKERS · highest hit-rate legs  (6)
 ═══════════════════════════
-Market / Side  Tier       Tot  W    L   P  Pend  Win%
------------------------------------------------------
-Over 2.5       Solid      44   26   16  1  1     61.9%
-BTTS Yes       Solid      12   6    6   0  0     50.0%
-Home Win       Solid      2    1    1   0  0     50.0%
-Home Win       Watchlist  21   11   10  0  0     52.4%
-Home Win       ALL        23   12   11  0  0     52.2%
-Home to Score  Premium    29   24   4   1  0     85.7%
-Home to Score  Solid      116  90   18  1  7     83.3%
-Home to Score  ALL        145  114  22  2  7     83.8%
-Away to Score  Premium    11   8    2   0  1     80.0%
-Away to Score  Solid      115  88   20  2  5     81.5%
-Away to Score  ALL        126  96   22  2  6     81.4%
-TOTAL                     350  254  77  5  14    76.7%
+#  Match                         Market / Side  Conf   Est
+----------------------------------------------------------
+1  M. Netanya vs M. Petah Tikva  Home to Score  83.3%  82%
+2  Chelmsford vs Hemel           Home to Score  92.5%  81%
+3  Viborg vs SonderjyskE         Home to Score  86.9%  81%
+4  Cordoba vs Las Palmas         Home to Score  84.3%  81%
+5  Rijeka vs Loko. Zagreb        Home to Score  83.6%  81%
+6  Alverca vs Moreirense         Home to Score  65.7%  81%
+
+Est = our settled hit-rate for that market/side/tier · build a treble from 3
+
+═══════════════════════════
+📊 YESTERDAY · 2026-12-06
+═══════════════════════════
+Market / Side  Tier       Tot  W  L  P  Pend  Win%
+--------------------------------------------------
+Over 2.5       Solid      14   0  0  0  14    -
+Under 2.5      Solid      1    0  0  0  1     -
+BTTS Yes       Solid      1    0  0  0  1     -
+Home Win       Solid      1    0  0  0  1     -
+Home Win       Watchlist  12   0  0  0  12    -
+Home Win       ALL        13   0  0  0  13    -
+Home to Score  Premium    10   0  0  0  10    -
+Home to Score  Solid      55   0  0  0  55    -
+Home to Score  ALL        65   0  0  0  65    -
+Away to Score  Premium    3    0  0  0  3     -
+Away to Score  Solid      44   0  0  0  44    -
+Away to Score  ALL        47   0  0  0  47    -
+TOTAL                     141  0  0  0  141   -
 
 Tot = picks · W-L-P = win-loss-push (void) · Pend awaits settlement · Win% = W/(W+L)
 
 ═══════════════════════════
-📋 YESTERDAY PICKS · 2026-12-05
+📋 YESTERDAY PICKS · 2026-12-06
 ═══════════════════════════
-Market / Side  Match                       League            Result   Score   Flag
-----------------------------------------------------------------------------------
-Over 2.5       Man Utd vs Coventry         Premier League    Win      3-1
-Over 2.5       Chelsea vs Liverpool        Premier League    Win      3-0
-Over 2.5       Gateshead vs Hornchurch     National League   Win      3-2
-Over 2.5       Southend vs Harrogate       National League   Loss     1-1
-Over 2.5       Yeovil vs Hartlepool        National League   Win      0-3
-Over 2.5       Tamworth vs Altrincham      National League   Loss     1-1
-Over 2.5       Shrewsbury vs Burton        English FA Cup    Win      3-2
-Over 2.5       Port Vale vs Leyton Orient  English FA Cup    Win      2-2
-Over 2.5       Celtic vs St Johnstone      Scottish Premier  Win      5-1
-Over 2.5       Dundee vs Falkirk           Scottish Premier  Loss     1-0
-Over 2.5       Ross County vs East Fife    Scottish League…  Loss     2-0
-Over 2.5       Forfar vs Clyde             Scottish League…  Win      1-4
-Over 2.5       Forres Mech vs Inverurie …  Scottish Highla…  Win      6-7
-Over 2.5       Strathspey T vs Wick Acad…  Scottish Highla…  Win      3-0
-Over 2.5       Turriff U vs Deveronvale    Scottish Highla…  Win      2-4
-Over 2.5       Brora Rangers vs Formarti…  Scottish Highla…  Loss     1-1
-Over 2.5       Largs Thistle vs Edusport…  Scottish Lowlan…  Loss     1-0
-Over 2.5       Augsburg vs Cologne         German Bundesli…  Loss     2-0
-Over 2.5       RB Leipzig vs Mainz         German Bundesli…  Win      1-3
-Over 2.5       B Leverkusen vs B M'gladb…  German Bundesli…  Win      3-1
-Over 2.5       Racing vs Deportivo         Spanish La Liga   Pending  -
-Over 2.5       Paris FC vs Le Mans         French Ligue 1    Loss     0-0
-Over 2.5       Lens vs Le Havre            French Ligue 1    Loss     0-1
-Over 2.5       FC Andorra vs Real Oviedo   Spanish Segunda   Loss     1-0
-Over 2.5       Cracovia vs Widzew Lodz     Polish Ekstrakl…  Win      3-1
-Over 2.5       Motor Lublin vs Lech Pozn…  Polish Ekstrakl…  Win      2-2
-Over 2.5       Synot vs Jablonec           Czech Liga        Win      1-2
-Over 2.5       Sp. Rotterdam vs NEC Nijm…  Netherlands Lea…  Win      0-3
-Over 2.5       Willem II vs Feyenoord      Netherlands Lea…  Loss     1-0
-Over 2.5       AZ Alkmaar vs PSV Eindhov…  Netherlands Lea…  Win      1-2
-Over 2.5       Thun vs Lucerne             Swiss Super Lea…  Win      3-3
-Over 2.5       Airbus UK vs Briton Ferry…  Welsh Premier     Loss     1-1
-Over 2.5       CSKA vs Lokomotiv Sofia     Bulgarian League  Win      2-3
-Over 2.5       Bedford vs Morecambe        Football Confer…  Win      3-3
-Over 2.5       Wingate & F vs Cheshunt     Ryman Premier     Loss     2-0     ⚠
-Over 2.5       Carshalton vs Burgess Hill  Ryman Premier     Loss     0-1     ⚠
-Over 2.5       St Albans vs Dulwich H      Ryman Premier     Loss     1-1     ⚠
-Over 2.5       Eastbourne vs AFC Whytele…  Ryman Premier     Win      3-0     ⚠
-Over 2.5       Uxbridge vs Plymouth P      Southern League…  Push     POSTP…
-Over 2.5       Gosport Bor vs Berkhamsted  Southern League…  Win      2-2
-Over 2.5       Chertsey Town vs Bracknell  Southern League…  Loss     1-1
-Over 2.5       Hanworth Villa vs Malvern…  Southern League…  Win      3-0
-Over 2.5       Whitby vs Ashton Utd        Unibond Premier   Win      0-3
-Over 2.5       Quorn vs Rylands            Unibond Premier   Win      3-3
-BTTS Yes       Chelsea vs Liverpool        Premier League    Loss     3-0
-BTTS Yes       Southend vs Harrogate       National League   Win      1-1
-BTTS Yes       Yeovil vs Hartlepool        National League   Loss     0-3
-BTTS Yes       B Leverkusen vs B M'gladb…  German Bundesli…  Win      3-1
-BTTS Yes       Cracovia vs Widzew Lodz     Polish Ekstrakl…  Win      3-1
-BTTS Yes       F. Sittard vs PEC Zwolle    Netherlands Lea…  Loss     0-0
-BTTS Yes       Bedford vs Morecambe        Football Confer…  Win      3-3
-BTTS Yes       Chelmsford vs Slough        Football Confer…  Win      4-1
-BTTS Yes       Wingate & F vs Cheshunt     Ryman Premier     Loss     2-0
-BTTS Yes       St Albans vs Dulwich H      Ryman Premier     Win      1-1
-BTTS Yes       Anyang vs Gwangju           Korean K-League…  Loss     1-0     ⚠
-BTTS Yes       Seoul E-Land vs Daegu       Korean K-League…  Loss     0-2     ⚠
-Home Win       Slovan Liberec vs FC Brno   Czech Liga        Loss     0-0
-Home Win       Polessya Zhitomir vs Epit…  Ukrainian League  Win      6-0
-Home Win       Aston Villa vs C Palace     Premier League    Loss     3-3
-Home Win       Leeds vs Ipswich            Premier League    Win      2-1
-Home Win       Middlesbrough vs Derby      Football League…  Loss     1-1
-Home Win       Stoke vs QPR                Football League…  Win      1-0
-Home Win       Chesterfield vs Cheltenham  English FA Cup    Win      3-1
-Home Win       Wigan vs Barnsley           English FA Cup    Win      2-1
-Home Win       Celtic vs St Johnstone      Scottish Premier  Win      5-1
-Home Win       Airdrieonians vs Peterhead  Scottish League…  Win      3-0
-Home Win       Fraserburgh vs Rothes       Scottish Highla…  Win      4-0
-Home Win       Napoli vs Lecce             Italian Serie A   Loss     0-1
-Home Win       E Frankfurt vs W Bremen     German Bundesli…  Win      2-1
-Home Win       Paris FC vs Le Mans         French Ligue 1    Loss     0-0
-Home Win       Monaco vs Angers            French Ligue 1    Win      2-1
-Home Win       Amedspor vs Alanyaspor      Turkish Super L…  Loss     1-1
-Home Win       Aarhus vs Randers           Danish SAS Liga…  Loss     2-2
-Home Win       Hartberg vs GAK             Austrian Bundes…  Loss     1-2
-Home Win       Debrecen vs Kisvarda        Hungarian League  Win      2-0
-Home Win       CSKA vs Lokomotiv Sofia     Bulgarian League  Loss     2-3
-Home Win       Hednesford vs Darlington    Football Confer…  Loss     1-2
-Home Win       Dag & Red vs Folkestone     Football Confer…  Win      3-1
-Home Win       Havant & W vs Chippenham    Southern League…  Loss     1-1
-Home to Score  Portsmouth vs West Brom     Football League…  Loss     0-2
-Home to Score  Yeovil vs Hartlepool        National League   Loss     0-3
-Home to Score  Chesterfield vs Cheltenham  English FA Cup    Win      3-1
-Home to Score  Hamilton vs East Kilbride   Scottish League…  Win      1-1
-Home to Score  Strathspey T vs Wick Acad…  Scottish Highla…  Win      3-0
-Home to Score  Albion vs Newton S          Scottish Lowlan…  Win      4-2
-Home to Score  Freiburg vs Hoffenheim      German Bundesli…  Win      1-1
-Home to Score  E Frankfurt vs W Bremen     German Bundesli…  Win      2-1
-Home to Score  Lens vs Le Havre            French Ligue 1    Loss     0-1
-Home to Score  FC Andorra vs Real Oviedo   Spanish Segunda   Win      1-0
-Home to Score  Cracovia vs Widzew Lodz     Polish Ekstrakl…  Win      3-1
-Home to Score  Synot vs Jablonec           Czech Liga        Win      1-2
-Home to Score  Sp. Rotterdam vs NEC Nijm…  Netherlands Lea…  Loss     0-3
-Home to Score  Hartberg vs GAK             Austrian Bundes…  Win      1-2
-Home to Score  FC Zurich vs Lugano         Swiss Super Lea…  Win      1-1
-Home to Score  Karpaty Lvov vs Obolon Ki…  Ukrainian League  Win      1-0
-Home to Score  Airbus UK vs Briton Ferry…  Welsh Premier     Win      1-1
-Home to Score  M Tel Aviv vs Ironi Tiber…  Israeli League    Win      2-0
-Home to Score  Hednesford vs Darlington    Football Confer…  Win      1-2
-Home to Score  Tonbridge vs Dorking W      Football Confer…  Win      5-2
-Home to Score  Horsham vs Weston S-M.      Football Confer…  Win      2-1
-Home to Score  Ramsgate vs Three Bridges   Ryman Premier     Win      4-2
-Home to Score  Aveley vs Welling           Ryman Premier     Win      1-1
-Home to Score  St Albans vs Dulwich H      Ryman Premier     Win      1-1
-Home to Score  Uxbridge vs Plymouth P      Southern League…  Push     POSTP…
-Home to Score  Gosport Bor vs Berkhamsted  Southern League…  Win      2-2
-Home to Score  Havant & W vs Chippenham    Southern League…  Win      1-1
-Home to Score  Warrington vs Ilkeston      Unibond Premier   Win      3-2
-Home to Score  JEF United vs Kashima Ant…  Japanese J1 Lea…  Win      3-2
-Home to Score  Chelsea vs Liverpool        Premier League    Win      3-0
-Home to Score  Aston Villa vs C Palace     Premier League    Win      3-3
-Home to Score  Bournemouth vs Hull         Premier League    Loss     0-2
-Home to Score  Leeds vs Ipswich            Premier League    Win      2-1
-Home to Score  Brentford vs Man City       Premier League    Win      1-1
-Home to Score  Middlesbrough vs Derby      Football League…  Win      1-1
-Home to Score  Norwich vs Wrexham          Football League…  Win      1-1
-Home to Score  Wolves vs Southampton       Football League…  Win      4-1
-Home to Score  Stoke vs QPR                Football League…  Win      1-0
-Home to Score  Tranmere vs Salford         Football League…  Win      2-1
-Home to Score  Gateshead vs Hornchurch     National League   Win      3-2
-Home to Score  Southend vs Harrogate       National League   Win      1-1
-Home to Score  Worthing vs Boston Utd      National League   Win      2-0
-Home to Score  Aldershot vs Forest Green   National League   Win      2-5
-Home to Score  Solihull M vs Eastleigh     National League   Win      2-1
-Home to Score  Shrewsbury vs Burton        English FA Cup    Win      3-2
-Home to Score  Tamworth vs Altrincham      National League   Win      1-1
-Home to Score  Port Vale vs Leyton Orient  English FA Cup    Win      2-2
-Home to Score  Rochdale vs Newport Co      English FA Cup    Win      2-3
-Home to Score  Wigan vs Barnsley           English FA Cup    Win      2-1
-Home to Score  Dover vs Leicester          English FA Cup    Loss     0-5
-Home to Score  Celtic vs St Johnstone      Scottish Premier  Win      5-1
-Home to Score  Motherwell vs Kilmarnock    Scottish Premier  Loss     0-1
-Home to Score  Dundee vs Falkirk           Scottish Premier  Win      1-0
-Home to Score  Airdrieonians vs Peterhead  Scottish League…  Win      3-0
-Home to Score  Queen of Sth vs Montrose    Scottish League…  Win      1-1
-Home to Score  Ross County vs East Fife    Scottish League…  Win      2-0
-Home to Score  Forfar vs Clyde             Scottish League…  Win      1-4
-Home to Score  Stirling vs Edinburgh C     Scottish League…  Win      1-2
-Home to Score  Forres Mech vs Inverurie …  Scottish Highla…  Win      6-7
-Home to Score  Nairn County vs Keith       Scottish Highla…  Win      1-1
-Home to Score  Fraserburgh vs Rothes       Scottish Highla…  Win      4-0
-Home to Score  Turriff U vs Deveronvale    Scottish Highla…  Win      2-4
-Home to Score  Clachnacuddin vs Huntly     Scottish Highla…  Loss     0-2
-Home to Score  Musselburgh Ath vs Civil …  Scottish Lowlan…  Win      2-1
-Home to Score  Largs Thistle vs Edusport…  Scottish Lowlan…  Win      1-0
-Home to Score  Brora Rangers vs Formarti…  Scottish Highla…  Win      1-1
-Home to Score  Monza vs Como               Italian Serie A   Win      2-0
-Home to Score  Napoli vs Lecce             Italian Serie A   Loss     0-1
-Home to Score  Union Berlin vs Hamburg     German Bundesli…  Win      1-2
-Home to Score  RB Leipzig vs Mainz         German Bundesli…  Win      1-3
-Home to Score  Augsburg vs Cologne         German Bundesli…  Win      2-0
-Home to Score  B Leverkusen vs B M'gladb…  German Bundesli…  Win      3-1
-Home to Score  Racing vs Deportivo         Spanish La Liga   Pending  -
-Home to Score  Rayo Vallecano vs Levante   Spanish La Liga   Win      2-1
-Home to Score  Villarreal vs Sociedad      Spanish La Liga   Win      3-1
-Home to Score  Barcelona vs Celta Vigo     Spanish La Liga   Win      4-1
-Home to Score  Lille vs Auxerre            French Ligue 1    Win      1-1
-Home to Score  Paris FC vs Le Mans         French Ligue 1    Loss     0-0
-Home to Score  Monaco vs Angers            French Ligue 1    Win      2-1
-Home to Score  Nuremberg vs Bochum         German Bundesli…  Win      1-3
-Home to Score  Amedspor vs Alanyaspor      Turkish Super L…  Win      1-1
-Home to Score  Kaiserslautern vs Greuthe…  German Bundesli…  Win      3-2
-Home to Score  Real Sociedad B vs Leganes  Spanish Segunda   Win      2-0
-Home to Score  Tenerife vs Eldense         Spanish Segunda   Win      1-1
-Home to Score  Motor Lublin vs Lech Pozn…  Polish Ekstrakl…  Win      2-2
-Home to Score  Nafta Lendava vs Brinje G…  Slovenian League  Win      1-0
-Home to Score  Slovan Liberec vs FC Brno   Czech Liga        Loss     0-0
-Home to Score  NK Rudes vs NK Istra        Croatian HNL      Push     POSTP…
-Home to Score  Sparta Prague vs Mlada Bo…  Czech Liga        Win      2-2
-Home to Score  CFR Cluj vs Rapid Buch.     Romanian Liga 1   Loss     0-1
-Home to Score  Willem II vs Feyenoord      Netherlands Lea…  Win      1-0
-Home to Score  AZ Alkmaar vs PSV Eindhov…  Netherlands Lea…  Win      1-2
-Home to Score  F. Sittard vs PEC Zwolle    Netherlands Lea…  Loss     0-0
-Home to Score  Nacional vs Benfica         Portuguese Liga   Loss     0-4
-Home to Score  Rapid Vienna vs LASK Linz   Austrian Bundes…  Loss     0-1
-Home to Score  Thun vs Lucerne             Swiss Super Lea…  Win      3-3
-Home to Score  Olympiakos vs AEK Athens    Greek Super Lea…  Pending  -       ⚠
-Home to Score  LNZ Cherkasy vs Kolos Kov…  Ukrainian League  Win      4-0
-Home to Score  Polessya Zhitomir vs Epit…  Ukrainian League  Win      6-0
-Home to Score  The New Saints vs Penybont  Welsh Premier     Win      4-2
-Home to Score  Caernarfon vs Haverfordwe…  Welsh Premier     Pending  -
-Home to Score  H. Haifa vs M. Haifa        Israeli League    Loss     0-2
-Home to Score  CSKA vs Lokomotiv Sofia     Bulgarian League  Win      2-3
-Home to Score  Debrecen vs Kisvarda        Hungarian League  Win      2-0
-Home to Score  CSKA Sofia vs PFC Septemv…  Bulgarian League  Win      1-0
-Home to Score  Nyiregyhaza vs MTK          Hungarian League  Win      4-0
-Home to Score  Worksop vs Radcliffe Boro   Football Confer…  Win      3-1
-Home to Score  Macclesfield vs Chorley     Football Confer…  Loss     0-1
-Home to Score  Southport vs Merthyr        Football Confer…  Win      1-1
-Home to Score  Spalding Utd vs Buxton      Football Confer…  Win      3-1
-Home to Score  Chester vs Oxford C         Football Confer…  Loss     0-0
-Home to Score  Brackley vs Marine          Football Confer…  Win      2-2
-Home to Score  Hereford vs Hebburn Town    Football Confer…  Win      2-0
-Home to Score  Bedford vs Morecambe        Football Confer…  Win      3-3
-Home to Score  Chelmsford vs Slough        Football Confer…  Win      4-1
-Home to Score  AFC Totton vs Maidstone     Football Confer…  Loss     0-1
-Home to Score  Maidenhead vs Braintree     Football Confer…  Win      1-3
-Home to Score  Dag & Red vs Folkestone     Football Confer…  Win      3-1
-Home to Score  Stanway vs Dartford         Ryman Premier     Win      1-0
-Home to Score  Wingate & F vs Cheshunt     Ryman Premier     Win      2-0
-Home to Score  Cray W vs Chatham Town      Ryman Premier     Win      3-3
-Home to Score  Whitehawk vs Leatherhead    Ryman Premier     Win      2-2
-Home to Score  Enfield T vs Maldon & T     Ryman Premier     Win      5-1
-Home to Score  Eastbourne vs AFC Whytele…  Ryman Premier     Win      3-0
-Home to Score  Frome vs Yate               Southern League…  Win      2-1
-Home to Score  Lewes vs Brentwood T        Ryman Premier     Win      1-1
-Home to Score  Sholing vs Basingstoke      Southern League…  Win      5-2
-Home to Score  Chertsey Town vs Bracknell  Southern League…  Win      1-1
-Home to Score  Hanworth Villa vs Malvern…  Southern League…  Win      3-0
-Home to Score  Workington vs Avro          Unibond Premier   Win      2-6
-Home to Score  AFC Emley vs Leek           Unibond Premier   Win      1-3
-Home to Score  Lancaster vs Redcar Athle…  Unibond Premier   Loss     0-2
-Home to Score  Stockton T vs Gainsborough  Unibond Premier   Win      3-2
-Home to Score  Whitby vs Ashton Utd        Unibond Premier   Loss     0-3
-Home to Score  Quorn vs Rylands            Unibond Premier   Win      3-3
-Home to Score  Urawa Red Diamonds vs Nag…  Japanese J1 Lea…  Loss     0-0
-Home to Score  V-Varen Nagasaki vs Shimi…  Japanese J1 Lea…  Win      2-2
-Home to Score  Jeju United vs Bucheon      Korean K-League…  Win      3-0
-Home to Score  Cerezo Osaka vs Mito Holl…  Japanese J1 Lea…  Win      1-1
-Home to Score  Gimcheon Sangmu vs Pohang…  Korean K-League…  Win      4-1
-Home to Score  Anyang vs Gwangju           Korean K-League…  Win      1-0
-Home to Score  Aucas vs Universidad Cato…  Ecuador Liga Pro  Pending  -
-Home to Score  Palestino vs Everton de V…  Chile Primera     Pending  -
-Home to Score  La Serena vs Audax Italia…  Chile Primera     Pending  -
-Home to Score  Sportivo Ameliano vs Libe…  Paraguay League…  Pending  -
-Away to Score  Bristol C vs Swansea        Football League…  Win      2-4
-Away to Score  Peterborough vs Oxford      Football League…  Win      1-1
-Away to Score  Port Vale vs Leyton Orient  English FA Cup    Win      2-2
-Away to Score  St Mirren vs Hearts         Scottish Premier  Win      0-5
-Away to Score  Augsburg vs Cologne         German Bundesli…  Loss     2-0
-Away to Score  Hannover vs Hertha Berlin   German Bundesli…  Win      3-3
-Away to Score  Cracovia vs Widzew Lodz     Polish Ekstrakl…  Win      3-1
-Away to Score  Brackley vs Marine          Football Confer…  Win      2-2
-Away to Score  Wingate & F vs Cheshunt     Ryman Premier     Loss     2-0
-Away to Score  Seoul E-Land vs Daegu       Korean K-League…  Win      0-2
-Away to Score  Palestino vs Everton de V…  Chile Primera     Pending  -
-Away to Score  Chelsea vs Liverpool        Premier League    Loss     3-0
-Away to Score  Aston Villa vs C Palace     Premier League    Win      3-3
-Away to Score  Man Utd vs Coventry         Premier League    Win      3-1
-Away to Score  Bolton vs Blackburn         Football League…  Win      3-1
-Away to Score  Portsmouth vs West Brom     Football League…  Win      0-2
-Away to Score  Charlton vs Birmingham      Football League…  Win      2-1
-Away to Score  Norwich vs Wrexham          Football League…  Win      1-1
-Away to Score  Tranmere vs Salford         Football League…  Win      2-1
-Away to Score  Gateshead vs Hornchurch     National League   Win      3-2
-Away to Score  Southend vs Harrogate       National League   Win      1-1
-Away to Score  Yeovil vs Hartlepool        National League   Win      0-3
-Away to Score  Solihull M vs Eastleigh     National League   Win      2-1
-Away to Score  Tamworth vs Altrincham      National League   Win      1-1
-Away to Score  Reading vs Stockport        English FA Cup    Win      2-1
-Away to Score  Grimsby vs Oldham           English FA Cup    Win      3-2
-Away to Score  Rochdale vs Newport Co      English FA Cup    Win      2-3
-Away to Score  Celtic vs St Johnstone      Scottish Premier  Win      5-1
-Away to Score  Motherwell vs Kilmarnock    Scottish Premier  Win      0-1
-Away to Score  Aberdeen vs Dundee Utd      Scottish Premier  Win      1-2
-Away to Score  Dundee vs Falkirk           Scottish Premier  Loss     1-0
-Away to Score  Stenh'semuir vs Ayr         Scottish Champi…  Loss     1-0
-Away to Score  Ross County vs East Fife    Scottish League…  Loss     2-0
-Away to Score  Alloa vs Cove Rangers       Scottish League…  Win      1-3
-Away to Score  Hamilton vs East Kilbride   Scottish League…  Win      1-1
-Away to Score  Forfar vs Clyde             Scottish League…  Win      1-4
-Away to Score  Elgin City vs Annan         Scottish League…  Loss     1-0
-Away to Score  Kelty Hearts vs Spartans    Scottish League…  Win      2-1
-Away to Score  Forres Mech vs Inverurie …  Scottish Highla…  Win      6-7
-Away to Score  Turriff U vs Deveronvale    Scottish Highla…  Win      2-4
-Away to Score  Brora Rangers vs Formarti…  Scottish Highla…  Win      1-1
-Away to Score  Renfrew vs Gretna           Scottish Lowlan…  Win      6-1
-Away to Score  Monza vs Como               Italian Serie A   Loss     2-0
-Away to Score  Freiburg vs Hoffenheim      German Bundesli…  Win      1-1
-Away to Score  RB Leipzig vs Mainz         German Bundesli…  Win      1-3
-Away to Score  E Frankfurt vs W Bremen     German Bundesli…  Win      2-1
-Away to Score  B Leverkusen vs B M'gladb…  German Bundesli…  Win      3-1
-Away to Score  Racing vs Deportivo         Spanish La Liga   Pending  -
-Away to Score  Rayo Vallecano vs Levante   Spanish La Liga   Win      2-1
-Away to Score  Lille vs Auxerre            French Ligue 1    Win      1-1
-Away to Score  Lens vs Le Havre            French Ligue 1    Win      0-1
-Away to Score  Zenit vs Baltika            Russian Premier   Win      1-1
-Away to Score  Terek Grozny vs Lok. Mosc…  Russian Premier   Win      2-2
-Away to Score  Rodina Moscow vs CSKA Mos…  Russian Premier   Win      7-3
-Away to Score  Basaksehir vs Fenerbahce    Turkish Super L…  Win      2-2
-Away to Score  Nuremberg vs Bochum         German Bundesli…  Win      1-3
-Away to Score  Real Sociedad B vs Leganes  Spanish Segunda   Loss     2-0
-Away to Score  FC Andorra vs Real Oviedo   Spanish Segunda   Loss     1-0
-Away to Score  Motor Lublin vs Lech Pozn…  Polish Ekstrakl…  Win      2-2
-Away to Score  GKS Katowice vs Legia War…  Polish Ekstrakl…  Win      1-1
-Away to Score  NK Rudes vs NK Istra        Croatian HNL      Push     POSTP…
-Away to Score  Synot vs Jablonec           Czech Liga        Win      1-2
-Away to Score  Slaven vs Hajduk Split      Croatian HNL      Push     POSTP…
-Away to Score  Aalesund vs Bodo Glimt      Norwegian Tippe…  Win      1-4
-Away to Score  Valerenga vs Rosenborg      Norwegian Tippe…  Win      3-3
-Away to Score  CFR Cluj vs Rapid Buch.     Romanian Liga 1   Win      0-1
-Away to Score  Willem II vs Feyenoord      Netherlands Lea…  Loss     1-0
-Away to Score  Sp. Rotterdam vs NEC Nijm…  Netherlands Lea…  Win      0-3
-Away to Score  AZ Alkmaar vs PSV Eindhov…  Netherlands Lea…  Win      1-2
-Away to Score  F. Sittard vs PEC Zwolle    Netherlands Lea…  Loss     0-0
-Away to Score  Thun vs Lucerne             Swiss Super Lea…  Win      3-3
-Away to Score  Vaduz vs Young Boys         Swiss Super Lea…  Win      0-1
-Away to Score  FC Zurich vs Lugano         Swiss Super Lea…  Win      1-1
-Away to Score  LNZ Cherkasy vs Kolos Kov…  Ukrainian League  Loss     4-0
-Away to Score  Llandudno vs Cambrian Uni…  Welsh Premier     Win      2-4
-Away to Score  Airbus UK vs Briton Ferry…  Welsh Premier     Win      1-1
-Away to Score  Barry Town vs Colwyn Bay    Welsh Premier     Win      1-1
-Away to Score  H. Haifa vs M. Haifa        Israeli League    Win      0-2
-Away to Score  M Tel Aviv vs Ironi Tiber…  Israeli League    Loss     2-0
-Away to Score  Ujpest Dozsa vs Paksi SE    Hungarian League  Win      2-1
-Away to Score  CSKA vs Lokomotiv Sofia     Bulgarian League  Win      2-3
-Away to Score  Nyiregyhaza vs MTK          Hungarian League  Loss     4-0
-Away to Score  Macclesfield vs Chorley     Football Confer…  Win      0-1
-Away to Score  Southport vs Merthyr        Football Confer…  Win      1-1
-Away to Score  Spalding Utd vs Buxton      Football Confer…  Win      3-1
-Away to Score  Chester vs Oxford C         Football Confer…  Loss     0-0
-Away to Score  Spennymoor vs Telford       Football Confer…  Win      1-3
-Away to Score  Hereford vs Hebburn Town    Football Confer…  Loss     2-0
-Away to Score  Harborough T vs Scarborou…  Football Confer…  Win      1-1
-Away to Score  Bedford vs Morecambe        Football Confer…  Win      3-3
-Away to Score  Chelmsford vs Slough        Football Confer…  Win      4-1
-Away to Score  AFC Totton vs Maidstone     Football Confer…  Win      0-1
-Away to Score  Maidenhead vs Braintree     Football Confer…  Win      1-3
-Away to Score  Walton & H vs Billericay    Football Confer…  Win      1-4
-Away to Score  Farnborough vs Truro City   Football Confer…  Win      1-2
-Away to Score  Hampton & R vs Farnham To…  Football Confer…  Win      0-2
-Away to Score  Carshalton vs Burgess Hill  Ryman Premier     Win      0-1
-Away to Score  Whitehawk vs Leatherhead    Ryman Premier     Win      2-2
-Away to Score  Eastbourne vs AFC Whytele…  Ryman Premier     Loss     3-0
-Away to Score  St Albans vs Dulwich H      Ryman Premier     Win      1-1
-Away to Score  Lewes vs Brentwood T        Ryman Premier     Win      1-1
-Away to Score  Gloucester vs Chichester C  Southern League…  Win      1-4
-Away to Score  Gosport Bor vs Berkhamsted  Southern League…  Win      2-2
-Away to Score  Sholing vs Basingstoke      Southern League…  Win      5-2
-Away to Score  Chertsey Town vs Bracknell  Southern League…  Win      1-1
-Away to Score  Evesham vs Poole Town       Southern League…  Win      0-3
-Away to Score  Hanworth Villa vs Malvern…  Southern League…  Loss     3-0
-Away to Score  Havant & W vs Chippenham    Southern League…  Win      1-1
-Away to Score  Warrington vs Ilkeston      Unibond Premier   Win      3-2
-Away to Score  Bamber Br. vs Curzon A      Unibond Premier   Win      2-4
-Away to Score  Alfreton vs Cleethorpes T   Unibond Premier   Win      0-5
-Away to Score  Lancaster vs Redcar Athle…  Unibond Premier   Win      0-2
-Away to Score  Stockton T vs Gainsborough  Unibond Premier   Win      3-2
-Away to Score  Whitby vs Ashton Utd        Unibond Premier   Win      0-3
-Away to Score  Quorn vs Rylands            Unibond Premier   Win      3-3
-Away to Score  Tokyo Verdy vs Kyoto Sanga  Japanese J1 Lea…  Loss     1-0
-Away to Score  Urawa Red Diamonds vs Nag…  Japanese J1 Lea…  Loss     0-0
-Away to Score  Anyang vs Gwangju           Korean K-League…  Loss     1-0
-Away to Score  Ventforet Kofu vs Sagan T…  Japanese J2 Lea…  Win      1-3
-Away to Score  Tochigi City vs Tegevajar…  Japanese J2 Lea…  Win      0-1
-Away to Score  Tokushima Vortis vs Jubil…  Japanese J2 Lea…  Win      1-1
-Away to Score  Manta vs Mushuc Runa        Ecuador Liga Pro  Win      3-4
-Away to Score  Aucas vs Universidad Cato…  Ecuador Liga Pro  Pending  -
-Away to Score  La Serena vs Audax Italia…  Chile Primera     Pending  -
-Away to Score  Sportivo Ameliano vs Libe…  Paraguay League…  Pending  -
-Away to Score  Deportivo Tachira vs Cara…  Venezuela Prime…  Pending  -
+Market / Side  Match                       League            Result   Score  Flag
+---------------------------------------------------------------------------------
+Over 2.5       Crewe vs Plymouth           English FA Cup    Pending  -
+Over 2.5       Lazio vs Atalanta           Italian Serie A   Pending  -      ⚠
+Over 2.5       Juventus vs Udinese         Italian Serie A   Pending  -      ⚠
+Over 2.5       Milan vs Parma              Italian Serie A   Pending  -      ⚠
+Over 2.5       Besiktas vs Samsunspor      Turkish Super L…  Pending  -
+Over 2.5       Midtjylland vs Silkeborg    Danish SAS Liga…  Pending  -
+Over 2.5       Tromso vs IK Start          Norwegian Tippe…  Pending  -
+Over 2.5       Sturm Graz vs Aus. Vienna   Austrian Bundes…  Pending  -
+Over 2.5       Dynamo Kyiv vs Metalist     Ukrainian League  Pending  -
+Over 2.5       FK Rad vs Partizan          Serbian League    Pending  -
+Over 2.5       Cruz Azul vs Toluca         Mexican Primera…  Pending  -
+Over 2.5       Daejeon Hana Citizen vs U…  Korean K-League…  Pending  -
+Over 2.5       Cobresal vs Colo-Colo       Chile Primera     Pending  -
+Over 2.5       Universidad de Concepcion…  Chile Primera     Pending  -
+Under 2.5      Loko. Plovdiv vs Levski S…  Bulgarian League  Pending  -
+BTTS Yes       Lazio vs Atalanta           Italian Serie A   Pending  -
+Home Win       PAOK Salonika vs Volos NFC  Greek Super Lea…  Pending  -
+Home Win       Salisbury FC vs Blackpool   English FA Cup    Pending  -
+Home Win       Juventus vs Udinese         Italian Serie A   Pending  -
+Home Win       Besiktas vs Samsunspor      Turkish Super L…  Pending  -
+Home Win       Ajax vs Utrecht             Netherlands Lea…  Pending  -
+Home Win       Piast Gliwice vs Jagiello…  Polish Ekstrakl…  Pending  -
+Home Win       Nordsjaelland vs Lyngby     Danish SAS Liga…  Pending  -
+Home Win       Panathinaikos vs Aris Sal…  Greek Super Lea…  Pending  -
+Home Win       Sydney FC vs Melbourne Vic  Australian A-Le…  Pending  -
+Home Win       Arda vs Dunav Ruse          Bulgarian League  Pending  -
+Home Win       Dallas vs St. Louis City …  MLS               Pending  -
+Home Win       Daejeon Hana Citizen vs U…  Korean K-League…  Pending  -      ⚠
+Home Win       Deportivo Cuenca vs Delfin  Ecuador Liga Pro  Pending  -
+Home to Score  Crewe vs Plymouth           English FA Cup    Pending  -
+Home to Score  Besiktas vs Samsunspor      Turkish Super L…  Pending  -
+Home to Score  Wolfsburg vs FC Magdeburg   German Bundesli…  Pending  -
+Home to Score  Sturm Graz vs Aus. Vienna   Austrian Bundes…  Pending  -
+Home to Score  Arda vs Dunav Ruse          Bulgarian League  Pending  -
+Home to Score  FK Rad vs Partizan          Serbian League    Pending  -
+Home to Score  Vancouver W vs San Jose     MLS               Pending  -
+Home to Score  Cruz Azul vs Toluca         Mexican Primera…  Pending  -
+Home to Score  Vegalta Sendai vs Shonan …  Japanese J2 Lea…  Pending  -
+Home to Score  Deportivo Cuenca vs Delfin  Ecuador Liga Pro  Pending  -
+Home to Score  Everton vs Fulham           Premier League    Pending  -
+Home to Score  Newcastle vs Sunderland     Premier League    Pending  -
+Home to Score  Burnley vs Preston          Football League…  Pending  -
+Home to Score  Salisbury FC vs Blackpool   English FA Cup    Pending  -
+Home to Score  Plymouth P vs Barnet        English FA Cup    Pending  -
+Home to Score  Genoa vs Torino             Italian Serie A   Pending  -
+Home to Score  Juventus vs Udinese         Italian Serie A   Pending  -
+Home to Score  Lazio vs Atalanta           Italian Serie A   Pending  -
+Home to Score  Milan vs Parma              Italian Serie A   Pending  -
+Home to Score  Troyes vs Lyon              French Ligue 1    Pending  -
+Home to Score  Marseille vs Nice           French Ligue 1    Pending  -
+Home to Score  Trabzonspor vs Corum        Turkish Super L…  Pending  -
+Home to Score  Heerenveen vs Cambuur       Netherlands Lea…  Pending  -
+Home to Score  Genclerbirligi vs Eyupspor  Turkish Super L…  Pending  -
+Home to Score  Den Haag vs Excelsior       Netherlands Lea…  Pending  -
+Home to Score  Ajax vs Utrecht             Netherlands Lea…  Pending  -
+Home to Score  Piast Gliwice vs Jagiello…  Polish Ekstrakl…  Pending  -
+Home to Score  B. vs Zlin                  Czech Liga        Pending  -
+Home to Score  FK Krasnodar vs Rubin       Russian Premier   Pending  -
+Home to Score  Viktoria Plzen vs Teplice   Czech Liga        Pending  -
+Home to Score  St Pauli vs Heidenheim      German Bundesli…  Pending  -
+Home to Score  Darmstadt vs Braunschweig   German Bundesli…  Pending  -
+Home to Score  Nordsjaelland vs Lyngby     Danish SAS Liga…  Pending  -
+Home to Score  UT Arad vs Voluntari        Romanian Liga 1   Pending  -
+Home to Score  Midtjylland vs Silkeborg    Danish SAS Liga…  Pending  -
+Home to Score  Panathinaikos vs Aris Sal…  Greek Super Lea…  Pending  -      ⚠
+Home to Score  PAOK Salonika vs Volos NFC  Greek Super Lea…  Pending  -      ⚠
+Home to Score  Celta de Vigo B vs Mallor…  Spanish Segunda   Pending  -
+Home to Score  St Gallen vs Grasshoppers   Swiss Super Lea…  Pending  -
+Home to Score  Castellon vs Almeria        Spanish Segunda   Pending  -
+Home to Score  AD Ceuta vs Albacete        Spanish Segunda   Pending  -
+Home to Score  Girona vs Valladolid        Spanish Segunda   Pending  -
+Home to Score  KFUM Oslo vs Fredrikstad    Norwegian Tippe…  Pending  -
+Home to Score  Ried vs Swarovski Wattens   Austrian Bundes…  Pending  -
+Home to Score  Maribor vs NK Radomlje      Slovenian League  Pending  -
+Home to Score  NK Celje vs Bravo Publikum  Slovenian League  Pending  -
+Home to Score  NK Varazdin vs HNK Gorica   Croatian HNL      Pending  -
+Home to Score  Dinamo Zagreb vs Osijek     Croatian HNL      Pending  -
+Home to Score  Estrela vs Gil Vicente      Portuguese Liga   Pending  -
+Home to Score  Famalicao vs Academico de…  Portuguese Liga   Pending  -
+Home to Score  Dynamo Kyiv vs Metalist     Ukrainian League  Pending  -
+Home to Score  Bukovyna Chernivtsi vs Ch…  Ukrainian League  Pending  -
+Home to Score  Macva Sabac vs Radnik Sur…  Serbian League    Pending  -
+Home to Score  Zalaegerszeg vs Gyori ETO   Hungarian League  Pending  -
+Home to Score  Puskas FA FC vs Vasas       Hungarian League  Pending  -
+Home to Score  Beitar J'salem vs H Beer …  Israeli League    Pending  -
+Home to Score  Independiente M vs Atleti…  Colombia Prim A…  Pending  -
+Home to Score  Once Caldas vs Santa Fe     Colombia Prim A…  Pending  -
+Home to Score  Kataller Toyama vs Omiya …  Japanese J2 Lea…  Pending  -
+Home to Score  Kashiwa Reysol vs Avispa …  Japanese J1 Lea…  Pending  -
+Home to Score  Daejeon Hana Citizen vs U…  Korean K-League…  Pending  -
+Home to Score  Gangwon vs FC Seoul         Korean K-League…  Pending  -
+Home to Score  Cobresal vs Colo-Colo       Chile Primera     Pending  -
+Home to Score  Tecnico Universitario vs …  Ecuador Liga Pro  Pending  -
+Home to Score  River Plate vs Independie…  Liga Prof Argen…  Pending  -
+Away to Score  Wolfsberger vs Austria Lu…  Austrian Bundes…  Pending  -
+Away to Score  Gamba Osaka vs Yokohama F…  Japanese J1 Lea…  Pending  -
+Away to Score  Barcelona de G vs Macara    Ecuador Liga Pro  Pending  -
+Away to Score  Everton vs Fulham           Premier League    Pending  -
+Away to Score  Fylde vs Luton              English FA Cup    Pending  -
+Away to Score  Lazio vs Atalanta           Italian Serie A   Pending  -
+Away to Score  Getafe vs Valencia          Spanish La Liga   Pending  -
+Away to Score  Rennes vs Brest             French Ligue 1    Pending  -
+Away to Score  Go A Eagles vs FC Twente    Netherlands Lea…  Pending  -
+Away to Score  Radomiak Radom vs Rakow C…  Polish Ekstrakl…  Pending  -
+Away to Score  FK Krasnodar vs Rubin       Russian Premier   Pending  -
+Away to Score  Darmstadt vs Braunschweig   German Bundesli…  Pending  -
+Away to Score  Botosani vs Uni Cluj        Romanian Liga 1   Pending  -
+Away to Score  Nordsjaelland vs Lyngby     Danish SAS Liga…  Pending  -
+Away to Score  Midtjylland vs Silkeborg    Danish SAS Liga…  Pending  -
+Away to Score  Brondby vs OB Odense        Danish SAS Liga…  Pending  -
+Away to Score  Asteras T. vs Kifisia       Greek Super Lea…  Pending  -      ⚠
+Away to Score  Basel vs Servette           Swiss Super Lea…  Pending  -
+Away to Score  Lausanne vs FC Sion         Swiss Super Lea…  Pending  -
+Away to Score  Celta de Vigo B vs Mallor…  Spanish Segunda   Pending  -
+Away to Score  Sp. Gijon vs Granada        Spanish Segunda   Pending  -
+Away to Score  AD Ceuta vs Albacete        Spanish Segunda   Pending  -
+Away to Score  Girona vs Valladolid        Spanish Segunda   Pending  -
+Away to Score  Sarpsborg vs Brann          Norwegian Tippe…  Pending  -
+Away to Score  KFUM Oslo vs Fredrikstad    Norwegian Tippe…  Pending  -
+Away to Score  Kristiansund vs Lillestrom  Norwegian Tippe…  Pending  -
+Away to Score  Ried vs Swarovski Wattens   Austrian Bundes…  Pending  -
+Away to Score  Sturm Graz vs Aus. Vienna   Austrian Bundes…  Pending  -
+Away to Score  Estrela vs Gil Vicente      Portuguese Liga   Pending  -
+Away to Score  Arda vs Dunav Ruse          Bulgarian League  Pending  -
+Away to Score  Spartak Varna vs Botev Pl…  Bulgarian League  Pending  -
+Away to Score  Honved vs Ferencvaros       Hungarian League  Pending  -
+Away to Score  New England vs Columbus C…  MLS               Pending  -
+Away to Score  Charlotte FC vs Cincinnati  MLS               Pending  -
+Away to Score  Vancouver W vs San Jose     MLS               Pending  -
+Away to Score  Atletico Bucaramanga vs M…  Colombia Prim A…  Pending  -
+Away to Score  Cruz Azul vs Toluca         Mexican Primera…  Pending  -
+Away to Score  Kataller Toyama vs Omiya …  Japanese J2 Lea…  Pending  -
+Away to Score  Imabari vs Oita Trinita     Japanese J2 Lea…  Pending  -
+Away to Score  Jeonbuk H M vs Incheon Un…  Korean K-League…  Pending  -
+Away to Score  Daejeon Hana Citizen vs U…  Korean K-League…  Pending  -
+Away to Score  Gangwon vs FC Seoul         Korean K-League…  Pending  -
+Away to Score  Cobresal vs Colo-Colo       Chile Primera     Pending  -
+Away to Score  O'Higgins vs Coquimbo Uni…  Chile Primera     Pending  -
+Away to Score  Universidad de Concepcion…  Chile Primera     Pending  -
+Away to Score  Orgryte IS vs Varbergs Bo…  Swedish Play-of…  Pending  -
+Away to Score  Univ de Chile vs Union La…  Chile Primera     Pending  -
 
 ⚠ = league keeps failing (auto-blocked on that market)
 
@@ -389,185 +196,83 @@ Away to Score  Deportivo Tachira vs Cara…  Venezuela Prime…  Pending  -
 ═══════════════════════════
 ── ⬆️ OVER 2.5  (14) ──
 ━━━ 🟢 HIGH CONFIDENCE  (14) ━━━
-#   Match                             League                Conf   Tier
------------------------------------------------------------------------
-1   Dynamo Kyiv vs Metalist           Ukrainian League      82.7%  ✅
-2   Midtjylland vs Silkeborg          Danish SAS Ligaen     82.0%  ✅
-3   Cruz Azul vs Toluca               Mexican Primera Ape…  75.3%  ✅⚠
-4   Sturm Graz vs Aus. Vienna         Austrian Bundesliga   74.8%  ✅
-5   Milan vs Parma                    Italian Serie A       73.9%  ✅⚠
-6   FK Rad vs Partizan                Serbian League        70.8%  ✅
-7   Daejeon Hana Citizen vs Ulsan H…  Korean K-League 1     66.8%  ✅⚠
-8   Lazio vs Atalanta                 Italian Serie A       66.8%  ✅⚠
-9   Universidad de Concepcion vs Un…  Chile Primera         66.2%  ✅⚠
-10  Cobresal vs Colo-Colo             Chile Primera         66.0%  ✅⚠
-11  Crewe vs Plymouth                 English FA Cup        66.0%  ✅
-12  Juventus vs Udinese               Italian Serie A       66.0%  ✅⚠
-13  Tromso vs IK Start                Norwegian Tippeliga…  63.5%  ✅
-14  Besiktas vs Samsunspor            Turkish Super Lig     61.8%  ✅
+#   Match                       Date        League              Conf   Tier
+---------------------------------------------------------------------------
+1   Dynamo Kyiv vs Metalist     2026-12-06  Ukrainian League    82.7%  ✅
+2   Midtjylland vs Silkeborg    2026-12-06  Danish SAS Ligaen   82.0%  ✅
+3   Cruz Azul vs Toluca         2026-12-06  Mexican Primera A…  75.3%  ✅⚠
+4   Sturm Graz vs Aus. Vienna   2026-12-06  Austrian Bundesli…  74.8%  ✅
+5   Milan vs Parma              2026-12-06  Italian Serie A     73.9%  ✅⚠
+6   FK Rad vs Partizan          2026-12-06  Serbian League      70.8%  ✅
+7   Daejeon Hana Citizen vs U…  2026-12-06  Korean K-League 1   66.8%  ✅⚠
+8   Lazio vs Atalanta           2026-12-06  Italian Serie A     66.8%  ✅⚠
+9   Universidad de Concepcion…  2026-12-06  Chile Primera       66.2%  ✅⚠
+10  Cobresal vs Colo-Colo       2026-12-06  Chile Primera       66.0%  ✅⚠
+11  Crewe vs Plymouth           2026-12-06  English FA Cup      66.0%  ✅
+12  Juventus vs Udinese         2026-12-06  Italian Serie A     66.0%  ✅⚠
+13  Tromso vs IK Start          2026-12-06  Norwegian Tippeli…  63.5%  ✅
+14  Besiktas vs Samsunspor      2026-12-06  Turkish Super Lig   61.8%  ✅
 
 ── ⬇️ UNDER 2.5  (1) ──
 ━━━ 🟢 HIGH CONFIDENCE  (1) ━━━
-#  Match                          League            Conf   Tier
----------------------------------------------------------------
-1  Loko. Plovdiv vs Levski Sofia  Bulgarian League  80.9%  ✅
+#  Match                       Date        League            Conf   Tier
+------------------------------------------------------------------------
+1  Loko. Plovdiv vs Levski S…  2026-12-06  Bulgarian League  80.9%  ✅
 
 ═══════════════════════════
-🎯 BTTS (YES / NO)  (1)
+🎯 BTTS (YES / NO)  (0)
 ═══════════════════════════
-── ✅ BTTS YES  (1) ──
+— none
+
+═══════════════════════════
+🏠 HOME WIN  (1)
+═══════════════════════════
 ━━━ 🟢 HIGH CONFIDENCE  (1) ━━━
-#  Match              League           Conf   Tier
---------------------------------------------------
-1  Lazio vs Atalanta  Italian Serie A  65.9%  ✅
+#  Match                Date        League              Conf   Tier
+-------------------------------------------------------------------
+1  Chelmsford vs Hemel  2026-12-07  Football Conferen…  88.7%  👀
 
 ═══════════════════════════
-🏠 HOME WIN  (13)
+🎯 OVER 0.5 TEAM GOAL  (17)
 ═══════════════════════════
-━━━ 🟢 HIGH CONFIDENCE  (13) ━━━
-#   Match                             League               Conf   Tier
-----------------------------------------------------------------------
-1   Deportivo Cuenca vs Delfin        Ecuador Liga Pro     91.2%  👀
-2   PAOK Salonika vs Volos NFC        Greek Super League   91.0%  ✅
-3   Sydney FC vs Melbourne Vic        Australian A-League  91.0%  👀
-4   Juventus vs Udinese               Italian Serie A      90.8%  👀
-5   Daejeon Hana Citizen vs Ulsan H…  Korean K-League 1    88.7%  👀⚠
-6   Besiktas vs Samsunspor            Turkish Super Lig    85.8%  👀
-7   Panathinaikos vs Aris Salonika    Greek Super League   82.2%  👀
-8   Dallas vs St. Louis City SC       MLS                  78.5%  👀⚠
-9   Arda vs Dunav Ruse                Bulgarian League     77.1%  👀
-10  Ajax vs Utrecht                   Netherlands League   73.7%  👀
-11  Piast Gliwice vs Jagiellonia      Polish Ekstraklasa   72.2%  👀
-12  Nordsjaelland vs Lyngby           Danish SAS Ligaen    72.0%  👀
-13  Salisbury FC vs Blackpool         English FA Cup       71.5%  👀
+── 🏠 HOME TO SCORE  (8) ──
+━━━ 🟢 HIGH CONFIDENCE  (5) ━━━
+#  Match                       Date        League              Conf   Tier
+--------------------------------------------------------------------------
+1  Chelmsford vs Hemel         2026-12-07  Football Conferen…  92.5%  ✅
+2  Viborg vs SonderjyskE       2026-12-07  Danish SAS Ligaen   86.9%  ✅
+3  Cordoba vs Las Palmas       2026-12-07  Spanish Segunda     84.3%  ✅
+4  Rijeka vs Loko. Zagreb      2026-12-07  Croatian HNL        83.6%  ✅
+5  M. Netanya vs M. Petah Ti…  2026-12-07  Israeli League      83.3%  🔥
 
-═══════════════════════════
-🎯 OVER 0.5 TEAM GOAL  (99)
-═══════════════════════════
-── 🏠 HOME TO SCORE  (63) ──
-━━━ 🟢 HIGH CONFIDENCE  (38) ━━━
-#   Match                             League                Conf   Tier
+━━━ 🔵 LOW CONFIDENCE  (3) ━━━
+#  Match                    Date        League              Conf   Tier
 -----------------------------------------------------------------------
-1   Vancouver W vs San Jose           MLS                   94.7%  🔥
-2   Ajax vs Utrecht                   Netherlands League    94.6%  ✅
-3   Wolfsburg vs FC Magdeburg         German Bundesliga 2   93.9%  🔥
-4   Maribor vs NK Radomlje            Slovenian League      93.5%  ✅
-5   Nordsjaelland vs Lyngby           Danish SAS Ligaen     92.3%  ✅
-6   Genclerbirligi vs Eyupspor        Turkish Super Lig     92.0%  ✅
-7   Milan vs Parma                    Italian Serie A       91.5%  ✅
-8   St Gallen vs Grasshoppers         Swiss Super League    90.8%  ✅
-9   Beitar J'salem vs H Beer Sheva    Israeli League        90.4%  ✅
-10  Midtjylland vs Silkeborg          Danish SAS Ligaen     90.3%  ✅
-11  Daejeon Hana Citizen vs Ulsan H…  Korean K-League 1     89.9%  ✅
-12  Besiktas vs Samsunspor            Turkish Super Lig     89.2%  🔥
-13  PAOK Salonika vs Volos NFC        Greek Super League    89.2%  ✅
-14  Den Haag vs Excelsior             Netherlands League    89.1%  ✅
-15  Kashiwa Reysol vs Avispa Fukuoka  Japanese J1 League    89.1%  ✅
-16  Vegalta Sendai vs Shonan Bellma…  Japanese J2 League    88.8%  🔥
-17  Juventus vs Udinese               Italian Serie A       88.7%  ✅
-18  Sturm Graz vs Aus. Vienna         Austrian Bundesliga   88.7%  🔥
-19  Panathinaikos vs Aris Salonika    Greek Super League    87.1%  ✅
-20  KFUM Oslo vs Fredrikstad          Norwegian Tippeliga…  86.7%  ✅
-21  St Pauli vs Heidenheim            German Bundesliga 2   86.7%  ✅
-22  Deportivo Cuenca vs Delfin        Ecuador Liga Pro      85.6%  🔥
-23  Heerenveen vs Cambuur             Netherlands League    85.2%  ✅
-24  Lazio vs Atalanta                 Italian Serie A       84.7%  ✅
-25  Crewe vs Plymouth                 English FA Cup        84.4%  🔥
-26  Trabzonspor vs Corum              Turkish Super Lig     84.1%  ✅
-27  Darmstadt vs Braunschweig         German Bundesliga 2   83.5%  ✅
-28  FK Rad vs Partizan                Serbian League        83.3%  🔥
-29  Cobresal vs Colo-Colo             Chile Primera         83.1%  ✅
-30  Castellon vs Almeria              Spanish Segunda       82.3%  ✅
-31  FK Krasnodar vs Rubin             Russian Premier       82.3%  ✅
-32  Piast Gliwice vs Jagiellonia      Polish Ekstraklasa    81.7%  ✅
-33  NK Celje vs Bravo Publikum        Slovenian League      80.6%  ✅
-34  Arda vs Dunav Ruse                Bulgarian League      80.4%  🔥
-35  Dinamo Zagreb vs Osijek           Croatian HNL          79.6%  ✅
-36  Dynamo Kyiv vs Metalist           Ukrainian League      78.8%  ✅
-37  Plymouth P vs Barnet              English FA Cup        78.8%  ✅
-38  Troyes vs Lyon                    French Ligue 1        78.1%  ✅
+1  Alverca vs Moreirense    2026-12-07  Portuguese Liga     65.7%  ✅
+2  Burgos vs Cadiz          2026-12-07  Spanish Segunda     65.0%  ✅
+3  Once Caldas vs Santa Fe  2026-12-07  Colombia Prim A F…  64.3%  ✅
 
-━━━ 🟡 MEDIUM CONFIDENCE  (21) ━━━
-#   Match                             League                Conf   Tier
------------------------------------------------------------------------
-1   Viktoria Plzen vs Teplice         Czech Liga            77.7%  ✅
-2   Tecnico Universitario vs Orense   Ecuador Liga Pro      76.8%  ✅
-3   Newcastle vs Sunderland           Premier League        76.5%  ✅
-4   Girona vs Valladolid              Spanish Segunda       75.8%  ✅
-5   NK Varazdin vs HNK Gorica         Croatian HNL          75.8%  ✅
-6   Estrela vs Gil Vicente            Portuguese Liga       75.6%  ✅
-7   Marseille vs Nice                 French Ligue 1        75.1%  ✅
-8   Ried vs Swarovski Wattens         Austrian Bundesliga   75.1%  ✅
-9   B. vs Zlin                        Czech Liga            74.3%  ✅
-10  Puskas FA FC vs Vasas             Hungarian League      74.3%  ✅
-11  Everton vs Fulham                 Premier League        73.6%  ✅
-12  AD Ceuta vs Albacete              Spanish Segunda       73.3%  ✅
-13  River Plate vs Independiente      Liga Prof Argentina…  73.3%  ✅
-14  Salisbury FC vs Blackpool         English FA Cup        73.3%  ✅
-15  Zalaegerszeg vs Gyori ETO         Hungarian League      72.5%  ✅
-16  Burnley vs Preston                Football League Cha…  71.6%  ✅
-17  Macva Sabac vs Radnik Surdulica   Serbian League        71.6%  ✅
-18  Bukovyna Chernivtsi vs Ch. Odes…  Ukrainian League      71.1%  ✅
-19  Genoa vs Torino                   Italian Serie A       71.1%  ✅
-20  Kataller Toyama vs Omiya Ardija   Japanese J2 League    69.3%  ✅
-21  Gangwon vs FC Seoul               Korean K-League 1     68.3%  ✅
+── ✈️ AWAY TO SCORE  (9) ──
+━━━ 🟢 HIGH CONFIDENCE  (5) ━━━
+#  Match                       Date        League             Conf   Tier
+-------------------------------------------------------------------------
+1  NK Veres Livne vs Livyi B…  2026-12-07  Ukrainian League   88.9%  ✅
+2  Hibernian vs Rangers        2026-12-07  Scottish Premier   86.2%  ✅
+3  OFK Belgrade vs Cukaricki   2026-12-07  Serbian League     83.5%  ✅
+4  Kasimpasa vs Goztepe        2026-12-07  Turkish Super Lig  81.9%  ✅
+5  Radnicki Nis vs IMT New B…  2026-12-07  Serbian League     78.3%  ✅
 
-━━━ 🔵 LOW CONFIDENCE  (4) ━━━
-#  Match                             League                Conf   Tier
-----------------------------------------------------------------------
-1  Celta de Vigo B vs Mallorca       Spanish Segunda       66.0%  ✅
-2  Once Caldas vs Santa Fe           Colombia Prim A Fin…  64.3%  ✅
-3  Independiente M vs Atletico Nac…  Colombia Prim A Fin…  62.5%  ✅
-4  Famalicao vs Academico de Viseu   Portuguese Liga       58.9%  ✅
+━━━ 🟡 MEDIUM CONFIDENCE  (3) ━━━
+#  Match                       Date        League              Conf   Tier
+--------------------------------------------------------------------------
+1  Zorya vs Kudrivka           2026-12-07  Ukrainian League    74.6%  ✅
+2  Alverca vs Moreirense       2026-12-07  Portuguese Liga     71.1%  ✅
+3  Wisla Plock vs Slask Wroc…  2026-12-07  Polish Ekstraklasa  71.1%  ✅
 
-── ✈️ AWAY TO SCORE  (36) ──
-━━━ 🟢 HIGH CONFIDENCE  (21) ━━━
-#   Match                             League                Conf   Tier
------------------------------------------------------------------------
-1   Lausanne vs FC Sion               Swiss Super League    93.7%  ✅
-2   Sarpsborg vs Brann                Norwegian Tippeliga…  93.1%  ✅
-3   Estrela vs Gil Vicente            Portuguese Liga       92.0%  ✅
-4   Getafe vs Valencia                Spanish La Liga       88.8%  ✅
-5   Go A Eagles vs FC Twente          Netherlands League    88.4%  ✅
-6   Midtjylland vs Silkeborg          Danish SAS Ligaen     86.3%  ✅
-7   New England vs Columbus Crew      MLS                   85.2%  ✅
-8   Gangwon vs FC Seoul               Korean K-League 1     82.4%  ✅
-9   Sturm Graz vs Aus. Vienna         Austrian Bundesliga   82.3%  ✅
-10  Barcelona de G vs Macara          Ecuador Liga Pro      81.9%  🔥
-11  Cruz Azul vs Toluca               Mexican Primera Ape…  80.2%  ✅
-12  KFUM Oslo vs Fredrikstad          Norwegian Tippeliga…  79.6%  ✅
-13  Radomiak Radom vs Rakow Czestoc…  Polish Ekstraklasa    79.6%  ✅
-14  Spartak Varna vs Botev Plovdiv    Bulgarian League      79.6%  ✅
-15  Wolfsberger vs Austria Lustenau   Austrian Bundesliga   79.6%  🔥
-16  Kristiansund vs Lillestrom        Norwegian Tippeliga…  79.4%  ✅
-17  Gamba Osaka vs Yokohama F. Mari…  Japanese J1 League    79.2%  🔥
-18  Orgryte IS vs Varbergs Bois       Swedish Play-offs 1…  79.2%  ✅
-19  Basel vs Servette                 Swiss Super League    78.8%  ✅
-20  Ried vs Swarovski Wattens         Austrian Bundesliga   77.9%  ✅
-21  Honved vs Ferencvaros             Hungarian League      77.7%  ✅
-
-━━━ 🟡 MEDIUM CONFIDENCE  (13) ━━━
-#   Match                             League               Conf   Tier
-----------------------------------------------------------------------
-1   Brondby vs OB Odense              Danish SAS Ligaen    74.1%  ✅
-2   Kataller Toyama vs Omiya Ardija   Japanese J2 League   73.6%  ✅
-3   Daejeon Hana Citizen vs Ulsan H…  Korean K-League 1    73.0%  ✅
-4   Nordsjaelland vs Lyngby           Danish SAS Ligaen    71.9%  ✅
-5   Asteras T. vs Kifisia             Greek Super League   71.3%  ✅
-6   Charlotte FC vs Cincinnati        MLS                  70.2%  ✅
-7   Imabari vs Oita Trinita           Japanese J2 League   69.6%  ✅
-8   Arda vs Dunav Ruse                Bulgarian League     67.7%  ✅
-9   Vancouver W vs San Jose           MLS                  67.7%  ✅
-10  FK Krasnodar vs Rubin             Russian Premier      66.4%  ✅
-11  Rennes vs Brest                   French Ligue 1       66.4%  ✅
-12  Darmstadt vs Braunschweig         German Bundesliga 2  66.0%  ✅
-13  Everton vs Fulham                 Premier League       66.0%  ✅
-
-━━━ 🔵 LOW CONFIDENCE  (2) ━━━
-#  Match                             League                Conf   Tier
-----------------------------------------------------------------------
-1  Atletico Bucaramanga vs Millona…  Colombia Prim A Fin…  61.7%  ✅
-2  Jeonbuk H M vs Incheon United     Korean K-League 1     57.7%  ✅
+━━━ 🔵 LOW CONFIDENCE  (1) ━━━
+#  Match                     Date        League              Conf   Tier
+------------------------------------------------------------------------
+1  Panetolikos vs Atromitos  2026-12-07  Greek Super League  57.7%  ✅
 
 ───────────
 Info only · gamble responsibly
