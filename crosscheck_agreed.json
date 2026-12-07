@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T15:36:24",
+  "updated": "2026-12-07T09:50:33",
   "picks": [
     {
       "date": "2026-12-05",
@@ -3132,6 +3132,114 @@
       "source": "TotalCorner",
       "confidence": 72.5,
       "site": "opp conceded 5 in a row"
+    },
+    {
+      "date": "2026-12-07",
+      "home": "Alverca",
+      "away": "Moreirense",
+      "league": "Portuguese Liga",
+      "market": "oo05",
+      "side": "home",
+      "pick_text": "Home to Score",
+      "source": "TotalCorner",
+      "confidence": 65.7,
+      "site": "opp conceded 10 in a row"
+    },
+    {
+      "date": "2026-12-07",
+      "home": "Burgos",
+      "away": "Cadiz",
+      "league": "Spanish Segunda",
+      "market": "oo05",
+      "side": "away",
+      "pick_text": "Away to Score",
+      "source": "TotalCorner",
+      "confidence": 65.4,
+      "site": "scored 8 in a row"
+    },
+    {
+      "date": "2026-12-07",
+      "home": "Chelmsford",
+      "away": "Hemel",
+      "league": "Football Conference South",
+      "market": "home_win",
+      "side": "",
+      "pick_text": "Home Win",
+      "source": "Forebet/Statarea",
+      "confidence": 88.7,
+      "site": "FB ❔  SA 57%✅"
+    },
+    {
+      "date": "2026-12-07",
+      "home": "Chelmsford",
+      "away": "Hemel",
+      "league": "Football Conference South",
+      "market": "oo05",
+      "side": "home",
+      "pick_text": "Home to Score",
+      "source": "TotalCorner",
+      "confidence": 92.5,
+      "site": "scored 7 in a row + opp conceded 9 in a row"
+    },
+    {
+      "date": "2026-12-07",
+      "home": "Hibernian",
+      "away": "Rangers",
+      "league": "Scottish Premier",
+      "market": "oo05",
+      "side": "away",
+      "pick_text": "Away to Score",
+      "source": "TotalCorner",
+      "confidence": 86.2,
+      "site": "scored 12 in a row"
+    },
+    {
+      "date": "2026-12-07",
+      "home": "M. Netanya",
+      "away": "M. Petah Tikva",
+      "league": "Israeli League",
+      "market": "oo05",
+      "side": "home",
+      "pick_text": "Home to Score",
+      "source": "TotalCorner",
+      "confidence": 83.3,
+      "site": "scored 8 in a row"
+    },
+    {
+      "date": "2026-12-07",
+      "home": "NK Veres Livne",
+      "away": "Livyi Bereh",
+      "league": "Ukrainian League",
+      "market": "oo05",
+      "side": "away",
+      "pick_text": "Away to Score",
+      "source": "TotalCorner",
+      "confidence": 88.9,
+      "site": "opp conceded 5 in a row"
+    },
+    {
+      "date": "2026-12-07",
+      "home": "Viborg",
+      "away": "SonderjyskE",
+      "league": "Danish SAS Ligaen",
+      "market": "oo05",
+      "side": "home",
+      "pick_text": "Home to Score",
+      "source": "TotalCorner",
+      "confidence": 86.9,
+      "site": "opp conceded 5 in a row"
+    },
+    {
+      "date": "2026-12-07",
+      "home": "Wisla Plock",
+      "away": "Slask Wroclaw",
+      "league": "Polish Ekstraklasa",
+      "market": "oo05",
+      "side": "away",
+      "pick_text": "Away to Score",
+      "source": "TotalCorner",
+      "confidence": 71.1,
+      "site": "opp conceded 7 in a row"
     }
   ]
 }
