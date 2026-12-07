@@ -565,6 +565,53 @@ class HomeWinCupVetoTests(unittest.TestCase):
         self.assertFalse(home_win_soccerbase._cup_competition_veto("English FA Cup", None)[0])
 
 
+class HomeWinAwayRoadAttackVetoTests(unittest.TestCase):
+    """Home Win away road-attack VOLUME veto (added 2026-12-08).
+
+    Existing away-side Home Win vetoes are count/streak/rate based; none weigh
+    how many goals the away side actually scores on the road. This veto fires
+    when the away team's total goals across its last up to 10 away games reaches
+    the threshold, provided a full 6-game sample exists.
+    """
+
+    @staticmethod
+    def _games(gfs):
+        return [{"gf": g, "ga": 0, "result": "W"} for g in gfs]
+
+    def test_hot_away_road_attack_is_vetoed(self):
+        form = self._games([2, 1, 2, 1, 1, 1, 1, 1, 0, 0])  # 10 goals
+        blocked, reason = home_win_soccerbase._away_road_attack_volume_veto(form)
+        self.assertTrue(blocked)
+        self.assertEqual(reason, "away_road_gf_10_in_10")
+
+    def test_boundary_is_inclusive(self):
+        form = self._games([2, 2, 2, 1, 1, 1, 1, 0, 0, 0])  # exactly 10
+        blocked, _ = home_win_soccerbase._away_road_attack_volume_veto(form)
+        self.assertTrue(blocked)
+
+    def test_blunt_away_road_attack_is_kept(self):
+        form = self._games([1, 1, 1, 1, 1, 1, 1, 1, 1, 0])  # 9 goals
+        blocked, _ = home_win_soccerbase._away_road_attack_volume_veto(form)
+        self.assertFalse(blocked)
+
+    def test_short_sample_never_trips_the_veto(self):
+        # 10 goals but only 5 away games recorded => guard blocks it.
+        form = self._games([2, 2, 2, 2, 2])
+        blocked, _ = home_win_soccerbase._away_road_attack_volume_veto(form)
+        self.assertFalse(blocked)
+
+    def test_window_is_capped_at_ten(self):
+        # 12 games given; only the first 10 (all 1s = 10 goals) count.
+        form = self._games([1] * 12)
+        blocked, reason = home_win_soccerbase._away_road_attack_volume_veto(form)
+        self.assertTrue(blocked)
+        self.assertEqual(reason, "away_road_gf_10_in_10")
+
+    def test_empty_form_never_trips_the_veto(self):
+        self.assertFalse(home_win_soccerbase._away_road_attack_volume_veto(None)[0])
+        self.assertFalse(home_win_soccerbase._away_road_attack_volume_veto([])[0])
+
+
 class Oo05OpponentVenueDefenceVetoTests(unittest.TestCase):
     """The O0.5TG opponent venue-defence veto (added 2026-12-08).
 

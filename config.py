@@ -194,6 +194,21 @@ HW_H2H_MAX_LOOKBACK = 6
 HW_H2H_AWAY_WIN_RATIO = 2.0
 HW_H2H_MIN_AWAY_WINS_FOR_ADVANTAGE = 2
 
+# Away road-attack VOLUME veto (2026-12-08). Every other Home Win veto that
+# touches the away side is count/streak/rate based (away unbeaten >= 4 of 6,
+# away scored in >= 3 of 6, away won >= 2 of last 3 away, away clean sheets).
+# None of them weigh how MANY the away side actually scores on the road, so a
+# side that scores 2-3 a game away but loses as often as it wins slips through.
+# Veto Home Win when the away team's total goals across its last up to
+# HW_AWAY_ROAD_ATTACK_WINDOW away games reaches HW_AWAY_ROAD_ATTACK_GF, with a
+# full HW_AWAY_ROAD_ATTACK_MIN_GAMES sample required. Replaying the settled
+# board: 66.9% -> 71.9% on the full history (vetoes 36.6%), and 73.6% -> 80.4%
+# on the post-recent-form base (vetoes 34.5%); monotonic in the threshold and
+# split-half stable. In-sample (n=320) — treat as a direction, not a figure.
+HW_AWAY_ROAD_ATTACK_WINDOW = 10
+HW_AWAY_ROAD_ATTACK_GF = 10
+HW_AWAY_ROAD_ATTACK_MIN_GAMES = 6
+
 # =============================================================================
 # BTTS (Both Teams To Score)
 # =============================================================================

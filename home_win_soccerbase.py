@@ -48,6 +48,11 @@ from config import (
     HW_H2H_MAX_LOOKBACK,
     HW_H2H_AWAY_WIN_RATIO,
     HW_H2H_MIN_AWAY_WINS_FOR_ADVANTAGE,
+
+    # Home Win away road-attack volume veto (2026-12-08)
+    HW_AWAY_ROAD_ATTACK_WINDOW,
+    HW_AWAY_ROAD_ATTACK_GF,
+    HW_AWAY_ROAD_ATTACK_MIN_GAMES,
 )
 
 # Shared scraping/caching/date/staking helpers (see utils.py) — do not
@@ -750,6 +755,33 @@ def _away_recent_road_wins_veto(away_data_6):
     return False, None
 
 
+def _away_road_attack_volume_veto(away_venue_form):
+    """Block Home Win when the AWAY side scores freely on the road.
+
+    Added 2026-12-08. Sweeping the reconstructed settled Home Win board showed
+    every existing away-side veto is count/streak/rate based — "away unbeaten
+    >= 4 of 6", "away scored in >= 3 of 6", "away won >= 2 of last 3 away",
+    "away clean sheets" — but *none* of them weigh how MANY goals the away side
+    actually puts up on its travels. A team that scores 2-3 a game away yet
+    loses as often as it wins never trips the streak gates, and turns a "safe"
+    home pick into a shootout the away side can win or draw. This is the same
+    COUNT-vs-SEVERITY gap the O0.5TG opponent veto closed.
+
+    Fires when the away team's total goals across its last up to
+    HW_AWAY_ROAD_ATTACK_WINDOW away games reaches HW_AWAY_ROAD_ATTACK_GF, and a
+    full HW_AWAY_ROAD_ATTACK_MIN_GAMES sample exists (so a two-game blip cannot
+    trip it). Monotonic in the threshold and split-half stable on the settled
+    board.
+    """
+    form = (away_venue_form or [])[:HW_AWAY_ROAD_ATTACK_WINDOW]
+    if len(form) < HW_AWAY_ROAD_ATTACK_MIN_GAMES:
+        return False, None
+    gf_total = sum(m.get("gf", 0) for m in form)
+    if gf_total >= HW_AWAY_ROAD_ATTACK_GF:
+        return True, f"away_road_gf_{gf_total}_in_{len(form)}"
+    return False, None
+
+
 def _cup_competition_veto(league_name, home_win_prob):
     """Block Home Win in cup competitions when the pick is only a close call.
 
@@ -892,7 +924,10 @@ def process_single_match(match, target_date, default_odds=2.8):
     try:
         league_name = match.get("league", "")
         home_form = get_team_form(match["home_team_id"], True, 6, target_date)
-        away_form = get_team_form(match["away_team_id"], False, 6, target_date)
+        # Fetch one longer away-venue window so the road-attack VOLUME veto can
+        # see up to HW_AWAY_ROAD_ATTACK_WINDOW games; the first 6 stay exact.
+        away_venue_10 = get_team_form(match["away_team_id"], False, HW_AWAY_ROAD_ATTACK_WINDOW, target_date)
+        away_form = away_venue_10[:6]
         home_overall_5 = get_team_overall_form(match["home_team_id"], 5, target_date)
         away_overall_5 = get_team_overall_form(match["away_team_id"], 5, target_date)
         home_overall_6 = get_team_overall_form(match["home_team_id"], 6, target_date)
@@ -938,6 +973,7 @@ def process_single_match(match, target_date, default_odds=2.8):
             home_form, away_form
         )
         road_wins_veto, road_wins_reason = _away_recent_road_wins_veto(away_form)
+        road_attack_veto, road_attack_reason = _away_road_attack_volume_veto(away_venue_10)
         non_league_veto, non_league_reason = non_league_reliability_veto(league_name, home_form, away_form)
         cup_veto, cup_reason = _cup_competition_veto(league_name, home_win_prob)
         away_def_pass, away_def_label = _opponent_concession_gate(away_form, away_overall_10)
@@ -951,7 +987,8 @@ def process_single_match(match, target_date, default_odds=2.8):
             and not last_home_veto and not symmetry_veto
             and not recent_form_veto
             and not cold_attack_veto and not leaky_hot_veto
-            and not road_wins_veto and not non_league_veto and not cup_veto
+            and not road_wins_veto and not road_attack_veto
+            and not non_league_veto and not cup_veto
             and away_def_pass
         )
 
@@ -998,6 +1035,8 @@ def process_single_match(match, target_date, default_odds=2.8):
             regressions.append(f"leaky home + hot away shootout ({leaky_hot_reason})")
         if road_wins_veto:
             regressions.append(f"away recent road wins ({road_wins_reason})")
+        if road_attack_veto:
+            regressions.append(f"away road attack volume ({road_attack_reason})")
         if non_league_veto:
             regressions.append(f"non-league thin data ({non_league_reason})")
         if cup_veto:
@@ -1043,6 +1082,8 @@ def process_single_match(match, target_date, default_odds=2.8):
                 "leaky_hot_reason": leaky_hot_reason,
                 "road_wins_veto": road_wins_veto,
                 "road_wins_reason": road_wins_reason,
+                "road_attack_veto": road_attack_veto,
+                "road_attack_reason": road_attack_reason,
                 "non_league_veto": non_league_veto,
                 "non_league_reason": non_league_reason,
                 "away_defence_gate": {"passed": away_def_pass, "label": away_def_label},
