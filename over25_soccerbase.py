@@ -68,6 +68,9 @@ from config import (
 
     # OU recent-form veto (2026-12-08)
     OVER_AWAY_VENUE_GA_VETO,
+    OVER_HOME_DRAW_WINDOW,
+    OVER_HOME_DRAW_VETO_DRAWS,
+    OVER_HOME_DRAW_MIN_GAMES,
 )
 
 # ─── Shared infrastructure helpers ────────────────────────────────────────
@@ -747,6 +750,26 @@ def _away_extreme_leak_over_veto(away_6):
         conceded = sum(ga for _, ga in a6)
         if conceded >= OVER_AWAY_VENUE_GA_VETO:
             return True, f"away_venue_conceded_{conceded}_of_{len(a6)}"
+    return False, None
+
+
+def _home_draw_heavy_over_veto(home_overall_5):
+    """Recent-form veto for Over 2.5 (added 2026-12-08).
+
+    Retrospective over every settled Over 2.5 pick (form rebuilt from the
+    Soccerbase cache): a home side that has DRAWN its way through the recent
+    stretch is the signature of tight, low-separating games where the 2.5 line
+    rarely clears. Picks where the home team drew >= OVER_HOME_DRAW_VETO_DRAWS
+    of its last OVER_HOME_DRAW_WINDOW all-venue games hit 40.5% over the full
+    history (breakeven 51.3%) and were P&L-negative; the vetoed group sat below
+    the kept rate in BOTH date halves.
+    """
+    form = (home_overall_5 or [])[:OVER_HOME_DRAW_WINDOW]
+    if len(form) < OVER_HOME_DRAW_MIN_GAMES:
+        return False, None
+    draws = sum(1 for gf, ga in form if gf == ga)
+    if draws >= OVER_HOME_DRAW_VETO_DRAWS:
+        return True, f"home_drew_{draws}_of_{len(form)}"
     return False, None
 
 
@@ -1968,6 +1991,7 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
             home_overall_6, away_overall_6
         )
         away_leak_veto, away_leak_reason = _away_extreme_leak_over_veto(away_6)
+        home_draw_veto, home_draw_reason = _home_draw_heavy_over_veto(home_overall_6)
 
         under3_result = apply_under_algorithm(home_3, away_3)
         if under3_result[0] is None:
@@ -2052,6 +2076,7 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
             and not opponent_elite_defense_veto
             and not home_low_scoring_veto
             and not away_leak_veto
+            and not home_draw_veto
         )
         under_qualifies = (
             bool(under_passed) and under_score >= under_min_score and under_gate
@@ -2192,6 +2217,8 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
             regressions.append(f"recent scoring form ({home_low_scoring_reason})")
         if away_leak_veto:
             regressions.append(f"away venue goal leak ({away_leak_reason})")
+        if home_draw_veto:
+            regressions.append(f"home draw-heavy run ({home_draw_reason})")
         if early_mult < 1.0:
             regressions.append(f"early-season penalty (x{early_mult})")
 

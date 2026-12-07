@@ -612,6 +612,47 @@ class HomeWinAwayRoadAttackVetoTests(unittest.TestCase):
         self.assertFalse(home_win_soccerbase._away_road_attack_volume_veto([])[0])
 
 
+class OverHomeDrawHeavyVetoTests(unittest.TestCase):
+    """Over 2.5 home draw-heavy veto (added 2026-12-08).
+
+    A home side that draws its way through the recent stretch is a tight,
+    low-separating side. The veto fires when >= 3 of the home team's last 5
+    all-venue games were draws, provided at least 4 games exist in-window.
+    """
+
+    def test_draw_heavy_home_is_vetoed(self):
+        form = [(1, 1), (2, 2), (0, 0), (3, 0), (1, 2)]  # 3 draws
+        blocked, reason = over25_soccerbase._home_draw_heavy_over_veto(form)
+        self.assertTrue(blocked)
+        self.assertEqual(reason, "home_drew_3_of_5")
+
+    def test_boundary_at_three_draws_is_vetoed(self):
+        form = [(1, 1), (2, 2), (4, 4), (2, 1)]  # 3 draws in 4 games
+        blocked, _ = over25_soccerbase._home_draw_heavy_over_veto(form)
+        self.assertTrue(blocked)
+
+    def test_two_draws_is_kept(self):
+        form = [(1, 1), (2, 2), (3, 0), (1, 2), (0, 2)]  # 2 draws
+        blocked, _ = over25_soccerbase._home_draw_heavy_over_veto(form)
+        self.assertFalse(blocked)
+
+    def test_short_sample_never_trips_the_veto(self):
+        # 3 draws but only 3 games recorded => guard blocks it.
+        form = [(1, 1), (2, 2), (3, 3)]
+        blocked, _ = over25_soccerbase._home_draw_heavy_over_veto(form)
+        self.assertFalse(blocked)
+
+    def test_window_is_capped_at_five(self):
+        # 6 games given; only the first 5 (1 draw) count => kept.
+        form = [(1, 1), (2, 0), (3, 0), (1, 0), (0, 1), (2, 2)]
+        blocked, _ = over25_soccerbase._home_draw_heavy_over_veto(form)
+        self.assertFalse(blocked)
+
+    def test_empty_form_never_trips_the_veto(self):
+        self.assertFalse(over25_soccerbase._home_draw_heavy_over_veto(None)[0])
+        self.assertFalse(over25_soccerbase._home_draw_heavy_over_veto([])[0])
+
+
 class Oo05OpponentVenueDefenceVetoTests(unittest.TestCase):
     """The O0.5TG opponent venue-defence veto (added 2026-12-08).
 

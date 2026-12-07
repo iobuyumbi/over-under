@@ -127,6 +127,17 @@ OU_H2H_UNDER_BLOCK_RATE = 0.67
 # that come up short of three goals.
 OVER_AWAY_VENUE_GA_VETO = 12
 
+# Home draw-heavy veto (2026-12-08): fade Over 2.5 when the HOME side has drawn
+# its way through the recent stretch. A run of draws is the signature of tight,
+# low-separating games where the 2.5 line rarely clears. Picks where the home
+# team DREW >= OVER_HOME_DRAW_VETO_DRAWS of its last OVER_HOME_DRAW_WINDOW
+# all-venue games hit 40.5% over the full history (breakeven 51.3%) and were
+# P&L-negative; the vetoed group sat below the kept rate in BOTH date halves.
+# Needs OVER_HOME_DRAW_MIN_GAMES in-window so a short sample cannot trip it.
+OVER_HOME_DRAW_WINDOW = 5
+OVER_HOME_DRAW_VETO_DRAWS = 3
+OVER_HOME_DRAW_MIN_GAMES = 4
+
 # =============================================================================
 # Home Win
 # =============================================================================
