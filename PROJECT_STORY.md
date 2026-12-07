@@ -224,11 +224,26 @@ leaking, driven by one losing day across every market:
      `OO05_DANGER_ROI_AWAY_LEAGUES`, applied by `_is_danger_roi_league(league, side)`).
    The market's ceiling is ~82% (its own perfect tier), so 100% is not a target — the
    aim is to close the away gap and make the danger visible on whichever side it sits.
+5. **Reading every market's losses at once.** A cross-market pass over the settled
+   losses showed one common setback: the **tight, low-event, evenly-matched game**.
+   Every Over loss is a ≤2-goal match (100% of them); 52% of Home Win losses are
+   *draws*; BTTS Yes and O0.5TG both lose to a clean sheet / blank. Two market-level
+   fixes followed:
+   - **Home Win — demand a clearer favourite.** Draws are half its losses, and its
+     own draw-avoidance vetoes were not cutting deep enough, so `HW_MIN_STRENGTH_GAP`
+     rose 0.12 → 0.16 and `HW_MIN_MODEL_PROB` 0.55 → 0.58 (AND'd in
+     `hw_model_gate_passes`). Note the tiers never separated here (perfect 66.7% vs
+     close 66.4%) — the ranking, not just the bar, is the open issue.
+   - **Over — flag the leak leagues.** FA Trophy, Football League One, Championship
+     and Ryman Premier bleed the Over market (down to −24%) but were unflagged, so
+     they now carry the `⚠ ROI-risk league` marker on the board
+     (`OU_DANGER_ROI_OVER_LEAGUES`, applied by `_is_danger_roi_over_league`).
 
 The lesson repeated here: when a market has no profitable tier, *cut it* rather than
 keep re-tuning it; when you want more volume, *widen the value gate*, not the vetoes;
-and when a market cannot be made perfect, *re-tighten the weak side and label the
-weak leagues* instead of pretending they are safe.
+when a market cannot be made perfect, *re-tighten the weak side and label the weak
+leagues*; and when several markets leak at once, *look for the one shared match type
+they all lose to* rather than treating each in isolation.
 
 ---
 

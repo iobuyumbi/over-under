@@ -58,6 +58,7 @@ from config import (
     WEAK_ROI_MULTIPLIER,
     WEAK_ROI_LEAGUE_KEYWORDS,
     WEAK_ROI_OVER_LAMBDA_BOOST,
+    OU_DANGER_ROI_OVER_LEAGUES,
 
     # OU H2H
     OU_H2H_MAX_LOOKBACK,
@@ -2319,6 +2320,12 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
 # =============================================================================
 # REPORTING
 # =============================================================================
+def _is_danger_roi_over_league(league_name):
+    """Worst-ROI leagues for Over 2.5 specifically (all-time, >=10 settled). These
+    Over picks still qualify, but the board flags them so the danger is visible."""
+    return is_weak_roi_league(league_name, OU_DANGER_ROI_OVER_LEAGUES)
+
+
 def _append_ou_pick(lines, idx, item, side, odds, detailed, compact=False):
     """Append one over/under pick with consistent spacing."""
     m = item["match"]
@@ -2328,11 +2335,16 @@ def _append_ou_pick(lines, idx, item, side, odds, detailed, compact=False):
     max_score = MAX_OVER_SCORE if side == "over" else MAX_UNDER_SCORE
     market_label = "Over 2.5" if side == "over" else "Under 2.5"
     market = MARKET_OVER25 if side == "over" else MARKET_UNDER25
+    # Worst-ROI league for Over 2.5: keep the pick, mark the danger.
+    danger = side == "over" and _is_danger_roi_over_league(m.get("league", ""))
     if compact:
-        lines.append(format_compact_pick_line(
+        line = format_compact_pick_line(
             m["home"], m["away"], "O2.5" if side == "over" else "U2.5",
             tgt.get("tier"), p[prob_key], m.get("date"),
-        ))
+        )
+        if danger:
+            line += "  ⚠ ROI-risk"
+        lines.append(line)
         return
     extra = None
     if detailed:
@@ -2357,9 +2369,12 @@ def _append_ou_pick(lines, idx, item, side, odds, detailed, compact=False):
         tier=tgt.get("tier"),
         weak_roi_league=bool((item.get("guards") or {}).get("weak_roi_league")),
     )
+    pick_line = f"{market_label} · {format_confidence_label(tgt['confidence'])} ({p[prob_key]}%)"
+    if danger:
+        pick_line += "  ⚠ ROI-risk league"
     lines.extend(format_pick_block(
         idx, m["home"], m["away"], m["date"],
-        f"{market_label} · {format_confidence_label(tgt['confidence'])} ({p[prob_key]}%)",
+        pick_line,
         extra,
         league=m.get("league"),
         categories=categories,
@@ -2423,13 +2438,17 @@ def build_report(over_perfect, over_qualified, over_close, over_weak,
                     has_group = True
                 lines.append(f"  {tier_header}")
                 for item in items:
-                    lines.append(f"  {format_compact_pick_line(
+                    is_over = side_label == 'OVER 2.5'
+                    compact_line = format_compact_pick_line(
                         item['match']['home'], item['match']['away'],
-                        'over' if side_label == 'OVER 2.5' else 'under',
-                        (item['over'] if side_label == 'OVER 2.5' else item['under']).get('tier'),
-                        (item['poisson']['over25_prob'] if side_label == 'OVER 2.5' else item['poisson']['under25_prob']),
+                        'over' if is_over else 'under',
+                        (item['over'] if is_over else item['under']).get('tier'),
+                        (item['poisson']['over25_prob'] if is_over else item['poisson']['under25_prob']),
                         item['match'].get('date'),
-                    )}")
+                    )
+                    if is_over and _is_danger_roi_over_league(item['match'].get('league', '')):
+                        compact_line += "  ⚠ ROI-risk"
+                    lines.append(f"  {compact_line}")
             return has_group
 
         over_perfect_tier = [p for p in included_over if p in over_perfect]

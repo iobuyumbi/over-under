@@ -106,6 +106,14 @@ PREMIUM_COMBINED_LAMBDA_UNDER = 2.00
 WEAK_ROI_OVER_LAMBDA_BOOST = 0.30
 WEAK_ROI_UNDER_LAMBDA_REDUCTION = 0.20
 
+# Worst-ROI leagues for Over 2.5 (all-time, >=10 settled). These picks still
+# qualify, but the board flags them so the danger is visible — same idea as the
+# O0.5TG side-aware flag. English lower-league/cup afternoons dominate the leak.
+OU_DANGER_ROI_OVER_LEAGUES = (
+    "fa trophy", "football league one", "football league championship",
+    "ryman premier",
+)
+
 # OU H2H rates
 OU_H2H_MAX_LOOKBACK = 6
 OU_H2H_MIN_MEETINGS = 3
@@ -126,8 +134,13 @@ HW_WEIGHT_MODEL = 0.40
 HW_WEIGHT_EDGE = 0.20
 HW_TIER_PREMIUM_CUTOFF = 0.62
 HW_TIER_SOLID_CUTOFF = 0.53
-HW_MIN_MODEL_PROB = 0.55
-HW_MIN_STRENGTH_GAP = 0.12
+# Draws are 52% of all Home Win losses. The engine already vetoes the obvious
+# draw traps, so the remaining lever is to demand a CLEARER favourite: a wider
+# strength gap and a higher model probability. Both are AND'd in
+# hw_model_gate_passes, so raising either shrinks the board toward the games a
+# favourite is likeliest to actually win.
+HW_MIN_MODEL_PROB = 0.58
+HW_MIN_STRENGTH_GAP = 0.16
 HW_HALFLIFE = 3.0
 
 HW_WEAK_ROI_LEAGUE_KEYWORDS = (
