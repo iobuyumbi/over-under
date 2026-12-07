@@ -584,25 +584,28 @@ def _last_home_match_veto(home_data_6):
     return False, None
 
 
-def _home_recent_form_veto(home_overall_6):
-    """Conservative recent-form veto for Home Win (added 2026-12-07).
+def _home_recent_form_veto(home_overall_6, away_overall_6):
+    """Aggressive recent-form veto for Home Win (updated 2026-12-07).
 
     A retrospective over every settled Home Win pick — rebuilding each team's
-    pre-match form from the Soccerbase cache — showed the home side's own
-    recent form is the sharpest common failure signal. Picks where the home
-    team had WON <= 2 of its last 6 overall, or was BLANKED in its most recent
-    match, won only ~46-57% versus a ~67% board baseline. Vetoing that pocket
-    lifts the retained board to ~72% while dropping ~26% of volume. This is the
-    conservative, single-axis version of that finding.
+    pre-match form from the Soccerbase cache — showed the sharpest common
+    failure signals sit on BOTH sides of the fixture: a home side in poor form
+    (LOST >= 2 of its last 6 overall) or an away side in strong form (UNBEATEN
+    >= 4 of its last 6 overall). Vetoing either pocket lifts the retained board
+    from 66.9% to 76.4% for a ~54% volume cost — the aggressive band (<= ~55%
+    drop), chosen after the earlier conservative single-axis version proved too
+    shallow.
     """
     h = (home_overall_6 or [])[:6]
-    if len(h) < 4:
-        return False, None
-    wins = sum(1 for m in h if m.get("result") == "W")
-    if wins <= 2:
-        return True, f"home_won_only_{wins}_of_{len(h)}"
-    if h[0].get("gf", 0) == 0:
-        return True, "home_blanked_most_recent_match"
+    if len(h) >= 4:
+        home_losses = sum(1 for m in h if m.get("result") == "L")
+        if home_losses >= 2:
+            return True, f"home_lost_{home_losses}_of_{len(h)}"
+    a = (away_overall_6 or [])[:6]
+    if len(a) >= 4:
+        away_unbeaten = sum(1 for m in a if m.get("result") in ("W", "D"))
+        if away_unbeaten >= 4:
+            return True, f"away_unbeaten_{away_unbeaten}_of_{len(a)}"
     return False, None
 
 
@@ -893,7 +896,9 @@ def process_single_match(match, target_date, default_odds=2.8):
         draw_streak_veto, draw_streak_reason = _home_draw_streak_veto(home_form)
         away_cs_streak_veto, away_cs_streak_reason = _away_clean_sheet_streak_veto(away_form)
         last_home_veto, last_home_reason = _last_home_match_veto(home_form)
-        recent_form_veto, recent_form_reason = _home_recent_form_veto(home_overall_6)
+        recent_form_veto, recent_form_reason = _home_recent_form_veto(
+            home_overall_6, away_overall_6
+        )
         symmetry_veto, symmetry_reason = _overall_form_symmetry_veto(
             home_overall_5, home_overall_6, away_overall_5, away_overall_6
         )

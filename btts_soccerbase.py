@@ -310,20 +310,28 @@ def _defensive_wall_veto(home_3, away_3):
     return False, None
 
 
-def _home_poor_form_btts_veto(home_overall_6):
-    """Conservative recent-form veto for BTTS Yes (added 2026-12-07).
+def _home_poor_form_btts_veto(home_overall_6, home_6):
+    """Aggressive recent-form veto for BTTS Yes (updated 2026-12-07).
 
     Retrospective over every settled BTTS Yes pick (form rebuilt from the
-    Soccerbase cache): a home side in outright poor form — losing >= 3 of its
-    last 6 overall — won only ~56% of BTTS Yes picks versus a ~60% baseline.
-    Deliberately mild single-axis cut (~24% volume); the BTTS sample is small
-    so this signal is weaker than the Home Win / Over findings.
+    Soccerbase cache): the market-native cut (vetoing when either side is
+    blank-prone at its venue) did nothing — it dropped ~24% of volume for a
+    flat win-rate. The lift only appears when home *overall* form is folded in:
+    picks where the home team WON <= 2 of its last 6 overall, or was BLANKED in
+    >= 2 of its last 6 home games, hit 65.0% versus a 59.5% baseline for a ~52%
+    volume cost — the aggressive band (<= ~55% drop). The BTTS sample is small
+    (n~126), so this signal is weaker than the Home Win / team-to-score ones.
     """
     ho = (home_overall_6 or [])[:6]
-    if len(ho) >= 6:
-        losses = sum(1 for gf, ga in ho if gf < ga)
-        if losses >= 3:
-            return True, f"home_lost_{losses}_of_6"
+    h6 = (home_6 or [])[:6]
+    if len(ho) >= 4:
+        wins = sum(1 for gf, ga in ho if gf > ga)
+        if wins <= 2:
+            return True, f"home_won_only_{wins}_of_{len(ho)}"
+    if len(h6) >= 3:
+        blanks = sum(1 for gf, _ in h6 if gf == 0)
+        if blanks >= 2:
+            return True, f"home_blanked_{blanks}_of_{len(h6)}_at_home"
     return False, None
 
 
@@ -1531,7 +1539,9 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
         home_crisis_veto, home_crisis_reason = _home_winless_scoreless_crisis_veto(
             home_overall_6, away_overall_6, home_6, away_6
         )
-        home_poor_form_veto, home_poor_form_reason = _home_poor_form_btts_veto(home_overall_6)
+        home_poor_form_veto, home_poor_form_reason = _home_poor_form_btts_veto(
+            home_overall_6, home_6
+        )
         shutout_freq_veto, shutout_freq_reason = _overall_shutout_frequency_veto(
             home_overall_6, away_overall_6
         )

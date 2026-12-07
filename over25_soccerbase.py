@@ -704,27 +704,27 @@ def _scoring_consistency_veto(home_6, away_6):
     return False, None
 
 
-def _home_low_scoring_over_veto(home_6, home_overall_6):
-    """Conservative recent-form veto for Over 2.5 (added 2026-12-07).
+def _home_low_scoring_over_veto(home_overall_6, away_overall_6):
+    """Aggressive recent-form veto for Over 2.5 (updated 2026-12-07).
 
     Retrospective over every settled Over 2.5 pick (form rebuilt from the
-    Soccerbase cache): the home side's own recent scoring is the sharpest
-    common failure signal. Picks where the home team was blanked in >= 2 of its
-    last 6 home games, or scored in <= 3 of its last 6 overall, hit only
-    ~55-63% versus a ~64% baseline; vetoing that pocket lifts the retained
-    board to ~66% for a ~17% volume cost — the conservative single-axis
-    version of the finding.
+    Soccerbase cache): the home side's own recent scoring, plus a strong away
+    side, are the sharpest common failure signals for a low-scoring game. Picks
+    where the home team SCORED in <= 3 of its last 6 overall, or the away team
+    WON >= 3 of its last 6 overall, hit 66.7% versus a 64.1% baseline for a
+    ~53% volume cost — the aggressive band (<= ~55% drop). Over 2.5 has a low
+    ceiling (base ~64%), so even aggressive cuts only reach ~67%.
     """
-    h6 = (home_6 or [])[:6]
     ho = (home_overall_6 or [])[:6]
-    if len(h6) >= 6:
-        home_blanks = sum(1 for gf, _ in h6 if gf == 0)
-        if home_blanks >= 2:
-            return True, f"home_blanked_{home_blanks}_of_6_at_home"
-    if len(ho) >= 6:
+    ao = (away_overall_6 or [])[:6]
+    if len(ho) >= 4:
         scored_in = sum(1 for gf, _ in ho if gf > 0)
         if scored_in <= 3:
-            return True, f"home_scored_in_{scored_in}_of_6"
+            return True, f"home_scored_in_{scored_in}_of_{len(ho)}"
+    if len(ao) >= 4:
+        away_wins = sum(1 for gf, ga in ao if gf > ga)
+        if away_wins >= 3:
+            return True, f"away_won_{away_wins}_of_{len(ao)}"
     return False, None
 
 
@@ -1943,7 +1943,7 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
             home_3, away_3
         )
         home_low_scoring_veto, home_low_scoring_reason = _home_low_scoring_over_veto(
-            home_6, home_overall_6
+            home_overall_6, away_overall_6
         )
 
         under3_result = apply_under_algorithm(home_3, away_3)
@@ -2164,6 +2164,8 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
             regressions.append(f"0-or-1-goal cluster ({borderline_one_reason})")
         if one_sided_blank_veto:
             regressions.append(f"home blank + away mid-range ({one_sided_blank_reason})")
+        if home_low_scoring_veto:
+            regressions.append(f"recent scoring form ({home_low_scoring_reason})")
         if early_mult < 1.0:
             regressions.append(f"early-season penalty (x{early_mult})")
 

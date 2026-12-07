@@ -504,26 +504,48 @@ def _opponent_defensive_wall_veto(opp_3):
 
 
 def _home_scoring_form_veto(home_overall_20, away_form_20):
-    """Conservative recent-form veto for Home-to-Score (added 2026-12-07).
+    """Aggressive recent-form veto for Home-to-Score (updated 2026-12-07).
 
     A retrospective over every settled Home-to-Score pick — rebuilding each
     team's pre-match form from the Soccerbase cache — found the home side's own
-    recent scoring, plus the away side's road resilience, are the common
-    failure signals. Picks where the home team scored in <= 3 of its last 6
-    overall, or the away side lost <= 1 of its last 6 away games, hit ~82%
-    versus an ~81% baseline while the veto only removes ~24% of volume — the
-    conservative single-axis version of the finding.
+    recent winning form, plus the away side's road resilience, are the common
+    failure signals. Picks where the home team WON <= 2 of its last 6 overall,
+    or the away side LOST <= 1 of its last 6 away games, hit 87.2% versus an
+    80.9% baseline for a ~58% volume cost — the aggressive band (<= ~55% drop),
+    chosen after the earlier conservative version proved too shallow.
     """
     ho = (home_overall_20 or [])[:6]
     aw = (away_form_20 or [])[:6]
-    if len(ho) >= 6:
-        scored_in = sum(1 for gf, _ in ho if gf > 0)
-        if scored_in <= 3:
-            return True, f"home_scored_in_{scored_in}_of_6"
-    if len(aw) >= 6:
+    if len(ho) >= 4:
+        wins = sum(1 for gf, ga in ho if gf > ga)
+        if wins <= 2:
+            return True, f"home_won_only_{wins}_of_{len(ho)}"
+    if len(aw) >= 3:
         away_losses = sum(1 for gf, ga in aw if gf < ga)
         if away_losses <= 1:
-            return True, f"away_lost_only_{away_losses}_of_6_away"
+            return True, f"away_lost_only_{away_losses}_of_{len(aw)}_away"
+    return False, None
+
+
+def _away_scoring_form_veto(away_form_20):
+    """Aggressive recent-form veto for Away-to-Score (added 2026-12-07).
+
+    The away-side mirror of the Home-to-Score veto: an away team cannot score
+    away if it has been blanked on the road. Rebuilding every settled
+    Away-to-Score pick from the Soccerbase cache showed picks where the away
+    side was BLANKED in >= 2 of its last 6 away games, or LOST >= 3 of its last
+    6 away games, hit 79.7% versus a 76.8% baseline for a ~53% volume cost.
+    This is the away-team analogue requested for this market, which had no veto
+    before.
+    """
+    aw = (away_form_20 or [])[:6]
+    if len(aw) >= 3:
+        blanks = sum(1 for gf, _ in aw if gf == 0)
+        if blanks >= 2:
+            return True, f"away_blanked_{blanks}_of_{len(aw)}_away"
+        away_losses = sum(1 for gf, ga in aw if gf < ga)
+        if away_losses >= 3:
+            return True, f"away_lost_{away_losses}_of_{len(aw)}_away"
     return False, None
 
 
@@ -630,6 +652,7 @@ def process_single_match(match, target_date, default_odds_home=OO05_DEFAULT_ODDS
         away_cold_veto, away_cold_reason = _combined_mutual_cold_start_veto(away_overall_20[:6], home_overall_20[:6])
         away_drought_veto, away_drought_reason = _scoring_drought_veto(away_form_20[:3])
         away_opp_wall_veto, away_opp_wall_reason = _opponent_defensive_wall_veto(home_form_20[:3])
+        away_form_veto, away_form_reason = _away_scoring_form_veto(away_form_20)
 
         away_data_mult = data_volume_penalty(away_form_20, home_form_20[:6], away_overall_20, home_overall_20[:10])
         away_final_mult = away_data_mult * home_league_mult * home_early_mult
@@ -645,6 +668,7 @@ def process_single_match(match, target_date, default_odds_home=OO05_DEFAULT_ODDS
             and away_streak_pass and away_def_pass  # BOTH gates required
             and not away_h2h_veto and not away_cold_veto
             and not away_drought_veto and not away_opp_wall_veto and not derby_veto
+            and not away_form_veto
         )
         away_tier = tier_from_confidence(away_conf_score, away_is_perfect, away_streak_label, away_combined_gpg, away_def_elite) if away_qualifies else None
         away_kelly = calculate_kelly(away_prob_pct / 100, default_odds_away, use_half=True) if away_qualifies else 0.0
@@ -668,6 +692,7 @@ def process_single_match(match, target_date, default_odds_home=OO05_DEFAULT_ODDS
         if away_cold_veto: away_regressions.append(f"cold start ({away_cold_reason})")
         if away_drought_veto: away_regressions.append(f"drought ({away_drought_reason})")
         if away_opp_wall_veto: away_regressions.append(f"opp wall ({away_opp_wall_reason})")
+        if away_form_veto: away_regressions.append(f"away scoring form ({away_form_reason})")
         if derby_veto: away_regressions.append(f"derby ({derby_reason})")
         if home_early_mult < 1.0: away_regressions.append(f"early-season (x{home_early_mult})")
 
