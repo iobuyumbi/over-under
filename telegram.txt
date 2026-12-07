@@ -1,8 +1,8 @@
 📅 Daily Soccer Picks · 2026-12-08
 Every fixture, split by market and side, grouped by confidence.
 
-📊 Over/Under 2.5 4 · BTTS 0 · Home Win 8 · Over 0.5 Team Goal 36
-   Total: 48 picks
+📊 Over/Under 2.5 4 · BTTS 0 · Home Win 8 · Over 0.5 Team Goal 15
+   Total: 27 picks
 
 Tier: 🔥 Premium · ✅ Solid · 👀 Watchlist    ⚠ weak-ROI caution
 
@@ -11,12 +11,12 @@ Tier: 🔥 Premium · ✅ Solid · 👀 Watchlist    ⚠ weak-ROI caution
 ═══════════════════════════
 #  Match                   Market / Side  Conf   Est
 ----------------------------------------------------
-1  Viking vs Feyenoord     Home to Score  96.1%  82%
-2  Tonbridge vs Braintree  Home to Score  93.8%  82%
-3  Oxford vs Brentford U   Home to Score  90.9%  82%
-4  Solihull M vs Worthing  Home to Score  85.9%  82%
-5  Wigan vs Doncaster      Home to Score  84.6%  82%
-6  Hednesford vs Merthyr   Home to Score  84.1%  82%
+1  Tonbridge vs Braintree  Home to Score  93.8%  82%
+2  Oxford vs Brentford U   Home to Score  90.9%  82%
+3  Solihull M vs Worthing  Home to Score  85.9%  82%
+4  Wigan vs Doncaster      Home to Score  84.6%  82%
+5  Wrexham vs Charlton     Home to Score  84.0%  82%
+6  Chesterfield vs Oldham  Home to Score  95.4%  81%
 
 Est = our settled hit-rate for that market/side/tier · build a treble from 3
 
@@ -97,57 +97,32 @@ Away to Score  OFK Belgrade vs Cukaricki   Serbian League    Loss     3-0
 8  Spalding Utd vs Radcliffe Boro  Football Conference…  79.4%  👀
 
 ═══════════════════════════
-🎯 OVER 0.5 TEAM GOAL  (36)
+🎯 OVER 0.5 TEAM GOAL  (15)
 ═══════════════════════════
-── 🏠 HOME TO SCORE  (21) ──
-━━━ 🟢 HIGH CONFIDENCE  (17) ━━━
-#   Match                       League                Conf   Tier
------------------------------------------------------------------
-1   Viking vs Feyenoord         European Cup          96.1%  🔥
-2   Chesterfield vs Oldham      Football League Tro…  95.4%  ✅
-3   Ebbsfleet vs Slough         Football Conference…  93.9%  ✅
-4   Tonbridge vs Braintree      Football Conference…  93.8%  🔥
-5   Dag & Red vs Dorking W      Football Conference…  92.2%  ✅
-6   Birmingham vs Watford       Football League Cha…  91.3%  ✅
-7   Oxford vs Brentford U       Football League Tro…  90.9%  🔥
-8   Barcelona vs Man City       European Cup          90.8%  ✅
-9   Southend vs Boston Utd      National League       87.4%  ✅
-10  West Brom vs Cardiff        Football League Cha…  86.2%  ✅
-11  Solihull M vs Worthing      National League       85.9%  🔥
-12  Wigan vs Doncaster          Football League Tro…  84.6%  🔥
-13  Worksop vs Darlington       Football Conference…  84.3%  ✅
-14  Hednesford vs Merthyr       Football Conference…  84.1%  🔥
-15  Wrexham vs Charlton         Football League Cha…  84.0%  🔥
-16  Hartlepool vs Forest Green  National League       82.3%  ✅
-17  Cambridge U vs Exeter       Football League Tro…  80.0%  ✅
+── 🏠 HOME TO SCORE  (11) ──
+━━━ 🟢 HIGH CONFIDENCE  (11) ━━━
+#   Match                   League                Conf   Tier
+-------------------------------------------------------------
+1   Chesterfield vs Oldham  Football League Tro…  95.4%  ✅
+2   Ebbsfleet vs Slough     Football Conference…  93.9%  ✅
+3   Tonbridge vs Braintree  Football Conference…  93.8%  🔥
+4   Dag & Red vs Dorking W  Football Conference…  92.2%  ✅
+5   Birmingham vs Watford   Football League Cha…  91.3%  ✅
+6   Oxford vs Brentford U   Football League Tro…  90.9%  🔥
+7   Southend vs Boston Utd  National League       87.4%  ✅
+8   West Brom vs Cardiff    Football League Cha…  86.2%  ✅
+9   Solihull M vs Worthing  National League       85.9%  🔥
+10  Wigan vs Doncaster      Football League Tro…  84.6%  🔥
+11  Wrexham vs Charlton     Football League Cha…  84.0%  🔥
 
-━━━ 🟡 MEDIUM CONFIDENCE  (4) ━━━
-#  Match                       League                Conf   Tier
-----------------------------------------------------------------
-1  Hereford vs Buxton          Football Conference…  77.0%  ✅
-2  Stockport vs Port Vale      Football League Tro…  75.6%  ✅
-3  Huddersfield vs N'castle U  Football League Tro…  74.1%  ✅
-4  Blackburn vs Norwich        Football League Cha…  73.6%  ✅
-
-── ✈️ AWAY TO SCORE  (15) ──
-━━━ 🟢 HIGH CONFIDENCE  (15) ━━━
-#   Match                      League                Conf   Tier
-----------------------------------------------------------------
-1   Man Utd vs RB Leipzig      European Cup          97.0%  ✅
-2   Aston Villa vs PSG         European Cup          93.1%  ✅
-3   Napoli vs Club Brugge      European Cup          88.6%  ✅
-4   MK Dons vs Chelsea U       Football League Tro…  87.8%  ✅
-5   Brackley vs Telford        Football Conference…  86.9%  ✅
-6   Malvern Town vs Bath City  Southern League Pre…  86.7%  ✅
-7   St Albans vs Eastbourne    Ryman Premier         85.2%  ✅
-8   Macclesfield vs Marine     Football Conference…  84.9%  ✅
-9   Kidderminster vs Carlisle  National League       84.7%  ✅
-10  Whitehawk vs Wingate & F   Ryman Premier         82.8%  ✅
-11  Oxford vs Brentford U      Football League Tro…  78.6%  ✅
-12  Dag & Red vs Dorking W     Football Conference…  76.3%  ✅
-13  B Munich vs Slavia Prague  European Cup          75.6%  ✅
-14  Solihull M vs Worthing     National League       75.3%  ✅
-15  Barcelona vs Man City      European Cup          75.1%  ✅
+── ✈️ AWAY TO SCORE  (4) ──
+━━━ 🟢 HIGH CONFIDENCE  (4) ━━━
+#  Match                     League                Conf   Tier
+--------------------------------------------------------------
+1  Man Utd vs RB Leipzig     European Cup          97.0%  ✅
+2  St Albans vs Eastbourne   Ryman Premier         85.2%  ✅
+3  Macclesfield vs Marine    Football Conference…  84.9%  ✅
+4  Whitehawk vs Wingate & F  Ryman Premier         82.8%  ✅
 
 ───────────
 Info only · gamble responsibly
