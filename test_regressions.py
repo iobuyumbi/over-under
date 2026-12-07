@@ -531,29 +531,36 @@ class OverLambdaGateTests(unittest.TestCase):
 
 
 class HomeWinCupVetoTests(unittest.TestCase):
-    """Home Win skips cup competitions (2026-12-08). Pooling every settled
-    pick across markets showed cup ties settle at 46.7% overall / 35.0% in the
-    close tier against ~69% for the same league tier — a gap stable in both
-    date-halves — so cup fixtures are vetoed outright.
+    """Home Win skips the close band of cup fixtures (2026-12-08). Pooling every
+    settled pick across markets showed cup ties settle at 50.0% overall and
+    35.0% in the close tier against ~69% for the same league tier — stable in
+    both date-halves — while cup picks above the Solid threshold held up.
     """
 
-    def test_cup_competitions_are_vetoed(self):
+    def test_close_tier_cup_picks_are_vetoed(self):
         for league in ("English FA Cup", "FA Trophy", "Copa del Rey",
                        "Scottish League Cup", "Football League Trophy",
                        "Scottish League Challenge Cup"):
-            blocked, reason = home_win_soccerbase._cup_competition_veto(league)
+            blocked, reason = home_win_soccerbase._cup_competition_veto(league, 60.0)
             self.assertTrue(blocked, league)
-            self.assertEqual(reason, "cup_competition")
+            self.assertEqual(reason, "cup_close_tier")
+
+    def test_higher_tier_cup_picks_are_kept(self):
+        # Solid/qualified (>= HW_TIER_SOLID_PROB) and premium cup picks stay.
+        for prob in (66.0, 70.0, 80.0):
+            blocked, _ = home_win_soccerbase._cup_competition_veto("English FA Cup", prob)
+            self.assertFalse(blocked, prob)
 
     def test_plain_leagues_are_not_vetoed(self):
         for league in ("Premier League", "Italian Serie A", "MLS",
                        "Swedish Allsvenskan", "Mexican Primera Apertura"):
-            blocked, _ = home_win_soccerbase._cup_competition_veto(league)
+            blocked, _ = home_win_soccerbase._cup_competition_veto(league, 60.0)
             self.assertFalse(blocked, league)
 
-    def test_missing_league_is_not_vetoed(self):
-        self.assertFalse(home_win_soccerbase._cup_competition_veto(None)[0])
-        self.assertFalse(home_win_soccerbase._cup_competition_veto("")[0])
+    def test_missing_league_or_prob_is_not_vetoed(self):
+        self.assertFalse(home_win_soccerbase._cup_competition_veto(None, 60.0)[0])
+        self.assertFalse(home_win_soccerbase._cup_competition_veto("", 60.0)[0])
+        self.assertFalse(home_win_soccerbase._cup_competition_veto("English FA Cup", None)[0])
 
 
 class ConflictResolverTests(unittest.TestCase):

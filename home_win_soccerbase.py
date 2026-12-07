@@ -750,24 +750,31 @@ def _away_recent_road_wins_veto(away_data_6):
     return False, None
 
 
-def _cup_competition_veto(league_name):
-    """Block Home Win in cup competitions.
+def _cup_competition_veto(league_name, home_win_prob):
+    """Block Home Win in cup competitions when the pick is only a close call.
 
     Added 2026-12-08. Pooling every settled pick across all four markets and
     splitting by competition type + confidence surfaced one weakness that is
     both large and split-half stable: cup ties in the Home Win market settle
-    at 46.7% (14W-16L) overall and just 35.0% (7W-13L) in the close tier,
+    at 50.0% (15W-15L) overall and just 35.0% (7W-13L) in the close tier,
     against 69.1% for the same close tier in leagues — a gap that holds in
     both date-halves (H1 38.5%, H2 28.6%). Cup venue form is thin and
     cross-competition, so a lower/part-time home side hosting a stronger
     league side reads as a normal home edge (Stenh'semuir vs Hearts,
-    Hornchurch vs Blackpool, Stafford vs Grimsby all lost). Over 2.5 is the
-    opposite (better in cups) and BTTS Yes already has its own cup veto, so
-    this stays Home-Win-specific rather than a global cup exclusion.
+    Hornchurch vs Blackpool, Stafford vs Grimsby all lost).
+
+    Only the close band is cut: cup picks that clear the Solid threshold
+    (prob >= HW_TIER_SOLID_PROB) held up (qualified 7W-2L), so the higher
+    tiers are kept. Over 2.5 is the opposite (better in cups) and BTTS Yes
+    already has its own cup veto, so this stays Home-Win-specific.
     """
     league = str(league_name or "").lower()
-    if any(k in league for k in HW_CUP_VETO_KEYWORDS):
-        return True, "cup_competition"
+    if not any(k in league for k in HW_CUP_VETO_KEYWORDS):
+        return False, None
+    if home_win_prob is None:
+        return False, None
+    if (home_win_prob / 100.0) < HW_TIER_SOLID_PROB:
+        return True, "cup_close_tier"
     return False, None
 
 
@@ -932,7 +939,7 @@ def process_single_match(match, target_date, default_odds=2.8):
         )
         road_wins_veto, road_wins_reason = _away_recent_road_wins_veto(away_form)
         non_league_veto, non_league_reason = non_league_reliability_veto(league_name, home_form, away_form)
-        cup_veto, cup_reason = _cup_competition_veto(league_name)
+        cup_veto, cup_reason = _cup_competition_veto(league_name, home_win_prob)
         away_def_pass, away_def_label = _opponent_concession_gate(away_form, away_overall_10)
 
         weak_league = is_weak_roi_league(league_name, HW_WEAK_ROI_LEAGUE_KEYWORDS)
