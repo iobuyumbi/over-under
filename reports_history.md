@@ -4,6 +4,64 @@ Consolidated archive of generated reports (newest first): weekly/monthly
 performance reports plus a compact per-day digest of the market picks.
 Maintained automatically by `consolidate_reports.py` -- do not edit by hand.
 
+<!-- report: daily 2026-12-08 -->
+## Daily Picks — 2026-12-08
+
+### Over/Under 2.5  (4)
+  ✅ Barcelona vs Man City (European Cup) — Over 2.5 · High 73.3%
+  ✅ Hartlepool vs Forest Green (National League) — Over 2.5 · High 68.5%
+  ✅ Walton & H vs Folkestone (Football Conference South) — Over 2.5 · High 77.3%
+  ✅ Malvern Town vs Bath City (Southern League Premier) — Over 2.5 · High 81.0%
+
+### Home Win  (8)
+  👀 Viking vs Feyenoord (European Cup) — Home Win · High 90.8%
+  👀 Wrexham vs Charlton (Football League Championship) — Home Win · High 89.8%
+  👀 West Brom vs Cardiff (Football League Championship) — Home Win · High 88.7%
+  👀 Boreham W vs Sutton Utd (National League) — Home Win · High 90.1%
+  👀 Chesterfield vs Oldham (Football League Trophy) — Home Win · High 92.5%
+  👀 Spalding Utd vs Radcliffe Boro (Football Conference North) — Home Win · High 79.4%
+  👀 South Shields vs Scarborough A (Football Conference North) — Home Win · High 93.5%
+  👀 Dag & Red vs Dorking W (Football Conference South) — Home Win · High 80.2%
+
+### Team Goals Over 0.5  (36)
+  🔥 Viking vs Feyenoord (European Cup) — Home to Score · High 96.1%
+  🔥 Wrexham vs Charlton (Football League Championship) — Home to Score · High 84.0%
+  🔥 Solihull M vs Worthing (National League) — Home to Score · High 85.9%
+  🔥 Oxford vs Brentford U (Football League Trophy) — Home to Score · High 90.9%
+  🔥 Wigan vs Doncaster (Football League Trophy) — Home to Score · High 84.6%
+  🔥 Hednesford vs Merthyr (Football Conference North) — Home to Score · High 84.1%
+  🔥 Tonbridge vs Braintree (Football Conference South) — Home to Score · High 93.8%
+  ✅ Barcelona vs Man City (European Cup) — Home to Score · High 90.8%
+  ✅ Blackburn vs Norwich (Football League Championship) — Home to Score · Medium 73.6%
+  ✅ Birmingham vs Watford (Football League Championship) — Home to Score · High 91.3%
+  ✅ West Brom vs Cardiff (Football League Championship) — Home to Score · High 86.2%
+  ✅ Southend vs Boston Utd (National League) — Home to Score · High 87.4%
+  ✅ Hartlepool vs Forest Green (National League) — Home to Score · High 82.3%
+  ✅ Huddersfield vs N'castle U (Football League Trophy) — Home to Score · Medium 74.1%
+  ✅ Chesterfield vs Oldham (Football League Trophy) — Home to Score · High 95.4%
+  ✅ Stockport vs Port Vale (Football League Trophy) — Home to Score · Medium 75.6%
+  ✅ Cambridge U vs Exeter (Football League Trophy) — Home to Score · High 80.0%
+  ✅ Worksop vs Darlington (Football Conference North) — Home to Score · High 84.3%
+  ✅ Hereford vs Buxton (Football Conference North) — Home to Score · Medium 77.0%
+  ✅ Ebbsfleet vs Slough (Football Conference South) — Home to Score · High 93.9%
+  ✅ Dag & Red vs Dorking W (Football Conference South) — Home to Score · High 92.2%
+  ✅ Napoli vs Club Brugge (European Cup) — Away to Score · High 88.6%
+  ✅ Aston Villa vs PSG (European Cup) — Away to Score · High 93.1%
+  ✅ B Munich vs Slavia Prague (European Cup) — Away to Score · High 75.6%
+  ✅ Man Utd vs RB Leipzig (European Cup) — Away to Score · High 97.0%
+  ✅ Barcelona vs Man City (European Cup) — Away to Score · High 75.1%
+  ✅ Kidderminster vs Carlisle (National League) — Away to Score · High 84.7%
+  ✅ Solihull M vs Worthing (National League) — Away to Score · High 75.3%
+  ✅ Oxford vs Brentford U (Football League Trophy) — Away to Score · High 78.6%
+  ✅ MK Dons vs Chelsea U (Football League Trophy) — Away to Score · High 87.8%
+  ✅ Macclesfield vs Marine (Football Conference North) — Away to Score · High 84.9%
+  ✅ Brackley vs Telford (Football Conference North) — Away to Score · High 86.9%
+  ✅ Dag & Red vs Dorking W (Football Conference South) — Away to Score · High 76.3%
+  ✅ Whitehawk vs Wingate & F (Ryman Premier) — Away to Score · High 82.8%
+  ✅ St Albans vs Eastbourne (Ryman Premier) — Away to Score · High 85.2%
+  ✅ Malvern Town vs Bath City (Southern League Premier) — Away to Score · High 86.7%
+
+
 <!-- report: weekly 2026-12-07 -->
 ## Weekly Report — 2026-12-07
 

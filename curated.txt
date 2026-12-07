@@ -1,8 +1,8 @@
-✦ CURATED PICKS · 2026-12-07
+✦ CURATED PICKS · 2026-12-08
   Input reports:
-    OU   → over_under_vip_report_2026-12-07.txt
-    BTTS → btts_vip_report_2026-12-07.txt
-    HW   → home_win_vip_report_2026-12-07.txt
+    OU   → over_under_vip_report_2026-12-08.txt
+    BTTS → btts_vip_report_2026-12-08.txt
+    HW   → home_win_vip_report_2026-12-08.txt
 
   Calibrated from the 30/08/2026 8/8 winning 28.56-odds accumulator:
     • Tier: Premium/Solid only (Watchlist dropped)
@@ -11,10 +11,12 @@
     • Weak-ROI / poor-win-rate leagues → blocked
     • Over 2.5 min xG sum ≥ 2.5
     • Conservative league keywords (MLS / Mexican / Bulgarian / Conference N&S etc.) → blocked
-    • Today only (2026-12-07)
+    • Today only (2026-12-08)
 
-━━━ OVER / UNDER 2.5  (0 accepted) ━━━
-  (none)
+━━━ OVER / UNDER 2.5  (1 accepted) ━━━
+   1. ✅ Barcelona vs Man City  (European Cup)
+      Over 2.5 · High 73.3% · xG 1.68–2.13
+      Stake 1.9% @ 2.0  ·  EV +46.6c/$  ·  Edge +46.6%
 
 ━━━ BTTS (Yes / No)  (0 accepted) ━━━
   (none)
@@ -22,8 +24,8 @@
 ━━━ HOME WIN  (0 accepted) ━━━
   (none)
 
-📊 Summary: 0 curated picks
-   Parsed total: 51   Rejected: 51   Accepted: 0
+📊 Summary: 1 curated picks
+   Parsed total: 25   Rejected: 24   Accepted: 1
 
 ---
 For informational purposes only · Gamble responsibly
