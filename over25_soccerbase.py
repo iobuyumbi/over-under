@@ -110,7 +110,6 @@ from prediction_tracker import (
     format_compact_pick_line,
     format_confidence_label,
     describe_pick_categories,
-    filter_pick_items_by_date,
     filter_pick_items_by_dates,
     is_static_blocked_fixture,
     write_telegram_section,

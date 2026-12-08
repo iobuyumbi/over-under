@@ -97,7 +97,7 @@ from scraping import (
 from prediction_tracker import (
     record_predictions, format_vip_extra_lines, format_pick_block,
     format_compact_pick_line, format_confidence_label, describe_pick_categories,
-    filter_pick_items_by_date, filter_pick_items_by_dates, is_static_blocked_fixture, write_telegram_section,
+    filter_pick_items_by_dates, is_static_blocked_fixture, write_telegram_section,
     append_yesterday_section, format_vip_banner, format_vip_summary,
     PICK_TIER_PREMIUM, PICK_TIER_STRONG, PICK_TIER_VALUE,
     COMPACT_TIER_HEADER_PREMIUM, COMPACT_TIER_HEADER_STRONG, COMPACT_TIER_HEADER_WATCH,

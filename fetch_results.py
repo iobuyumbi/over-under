@@ -1022,7 +1022,7 @@ def determine_home_win_result(pick, results):
     for match in results:
         if (team_names_match(match["home_team"], pick_home) and
                 team_names_match(match["away_team"], pick_away)):
-            if match["score"] in VOID_MARKERS:
+            if is_postponed(match["score"]):
                 return "push"
             hg, ag = parse_score(match["score"])
             if hg is not None and ag is not None:
@@ -1040,7 +1040,7 @@ def determine_over_under_result(pick, results):
     for match in results:
         if (team_names_match(match["home_team"], pick_home) and
                 team_names_match(match["away_team"], pick_away)):
-            if match["score"] in VOID_MARKERS:
+            if is_postponed(match["score"]):
                 return "push"
             hg, ag = parse_score(match["score"])
             if hg is not None and ag is not None:
@@ -1063,7 +1063,7 @@ def determine_btts_result(pick, results):
     for match in results:
         if (team_names_match(match["home_team"], pick_home) and
                 team_names_match(match["away_team"], pick_away)):
-            if match["score"] in VOID_MARKERS:
+            if is_postponed(match["score"]):
                 return "push"
             hg, ag = parse_score(match["score"])
             if hg is not None and ag is not None:
@@ -1081,7 +1081,7 @@ def determine_oo05_result(pick, results):
     for match in results:
         if (team_names_match(match["home_team"], pick_home) and
                 team_names_match(match["away_team"], pick_away)):
-            if match["score"] in VOID_MARKERS:
+            if is_postponed(match["score"]):
                 return "push"
             hg, ag = parse_score(match["score"])
             if hg is not None and ag is not None:

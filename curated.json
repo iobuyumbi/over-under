@@ -37,44 +37,69 @@
     ]
   },
   "counts": {
-    "parsed": 8,
-    "accepted": 1,
-    "rejected": 7,
+    "parsed": 18,
+    "accepted": 0,
+    "rejected": 18,
     "accepted_by_market": {
-      "Over/Under": 1,
+      "Over/Under": 0,
       "BTTS": 0,
       "Home Win": 0
     },
-    "banker": 3,
+    "banker": 8,
     "banker_by_market": {
       "oo05": 3,
       "over_under": 0,
-      "home_win": 0,
+      "home_win": 5,
       "btts": 0
     }
   },
-  "accepted": [
-    {
-      "fixture": "Barcelona vs Man City",
-      "date": "2026-12-08",
-      "league": "European Cup",
-      "market": "Over/Under",
-      "pick": "Over 2.5",
-      "confidence_pct": 73.3,
-      "confidence_label": "High",
-      "tier": "Solid",
-      "xg_home": 1.68,
-      "xg_away": 2.13,
-      "stake_pct": "1.9% @ 2.0",
-      "ev_per_dollar": "+46.6c/$  ·  Edge +46.6%",
-      "has_weak_flag": false,
-      "has_thin_data": false,
-      "profile_checks": "Profile: 17/15 checks passed",
-      "notes": [],
-      "reject_reason": null
-    }
-  ],
+  "accepted": [],
   "banker_picks": [
+    {
+      "market": "home_win",
+      "side": "",
+      "league": "Football League Trophy",
+      "home": "Chesterfield",
+      "away": "Oldham",
+      "date": "2026-12-08",
+      "reason": "Home unbeaten in last 5 overall"
+    },
+    {
+      "market": "home_win",
+      "side": "",
+      "league": "Football Conference South",
+      "home": "Dag & Red",
+      "away": "Dorking W",
+      "date": "2026-12-08",
+      "reason": "Home unbeaten in last 5 overall"
+    },
+    {
+      "market": "home_win",
+      "side": "",
+      "league": "Football Conference North",
+      "home": "South Shields",
+      "away": "Scarborough A",
+      "date": "2026-12-08",
+      "reason": "Home unbeaten in last 5 overall"
+    },
+    {
+      "market": "home_win",
+      "side": "",
+      "league": "Football League Championship",
+      "home": "West Brom",
+      "away": "Cardiff",
+      "date": "2026-12-08",
+      "reason": "Home unbeaten in last 5 overall"
+    },
+    {
+      "market": "home_win",
+      "side": "",
+      "league": "Football League Championship",
+      "home": "Wrexham",
+      "away": "Charlton",
+      "date": "2026-12-08",
+      "reason": "Home unbeaten in last 5 overall"
+    },
     {
       "market": "oo05",
       "side": "away",
@@ -105,65 +130,377 @@
   ],
   "rejected_top": [
     {
-      "fixture": "Malvern Town vs Bath City",
+      "fixture": "South Shields vs Scarborough A",
       "date": "2026-12-08",
-      "league": "Southern League Premier",
-      "market": "Over/Under",
-      "pick": "Over 2.5",
-      "confidence_pct": 81.0,
+      "league": "Football Conference North",
+      "market": "Home Win",
+      "pick": "Home Win",
+      "confidence_pct": 93.9,
       "confidence_label": "High",
-      "tier": "Solid",
-      "xg_home": 1.7,
-      "xg_away": 2.66,
-      "stake_pct": "2.6% @ 2.0",
-      "ev_per_dollar": "+62.0c/$  ·  Edge +62.0%",
+      "tier": "Watchlist",
+      "xg_home": null,
+      "xg_away": null,
+      "stake_pct": "0.0% @ 2.8",
+      "ev_per_dollar": "+162.9c/$  ·  Edge +162.9%",
       "has_weak_flag": false,
       "has_thin_data": false,
-      "profile_checks": "Profile: 14/15 checks passed",
+      "profile_checks": "Profile: 10/11 checks passed",
       "notes": [
-        "Missed: Away BTTS (last 6 away) (2/6); Away over 2.5 (last 6) (3/6) (+1 more)"
+        "H2H note: Away defence gate: best_v3/5_o7/10 (FAIL)",
+        "Missed: Away goals conceded (9 < 10)"
       ],
-      "reject_reason": "conservative league keyword: Southern League"
+      "reject_reason": "tier Watchlist"
     },
     {
-      "fixture": "Walton & H vs Folkestone",
+      "fixture": "Chesterfield vs Oldham",
+      "date": "2026-12-08",
+      "league": "Football League Trophy",
+      "market": "Home Win",
+      "pick": "Home Win",
+      "confidence_pct": 92.5,
+      "confidence_label": "High",
+      "tier": "Watchlist",
+      "xg_home": null,
+      "xg_away": null,
+      "stake_pct": "0.0% @ 2.8",
+      "ev_per_dollar": "+159.0c/$  ·  Edge +159.0%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 9/11 checks passed",
+      "notes": [
+        "H2H note: Away defence gate: venue_4/5 (PASS)",
+        "Missed: Away goals scored (7 > 5); Home goals conceded (7 > 5)"
+      ],
+      "reject_reason": "tier Watchlist"
+    },
+    {
+      "fixture": "Castellon vs Eibar",
+      "date": "2026-12-09",
+      "league": "Spanish Segunda",
+      "market": "Home Win",
+      "pick": "Home Win",
+      "confidence_pct": 90.9,
+      "confidence_label": "High",
+      "tier": "Watchlist",
+      "xg_home": null,
+      "xg_away": null,
+      "stake_pct": "0.0% @ 2.8",
+      "ev_per_dollar": "+154.5c/$  ·  Edge +154.5%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 11/11 checks passed",
+      "notes": [
+        "H2H note: Away defence gate: best_v3/5_o7/10 (FAIL)"
+      ],
+      "reject_reason": "outside publish window (2026-12-09)"
+    },
+    {
+      "fixture": "Viking vs Feyenoord",
+      "date": "2026-12-08",
+      "league": "European Cup",
+      "market": "Home Win",
+      "pick": "Home Win",
+      "confidence_pct": 90.8,
+      "confidence_label": "High",
+      "tier": "Watchlist",
+      "xg_home": null,
+      "xg_away": null,
+      "stake_pct": "0.0% @ 2.8",
+      "ev_per_dollar": "+154.2c/$  ·  Edge +154.2%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 9/11 checks passed",
+      "notes": [
+        "H2H note: Away defence gate: venue_5/5 (PASS)",
+        "Missed: Away goals scored (15 > 5); Home goals conceded (10 > 5)"
+      ],
+      "reject_reason": "tier Watchlist"
+    },
+    {
+      "fixture": "Anderlecht vs Hoffenheim",
+      "date": "2026-12-10",
+      "league": "Europa League",
+      "market": "Home Win",
+      "pick": "Home Win",
+      "confidence_pct": 90.8,
+      "confidence_label": "High",
+      "tier": "Watchlist",
+      "xg_home": null,
+      "xg_away": null,
+      "stake_pct": "0.0% @ 2.8",
+      "ev_per_dollar": "+154.2c/$  ·  Edge +154.2%",
+      "has_weak_flag": true,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 10/11 checks passed",
+      "notes": [
+        "H2H note: Away defence gate: venue_5/5 (PASS)",
+        "Missed: Away goals conceded (7 < 10)"
+      ],
+      "reject_reason": "outside publish window (2026-12-10)"
+    },
+    {
+      "fixture": "Boreham W vs Sutton Utd",
+      "date": "2026-12-08",
+      "league": "National League",
+      "market": "Home Win",
+      "pick": "Home Win",
+      "confidence_pct": 90.1,
+      "confidence_label": "High",
+      "tier": "Watchlist",
+      "xg_home": null,
+      "xg_away": null,
+      "stake_pct": "0.0% @ 2.8",
+      "ev_per_dollar": "+152.3c/$  ·  Edge +152.3%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 9/11 checks passed",
+      "notes": [
+        "H2H note: Away defence gate: best_v3/5_o4/10 (FAIL)",
+        "Missed: Away goals conceded (8 < 10); Home goals conceded (9 > 5)"
+      ],
+      "reject_reason": "tier Watchlist"
+    },
+    {
+      "fixture": "Wrexham vs Charlton",
+      "date": "2026-12-08",
+      "league": "Football League Championship",
+      "market": "Home Win",
+      "pick": "Home Win",
+      "confidence_pct": 89.8,
+      "confidence_label": "High",
+      "tier": "Watchlist",
+      "xg_home": null,
+      "xg_away": null,
+      "stake_pct": "0.0% @ 2.8",
+      "ev_per_dollar": "+151.4c/$  ·  Edge +151.4%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 9/11 checks passed",
+      "notes": [
+        "H2H note: Away defence gate: venue_5/5 (PASS)",
+        "Missed: Away overall form (5) (3W-2L in 5); Home recent form (1/2 < 2)"
+      ],
+      "reject_reason": "tier Watchlist"
+    },
+    {
+      "fixture": "FC Magdeburg vs Nuremberg",
+      "date": "2026-12-11",
+      "league": "German Bundesliga 2",
+      "market": "Home Win",
+      "pick": "Home Win",
+      "confidence_pct": 89.7,
+      "confidence_label": "High",
+      "tier": "Watchlist",
+      "xg_home": null,
+      "xg_away": null,
+      "stake_pct": "0.0% @ 2.8",
+      "ev_per_dollar": "+151.2c/$  ·  Edge +151.2%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 10/11 checks passed",
+      "notes": [
+        "H2H note: Away defence gate: venue_4/5 (PASS)",
+        "Missed: Away goals scored (10 > 5)"
+      ],
+      "reject_reason": "outside publish window (2026-12-11)"
+    },
+    {
+      "fixture": "Genk vs O-H Leuven",
+      "date": "2026-12-11",
+      "league": "Belgium League",
+      "market": "Home Win",
+      "pick": "Home Win",
+      "confidence_pct": 89.1,
+      "confidence_label": "High",
+      "tier": "Watchlist",
+      "xg_home": null,
+      "xg_away": null,
+      "stake_pct": "0.0% @ 2.8",
+      "ev_per_dollar": "+149.5c/$  ·  Edge +149.5%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 9/11 checks passed",
+      "notes": [
+        "H2H note: Away defence gate: venue_5/5 (PASS)",
+        "Missed: Away overall form (5) (2W-1L in 5); Home overall form (5) (2W-2L in 5)"
+      ],
+      "reject_reason": "outside publish window (2026-12-11)"
+    },
+    {
+      "fixture": "West Brom vs Cardiff",
+      "date": "2026-12-08",
+      "league": "Football League Championship",
+      "market": "Home Win",
+      "pick": "Home Win",
+      "confidence_pct": 88.7,
+      "confidence_label": "High",
+      "tier": "Watchlist",
+      "xg_home": null,
+      "xg_away": null,
+      "stake_pct": "0.0% @ 2.8",
+      "ev_per_dollar": "+148.4c/$  ·  Edge +148.4%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 10/11 checks passed",
+      "notes": [
+        "H2H note: Away defence gate: venue_5/5 (PASS)",
+        "Missed: Home goals scored (9 < 10)"
+      ],
+      "reject_reason": "tier Watchlist"
+    },
+    {
+      "fixture": "Benfica vs OFI Crete",
+      "date": "2026-12-10",
+      "league": "Europa League",
+      "market": "Home Win",
+      "pick": "Home Win",
+      "confidence_pct": 88.1,
+      "confidence_label": "High",
+      "tier": "Watchlist",
+      "xg_home": null,
+      "xg_away": null,
+      "stake_pct": "0.0% @ 2.8",
+      "ev_per_dollar": "+146.7c/$  ·  Edge +146.7%",
+      "has_weak_flag": true,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 9/11 checks passed",
+      "notes": [
+        "H2H note: Away defence gate: best_v3/5_o5/10 (FAIL)",
+        "Missed: Away goals conceded (9 < 10); Away goals scored (7 > 5)"
+      ],
+      "reject_reason": "outside publish window (2026-12-10)"
+    },
+    {
+      "fixture": "Leicester vs Sheff Wed",
+      "date": "2026-12-10",
+      "league": "Football League One",
+      "market": "Home Win",
+      "pick": "Home Win",
+      "confidence_pct": 84.2,
+      "confidence_label": "High",
+      "tier": "Watchlist",
+      "xg_home": null,
+      "xg_away": null,
+      "stake_pct": "0.0% @ 2.8",
+      "ev_per_dollar": "+135.8c/$  ·  Edge +135.8%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 9/11 checks passed",
+      "notes": [
+        "H2H note: Away defence gate: venue_4/5 (PASS)",
+        "Missed: Away goals conceded (9 < 10); Home goals conceded (7 > 5)"
+      ],
+      "reject_reason": "outside publish window (2026-12-10)"
+    },
+    {
+      "fixture": "Southampton vs Burnley",
+      "date": "2026-12-09",
+      "league": "Football League Championship",
+      "market": "Home Win",
+      "pick": "Home Win",
+      "confidence_pct": 84.1,
+      "confidence_label": "High",
+      "tier": "Watchlist",
+      "xg_home": null,
+      "xg_away": null,
+      "stake_pct": "0.0% @ 2.8",
+      "ev_per_dollar": "+135.5c/$  ·  Edge +135.5%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 9/11 checks passed",
+      "notes": [
+        "H2H note: Away defence gate: overall_8/10 (PASS)",
+        "Missed: Away goals scored (12 > 5); Home overall form (5) (2W-2L in 5)"
+      ],
+      "reject_reason": "outside publish window (2026-12-09)"
+    },
+    {
+      "fixture": "Egnatia vs Kauno Zalgiris",
+      "date": "2026-12-10",
+      "league": "Europa Conference League",
+      "market": "Home Win",
+      "pick": "Home Win",
+      "confidence_pct": 83.5,
+      "confidence_label": "High",
+      "tier": "Watchlist",
+      "xg_home": null,
+      "xg_away": null,
+      "stake_pct": "0.0% @ 2.8",
+      "ev_per_dollar": "+133.8c/$  ·  Edge +133.8%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 9/11 checks passed",
+      "notes": [
+        "H2H note: Away defence gate: venue_4/5 (PASS)",
+        "Missed: Away goals scored (9 > 5); Away wins (3 > 2)"
+      ],
+      "reject_reason": "outside publish window (2026-12-10)"
+    },
+    {
+      "fixture": "Dag & Red vs Dorking W",
       "date": "2026-12-08",
       "league": "Football Conference South",
-      "market": "Over/Under",
-      "pick": "Over 2.5",
-      "confidence_pct": 77.3,
+      "market": "Home Win",
+      "pick": "Home Win",
+      "confidence_pct": 82.3,
       "confidence_label": "High",
-      "tier": "Solid",
-      "xg_home": 1.43,
-      "xg_away": 2.65,
-      "stake_pct": "2.3% @ 2.0",
-      "ev_per_dollar": "+54.6c/$  ·  Edge +54.6%",
+      "tier": "Watchlist",
+      "xg_home": null,
+      "xg_away": null,
+      "stake_pct": "0.0% @ 2.8",
+      "ev_per_dollar": "+130.4c/$  ·  Edge +130.4%",
       "has_weak_flag": false,
       "has_thin_data": false,
-      "profile_checks": "Profile: 16/15 checks passed",
+      "profile_checks": "Profile: 9/11 checks passed",
       "notes": [
-        "Missed: Away over 2.5 (last 6) (3/6); Away total goals (last 6) (17)"
+        "H2H note: Away defence gate: venue_5/5 (PASS) · 2 H2H meetings logged",
+        "Missed: Away goals scored (11 > 5); Away overall form (5) (2W-1L in 5)"
       ],
-      "reject_reason": "conservative league keyword: Conference South"
+      "reject_reason": "tier Watchlist"
     },
     {
-      "fixture": "Scunthorpe vs Fylde",
-      "date": "2026-12-09",
-      "league": "National League",
-      "market": "Over/Under",
-      "pick": "Over 2.5",
-      "confidence_pct": 75.9,
+      "fixture": "Trabzonspor vs Jablonec",
+      "date": "2026-12-10",
+      "league": "Europa Conference League",
+      "market": "Home Win",
+      "pick": "Home Win",
+      "confidence_pct": 80.7,
       "confidence_label": "High",
-      "tier": "Solid",
-      "xg_home": 1.89,
-      "xg_away": 2.09,
-      "stake_pct": "2.2% @ 2.0",
-      "ev_per_dollar": "+51.8c/$  ·  Edge +51.8%",
+      "tier": "Watchlist",
+      "xg_home": null,
+      "xg_away": null,
+      "stake_pct": "0.0% @ 2.8",
+      "ev_per_dollar": "+126.0c/$  ·  Edge +126.0%",
       "has_weak_flag": false,
       "has_thin_data": false,
-      "profile_checks": "Profile: 18/15 checks passed",
-      "notes": [],
-      "reject_reason": "outside publish window (2026-12-09)"
+      "profile_checks": "Profile: 9/11 checks passed",
+      "notes": [
+        "H2H note: Away defence gate: venue_5/5 (PASS)",
+        "Missed: Away goals scored (9 > 5); Away overall form (5) (3W-2L in 5)"
+      ],
+      "reject_reason": "outside publish window (2026-12-10)"
+    },
+    {
+      "fixture": "Spalding Utd vs Radcliffe Boro",
+      "date": "2026-12-08",
+      "league": "Football Conference North",
+      "market": "Home Win",
+      "pick": "Home Win",
+      "confidence_pct": 80.5,
+      "confidence_label": "High",
+      "tier": "Watchlist",
+      "xg_home": null,
+      "xg_away": null,
+      "stake_pct": "0.0% @ 2.8",
+      "ev_per_dollar": "+125.4c/$  ·  Edge +125.4%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 10/11 checks passed",
+      "notes": [
+        "H2H note: Away defence gate: overall_8/10 (PASS)",
+        "Missed: Home goals conceded (8 > 5)"
+      ],
+      "reject_reason": "tier Watchlist"
     },
     {
       "fixture": "Swansea vs Bolton",
@@ -183,69 +520,6 @@
       "profile_checks": "",
       "notes": [],
       "reject_reason": "confidence 68.8% < 70.0%"
-    },
-    {
-      "fixture": "Hartlepool vs Forest Green",
-      "date": "2026-12-08",
-      "league": "National League",
-      "market": "Over/Under",
-      "pick": "Over 2.5",
-      "confidence_pct": 68.5,
-      "confidence_label": "High",
-      "tier": "Solid",
-      "xg_home": 1.54,
-      "xg_away": 1.99,
-      "stake_pct": "1.6% @ 2.0",
-      "ev_per_dollar": "+37.0c/$  ·  Edge +37.0%",
-      "has_weak_flag": false,
-      "has_thin_data": false,
-      "profile_checks": "Profile: 13/15 checks passed",
-      "notes": [
-        "Missed: Away over 2.5 (last 6) (3/6); Home over 2.5 (last 3) (1/3) (+2 more)"
-      ],
-      "reject_reason": "confidence 68.5% < 70.0%"
-    },
-    {
-      "fixture": "Gateshead vs Halifax",
-      "date": "2026-12-09",
-      "league": "National League",
-      "market": "Over/Under",
-      "pick": "Over 2.5",
-      "confidence_pct": 61.8,
-      "confidence_label": "High",
-      "tier": "Solid",
-      "xg_home": 1.34,
-      "xg_away": 1.85,
-      "stake_pct": "1.0% @ 2.0",
-      "ev_per_dollar": "+23.6c/$  ·  Edge +23.6%",
-      "has_weak_flag": false,
-      "has_thin_data": false,
-      "profile_checks": "Profile: 14/15 checks passed",
-      "notes": [
-        "Missed: Away over 2.5 (last 3) (1/3); Away over 2.5 (last 6) (2/6) (+2 more)"
-      ],
-      "reject_reason": "outside publish window (2026-12-09)"
-    },
-    {
-      "fixture": "AZ Alkmaar vs Sturm Graz",
-      "date": "2026-12-10",
-      "league": "Europa League",
-      "market": "Over/Under",
-      "pick": "Over 2.5",
-      "confidence_pct": 61.6,
-      "confidence_label": "High",
-      "tier": "Solid",
-      "xg_home": 1.87,
-      "xg_away": 1.31,
-      "stake_pct": "1.0% @ 2.0",
-      "ev_per_dollar": "+23.2c/$  ·  Edge +23.2%",
-      "has_weak_flag": false,
-      "has_thin_data": false,
-      "profile_checks": "Profile: 15/15 checks passed",
-      "notes": [
-        "Missed: Away over 2.5 (last 3) (1/3); Away over 2.5 (last 6) (3/6) (+1 more)"
-      ],
-      "reject_reason": "outside publish window (2026-12-10)"
     }
   ]
 }
