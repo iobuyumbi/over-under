@@ -110,8 +110,24 @@ class Cache:
         self.ttl = timedelta(hours=ttl_hours)
         self._init_db()
 
+    def _connect(self):
+        """Open a connection tuned for the engines' multi-threaded writers.
+
+        The three predictors fan out over a ThreadPoolExecutor and all write
+        the same cache DB. A bare ``sqlite3.connect`` with no busy timeout
+        raises "database is locked" the moment two workers write at once, so
+        give every connection a busy timeout and use WAL (readers never block
+        the single writer). Connections are closed explicitly by callers -
+        the sqlite3 context manager only commits, it does NOT close.
+        """
+        conn = sqlite3.connect(self.db_path, timeout=30)
+        conn.execute("PRAGMA busy_timeout = 30000")
+        return conn
+
     def _init_db(self):
-        with sqlite3.connect(self.db_path) as conn:
+        conn = self._connect()
+        try:
+            conn.execute("PRAGMA journal_mode = WAL")
             conn.execute("""
                 CREATE TABLE IF NOT EXISTS cache (
                     key TEXT PRIMARY KEY,
@@ -120,6 +136,9 @@ class Cache:
                 )
             """)
             conn.execute("CREATE INDEX IF NOT EXISTS idx_created ON cache(created_at)")
+            conn.commit()
+        finally:
+            conn.close()
 
     @staticmethod
     def _make_key(url):
@@ -135,24 +154,35 @@ class Cache:
         cutoff = (datetime.now(timezone.utc).replace(tzinfo=None) - self.ttl).strftime(
             "%Y-%m-%d %H:%M:%S"
         )
-        with sqlite3.connect(self.db_path) as conn:
+        conn = self._connect()
+        try:
             row = conn.execute(
                 "SELECT value FROM cache WHERE key = ? AND created_at > ?",
                 (key, cutoff),
             ).fetchone()
+        finally:
+            conn.close()
         return json.loads(row[0]) if row else None
 
     def set(self, url, value):
         key = self._make_key(url)
-        with sqlite3.connect(self.db_path) as conn:
+        conn = self._connect()
+        try:
             conn.execute(
                 "INSERT OR REPLACE INTO cache (key, value) VALUES (?, ?)",
                 (key, json.dumps(value)),
             )
+            conn.commit()
+        finally:
+            conn.close()
 
     def clear(self):
-        with sqlite3.connect(self.db_path) as conn:
+        conn = self._connect()
+        try:
             conn.execute("DELETE FROM cache")
+            conn.commit()
+        finally:
+            conn.close()
         logger.info("Cache cleared: %s", self.db_path)
 
 
@@ -165,7 +195,14 @@ def fetch(url, session, cache=None, use_cache=True,
     treated as failures, not cached, and return None).
     """
     if use_cache and cache:
-        cached = cache.get(url)
+        # A cache read must never fail a fetch: a locked/corrupt DB degrades
+        # to a cache miss and the page is re-downloaded, rather than raising
+        # out of fetch() and dropping the whole match.
+        try:
+            cached = cache.get(url)
+        except Exception as e:
+            logger.warning("Cache read failed for %s: %s", url[:80], e)
+            cached = None
         if cached is not None:
             logger.debug("Cache hit: %s...", url[:80])
             return cached

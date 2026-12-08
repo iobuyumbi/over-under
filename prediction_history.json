@@ -17658,6 +17658,19 @@
       "updated_at": "2026-12-07T09:52:18.595550",
       "final_score": "2-2",
       "result_source": "soccerbase"
+    },
+    {
+      "date": "2026-12-08",
+      "type": "btts",
+      "league": "Football League Championship",
+      "home_team": "Swansea",
+      "away_team": "Bolton",
+      "prediction": "yes",
+      "prob": 68.8,
+      "confidence": "qualified",
+      "result": "pending",
+      "recorded_at": "2026-12-08T04:52:45.281547",
+      "published": true
     }
   ],
   "oo05": [

@@ -13,6 +13,16 @@
     • Conservative league keywords (MLS / Mexican / Bulgarian / Conference N&S etc.) → blocked
     • Today only (2026-12-08)
 
+━━━ 🏅 BANKER (A+)  (3 picks) ━━━
+   Form-based, out-of-sample-validated near-certain cohort.
+   Honest OOS hit-rates ~78–94% by rule, NOT a literal 100%.
+   1. 🏅 Aston Villa vs PSG  (European Cup)
+      Over 0.5 Team Goal · Away to score · Away won 9/10 overall
+   2. 🏅 Kidderminster vs Carlisle  (National League)
+      Over 0.5 Team Goal · Away to score · Away won 8/10 overall
+   3. 🏅 Southend vs Boston Utd  (National League)
+      Over 0.5 Team Goal · Home to score · Away blanked in last 3 away
+
 ━━━ OVER / UNDER 2.5  (1 accepted) ━━━
    1. ✅ Barcelona vs Man City  (European Cup)
       Over 2.5 · High 73.3% · xG 1.68–2.13
@@ -25,7 +35,8 @@
   (none)
 
 📊 Summary: 1 curated picks
-   Parsed total: 24   Rejected: 23   Accepted: 1
+   Parsed total: 8   Rejected: 7   Accepted: 1
+   Banker (A+): 3
 
 ---
 For informational purposes only · Gamble responsibly

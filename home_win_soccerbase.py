@@ -246,6 +246,11 @@ def _hw_load_league_baselines():
         lg = row.get("league", "")
         if not lg:
             continue
+        # Only SETTLED picks (win/loss) belong in the denominator. Counting
+        # pending rows diluted the rate toward 0 and, since the away prior is
+        # derived as 1 - baseline, biased the model toward the away side.
+        if result not in ("win", "loss"):
+            continue
         league_stats[lg]["n"] += 1
         if result == "win":
             league_stats[lg]["hw"] += 1
@@ -1048,7 +1053,11 @@ def process_single_match(match, target_date, default_odds=2.8):
 
         # Banker (A+) tier: strict form condition validated out-of-sample
         # (see banker.py). Home team unbeaten over its last 5 overall games.
-        home_win_banker, home_win_banker_reason = banker_home_win(home_overall_5)
+        # banker_home_win expects (gf, ga) tuples, but this engine carries its
+        # forms as match dicts; convert first (passing the dicts raised
+        # "too many values to unpack" and errored out EVERY home-win match).
+        home_overall_5_tuples = [(m["gf"], m["ga"]) for m in (home_overall_5 or [])]
+        home_win_banker, home_win_banker_reason = banker_home_win(home_overall_5_tuples)
 
         return {
             "status": "success",

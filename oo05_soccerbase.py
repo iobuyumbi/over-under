@@ -309,7 +309,9 @@ def apply_algorithm(team_form_20, opp_form_6, team_ov_20, opp_ov_10, team_v_6, o
         failed.append("Away scored road (>=2/6)"); details["Away scored road (>=2/6)"] = f"FAIL ({away_s6}/{away_n})"; is_perfect = False
 
     # 9 — HOME DEFENCE NOT ELITE (CS<=4/6)
-    home_form = opp_v_6 if is_home else team_v_6
+    # The FIXTURE HOME team's venue form. `team` is the home side when
+    # is_home, otherwise it is the away side (so the home team is `opp`).
+    home_form = team_v_6 if is_home else opp_v_6
     home_cs, home_n = _clean_sheets_in_last_n(home_form, 6)
     if home_cs is not None and home_n >= 4 and home_cs <= 4:
         passed.append("Home defence not elite (CS<=4/6)"); details["Home defence not elite (CS<=4/6)"] = f"PASS (CS {home_cs}/{home_n})"
@@ -817,11 +819,11 @@ def _append_pick(lines, idx, item, side, odds, detailed, compact=False):
         extra = format_vip_extra_lines(
             tgt["kelly"], odds, tgt["score"], OO05_MAX_SCORE,
             home_lambda=tgt["xg"], away_lambda=None, model_prob=tgt["prob"],
-            market="team_goals",
+            market="over05_tg",
             h2h_note=f"streak={streak_note} · defence={def_note}{elite_mark} · {h2h_note}",
             rule_details=tgt.get("details"),
         )
-    categories = describe_pick_categories(m["home"], m["away"], m.get("league", ""), market="team_goals", tier=tgt.get("tier"), weak_roi_league=bool(tgt.get("weak_league_mult", 1.0) < 1.0))
+    categories = describe_pick_categories(m["home"], m["away"], m.get("league", ""), market="over05_tg", tier=tgt.get("tier"), weak_roi_league=bool(tgt.get("weak_league_mult", 1.0) < 1.0))
     pick_line = f"{label} · {format_confidence_label(tgt['confidence'])} ({tgt['prob']}%)"
     if danger:
         pick_line += "  ⚠ ROI-risk league"

@@ -255,10 +255,14 @@ def _h2h_btts_yes_blocked(home_team_id, away_team_id, target_date_str=None):
       - >=3 H2H meetings AND <=33% had both teams score
       - OR the last 3 H2H meetings were ALL BTTS No (streak veto)
     """
-    meetings = get_h2h_meetings(home_team_id, away_team_id, target_date_str, limit=8)
+    # Both H2H block checks must look back over the SAME window, otherwise a
+    # match can be simultaneously "Yes-blocked" (8-game window) and
+    # "No-blocked" (6-game window) on overlapping data. BTTS_H2H_MAX_LOOKBACK
+    # is the single source of truth.
+    meetings = get_h2h_meetings(home_team_id, away_team_id, target_date_str)
     if len(meetings) < BTTS_H2H_MIN_MEETINGS:
         return False, meetings
-        
+
     btts_count = sum(1 for m in meetings if m.get("gf", 0) >= 1 and m.get("ga", 0) >= 1)
     rate = btts_count / len(meetings)
     
