@@ -3406,13 +3406,13 @@ date,home_team,away_team,score
 2026-12-06,Wolfsberger,Austria Lustenau,5-1
 2026-12-06,Wolfsburg,FC Magdeburg,0-3
 2026-12-06,Zalaegerszeg,Gyori ETO,2-2
-2026-12-07,Alverca,Moreirense,
+2026-12-07,Alverca,Moreirense,4-2
 2026-12-07,Burgos,Cadiz,4-3
-2026-12-07,Chelmsford,Hemel,
+2026-12-07,Chelmsford,Hemel,3-0
 2026-12-07,Cordoba,Las Palmas,4-1
 2026-12-07,Din. Bucharest,Otelul Galati,3-0
-2026-12-07,Guiseley,Notts Co,
-2026-12-07,Hibernian,Rangers,
+2026-12-07,Guiseley,Notts Co,2-4
+2026-12-07,Hibernian,Rangers,1-2
 2026-12-07,Kasimpasa,Goztepe,1-1
 2026-12-07,M. Netanya,M. Petah Tikva,3-1
 2026-12-07,NK Veres Livne,Livyi Bereh,3-2
@@ -3421,7 +3421,7 @@ date,home_team,away_team,score
 2026-12-07,Panetolikos,Atromitos,2-1
 2026-12-07,Radnicki Nis,IMT New Belgrade,3-2
 2026-12-07,Rijeka,Loko. Zagreb,2-2
-2026-12-07,Sevilla,Malaga,
+2026-12-07,Sevilla,Malaga,6-1
 2026-12-07,Viborg,SonderjyskE,2-0
 2026-12-07,Wisla Plock,Slask Wroclaw,1-0
 2026-12-07,Zorya,Kudrivka,3-0
@@ -3453,6 +3453,7 @@ date,home_team,away_team,score
 2026-12-08,Spalding Utd,Radcliffe Boro,
 2026-12-08,St Albans,Eastbourne,
 2026-12-08,Stockport,Port Vale,
+2026-12-08,Swansea,Bolton,
 2026-12-08,Tonbridge,Braintree,
 2026-12-08,Viking,Feyenoord,
 2026-12-08,Walton & H,Folkestone,
@@ -3461,4 +3462,3 @@ date,home_team,away_team,score
 2026-12-08,Wigan,Doncaster,
 2026-12-08,Worksop,Darlington,
 2026-12-08,Wrexham,Charlton,
-2026-12-08,Swansea,Bolton,
