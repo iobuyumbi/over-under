@@ -450,6 +450,28 @@ was leaking, driven by one losing day across every market:
     they are scored on. The oo05 figures rest on large n (1657/1306), but the BTTS No
     confirmation is still a 32-pick sample: direction, not precision.
 
+13. **Back-testing the "100% category" → the Banker (A+) tier (2026-12-08).** The user
+    asked whether a stricter filter could push wins toward certainty, and for a way to
+    surface it. A 60/40 date-split search over the reconstructed feature set
+    (`tempfile/hundo2.py`, ranked by `min(train_wr, test_wr)`) found **no literal 100%**
+    filter — but five **pure-form, prediction-time** rules that lift wins *and* hold
+    out-of-sample:
+    - **Home Win** — home unbeaten over its last 5 overall: 78.2% (n110; 78%/78%).
+    - **Over 2.5** — away ≥ 2.8 goals/game over its last 6 away: 82.1% (n39; 82%/82%).
+    - **BTTS Yes** — home ≥ 2.6 goals/game over its last 5 home: 75.0% (n36; 81%/60%).
+    - **O0.5 Home** — away blanked in each of its last 3 away: **93.5%** (n46; 93%/94%).
+    - **O0.5 Away** — away won ≥ 8 of its last 10 overall: **88.1%** (n67; 86%/90%).
+    Combined the cohort settles at **82.9% vs 73.7% baseline** (~7% of volume, stable
+    83%/82% across halves) and carries **+215.30u** of the book's +974.35u. It is
+    surfaced as **`Banker` 🏅** without touching any report: each engine drops a small
+    form **sidecar** (`banker_picks_<market>_<date>.json`, [banker.py](banker.py)) that
+    [curate_picks.py](curate_picks.py) reads to promote matching accepted picks and to
+    print a dedicated **BANKER (A+)** section (the O0.5 markets, which the curation
+    pipeline doesn't parse, still list there straight from the sidecar). **Honesty
+    caveat:** ~83% is not 100%; BTTS Yes is the weakest / least stable (n36, 81%→60%
+    split) and is documented as a direction, not a promise. VIP reports and Telegram
+    are untouched.
+
 The lesson repeated here: when a market has no profitable tier, *cut it* rather than
 keep re-tuning it; when you want more volume, *widen the value gate*, not the vetoes;
 when a market cannot be made perfect, *re-tighten the weak side and label the weak

@@ -102,6 +102,10 @@ from prediction_tracker import (
     PICK_TIER_PREMIUM, PICK_TIER_STRONG, PICK_TIER_VALUE,
     COMPACT_TIER_HEADER_PREMIUM, COMPACT_TIER_HEADER_STRONG, COMPACT_TIER_HEADER_WATCH,
 )
+from banker import (
+    banker_oo05_home, banker_oo05_away,
+    pick_entry as banker_pick_entry, write_banker_sidecar,
+)
 
 # ─── Logging ──────────────────────────────────────────────────────────────
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
@@ -729,6 +733,12 @@ def process_single_match(match, target_date, default_odds_home=OO05_DEFAULT_ODDS
         if derby_veto: away_regressions.append(f"derby ({derby_reason})")
         if home_early_mult < 1.0: away_regressions.append(f"early-season (x{home_early_mult})")
 
+        # Banker (A+) tier: strict form conditions validated out-of-sample (see
+        # banker.py). O0.5 Home looks at the opponent's away form; O0.5 Away at
+        # the away side's own overall form.
+        home_goals_banker, home_goals_banker_reason = banker_oo05_home(away_form_20)
+        away_goals_banker, away_goals_banker_reason = banker_oo05_away(away_overall_20)
+
         return {
             "status": "success",
             "data": {
@@ -737,6 +747,7 @@ def process_single_match(match, target_date, default_odds_home=OO05_DEFAULT_ODDS
                     "score": home_score, "passed": home_passed, "failed": home_failed,
                     "details": home_details, "is_perfect": home_is_perfect,
                     "tier": home_tier, "confidence_score": round(home_conf_score * 100, 1),
+                    "banker": home_goals_banker, "banker_reason": home_goals_banker_reason,
                     "prob": home_prob_pct, "confidence": "HIGH" if home_prob_pct >= 78 else ("MEDIUM" if home_prob_pct >= 68 else "LOW"),
                     "kelly": round(home_kelly * 100, 2), "xg": home_xg,
                     "streak_label": home_streak_label, "streak_passed": home_streak_pass,
@@ -756,6 +767,7 @@ def process_single_match(match, target_date, default_odds_home=OO05_DEFAULT_ODDS
                     "score": away_score, "passed": away_passed, "failed": away_failed,
                     "details": away_details, "is_perfect": away_is_perfect,
                     "tier": away_tier, "confidence_score": round(away_conf_score * 100, 1),
+                    "banker": away_goals_banker, "banker_reason": away_goals_banker_reason,
                     "prob": away_prob_pct, "confidence": "HIGH" if away_prob_pct >= 75 else ("MEDIUM" if away_prob_pct >= 65 else "LOW"),
                     "kelly": round(away_kelly * 100, 2), "xg": away_xg,
                     "streak_label": away_streak_label, "streak_passed": away_streak_pass,
@@ -1016,15 +1028,21 @@ def main():
 
     try:
         picks = []
+        banker_picks = []
         # Record only the picks advertised on the publish window. The scan
         # window spans several days ahead, but only the publish window is shown,
         # so recording the rest would surface never-advertised picks in results.
         for pick in filter_pick_items_by_dates(home_perfect + home_qualified + home_close, publish_dates):
             tier = pick["home_team_goals"].get("tier") or ("perfect" if pick in home_perfect else "qualified" if pick in home_qualified else "close")
             picks.append({"league": pick["match"]["league"], "home": pick["match"]["home"], "away": pick["match"]["away"], "date": pick["match"]["date"], "prediction": "home_team_goals", "confidence": tier})
+            if pick["home_team_goals"].get("banker"):
+                banker_picks.append(banker_pick_entry(pick["match"], "oo05", "home", pick["home_team_goals"].get("banker_reason", "")))
         for pick in filter_pick_items_by_dates(away_perfect + away_qualified + away_close, publish_dates):
             tier = pick["away_team_goals"].get("tier") or ("perfect" if pick in away_perfect else "qualified" if pick in away_qualified else "close")
             picks.append({"league": pick["match"]["league"], "home": pick["match"]["home"], "away": pick["match"]["away"], "date": pick["match"]["date"], "prediction": "away_team_goals", "confidence": tier})
+            if pick["away_team_goals"].get("banker"):
+                banker_picks.append(banker_pick_entry(pick["match"], "oo05", "away", pick["away_team_goals"].get("banker_reason", "")))
+        write_banker_sidecar("oo05", base_date, banker_picks)
         # ``record_predictions`` stores this market under the oo05 section.
         # Keep the side in ``prediction``: settlement needs to know whether
         # the home or away team, rather than either team, was backed to score.

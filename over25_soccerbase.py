@@ -126,6 +126,10 @@ from prediction_tracker import (
     MARKET_OVER25,
     MARKET_UNDER25,
 )
+from banker import (
+    banker_over25,
+    pick_entry as banker_pick_entry, write_banker_sidecar,
+)
 
 # ─── Logging ──────────────────────────────────────────────────────────────
 logging.basicConfig(
@@ -2222,6 +2226,10 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
         if early_mult < 1.0:
             regressions.append(f"early-season penalty (x{early_mult})")
 
+        # Banker (A+) tier: Over 2.5 only, when the away side is scoring heavily
+        # away from home (validated out-of-sample; see banker.py).
+        over_banker, over_banker_reason = banker_over25(away_6)
+
         return {
             "status": "success",
             "data": {
@@ -2232,6 +2240,7 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
                     "details": over_details,
                     "is_perfect": over_is_perfect,
                     "tier": over_tier,
+                    "banker": over_banker, "banker_reason": over_banker_reason,
                     "confidence_score": round(over_conf_score * 100, 1),
                     "prob": over25_prob_pct,
                     "confidence": over_confidence,
@@ -2856,6 +2865,7 @@ def main():
     # is_statistical_block_only() and fully skips only static/integrity blocks.
     try:
         ou_picks = []
+        banker_picks = []
         # Record only the picks advertised on the publish window (see oo05).
         all_over = filter_pick_items_by_dates(over_perfect + over_qualified + over_close, publish_dates)
         for pick in all_over:
@@ -2871,6 +2881,8 @@ def main():
                 "prediction": "over",
                 "confidence": tier,
             })
+            if pick["over"].get("banker"):
+                banker_picks.append(banker_pick_entry(pick["match"], "over_under", "over", pick["over"].get("banker_reason", "")))
         all_under = filter_pick_items_by_dates(under_perfect + under_qualified + under_close, publish_dates)
         for pick in all_under:
             tier = pick["under"].get("tier") or (
@@ -2885,6 +2897,7 @@ def main():
                 "prediction": "under",
                 "confidence": tier,
             })
+        write_banker_sidecar("over_under", base_date, banker_picks)
         stats = record_predictions(base_date, [], ou_picks)
         if stats["added"]:
             print(f"Predictions recorded for performance tracking ({stats['added']} new)")

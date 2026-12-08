@@ -108,6 +108,10 @@ from prediction_tracker import (
     COMPACT_TIER_HEADER_WATCH,
     MARKET_HOME_WIN,
 )
+from banker import (
+    banker_home_win,
+    pick_entry as banker_pick_entry, write_banker_sidecar,
+)
 
 # ─── Logging ──────────────────────────────────────────────────────────────
 logging.basicConfig(
@@ -1042,6 +1046,10 @@ def process_single_match(match, target_date, default_odds=2.8):
         if cup_veto:
             regressions.append(f"cup competition ({cup_reason})")
 
+        # Banker (A+) tier: strict form condition validated out-of-sample
+        # (see banker.py). Home team unbeaten over its last 5 overall games.
+        home_win_banker, home_win_banker_reason = banker_home_win(home_overall_5)
+
         return {
             "status": "success",
             "data": {
@@ -1051,6 +1059,8 @@ def process_single_match(match, target_date, default_odds=2.8):
                 "details": details,
                 "is_perfect": is_perfect,
                 "tier": tier,
+                "banker": home_win_banker,
+                "banker_reason": home_win_banker_reason,
                 "confidence_score": round(conf_score * 100, 1),
                 "model": {
                     "home_strength": home_strength,
@@ -1463,6 +1473,7 @@ def main():
     # is_statistical_block_only() and fully skips only static/integrity blocks.
     try:
         hw_picks = []
+        banker_picks = []
         # Record only the picks advertised on the publish window (see oo05).
         all_hw = filter_pick_items_by_dates(perfect + qualified + close_calls, publish_dates)
         for pick in all_hw:
@@ -1477,6 +1488,11 @@ def main():
                 "date": pick["match"]["date"],
                 "confidence": tier,
             })
+            if pick.get("banker"):
+                banker_picks.append(banker_pick_entry(
+                    pick["match"], "home_win", "", pick.get("banker_reason", "")
+                ))
+        write_banker_sidecar("home_win", base_date, banker_picks)
         stats = record_predictions(base_date, hw_picks, [])
         if stats["added"]:
             print(f"Predictions recorded for performance tracking ({stats['added']} new)")

@@ -135,6 +135,10 @@ from prediction_tracker import (
     MARKET_BTTS_YES,
     MARKET_BTTS_NO,
 )
+from banker import (
+    banker_btts_yes,
+    pick_entry as banker_pick_entry, write_banker_sidecar,
+)
 
 # ─── Logging ──────────────────────────────────────────────────────────────
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
@@ -1778,6 +1782,10 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
         if h2h_btts_no_blocked:
             regressions.append(f"h2h btts bogey ({len(h2h_btts_no_meetings)} meetings)")
 
+        # Banker (A+) tier: strict form condition validated out-of-sample
+        # (see banker.py). Home team scoring heavily at home over its last 5.
+        btts_yes_banker, btts_yes_banker_reason = banker_btts_yes(home_6)
+
         return {
             "status": "success",
             "data": {
@@ -1788,6 +1796,8 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
                     "details": yes_details,
                     "is_perfect": yes_perfect,
                     "tier": yes_tier,
+                    "banker": btts_yes_banker,
+                    "banker_reason": btts_yes_banker_reason,
                     "confidence_score": round(yes_conf * 100, 1),
                     "prob": btts_yes_pct,
                     "confidence": yes_confidence,
@@ -2226,6 +2236,7 @@ def main():
 
     try:
         btts_picks = []
+        banker_picks = []
         # IMPORTANT: Use original tier buckets (not build_report's included_*) so
         # statistically-blocked leagues are still recorded with published=false.
         # record_predictions() handles the published flag internally via
@@ -2251,6 +2262,10 @@ def main():
                 "away_lambda": pick["poisson"]["away_lambda"],
                 "favourite_skew": favourite_skew,
             })
+            if pick["yes"].get("banker"):
+                banker_picks.append(banker_pick_entry(
+                    pick["match"], "btts", "yes", pick["yes"].get("banker_reason", "")
+                ))
         all_no = filter_pick_items_by_dates(no_perfect + no_qualified + no_close, publish_dates)
         for pick in all_no:
             tier = pick["no"].get("tier") or (
@@ -2271,6 +2286,7 @@ def main():
                 "away_lambda": pick["poisson"]["away_lambda"],
                 "favourite_skew": favourite_skew,
             })
+        write_banker_sidecar("btts", base_date, banker_picks)
         stats = record_predictions(base_date, btts_picks=btts_picks)
         if stats["added"]:
             print(f"Predictions recorded ({stats['added']} new)")
