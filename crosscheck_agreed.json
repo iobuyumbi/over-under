@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T09:00:20",
+  "updated": "2026-12-09T09:00:27",
   "picks": [
     {
       "date": "2026-12-05",
@@ -3636,6 +3636,18 @@
       "source": "TotalCorner",
       "confidence": 84.0,
       "site": "scored 6 in a row"
+    },
+    {
+      "date": "2026-12-09",
+      "home": "Scunthorpe",
+      "away": "Fylde",
+      "league": "National League",
+      "market": "over",
+      "side": "",
+      "pick_text": "Over 2.5",
+      "source": "Statarea",
+      "confidence": 75.9,
+      "site": "80%"
     }
   ]
 }

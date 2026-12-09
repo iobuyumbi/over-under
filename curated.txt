@@ -1,4 +1,4 @@
-✦ CURATED PICKS · 2026-12-09
+✦ CURATED PICKS · 2026-12-09 → 2026-12-14
   Input reports:
     OU   → over_under_vip_report_2026-12-09.txt
     BTTS → btts_vip_report_2026-12-09.txt
@@ -11,27 +11,175 @@
     • Weak-ROI / poor-win-rate leagues → blocked
     • Over 2.5 min xG sum ≥ 2.5
     • Conservative league keywords (MLS / Mexican / Bulgarian / Conference N&S etc.) → blocked
-    • Today only (2026-12-09)
+    • Publish window (2026-12-09 → 2026-12-14)
 
-━━━ 🏅 BANKER (A+)  (0 picks) ━━━
-   Form-based, out-of-sample-validated near-certain cohort.
-   Honest OOS hit-rates ~78–94% by rule, NOT a literal 100%.
-  (none)
-
-━━━ OVER / UNDER 2.5  (1 accepted) ━━━
-   1. ✅ Scunthorpe vs Fylde  (National League)
+━━━ OVER / UNDER 2.5  (39 accepted) ━━━
+   1. ✅ B Leverkusen vs Besiktas  (Europa League)
+      Over 2.5 · High 91.8% · xG 3.19–2.42
+      Stake 0.2% @ 2.0  ·  EV +83.6c/$  ·  Edge +83.6%
+   2. ✅ Fredrikstad vs Molde  (Norwegian Tippeligaen)
+      Over 2.5 · High 90.2% · xG 1.80–3.55
+      Stake 0.2% @ 2.0  ·  EV +80.4c/$  ·  Edge +80.4%
+   3. ✅ Malaga vs Barcelona  (Spanish La Liga)
+      Over 2.5 · High 89.8% · xG 1.49–3.80
+      Stake 0.2% @ 2.0  ·  EV +79.6c/$  ·  Edge +79.6%
+   4. ✅ Nice vs Lens  (French Ligue 1)
+      Over 2.5 · High 88.8% · xG 2.67–2.49
+      Stake 0.2% @ 2.0  ·  EV +77.6c/$  ·  Edge +77.6%
+   5. ✅ Troon vs Newton S  (Scottish Lowland League)
+      Over 2.5 · High 86.1% · xG 3.49–1.35
+      Stake 0.2% @ 2.0  ·  EV +72.2c/$  ·  Edge +72.2%
+   6. ✅ Lugano vs Thun  (Swiss Super League)
+      Over 2.5 · High 85.2% · xG 3.74–1.01
+      Stake 0.2% @ 2.0  ·  EV +70.4c/$  ·  Edge +70.4%
+   7. ✅ Montrose vs Airdrieonians  (Scottish League One)
+      Over 2.5 · High 85.1% · xG 0.94–3.80
+      Stake 0.2% @ 2.0  ·  EV +70.2c/$  ·  Edge +70.2%
+   8. ✅ Viking vs HamKam  (Norwegian Tippeligaen)
+      Over 2.5 · High 83.6% · xG 2.65–1.94
+      Stake 0.2% @ 2.0  ·  EV +67.2c/$  ·  Edge +67.2%
+   9. ✅ B Dortmund vs Augsburg  (German Bundesliga)
+      Over 2.5 · High 82.5% · xG 1.58–2.91
+      Stake 0.2% @ 2.0  ·  EV +65.0c/$  ·  Edge +65.0%
+  10. ✅ FC Magdeburg vs Nuremberg  (German Bundesliga 2)
+      Over 2.5 · High 82.3% · xG 3.26–1.21
+      Stake 0.2% @ 2.0  ·  EV +64.6c/$  ·  Edge +64.6%
+  11. ✅ Rizespor vs Basaksehir  (Turkish Super Lig)
+      Over 2.5 · High 82.1% · xG 1.12–3.33
+      Stake 0.2% @ 2.0  ·  EV +64.2c/$  ·  Edge +64.2%
+  12. ✅ Paksi SE vs Nyiregyhaza  (Hungarian League)
+      Over 2.5 · High 81.5% · xG 2.36–2.04
+      Stake 0.2% @ 2.0  ·  EV +63.0c/$  ·  Edge +63.0%
+  13. ✅ Alloa vs Ross County  (Scottish League One)
+      Over 2.5 · High 81.1% · xG 0.57–3.80
+      Stake 0.2% @ 2.0  ·  EV +62.2c/$  ·  Edge +62.2%
+  14. ✅ Dunipace vs Cowdenbeath  (Scottish Lowland League)
+      Over 2.5 · High 80.8% · xG 2.18–2.16
+      Stake 0.2% @ 2.0  ·  EV +61.6c/$  ·  Edge +61.6%
+  15. ✅ Motor Lublin vs Widzew Lodz  (Polish Ekstraklasa)
+      Over 2.5 · High 80.4% · xG 2.62–1.69
+      Stake 0.2% @ 2.0  ·  EV +60.8c/$  ·  Edge +60.8%
+  16. ✅ Brann vs Aalesund  (Norwegian Tippeligaen)
+      Over 2.5 · High 80.0% · xG 1.62–2.66
+      Stake 0.2% @ 2.0  ·  EV +60.0c/$  ·  Edge +60.0%
+  17. ✅ Sint-Truidense vs Ajax  (Europa Conference League)
+      Over 2.5 · High 79.4% · xG 2.28–1.95
+      Stake 0.2% @ 2.0  ·  EV +58.8c/$  ·  Edge +58.8%
+  18. ✅ Waregem vs St Liege  (Belgium League)
+      Over 2.5 · High 79.0% · xG 1.45–2.75
+      Stake 0.2% @ 2.0  ·  EV +58.0c/$  ·  Edge +58.0%
+  19. ✅ Rosenborg vs KFUM Oslo  (Norwegian Tippeligaen)
+      Over 2.5 · High 78.2% · xG 2.66–1.48
+      Stake 0.2% @ 2.0  ·  EV +56.4c/$  ·  Edge +56.4%
+  20. ✅ Juventus vs Monza  (Italian Serie A)
+      Over 2.5 · High 78.2% · xG 2.83–1.31
+      Stake 0.2% @ 2.0  ·  EV +56.4c/$  ·  Edge +56.4%
+  21. ✅ East Kilbride vs East Fife  (Scottish League One)
+      Over 2.5 · High 77.9% · xG 1.87–2.25
+      Stake 0.2% @ 2.0  ·  EV +55.8c/$  ·  Edge +55.8%
+  22. ✅ Dundee Utd vs St Mirren  (Scottish Premier)
+      Over 2.5 · High 77.8% · xG 1.72–2.39
+      Stake 0.2% @ 2.0  ·  EV +55.6c/$  ·  Edge +55.6%
+  23. ✅ Rennes vs Monaco  (French Ligue 1)
+      Over 2.5 · High 76.8% · xG 1.74–2.30
+      Stake 0.2% @ 2.0  ·  EV +53.6c/$  ·  Edge +53.6%
+  24. ✅ Arbroath vs Partick  (Scottish Championship)
+      Over 2.5 · High 76.2% · xG 1.05–2.95
+      Stake 0.2% @ 2.0  ·  EV +52.4c/$  ·  Edge +52.4%
+  25. ✅ St Gallen vs Vaduz  (Swiss Super League)
+      Over 2.5 · High 76.2% · xG 2.89–1.11
+      Stake 0.2% @ 2.0  ·  EV +52.4c/$  ·  Edge +52.4%
+  26. ✅ Scunthorpe vs Fylde  (National League)
       Over 2.5 · High 75.9% · xG 1.91–2.07
-      Stake 1.2% @ 2.0  ·  EV +51.8c/$  ·  Edge +51.8%
+      Stake 0.2% @ 2.0  ·  EV +51.8c/$  ·  Edge +51.8%
+  27. ✅ Hearts vs B. Banja Luka  (Europa Conference League)
+      Over 2.5 · High 75.3% · xG 2.01–1.93
+      Stake 0.1% @ 2.0  ·  EV +50.6c/$  ·  Edge +50.6%
+  28. ✅ Artis Brno vs Banik Ostrava  (Czech Liga)
+      Over 2.5 · High 75.3% · xG 2.06–1.88
+      Stake 0.1% @ 2.0  ·  EV +50.6c/$  ·  Edge +50.6%
+  29. ✅ FC Groningen vs Feyenoord  (Netherlands League)
+      Over 2.5 · High 74.7% · xG 2.14–1.76
+      Stake 0.1% @ 2.0  ·  EV +49.4c/$  ·  Edge +49.4%
+  30. ✅ Coventry vs Aston Villa  (Premier League)
+      Over 2.5 · High 74.5% · xG 2.30–1.59
+      Stake 0.1% @ 2.0  ·  EV +49.0c/$  ·  Edge +49.0%
+  31. ✅ Egnatia vs Kauno Zalgiris  (Europa Conference League)
+      Over 2.5 · High 73.9% · xG 2.91–0.94
+      Stake 0.1% @ 2.0  ·  EV +47.8c/$  ·  Edge +47.8%
+  32. ✅ Sandefjord vs Valerenga  (Norwegian Tippeligaen)
+      Over 2.5 · High 73.6% · xG 1.93–1.90
+      Stake 0.1% @ 2.0  ·  EV +47.2c/$  ·  Edge +47.2%
+  33. ✅ C Palace vs Man Utd  (Premier League)
+      Over 2.5 · High 72.5% · xG 1.98–1.78
+      Stake 0.1% @ 2.0  ·  EV +45.0c/$  ·  Edge +45.0%
+  34. ✅ Villarreal vs Rayo Vallecano  (Spanish La Liga)
+      Over 2.5 · High 72.3% · xG 1.88–1.87
+      Stake 0.1% @ 2.0  ·  EV +44.6c/$  ·  Edge +44.6%
+  35. ✅ Deportivo vs Ath Bilbao  (Spanish La Liga)
+      Over 2.5 · High 72.1% · xG 1.20–2.54
+      Stake 0.1% @ 2.0  ·  EV +44.2c/$  ·  Edge +44.2%
+  36. ✅ FK Rad vs Partizan  (Serbian League)
+      Over 2.5 · High 70.8% · xG 1.48–2.18
+      Stake 0.1% @ 2.0  ·  EV +41.6c/$  ·  Edge +41.6%
+  37. ✅ Alanyaspor vs Samsunspor  (Turkish Super Lig)
+      Over 2.5 · High 70.8% · xG 1.53–2.13
+      Stake 0.1% @ 2.0  ·  EV +41.6c/$  ·  Edge +41.6%
+  38. ✅ Shrewsbury vs Port Vale  (Football League Two)
+      Over 2.5 · High 70.4% · xG 1.86–1.78
+      Stake 0.1% @ 2.0  ·  EV +40.8c/$  ·  Edge +40.8%
+  39. ✅ Levante vs Alaves  (Spanish La Liga)
+      Over 2.5 · High 70.1% · xG 1.22–2.40
+      Stake 0.1% @ 2.0  ·  EV +40.2c/$  ·  Edge +40.2%
 
-━━━ BTTS (Yes / No)  (0 accepted) ━━━
-  (none)
+━━━ BTTS (Yes / No)  (8 accepted) ━━━
+   1. ✅ Fredrikstad vs Molde  (Norwegian Tippeligaen)
+      BTTS Yes · High 81.1% · xG 1.80–3.57
+      Stake 1.4% @ 1.9  ·  EV 
+   2. ✅ Motor Lublin vs Widzew Lodz  (Polish Ekstraklasa)
+      BTTS Yes · High 75.9% · xG 2.46–1.77
+      Stake 1.2% @ 1.9  ·  EV 
+   3. ✅ Rennes vs Monaco  (French Ligue 1)
+      BTTS Yes · High 75.0% · xG 1.83–2.24
+      Stake 1.1% @ 1.9  ·  EV 
+   4. ✅ B Dortmund vs Augsburg  (German Bundesliga)
+      BTTS Yes · High 74.7% · xG 1.55–2.97
+      Stake 1.1% @ 1.9  ·  EV 
+   5. ✅ LASK Linz vs Fenerbahce  (European Cup)
+      BTTS Yes · High 74.3% · xG 1.62–2.61
+      Stake 1.1% @ 1.9  ·  EV 
+   6. ✅ Waregem vs St Liege  (Belgium League)
+      BTTS Yes · High 72.4% · xG 1.57–2.46
+      Stake 1.0% @ 1.9  ·  EV 
+   7. ✅ C Palace vs Man Utd  (Premier League)
+      BTTS Yes · High 72.2% · xG 1.95–1.84
+      Stake 1.0% @ 1.9  ·  EV 
+   8. ✅ Eldense vs FC Andorra  (Spanish Segunda)
+      BTTS Yes · High 70.5% · xG 1.74–1.93
+      Stake 0.9% @ 1.9  ·  EV 
 
-━━━ HOME WIN  (0 accepted) ━━━
-  (none)
+━━━ HOME WIN  (6 accepted) ━━━
+   1. ✅ Inter vs Torino  (Italian Serie A)
+      Home Win · High 92.0%
+      Stake 3.0% @ 2.8  ·  EV +157.6c/$  ·  Edge +157.6%
+   2. ✅ Weymouth vs Uxbridge  (FA Trophy)
+      Home Win · High 89.1%
+      Stake 2.8% @ 2.8  ·  EV +149.5c/$  ·  Edge +149.5%
+   3. ✅ PSV Eindhoven vs Telstar  (Netherlands League)
+      Home Win · High 89.0%
+      Stake 2.8% @ 2.8  ·  EV +149.2c/$  ·  Edge +149.2%
+   4. ✅ Polessya Zhitomir vs Ch. Odessa  (Ukrainian League)
+      Home Win · High 89.0%
+      Stake 2.8% @ 2.8  ·  EV +149.2c/$  ·  Edge +149.2%
+   5. ✅ Cove Rangers vs Queen of Sth  (Scottish League One)
+      Home Win · High 86.5%
+      Stake 2.7% @ 2.8  ·  EV +142.2c/$  ·  Edge +142.2%
+   6. ✅ Bodo Glimt vs Sarpsborg  (Norwegian Tippeligaen)
+      Home Win · High 86.2%
+      Stake 2.7% @ 2.8  ·  EV +141.4c/$  ·  Edge +141.4%
 
-📊 Summary: 1 curated picks
-   Parsed total: 13   Rejected: 12   Accepted: 1
-   Banker (A+): 0
+📊 Summary: 53 curated picks
+   Parsed total: 142   Rejected: 89   Accepted: 53
 
 ---
 For informational purposes only · Gamble responsibly
