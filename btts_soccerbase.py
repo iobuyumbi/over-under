@@ -120,6 +120,7 @@ from prediction_tracker import (
     format_pick_block,
     format_compact_pick_line,
     format_confidence_label,
+    format_price_edge,
     describe_pick_categories,
     filter_pick_items_by_dates,
     is_static_blocked_fixture,
@@ -137,6 +138,14 @@ from prediction_tracker import (
 from banker import (
     banker_btts_yes,
     pick_entry as banker_pick_entry, write_banker_sidecar,
+)
+
+# ─── Live odds + value (edge) gate (see odds.py) ──────────────────────────
+from odds import (
+    load_odds as _load_odds,
+    gate_buckets as _gate_buckets,
+    BTTS_YES as _MKT_BTTS_YES,
+    BTTS_NO as _MKT_BTTS_NO,
 )
 
 # ─── Logging ──────────────────────────────────────────────────────────────
@@ -1917,6 +1926,7 @@ def _append_btts_pick(lines, idx, item, side, odds, detailed, compact=False):
         lines.append(format_compact_pick_line(
             m["home"], m["away"], "BTTS+" if side == "yes" else "BTTS-",
             tgt.get("tier"), p[prob_key], m.get("date"),
+            odds=item.get("odds"), edge_pct=item.get("edge_pct"),
         ))
         return
     extra = None
@@ -1933,7 +1943,8 @@ def _append_btts_pick(lines, idx, item, side, odds, detailed, compact=False):
     )
     lines.extend(format_pick_block(
         idx, m["home"], m["away"], m["date"],
-        f"{label} · {format_confidence_label(tgt['confidence'])} ({p[prob_key]}%)",
+        f"{label} · {format_confidence_label(tgt['confidence'])} ({p[prob_key]}%)"
+        + (f" · {format_price_edge(item.get('odds'), item.get('edge_pct'))}" if item.get("odds") else ""),
         extra,
         league=m.get("league"),
         categories=categories,
@@ -1995,6 +2006,7 @@ def build_report(yes_perfect, yes_qualified, yes_close,
                         (item.get(market_name) or {}).get('tier'),
                         (item.get('poisson') or {}).get(prob_key_name),
                         item['match'].get('date'),
+                        odds=item.get('odds'), edge_pct=item.get('edge_pct'),
                     )}")
             return has_group
 
@@ -2191,6 +2203,33 @@ def main():
     # boards AND from the tracked picks, in one place.
     if not BTTS_PUBLISH_NO:
         no_perfect, no_qualified, no_close, no_weak = [], [], [], []
+
+    # ── Live odds value gate ─────────────────────────────────────────────
+    # Publish only BTTS picks whose model prob beats the market price by
+    # ODDS_MIN_EDGE_PCT; no real price -> dropped (ODDS_REQUIRE). See odds.py.
+    odds_book = _load_odds(scanned_dates)
+
+    def _btts_extract(side):
+        def _extract(item):
+            m = item.get("match", {}) or {}
+            prob = (item.get(side) or {}).get("prob")
+            if not m.get("date") or prob is None:
+                return None
+            return (m["date"], m.get("home"), m.get("away"), prob)
+        return _extract
+
+    _in_yes = len(yes_perfect) + len(yes_qualified) + len(yes_close)
+    _in_no = len(no_perfect) + len(no_qualified) + len(no_close)
+    yes_perfect, yes_qualified, yes_close, yes_weak = _gate_buckets(
+        [yes_perfect, yes_qualified, yes_close, yes_weak], odds_book, _MKT_BTTS_YES, _btts_extract("yes"))
+    no_perfect, no_qualified, no_close, no_weak = _gate_buckets(
+        [no_perfect, no_qualified, no_close, no_weak], odds_book, _MKT_BTTS_NO, _btts_extract("no"))
+    logger.info(
+        "[value-gate] BTTS kept yes %d/%d, no %d/%d (odds=%s)",
+        len(yes_perfect) + len(yes_qualified) + len(yes_close), _in_yes,
+        len(no_perfect) + len(no_qualified) + len(no_close), _in_no,
+        odds_book.coverage(),
+    )
 
     apply_portfolio_kelly(yes_perfect + yes_qualified + yes_close, "yes", args.bankroll, MAX_TOTAL_EXPOSURE / 2)
     apply_portfolio_kelly(no_perfect + no_qualified + no_close, "no", args.bankroll, MAX_TOTAL_EXPOSURE / 2)

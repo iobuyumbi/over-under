@@ -134,7 +134,21 @@ def write_telegram_section(body, path):
     return text
 
 
-def format_compact_pick_line(home, away, market, tier=None, prob=None, date=None, *, show_tier_icon=False):
+def format_price_edge(odds, edge_pct=None):
+    """Real market price + model edge, e.g. ``@1.75 (+4.2% edge)``.
+
+    Returns "" when no live odds are attached, so callers can append it
+    unconditionally (the value gate may be disabled / a fixture unpriced).
+    """
+    if odds is None:
+        return ""
+    txt = f"@{odds:g}"
+    if edge_pct is not None:
+        txt += f" (+{edge_pct}% edge)"
+    return txt
+
+
+def format_compact_pick_line(home, away, market, tier=None, prob=None, date=None, *, show_tier_icon=False, odds=None, edge_pct=None):
     """Single-line pick for Telegram. Per-pick tier icon is disabled by default - keep
     the icon only on the tier group header (🔥 Premium / ✅ Solid / 👀 Watchlist) to
     avoid visual noise on long new-season match lists."""
@@ -148,6 +162,9 @@ def format_compact_pick_line(home, away, market, tier=None, prob=None, date=None
     parts = [label, short]
     if prob is not None:
         parts.append(f"{prob}%")
+    price = format_price_edge(odds, edge_pct)
+    if price:
+        parts.append(price)
     if date:
         parts.append(str(date))
     return " · ".join(parts)

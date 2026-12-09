@@ -391,3 +391,39 @@ OO05_WEIGHT_EDGE = 0.20
 
 OO05_TIER_PREMIUM_CUTOFF = 0.65
 OO05_TIER_SOLID_CUTOFF = 0.55
+
+# =============================================================================
+# Live odds + value (edge) gate  (see odds.py)
+# =============================================================================
+# Every engine picks on model probability alone; nothing checked the PRICE. An
+# 82%-probability pick is still a losing bet when the market prices it at 1.12
+# (implied 89%). This gate supplies the missing half: real per-fixture decimal
+# odds from API-Football, and each engine only publishes a pick when its model
+# probability clears the market's implied probability by ODDS_MIN_EDGE_PCT.
+#
+# Source is API-Football (v3.football.api-sports.io), the same provider already
+# billed for match results in fetch_results.py. Requires API_FOOTBALL_KEY in the
+# environment; without it every fixture has "no odds" and, under ODDS_REQUIRE,
+# nothing is published (strict — a pick with no price cannot be a value bet).
+ODDS_ENABLED = True
+ODDS_REQUIRE = True            # True: no odds -> not published (strict value mode)
+ODDS_MIN_EDGE_PCT = 3.0        # model prob must beat implied prob by >= 3 pct pts
+ODDS_API_URL = "https://v3.football.api-sports.io"
+ODDS_CACHE_DIR = ".odds_cache"
+ODDS_BOOKMAKER_AGG = "mean"    # "mean" | "max" — per-market across bookmakers
+ODDS_MIN_TEAM_MATCH = 0.86     # difflib ratio floor for same-club name matching
+ODDS_REQUEST_TIMEOUT = 20
+
+# Soccerbase -> API-Football name aliases for clubs the normaliser cannot
+# reconcile automatically. Keys are the Soccerbase name, values the API name.
+ODDS_TEAM_ALIASES = {
+    "Dag & Red": "Dagenham & Redbridge",
+    "West Brom": "West Bromwich Albion",
+    "Man City": "Manchester City",
+    "Man United": "Manchester United",
+    "Man Utd": "Manchester United",
+    "Nott'm Forest": "Nottingham Forest",
+    "Sheff Wed": "Sheffield Wednesday",
+    "Sheff United": "Sheffield United",
+    "Sheff Utd": "Sheffield United",
+}

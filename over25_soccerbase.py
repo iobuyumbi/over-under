@@ -109,6 +109,7 @@ from prediction_tracker import (
     format_pick_block,
     format_compact_pick_line,
     format_confidence_label,
+    format_price_edge,
     describe_pick_categories,
     filter_pick_items_by_dates,
     is_static_blocked_fixture,
@@ -128,6 +129,14 @@ from prediction_tracker import (
 from banker import (
     banker_over25,
     pick_entry as banker_pick_entry, write_banker_sidecar,
+)
+
+# ─── Live odds + value (edge) gate (see odds.py) ──────────────────────────
+from odds import (
+    load_odds as _load_odds,
+    gate_buckets as _gate_buckets,
+    OVER25_OVER as _MKT_OVER25_OVER,
+    OVER25_UNDER as _MKT_OVER25_UNDER,
 )
 
 # ─── Logging ──────────────────────────────────────────────────────────────
@@ -2432,6 +2441,7 @@ def _append_ou_pick(lines, idx, item, side, odds, detailed, compact=False):
         line = format_compact_pick_line(
             m["home"], m["away"], "O2.5" if side == "over" else "U2.5",
             tgt.get("tier"), p[prob_key], m.get("date"),
+            odds=item.get("odds"), edge_pct=item.get("edge_pct"),
         )
         if danger:
             line += "  ⚠ ROI-risk"
@@ -2461,6 +2471,8 @@ def _append_ou_pick(lines, idx, item, side, odds, detailed, compact=False):
         weak_roi_league=bool((item.get("guards") or {}).get("weak_roi_league")),
     )
     pick_line = f"{market_label} · {format_confidence_label(tgt['confidence'])} ({p[prob_key]}%)"
+    if item.get("odds"):
+        pick_line += f" · {format_price_edge(item.get('odds'), item.get('edge_pct'))}"
     if danger:
         pick_line += "  ⚠ ROI-risk league"
     lines.extend(format_pick_block(
@@ -2536,6 +2548,7 @@ def build_report(over_perfect, over_qualified, over_close, over_weak,
                         (item['over'] if is_over else item['under']).get('tier'),
                         (item['poisson']['over25_prob'] if is_over else item['poisson']['under25_prob']),
                         item['match'].get('date'),
+                        odds=item.get('odds'), edge_pct=item.get('edge_pct'),
                     )
                     if is_over and _is_danger_roi_over_league(item['match'].get('league', '')):
                         compact_line += "  ⚠ ROI-risk"
@@ -2789,6 +2802,33 @@ def main():
                         under_close.append(data)
                     elif data["under"]["score"] >= max(1, MAX_UNDER_SCORE - 3):
                         under_weak.append(data)
+
+    # ── Live odds value gate ─────────────────────────────────────────────
+    # Publish only Over/Under picks whose model prob beats the market price by
+    # ODDS_MIN_EDGE_PCT; no real price -> dropped (ODDS_REQUIRE). See odds.py.
+    odds_book = _load_odds(scanned_dates)
+
+    def _ou_extract(side):
+        def _extract(item):
+            m = item.get("match", {}) or {}
+            prob = (item.get(side) or {}).get("prob")
+            if not m.get("date") or prob is None:
+                return None
+            return (m["date"], m.get("home"), m.get("away"), prob)
+        return _extract
+
+    _in_over = len(over_perfect) + len(over_qualified) + len(over_close)
+    _in_under = len(under_perfect) + len(under_qualified) + len(under_close)
+    over_perfect, over_qualified, over_close, over_weak = _gate_buckets(
+        [over_perfect, over_qualified, over_close, over_weak], odds_book, _MKT_OVER25_OVER, _ou_extract("over"))
+    under_perfect, under_qualified, under_close, under_weak = _gate_buckets(
+        [under_perfect, under_qualified, under_close, under_weak], odds_book, _MKT_OVER25_UNDER, _ou_extract("under"))
+    logger.info(
+        "[value-gate] O/U2.5 kept over %d/%d, under %d/%d (odds=%s)",
+        len(over_perfect) + len(over_qualified) + len(over_close), _in_over,
+        len(under_perfect) + len(under_qualified) + len(under_close), _in_under,
+        odds_book.coverage(),
+    )
 
     # Apply portfolio Kelly cap separately for Over and Under
     apply_portfolio_kelly(over_perfect + over_qualified + over_close, "over", args.bankroll, MAX_TOTAL_EXPOSURE / 2)

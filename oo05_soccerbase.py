@@ -97,6 +97,7 @@ from scraping import (
 from prediction_tracker import (
     record_predictions, format_vip_extra_lines, format_pick_block,
     format_compact_pick_line, format_confidence_label, describe_pick_categories,
+    format_price_edge,
     filter_pick_items_by_dates, is_static_blocked_fixture, write_telegram_section,
     append_yesterday_section, format_vip_banner, format_vip_summary,
     PICK_TIER_PREMIUM, PICK_TIER_STRONG, PICK_TIER_VALUE,
@@ -105,6 +106,14 @@ from prediction_tracker import (
 from banker import (
     banker_oo05_home, banker_oo05_away,
     pick_entry as banker_pick_entry, write_banker_sidecar,
+)
+
+# ─── Live odds + value (edge) gate (see odds.py) ──────────────────────────
+from odds import (
+    load_odds as _load_odds,
+    gate_buckets as _gate_buckets,
+    OO05_HOME as _MKT_OO05_HOME,
+    OO05_AWAY as _MKT_OO05_AWAY,
 )
 
 # ─── Logging ──────────────────────────────────────────────────────────────
@@ -804,7 +813,8 @@ def _append_pick(lines, idx, item, side, odds, detailed, compact=False):
     # Worst-ROI league for this market (side-aware): keep the pick, mark the danger.
     danger = _is_danger_roi_league(m.get("league", ""), side)
     if compact:
-        line = format_compact_pick_line(m["home"], m["away"], short, tgt.get("tier"), tgt["prob"], m.get("date"))
+        line = format_compact_pick_line(m["home"], m["away"], short, tgt.get("tier"), tgt["prob"], m.get("date"),
+                                        odds=item.get("odds"), edge_pct=item.get("edge_pct"))
         if danger:
             line += "  ⚠ ROI-risk"
         lines.append(line)
@@ -825,6 +835,8 @@ def _append_pick(lines, idx, item, side, odds, detailed, compact=False):
         )
     categories = describe_pick_categories(m["home"], m["away"], m.get("league", ""), market="over05_tg", tier=tgt.get("tier"), weak_roi_league=bool(tgt.get("weak_league_mult", 1.0) < 1.0))
     pick_line = f"{label} · {format_confidence_label(tgt['confidence'])} ({tgt['prob']}%)"
+    if item.get("odds"):
+        pick_line += f" · {format_price_edge(item.get('odds'), item.get('edge_pct'))}"
     if danger:
         pick_line += "  ⚠ ROI-risk league"
     lines.extend(format_pick_block(idx, m["home"], m["away"], m["date"],
@@ -873,7 +885,7 @@ def build_report(home_perfect, home_qualified, home_close, home_weak,
                     lines.append(f"▸ {side_label.upper()}"); has_group = True
                 lines.append(f"  {tier_header}")
                 for it in tier_items:
-                    lines.append(f"  {format_compact_pick_line(it['match']['home'], it['match']['away'], SHORT_MARKET_HOME if side_key == 'home' else SHORT_MARKET_AWAY, it[f'{side_key}_team_goals'].get('tier'), it[f'{side_key}_team_goals']['prob'], it['match'].get('date'))}")
+                    lines.append(f"  {format_compact_pick_line(it['match']['home'], it['match']['away'], SHORT_MARKET_HOME if side_key == 'home' else SHORT_MARKET_AWAY, it[f'{side_key}_team_goals'].get('tier'), it[f'{side_key}_team_goals']['prob'], it['match'].get('date'), odds=it.get('odds'), edge_pct=it.get('edge_pct'))}")
             return has_group
         has_home = _group(included_home, "home", MARKET_LABEL_HOME)
         if has_home and included_away: lines.append("")
@@ -994,6 +1006,36 @@ def main():
                     elif at == "qualified": away_qualified.append(data)
                     elif at == "close": away_close.append(data)
                     elif data["away_team_goals"]["score"] >= max(1, OO05_MAX_SCORE - 3): away_weak.append(data)
+
+    # ── Live odds value gate ─────────────────────────────────────────────
+    # Publish only picks whose model probability clears the market's implied
+    # probability by ODDS_MIN_EDGE_PCT (see odds.py). With ODDS_REQUIRE, a
+    # fixture with no real price is dropped outright.
+    odds_book = _load_odds(scanned_dates)
+
+    def _oo05_extract(side):
+        def _extract(item):
+            m = item.get("match", {}) or {}
+            prob = (item.get(side) or {}).get("prob")
+            if not m.get("date") or prob is None:
+                return None
+            return (m["date"], m.get("home"), m.get("away"), prob)
+        return _extract
+
+    _ex_home = _oo05_extract("home_team_goals")
+    _ex_away = _oo05_extract("away_team_goals")
+    _in_home = len(home_perfect) + len(home_qualified) + len(home_close)
+    _in_away = len(away_perfect) + len(away_qualified) + len(away_close)
+    home_perfect, home_qualified, home_close, home_weak = _gate_buckets(
+        [home_perfect, home_qualified, home_close, home_weak], odds_book, _MKT_OO05_HOME, _ex_home)
+    away_perfect, away_qualified, away_close, away_weak = _gate_buckets(
+        [away_perfect, away_qualified, away_close, away_weak], odds_book, _MKT_OO05_AWAY, _ex_away)
+    logger.info(
+        "[value-gate] O0.5TG kept home %d/%d, away %d/%d (odds=%s)",
+        len(home_perfect) + len(home_qualified) + len(home_close), _in_home,
+        len(away_perfect) + len(away_qualified) + len(away_close), _in_away,
+        odds_book.coverage(),
+    )
 
     apply_portfolio_kelly(home_perfect + home_qualified + home_close, "home_team_goals", args.bankroll, OO05_MAX_TOTAL_EXPOSURE / 2)
     apply_portfolio_kelly(away_perfect + away_qualified + away_close, "away_team_goals", args.bankroll, OO05_MAX_TOTAL_EXPOSURE / 2)

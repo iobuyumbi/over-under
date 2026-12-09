@@ -19,6 +19,7 @@ import send_local_telegram
 import build_telegram_daily
 import oo05_soccerbase
 import btts_soccerbase
+import odds
 
 
 class ResultTrackingTests(unittest.TestCase):
@@ -864,6 +865,113 @@ class ConflictResolverTests(unittest.TestCase):
         self.assertTrue(resolve_git_conflicts.is_regenerable("ou_telegram.txt"))
         self.assertTrue(resolve_git_conflicts.is_regenerable("curated.json"))
         self.assertFalse(resolve_git_conflicts.is_regenerable("app.py"))
+
+
+class OddsValueGateTests(unittest.TestCase):
+    """The value gate: real per-fixture odds -> publish only genuine +EV picks.
+
+    Every engine used to select on model probability alone, so an 82% pick priced
+    at 1.12 (implied 89%) still shipped and lost. These lock in the matching,
+    parsing and gating that supply the missing market-price half.
+    """
+
+    DATE = "2026-12-09"
+
+    def _fixtures(self):
+        return {"response": [
+            {"fixture": {"id": 1001, "date": "2026-12-09T19:45:00+00:00"},
+             "teams": {"home": {"name": "Manchester City"}, "away": {"name": "Brighton"}}},
+            {"fixture": {"id": 1002, "date": "2026-12-09T20:00:00+00:00"},
+             "teams": {"home": {"name": "Arsenal"}, "away": {"name": "Chelsea"}}},
+        ]}
+
+    def _bet(self, name, *values):
+        return {"name": name, "values": [{"value": v, "odd": str(o)} for v, o in values]}
+
+    def _odds(self):
+        return {"response": [
+            {"fixture": {"id": 1001}, "bookmakers": [{"bets": [
+                self._bet("Match Winner", ("Home", 1.50), ("Draw", 4.00), ("Away", 6.00)),
+                self._bet("Both Teams to Score", ("Yes", 1.80), ("No", 1.90)),
+                self._bet("Goals Over/Under", ("Over 2.5", 1.70), ("Under 2.5", 2.10)),
+                self._bet("Team Goals Home Over/Under", ("Over 0.5", 1.15)),
+            ]}]},
+            {"fixture": {"id": 1002}, "bookmakers": [{"bets": [
+                self._bet("Match Winner", ("Home", 2.20), ("Draw", 3.40), ("Away", 3.10)),
+            ]}]},
+        ]}
+
+    def test_team_name_matching_is_conservative(self):
+        self.assertTrue(odds.teams_match("man city", "manchester city"))
+        self.assertFalse(odds.teams_match("man city", "man united"))
+        # Alias resolves the Soccerbase short form onto the API name.
+        self.assertEqual(odds._resolve_alias("Man City"), "Manchester City")
+
+    def test_classify_bet_maps_the_four_markets(self):
+        self.assertEqual(odds.classify_bet("Match Winner", "Home"), odds.HOME_WIN)
+        self.assertIsNone(odds.classify_bet("Match Winner", "Draw"))
+        self.assertEqual(odds.classify_bet("Both Teams to Score", "Yes"), odds.BTTS_YES)
+        self.assertEqual(odds.classify_bet("Both Teams to Score", "No"), odds.BTTS_NO)
+        self.assertEqual(odds.classify_bet("Goals Over/Under", "Over 2.5"), odds.OVER25_OVER)
+        self.assertEqual(odds.classify_bet("Goals Over/Under", "Under 2.5"), odds.OVER25_UNDER)
+        # Team totals must win over the whole-match block ("team goals" + home side).
+        self.assertEqual(odds.classify_bet("Team Goals Home Over/Under", "Over 0.5"), odds.OO05_HOME)
+        self.assertIsNone(odds.classify_bet("Corners Over/Under", "Over 9.5"))
+
+    def test_parse_odds_joins_fixtures_and_aggregates_bookmakers(self):
+        payload = {"response": [{"fixture": {"id": 1001}, "bookmakers": [
+            {"bets": [self._bet("Match Winner", ("Home", 1.60))]},
+            {"bets": [self._bet("Match Winner", ("Home", 1.80))]},
+        ]}]}
+        records = odds.parse_odds(self._fixtures(), payload, agg="mean")
+        self.assertEqual(len(records), 1)
+        rec = records[0]
+        self.assertEqual(rec["home"], "Manchester City")
+        self.assertEqual(rec["home_norm"], "manchester city")
+        self.assertAlmostEqual(rec["odds"]["home_win"], 1.70, places=2)
+
+    def test_book_lookup_refuses_ambiguous_or_missing_matches(self):
+        book = odds.OddsBook(odds.parse_odds(self._fixtures(), self._odds()))
+        self.assertEqual(book.odds_for(self.DATE, "Man City", "Brighton", "home_win"), 1.50)
+        # Different club on the same date -> no match, not a neighbouring price.
+        self.assertIsNone(book.odds_for(self.DATE, "Everton", "Brighton", "home_win"))
+        # Two identical fixtures would be ambiguous -> refuse both.
+        dup = odds.parse_odds(self._fixtures(), self._odds())
+        book2 = odds.OddsBook(dup + dup)
+        self.assertIsNone(book2.odds_for(self.DATE, "Arsenal", "Chelsea", "home_win"))
+
+    def test_gate_keeps_only_picks_that_beat_the_price(self):
+        book = odds.OddsBook(odds.parse_odds(self._fixtures(), self._odds()))
+        items = [
+            {"match": {"date": self.DATE, "home": "Man City", "away": "Brighton"}, "prob": 70.0},  # +3.33 vs 66.67
+            {"match": {"date": self.DATE, "home": "Arsenal", "away": "Chelsea"}, "prob": 60.0},    # 45.45 implied, +14.5
+            {"match": {"date": self.DATE, "home": "Everton", "away": "Brighton"}, "prob": 70.0},   # no odds
+        ]
+        extract = lambda it: (it["match"]["date"], it["match"]["home"], it["match"]["away"], it["prob"])
+
+        kept = odds.gate_items(items, book, odds.HOME_WIN, extract, require=True)
+        self.assertEqual([i["match"]["home"] for i in kept], ["Man City", "Arsenal"])
+        self.assertEqual(kept[0]["odds"], 1.50)
+        self.assertEqual(kept[0]["edge_pct"], 3.33)
+
+        # A pick whose model prob does NOT clear the price is dropped.
+        weak = [{"match": {"date": self.DATE, "home": "Man City", "away": "Brighton"}, "prob": 68.0}]
+        self.assertEqual(odds.gate_items(weak, book, odds.HOME_WIN, extract, require=True), [])
+
+        # require=False keeps the unpriced pick, but only the value pick is annotated.
+        kept_loose = odds.gate_items(items, book, odds.HOME_WIN, extract, require=False)
+        self.assertEqual(len(kept_loose), 3)
+        self.assertNotIn("odds", kept_loose[2])
+
+    def test_disabled_gate_is_a_passthrough(self):
+        with patch.object(odds, "ODDS_ENABLED", False):
+            items = [{"match": {"date": self.DATE, "home": "X", "away": "Y"}, "prob": 1.0}]
+            self.assertEqual(odds.gate_items(items, odds.OddsBook(), odds.HOME_WIN, lambda i: None), items)
+
+    def test_price_edge_label(self):
+        self.assertEqual(prediction_tracker.format_price_edge(1.75, 4.2), "@1.75 (+4.2% edge)")
+        self.assertEqual(prediction_tracker.format_price_edge(2.0), "@2")
+        self.assertEqual(prediction_tracker.format_price_edge(None, 4.2), "")
 
 
 if __name__ == "__main__":

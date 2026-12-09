@@ -92,6 +92,7 @@ from prediction_tracker import (
     format_pick_block,
     format_compact_pick_line,
     format_confidence_label,
+    format_price_edge,
     describe_pick_categories,
     filter_pick_items_by_dates,
     is_static_blocked_fixture,
@@ -110,6 +111,13 @@ from prediction_tracker import (
 from banker import (
     banker_home_win,
     pick_entry as banker_pick_entry, write_banker_sidecar,
+)
+
+# ─── Live odds + value (edge) gate (see odds.py) ──────────────────────────
+from odds import (
+    load_odds as _load_odds,
+    gate_buckets as _gate_buckets,
+    HOME_WIN as _MKT_HOME_WIN,
 )
 
 # ─── Logging ──────────────────────────────────────────────────────────────
@@ -1207,6 +1215,7 @@ def build_report(perfect, qualified, close_calls, scanned_dates, bankroll, odds,
                 lines.append(f"  {format_compact_pick_line(
                     m['home'], m['away'], 'HW', tier, p['home_win_prob'],
                     m['date'] if show_date else None,
+                    odds=item.get("odds"), edge_pct=item.get("edge_pct"),
                 )}")
                 continue
             extra = None
@@ -1241,7 +1250,8 @@ def build_report(perfect, qualified, close_calls, scanned_dates, bankroll, odds,
             )
             lines.extend(format_pick_block(
                 pick_idx[0], m["home"], m["away"], m["date"],
-                f"Home Win · {format_confidence_label(p['confidence'])} ({p['home_win_prob']}%)",
+                f"Home Win · {format_confidence_label(p['confidence'])} ({p['home_win_prob']}%)"
+                + (f" · {format_price_edge(item.get('odds'), item.get('edge_pct'))}" if item.get("odds") else ""),
                 extra,
                 league=m.get("league"),
                 categories=categories,
@@ -1428,6 +1438,26 @@ def main():
                         close_calls.append(data)
                     elif data["score"] >= MAX_HOME_WIN_SCORE - 2:
                         close_calls.append(data)
+
+    # ── Live odds value gate ─────────────────────────────────────────────
+    # Publish only Home Win picks whose model prob beats the market price by
+    # ODDS_MIN_EDGE_PCT; no real price -> dropped (ODDS_REQUIRE). See odds.py.
+    odds_book = _load_odds(scanned_dates)
+
+    def _hw_extract(item):
+        m = item.get("match", {}) or {}
+        prob = (item.get("model") or {}).get("home_win_prob")
+        if not m.get("date") or prob is None:
+            return None
+        return (m["date"], m.get("home"), m.get("away"), prob)
+
+    _in_hw = len(perfect) + len(qualified) + len(close_calls)
+    perfect, qualified, close_calls = _gate_buckets(
+        [perfect, qualified, close_calls], odds_book, _MKT_HOME_WIN, _hw_extract)
+    logger.info(
+        "[value-gate] HomeWin kept %d/%d (odds=%s)",
+        len(perfect) + len(qualified) + len(close_calls), _in_hw, odds_book.coverage(),
+    )
 
     # Apply portfolio Kelly cap
     all_recs = perfect + qualified + close_calls
