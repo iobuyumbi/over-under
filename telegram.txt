@@ -1,156 +1,108 @@
-📅 Daily Soccer Picks · 2026-12-08
+📅 Daily Soccer Picks · 2026-12-09
 Every fixture, split by market and side, grouped by confidence.
 
-📊 Over/Under 2.5 4 · BTTS 1 · Home Win 8 · Over 0.5 Team Goal 35
-   Total: 48 picks
+📊 Over/Under 2.5 2 · BTTS 0 · Home Win 0 · Over 0.5 Team Goal 0
+   Total: 2 picks
 
 Tier: 🔥 Premium · ✅ Solid · 👀 Watchlist    ⚠ weak-ROI caution
 
 ═══════════════════════════
-🏦 ACCA BANKERS · highest hit-rate legs  (6)
+📊 YESTERDAY · 2026-12-08
 ═══════════════════════════
-#  Match                   Market / Side  Conf   Est
+Market / Side  Tier       Tot  W   L   P  Pend  Win%
 ----------------------------------------------------
-1  Viking vs Feyenoord     Home to Score  96.1%  82%
-2  Tonbridge vs Braintree  Home to Score  93.8%  82%
-3  Oxford vs Brentford U   Home to Score  90.9%  82%
-4  Solihull M vs Worthing  Home to Score  85.9%  82%
-5  Wigan vs Doncaster      Home to Score  84.6%  82%
-6  Hednesford vs Merthyr   Home to Score  84.1%  82%
-
-Est = our settled hit-rate for that market/side/tier · build a treble from 3
-
-═══════════════════════════
-📊 YESTERDAY · 2026-12-07
-═══════════════════════════
-Market / Side  Tier       Tot  W   L  P  Pend  Win%
----------------------------------------------------
-Home Win       Watchlist  1    0   0  0  1     -
-Home to Score  Premium    1    1   0  0  0     100.0%
-Home to Score  Solid      9    5   1  0  3     83.3%
-Home to Score  ALL        10   6   1  0  3     85.7%
-Away to Score  Solid      11   5   3  0  3     62.5%
-TOTAL                     22   11  4  0  7     73.3%
+Over 2.5       Solid      4    1   3   0  0     25.0%
+BTTS Yes       Solid      1    1   0   0  0     100.0%
+Home Win       Watchlist  8    2   6   0  0     25.0%
+Home to Score  Premium    7    6   1   0  0     85.7%
+Home to Score  Solid      14   11  3   0  0     78.6%
+Home to Score  ALL        21   17  4   0  0     81.0%
+Away to Score  Solid      15   14  1   0  0     93.3%
+TOTAL                     49   35  14  0  0     71.4%
 
 Tot = picks · W-L-P = win-loss-push (void) · Pend awaits settlement · Win% = W/(W+L)
 
 ═══════════════════════════
-📋 YESTERDAY PICKS · 2026-12-07
+📋 YESTERDAY PICKS · 2026-12-08
 ═══════════════════════════
-Market / Side  Match                       League            Result   Score  Flag
----------------------------------------------------------------------------------
-Home Win       Chelmsford vs Hemel         Football Confer…  Pending  -
-Home to Score  M. Netanya vs M. Petah Ti…  Israeli League    Win      3-1
-Home to Score  Sevilla vs Malaga           Spanish La Liga   Pending  -
-Home to Score  Din. Bucharest vs Otelul …  Romanian Liga 1   Win      3-0
-Home to Score  Burgos vs Cadiz             Spanish Segunda   Win      4-3
-Home to Score  Cordoba vs Las Palmas       Spanish Segunda   Win      4-1
-Home to Score  Rijeka vs Loko. Zagreb      Croatian HNL      Win      2-2
-Home to Score  Viborg vs SonderjyskE       Danish SAS Liga…  Win      2-0
-Home to Score  Alverca vs Moreirense       Portuguese Liga   Pending  -
-Home to Score  Chelmsford vs Hemel         Football Confer…  Pending  -
-Home to Score  Once Caldas vs Santa Fe     Colombia Prim A…  Loss     0-1
-Away to Score  Guiseley vs Notts Co        English FA Cup    Pending  -
-Away to Score  Hibernian vs Rangers        Scottish Premier  Pending  -
-Away to Score  Burgos vs Cadiz             Spanish Segunda   Win      4-3
-Away to Score  Kasimpasa vs Goztepe        Turkish Super L…  Win      1-1
-Away to Score  Panetolikos vs Atromitos    Greek Super Lea…  Win      2-1
-Away to Score  Wisla Plock vs Slask Wroc…  Polish Ekstrakl…  Loss     1-0
-Away to Score  Zorya vs Kudrivka           Ukrainian League  Loss     3-0
-Away to Score  NK Veres Livne vs Livyi B…  Ukrainian League  Win      3-2
-Away to Score  Alverca vs Moreirense       Portuguese Liga   Pending  -
-Away to Score  Radnicki Nis vs IMT New B…  Serbian League    Win      3-2
-Away to Score  OFK Belgrade vs Cukaricki   Serbian League    Loss     3-0
+Market / Side  Match                       League            Result  Score  Flag
+--------------------------------------------------------------------------------
+Over 2.5       Barcelona vs Man City       European Cup      Win     2-1
+Over 2.5       Hartlepool vs Forest Green  National League   Loss    1-1
+Over 2.5       Walton & H vs Folkestone    Football Confer…  Loss    1-1
+Over 2.5       Malvern Town vs Bath City   Southern League…  Loss    1-1
+BTTS Yes       Swansea vs Bolton           Football League…  Win     1-2
+Home Win       Viking vs Feyenoord         European Cup      Win     3-2
+Home Win       Wrexham vs Charlton         Football League…  Win     2-0
+Home Win       West Brom vs Cardiff        Football League…  Loss    1-1
+Home Win       Boreham W vs Sutton Utd     National League   Loss    2-2
+Home Win       Chesterfield vs Oldham      Football League…  Loss    0-1
+Home Win       Spalding Utd vs Radcliffe…  Football Confer…  Loss    1-1
+Home Win       South Shields vs Scarboro…  Football Confer…  Loss    0-1
+Home Win       Dag & Red vs Dorking W      Football Confer…  Loss    0-3
+Home to Score  Viking vs Feyenoord         European Cup      Win     3-2
+Home to Score  Wrexham vs Charlton         Football League…  Win     2-0
+Home to Score  Solihull M vs Worthing      National League   Win     4-2
+Home to Score  Oxford vs Brentford U       Football League…  Win     5-1
+Home to Score  Wigan vs Doncaster          Football League…  Loss    0-2
+Home to Score  Hednesford vs Merthyr       Football Confer…  Win     1-0
+Home to Score  Tonbridge vs Braintree      Football Confer…  Win     3-0
+Home to Score  Barcelona vs Man City       European Cup      Win     2-1
+Home to Score  Blackburn vs Norwich        Football League…  Win     2-2
+Home to Score  Birmingham vs Watford       Football League…  Win     3-3
+Home to Score  West Brom vs Cardiff        Football League…  Win     1-1
+Home to Score  Southend vs Boston Utd      National League   Win     3-2
+Home to Score  Hartlepool vs Forest Green  National League   Win     1-1
+Home to Score  Huddersfield vs N'castle U  Football League…  Win     3-0
+Home to Score  Chesterfield vs Oldham      Football League…  Loss    0-1
+Home to Score  Stockport vs Port Vale      Football League…  Win     4-1
+Home to Score  Cambridge U vs Exeter       Football League…  Win     1-0
+Home to Score  Worksop vs Darlington       Football Confer…  Win     1-3
+Home to Score  Hereford vs Buxton          Football Confer…  Loss    0-1
+Home to Score  Ebbsfleet vs Slough         Football Confer…  Win     2-0
+Home to Score  Dag & Red vs Dorking W      Football Confer…  Loss    0-3
+Away to Score  Napoli vs Club Brugge       European Cup      Win     2-1
+Away to Score  Aston Villa vs PSG          European Cup      Win     1-1
+Away to Score  B Munich vs Slavia Prague   European Cup      Win     3-5
+Away to Score  Man Utd vs RB Leipzig       European Cup      Win     1-1
+Away to Score  Barcelona vs Man City       European Cup      Win     2-1
+Away to Score  Kidderminster vs Carlisle   National League   Win     1-3
+Away to Score  Solihull M vs Worthing      National League   Win     4-2
+Away to Score  Oxford vs Brentford U       Football League…  Win     5-1
+Away to Score  MK Dons vs Chelsea U        Football League…  Win     4-1
+Away to Score  Macclesfield vs Marine      Football Confer…  Win     2-1
+Away to Score  Brackley vs Telford         Football Confer…  Win     2-4
+Away to Score  Dag & Red vs Dorking W      Football Confer…  Win     0-3
+Away to Score  Whitehawk vs Wingate & F    Ryman Premier     Win     0-3
+Away to Score  St Albans vs Eastbourne     Ryman Premier     Loss    2-0
+Away to Score  Malvern Town vs Bath City   Southern League…  Win     1-1
 
 ⚠ = league keeps failing (auto-blocked on that market)
 
 ═══════════════════════════
-⚽️ OVER / UNDER 2.5  (4)
+⚽️ OVER / UNDER 2.5  (2)
 ═══════════════════════════
-── ⬆️ OVER 2.5  (4) ──
-━━━ 🟢 HIGH CONFIDENCE  (4) ━━━
-#  Match                       League                Conf   Tier
-----------------------------------------------------------------
-1  Malvern Town vs Bath City   Southern League Pre…  81.0%  ✅
-2  Walton & H vs Folkestone    Football Conference…  77.3%  ✅
-3  Barcelona vs Man City       European Cup          73.3%  ✅
-4  Hartlepool vs Forest Green  National League       68.5%  ✅
+── ⬆️ OVER 2.5  (2) ──
+━━━ 🟢 HIGH CONFIDENCE  (2) ━━━
+#  Match                 League           Conf   Tier
+-----------------------------------------------------
+1  Scunthorpe vs Fylde   National League  75.9%  ✅
+2  Gateshead vs Halifax  National League  61.8%  ✅
 
 ═══════════════════════════
-🎯 BTTS (YES / NO)  (1)
+🎯 BTTS (YES / NO)  (0)
 ═══════════════════════════
-── ✅ BTTS YES  (1) ──
-━━━ 🟢 HIGH CONFIDENCE  (1) ━━━
-#  Match              League                Conf   Tier
--------------------------------------------------------
-1  Swansea vs Bolton  Football League Cha…  68.8%  ✅
+— none
 
 ═══════════════════════════
-🏠 HOME WIN  (8)
+🏠 HOME WIN  (0)
 ═══════════════════════════
-━━━ 🟢 HIGH CONFIDENCE  (8) ━━━
-#  Match                           League                Conf   Tier
---------------------------------------------------------------------
-1  South Shields vs Scarborough A  Football Conference…  93.9%  👀
-2  Chesterfield vs Oldham          Football League Tro…  92.5%  👀
-3  Viking vs Feyenoord             European Cup          90.8%  👀
-4  Boreham W vs Sutton Utd         National League       90.1%  👀
-5  Wrexham vs Charlton             Football League Cha…  89.8%  👀
-6  West Brom vs Cardiff            Football League Cha…  88.7%  👀
-7  Dag & Red vs Dorking W          Football Conference…  82.3%  👀
-8  Spalding Utd vs Radcliffe Boro  Football Conference…  80.5%  👀
+— none
 
 ═══════════════════════════
-🎯 OVER 0.5 TEAM GOAL  (35)
+🎯 OVER 0.5 TEAM GOAL  (0)
 ═══════════════════════════
-── 🏠 HOME TO SCORE  (20) ──
-━━━ 🟢 HIGH CONFIDENCE  (16) ━━━
-#   Match                       League                Conf   Tier
------------------------------------------------------------------
-1   Viking vs Feyenoord         European Cup          96.1%  🔥
-2   Chesterfield vs Oldham      Football League Tro…  95.4%  ✅
-3   Ebbsfleet vs Slough         Football Conference…  93.9%  ✅
-4   Tonbridge vs Braintree      Football Conference…  93.8%  🔥
-5   Dag & Red vs Dorking W      Football Conference…  92.2%  ✅
-6   Birmingham vs Watford       Football League Cha…  91.3%  ✅
-7   Oxford vs Brentford U       Football League Tro…  90.9%  🔥
-8   Barcelona vs Man City       European Cup          90.8%  ✅
-9   Southend vs Boston Utd      National League       87.4%  ✅
-10  West Brom vs Cardiff        Football League Cha…  86.2%  ✅
-11  Solihull M vs Worthing      National League       85.9%  🔥
-12  Wigan vs Doncaster          Football League Tro…  84.6%  🔥
-13  Worksop vs Darlington       Football Conference…  84.3%  ✅
-14  Hednesford vs Merthyr       Football Conference…  84.1%  🔥
-15  Wrexham vs Charlton         Football League Cha…  84.0%  🔥
-16  Hartlepool vs Forest Green  National League       82.3%  ✅
-
-━━━ 🟡 MEDIUM CONFIDENCE  (4) ━━━
-#  Match                       League                Conf   Tier
-----------------------------------------------------------------
-1  Hereford vs Buxton          Football Conference…  77.0%  ✅
-2  Stockport vs Port Vale      Football League Tro…  75.6%  ✅
-3  Huddersfield vs N'castle U  Football League Tro…  74.1%  ✅
-4  Blackburn vs Norwich        Football League Cha…  73.6%  ✅
-
-── ✈️ AWAY TO SCORE  (15) ──
-━━━ 🟢 HIGH CONFIDENCE  (15) ━━━
-#   Match                      League                Conf   Tier
-----------------------------------------------------------------
-1   Man Utd vs RB Leipzig      European Cup          97.0%  ✅
-2   Aston Villa vs PSG         European Cup          93.1%  ✅
-3   Napoli vs Club Brugge      European Cup          88.6%  ✅
-4   MK Dons vs Chelsea U       Football League Tro…  87.8%  ✅
-5   Brackley vs Telford        Football Conference…  86.9%  ✅
-6   Malvern Town vs Bath City  Southern League Pre…  86.7%  ✅
-7   St Albans vs Eastbourne    Ryman Premier         85.2%  ✅
-8   Macclesfield vs Marine     Football Conference…  84.9%  ✅
-9   Kidderminster vs Carlisle  National League       84.7%  ✅
-10  Whitehawk vs Wingate & F   Ryman Premier         82.8%  ✅
-11  Oxford vs Brentford U      Football League Tro…  78.6%  ✅
-12  Dag & Red vs Dorking W     Football Conference…  76.3%  ✅
-13  B Munich vs Slavia Prague  European Cup          75.6%  ✅
-14  Solihull M vs Worthing     National League       75.3%  ✅
-15  Barcelona vs Man City      European Cup          75.1%  ✅
+— none
 
 ───────────
 Info only · gamble responsibly

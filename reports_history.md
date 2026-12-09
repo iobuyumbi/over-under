@@ -4,6 +4,14 @@ Consolidated archive of generated reports (newest first): weekly/monthly
 performance reports plus a compact per-day digest of the market picks.
 Maintained automatically by `consolidate_reports.py` -- do not edit by hand.
 
+<!-- report: daily 2026-12-09 -->
+## Daily Picks — 2026-12-09
+
+### Over/Under 2.5  (2)
+  ✅ Gateshead vs Halifax (National League) — Over 2.5 · High 61.8%
+  ✅ Scunthorpe vs Fylde (National League) — Over 2.5 · High 75.9%
+
+
 <!-- report: daily 2026-12-08 -->
 ## Daily Picks — 2026-12-08
 

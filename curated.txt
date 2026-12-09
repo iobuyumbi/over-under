@@ -1,7 +1,8 @@
-✦ CURATED PICKS · 2026-12-08
+✦ CURATED PICKS · 2026-12-09
   Input reports:
-    BTTS → btts_vip_report_2026-12-08.txt
-    HW   → home_win_vip_report_2026-12-08.txt
+    OU   → over_under_vip_report_2026-12-09.txt
+    BTTS → btts_vip_report_2026-12-09.txt
+    HW   → home_win_vip_report_2026-12-09.txt
 
   Calibrated from the 30/08/2026 8/8 winning 28.56-odds accumulator:
     • Tier: Premium/Solid only (Watchlist dropped)
@@ -10,30 +11,17 @@
     • Weak-ROI / poor-win-rate leagues → blocked
     • Over 2.5 min xG sum ≥ 2.5
     • Conservative league keywords (MLS / Mexican / Bulgarian / Conference N&S etc.) → blocked
-    • Today only (2026-12-08)
+    • Today only (2026-12-09)
 
-━━━ 🏅 BANKER (A+)  (8 picks) ━━━
+━━━ 🏅 BANKER (A+)  (0 picks) ━━━
    Form-based, out-of-sample-validated near-certain cohort.
    Honest OOS hit-rates ~78–94% by rule, NOT a literal 100%.
-   1. 🏅 Chesterfield vs Oldham  (Football League Trophy)
-      Home Win · Home Win · Home unbeaten in last 5 overall
-   2. 🏅 Dag & Red vs Dorking W  (Football Conference South)
-      Home Win · Home Win · Home unbeaten in last 5 overall
-   3. 🏅 South Shields vs Scarborough A  (Football Conference North)
-      Home Win · Home Win · Home unbeaten in last 5 overall
-   4. 🏅 West Brom vs Cardiff  (Football League Championship)
-      Home Win · Home Win · Home unbeaten in last 5 overall
-   5. 🏅 Wrexham vs Charlton  (Football League Championship)
-      Home Win · Home Win · Home unbeaten in last 5 overall
-   6. 🏅 Aston Villa vs PSG  (European Cup)
-      Over 0.5 Team Goal · Away to score · Away won 9/10 overall
-   7. 🏅 Kidderminster vs Carlisle  (National League)
-      Over 0.5 Team Goal · Away to score · Away won 8/10 overall
-   8. 🏅 Southend vs Boston Utd  (National League)
-      Over 0.5 Team Goal · Home to score · Away blanked in last 3 away
-
-━━━ OVER / UNDER 2.5  (0 accepted) ━━━
   (none)
+
+━━━ OVER / UNDER 2.5  (1 accepted) ━━━
+   1. ✅ Scunthorpe vs Fylde  (National League)
+      Over 2.5 · High 75.9% · xG 1.91–2.07
+      Stake 1.2% @ 2.0  ·  EV +51.8c/$  ·  Edge +51.8%
 
 ━━━ BTTS (Yes / No)  (0 accepted) ━━━
   (none)
@@ -41,9 +29,9 @@
 ━━━ HOME WIN  (0 accepted) ━━━
   (none)
 
-📊 Summary: 0 curated picks
-   Parsed total: 18   Rejected: 18   Accepted: 0
-   Banker (A+): 8
+📊 Summary: 1 curated picks
+   Parsed total: 13   Rejected: 12   Accepted: 1
+   Banker (A+): 0
 
 ---
 For informational purposes only · Gamble responsibly
