@@ -54,28 +54,6 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-
-def _build_api_session():
-    """Session with retry/backoff for the result APIs.
-
-    A bare ``requests.get`` had no retry, so a single transient 5xx/timeout
-    returned [] and silently dropped that day's results — affected picks just
-    stayed pending until a later run. Retry the transient status codes here.
-    """
-    retry_strategy = Retry(
-        total=4,
-        backoff_factor=1.5,
-        status_forcelist=[429, 500, 502, 503, 504],
-    )
-    session = requests.Session()
-    adapter = HTTPAdapter(max_retries=retry_strategy)
-    session.mount("https://", adapter)
-    session.mount("http://", adapter)
-    return session
-
-
-_API_SESSION = _build_api_session()
-
 # =============================================================================
 # TEAM NAME MAPPINGS
 # =============================================================================
@@ -329,7 +307,7 @@ def fetch_football_data_org(date_str):
         headers = {"X-Auth-Token": FOOTBALL_DATA_KEY}
         params = {"dateFrom": date_str, "dateTo": date_str, "status": "FINISHED"}
 
-        resp = _API_SESSION.get(url, headers=headers, params=params, timeout=30)
+        resp = requests.get(url, headers=headers, params=params, timeout=30)
         resp.raise_for_status()
         data = resp.json()
 
@@ -379,7 +357,7 @@ def fetch_api_football(date_str):
         for status_param in ("FT", "PST-CANC-ABD-SUSP-WO-AWD-BT"):
             params = {"date": date_str, "status": status_param}
             try:
-                resp = _API_SESSION.get(url, headers=headers, params=params, timeout=30)
+                resp = requests.get(url, headers=headers, params=params, timeout=30)
                 resp.raise_for_status()
             except (requests.Timeout, requests.ConnectionError, requests.HTTPError, requests.RequestException) as e:
                 logger.warning(
@@ -504,14 +482,9 @@ def fetch_soccerbase_results(date_str):
                 if len(cells) < 6:
                     continue
 
-                home_cell = cells[3].get_text(strip=True)
-                away_cell = cells[5].get_text(strip=True)
-                # Strip a trailing score/goal-count suffix, but fall back to the
-                # raw cell when stripping would empty the name (e.g. a side that
-                # begins with a digit, "1860 München").
-                home = re.sub(r"\s*\d+.*$", "", home_cell).strip() or home_cell.strip()
+                home = re.sub(r"\s*\d+.*$", "", cells[3].get_text(strip=True)).strip()
                 score_raw = cells[4].get_text(" ", strip=True)
-                away = re.sub(r"\s*\d+.*$", "", away_cell).strip() or away_cell.strip()
+                away = re.sub(r"\s*\d+.*$", "", cells[5].get_text(strip=True)).strip()
 
                 if not home or not away:
                     continue
@@ -1022,7 +995,7 @@ def determine_home_win_result(pick, results):
     for match in results:
         if (team_names_match(match["home_team"], pick_home) and
                 team_names_match(match["away_team"], pick_away)):
-            if is_postponed(match["score"]):
+            if match["score"] in VOID_MARKERS:
                 return "push"
             hg, ag = parse_score(match["score"])
             if hg is not None and ag is not None:
@@ -1040,17 +1013,13 @@ def determine_over_under_result(pick, results):
     for match in results:
         if (team_names_match(match["home_team"], pick_home) and
                 team_names_match(match["away_team"], pick_away)):
-            if is_postponed(match["score"]):
+            if match["score"] in VOID_MARKERS:
                 return "push"
             hg, ag = parse_score(match["score"])
             if hg is not None and ag is not None:
                 total = hg + ag
-                # Normalise the side the same way every other OU reader does
-                # (lower-cased, tolerating the "over 2.5" spelling); an
-                # un-lowered "over 2.5" used to fall through to the UNDER
-                # branch and invert win<->loss.
-                prediction = str(pick.get("prediction", "over")).strip().lower()
-                if prediction in ("over", "over 2.5"):
+                prediction = pick.get("prediction", "over")
+                if prediction in ("over", "Over 2.5"):
                     return "win" if total > 2 else "loss"
                 else:
                     return "win" if total < 3 else "loss"
@@ -1063,7 +1032,7 @@ def determine_btts_result(pick, results):
     for match in results:
         if (team_names_match(match["home_team"], pick_home) and
                 team_names_match(match["away_team"], pick_away)):
-            if is_postponed(match["score"]):
+            if match["score"] in VOID_MARKERS:
                 return "push"
             hg, ag = parse_score(match["score"])
             if hg is not None and ag is not None:
@@ -1081,7 +1050,7 @@ def determine_oo05_result(pick, results):
     for match in results:
         if (team_names_match(match["home_team"], pick_home) and
                 team_names_match(match["away_team"], pick_away)):
-            if is_postponed(match["score"]):
+            if match["score"] in VOID_MARKERS:
                 return "push"
             hg, ag = parse_score(match["score"])
             if hg is not None and ag is not None:

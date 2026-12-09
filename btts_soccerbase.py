@@ -28,7 +28,6 @@ from config import (
     # BTTS scoring ranges
     MAX_BTTS_YES_SCORE,
     MAX_BTTS_NO_SCORE,
-    BTTS_PUBLISH_NO,
 
     # BTTS mini-gates (reused from OU section)
     BTTS_MIN_6,
@@ -67,17 +66,6 @@ from config import (
     BTTS_H2H_MIN_MEETINGS,
     BTTS_H2H_YES_BLOCK_RATE,
     BTTS_H2H_NO_BLOCK_RATE,
-
-    # BTTS recent-form veto (2026-12-08)
-    BTTS_AWAY_OVERALL_WINS_VETO,
-    BTTS_AWAY_CLEAN_SHEETS_VETO,
-    BTTS_AWAY_CLEAN_SHEETS_MIN,
-
-    # BTTS No combined-blanking veto (2026-12-08)
-    BTTS_NO_BLANK_WINDOW,
-    BTTS_NO_BLANK_VETO,
-    BTTS_NO_BLANK_MIN_GAMES,
-    BTTS_NO_AWAY_BLANK_VETO,
 )
 
 # Shared scraping/caching/date/staking helpers (see utils.py) — do not
@@ -120,8 +108,8 @@ from prediction_tracker import (
     format_pick_block,
     format_compact_pick_line,
     format_confidence_label,
-    format_price_edge,
     describe_pick_categories,
+    filter_pick_items_by_date,
     filter_pick_items_by_dates,
     is_static_blocked_fixture,
     write_telegram_section,
@@ -134,18 +122,6 @@ from prediction_tracker import (
     COMPACT_TIER_HEADER_WATCH,
     MARKET_BTTS_YES,
     MARKET_BTTS_NO,
-)
-from banker import (
-    banker_btts_yes,
-    pick_entry as banker_pick_entry, write_banker_sidecar,
-)
-
-# ─── Live odds + value (edge) gate (see odds.py) ──────────────────────────
-from odds import (
-    load_odds as _load_odds,
-    gate_buckets as _gate_buckets,
-    BTTS_YES as _MKT_BTTS_YES,
-    BTTS_NO as _MKT_BTTS_NO,
 )
 
 # ─── Logging ──────────────────────────────────────────────────────────────
@@ -263,14 +239,10 @@ def _h2h_btts_yes_blocked(home_team_id, away_team_id, target_date_str=None):
       - >=3 H2H meetings AND <=33% had both teams score
       - OR the last 3 H2H meetings were ALL BTTS No (streak veto)
     """
-    # Both H2H block checks must look back over the SAME window, otherwise a
-    # match can be simultaneously "Yes-blocked" (8-game window) and
-    # "No-blocked" (6-game window) on overlapping data. BTTS_H2H_MAX_LOOKBACK
-    # is the single source of truth.
-    meetings = get_h2h_meetings(home_team_id, away_team_id, target_date_str)
+    meetings = get_h2h_meetings(home_team_id, away_team_id, target_date_str, limit=8)
     if len(meetings) < BTTS_H2H_MIN_MEETINGS:
         return False, meetings
-
+        
     btts_count = sum(1 for m in meetings if m.get("gf", 0) >= 1 and m.get("ga", 0) >= 1)
     rate = btts_count / len(meetings)
     
@@ -334,71 +306,6 @@ def _defensive_wall_veto(home_3, away_3):
         return True, "home_defensive_wall_2"
     if len(away_3 or []) >= 2 and all(ga == 0 for _, ga in away_3[:2]):
         return True, "away_defensive_wall_2"
-    return False, None
-
-
-def _away_hot_form_btts_veto(away_overall_6):
-    """Recent-form veto for BTTS Yes (added 2026-12-08, retuned for profit).
-
-    Retrospective over every settled BTTS Yes pick (form rebuilt from the
-    Soccerbase cache): a strong (winning-form) away side is the market-native
-    failure signal. Retuned 3 -> 4 under the profit lens — picks where the away
-    team WON >= BTTS_AWAY_OVERALL_WINS_VETO of its last 6 OVERALL games sit at
-    44.1% (breakeven 52.6%) and are P&L-negative, while the picks the old >=3
-    cut was deleting as well sat at/above breakeven and were profit-accretive.
-    Winning away sides tend to control games and win to nil, so it is the HOME
-    goal that goes missing and the both-teams-score leg fails.
-    """
-    ao = (away_overall_6 or [])[:6]
-    if len(ao) >= 3:
-        wins = sum(1 for gf, ga in ao if gf > ga)
-        if wins >= BTTS_AWAY_OVERALL_WINS_VETO:
-            return True, f"away_won_{wins}_of_{len(ao)}_overall"
-    return False, None
-
-
-def _away_defensive_solidity_btts_veto(away_overall_10):
-    """Away-defence veto for BTTS Yes (added 2026-12-08).
-
-    BTTS Yes needs BOTH sides to score, so a defensively solid AWAY side is a
-    risk — it can keep the home attack out and break the leg. Rebuilding every
-    settled BTTS Yes pick from the Soccerbase cache showed picks where the away
-    team kept >= BTTS_AWAY_CLEAN_SHEETS_VETO clean sheets in its last
-    BTTS_AWAY_CLEAN_SHEETS_MIN OVERALL games won only 50.0% versus a 65.5%
-    base-kept rate, stable in both date-halves. A full window is required so a
-    short hot streak cannot trip it.
-    """
-    ao = (away_overall_10 or [])[:BTTS_AWAY_CLEAN_SHEETS_MIN]
-    if len(ao) >= BTTS_AWAY_CLEAN_SHEETS_MIN:
-        clean_sheets = sum(1 for _, ga in ao if ga == 0)
-        if clean_sheets >= BTTS_AWAY_CLEAN_SHEETS_VETO:
-            return True, f"away_clean_sheets_{clean_sheets}_of_{len(ao)}_overall"
-    return False, None
-
-
-def _combined_blanking_run_btts_no_veto(home_overall_10, away_overall_10):
-    """Combined-blanking veto for BTTS No (added 2026-12-08, tightened 2026-12-08).
-
-    BTTS No is the weakest published market, and its losses cluster in one
-    regime: games where both sides had recently been on a blanking run — the
-    very low-scoring recency the No model leans on. That recency mean-reverts, so
-    the veto removes the model's most over-trusted-looking No picks. It fires
-    when the two sides' combined failed-to-score count over their last
-    BTTS_NO_BLANK_WINDOW overall games reaches BTTS_NO_BLANK_VETO AND the away
-    side itself owns most of that run (>= BTTS_NO_AWAY_BLANK_VETO blanks) — the
-    away-side confirmation lifts the kept rate 81.8% -> 85.7% while keeping more
-    picks. Both sides must have BTTS_NO_BLANK_MIN_GAMES in-window so a short
-    sample cannot trip it.
-    """
-    ho = (home_overall_10 or [])[:BTTS_NO_BLANK_WINDOW]
-    ao = (away_overall_10 or [])[:BTTS_NO_BLANK_WINDOW]
-    if len(ho) < BTTS_NO_BLANK_MIN_GAMES or len(ao) < BTTS_NO_BLANK_MIN_GAMES:
-        return False, None
-    home_blanks = sum(1 for gf, _ in ho if gf == 0)
-    away_blanks = sum(1 for gf, _ in ao if gf == 0)
-    combined = home_blanks + away_blanks
-    if combined >= BTTS_NO_BLANK_VETO and away_blanks >= BTTS_NO_AWAY_BLANK_VETO:
-        return True, f"away_blanking_{away_blanks}_combined_{combined}_over_{len(ho)}+{len(ao)}"
     return False, None
 
 
@@ -1606,15 +1513,6 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
         home_crisis_veto, home_crisis_reason = _home_winless_scoreless_crisis_veto(
             home_overall_6, away_overall_6, home_6, away_6
         )
-        away_hot_veto, away_hot_reason = _away_hot_form_btts_veto(away_overall_6)
-        away_overall_10 = get_team_overall_form(match["away_team_id"], BTTS_AWAY_CLEAN_SHEETS_MIN, target_date)
-        away_solid_def_veto, away_solid_def_reason = _away_defensive_solidity_btts_veto(away_overall_10)
-        home_overall_10 = get_team_overall_form(
-            match["home_team_id"], max(BTTS_NO_BLANK_WINDOW, BTTS_AWAY_CLEAN_SHEETS_MIN), target_date
-        )
-        combined_blank_veto, combined_blank_reason = _combined_blanking_run_btts_no_veto(
-            home_overall_10, away_overall_10
-        )
         shutout_freq_veto, shutout_freq_reason = _overall_shutout_frequency_veto(
             home_overall_6, away_overall_6
         )
@@ -1675,8 +1573,6 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
             and not elite_def_veto and not tight_mismatch_veto
             and not heavy_blowout_veto and not dom_fav_cs_veto
             and not extreme_shutout_veto and not venue_h2h_veto
-            and not away_hot_veto
-            and not away_solid_def_veto
         )
         no_qualifies = (
             bool(no_passed) and no_score >= no_min and no_gate
@@ -1686,7 +1582,7 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
             and not overall_btts_no_veto
             and not mutual_active_veto and not h2h_btts_no_2g_veto
             and not last_2_scored_veto and not even_leaky_veto
-            and not heavy_blowout_veto and not combined_blank_veto
+            and not heavy_blowout_veto
         )
 
         min_venue = min(len(home_6 or []), len(away_6 or []))
@@ -1765,10 +1661,6 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
             regressions.append(f"overall non-BTTS symmetry ({overall_btts_no_reason})")
         if home_crisis_veto:
             regressions.append(f"winless/scoreless crisis ({home_crisis_reason})")
-        if away_hot_veto:
-            regressions.append(f"away winning form ({away_hot_reason})")
-        if away_solid_def_veto:
-            regressions.append(f"away defensive solidity ({away_solid_def_reason})")
         if shutout_freq_veto:
             regressions.append(f"overall shutout frequency ({shutout_freq_reason})")
         if elite_def_veto:
@@ -1787,16 +1679,10 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
             regressions.append(f"last 2 matches both scored ({last_2_scored_reason})")
         if even_leaky_veto:
             regressions.append(f"even matchup leaky defences ({even_leaky_reason})")
-        if combined_blank_veto:
-            regressions.append(f"combined blanking run ({combined_blank_reason})")
         if yes_tier == "qualified" and last_2_scored_reason:
             regressions.append(f"perfect tier downgrade ({last_2_scored_reason})")
         if h2h_btts_no_blocked:
             regressions.append(f"h2h btts bogey ({len(h2h_btts_no_meetings)} meetings)")
-
-        # Banker (A+) tier: strict form condition validated out-of-sample
-        # (see banker.py). Home team scoring heavily at home over its last 5.
-        btts_yes_banker, btts_yes_banker_reason = banker_btts_yes(home_6)
 
         return {
             "status": "success",
@@ -1808,8 +1694,6 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
                     "details": yes_details,
                     "is_perfect": yes_perfect,
                     "tier": yes_tier,
-                    "banker": btts_yes_banker,
-                    "banker_reason": btts_yes_banker_reason,
                     "confidence_score": round(yes_conf * 100, 1),
                     "prob": btts_yes_pct,
                     "confidence": yes_confidence,
@@ -1926,7 +1810,6 @@ def _append_btts_pick(lines, idx, item, side, odds, detailed, compact=False):
         lines.append(format_compact_pick_line(
             m["home"], m["away"], "BTTS+" if side == "yes" else "BTTS-",
             tgt.get("tier"), p[prob_key], m.get("date"),
-            odds=item.get("odds"), edge_pct=item.get("edge_pct"),
         ))
         return
     extra = None
@@ -1943,8 +1826,7 @@ def _append_btts_pick(lines, idx, item, side, odds, detailed, compact=False):
     )
     lines.extend(format_pick_block(
         idx, m["home"], m["away"], m["date"],
-        f"{label} · {format_confidence_label(tgt['confidence'])} ({p[prob_key]}%)"
-        + (f" · {format_price_edge(item.get('odds'), item.get('edge_pct'))}" if item.get("odds") else ""),
+        f"{label} · {format_confidence_label(tgt['confidence'])} ({p[prob_key]}%)",
         extra,
         league=m.get("league"),
         categories=categories,
@@ -2006,7 +1888,6 @@ def build_report(yes_perfect, yes_qualified, yes_close,
                         (item.get(market_name) or {}).get('tier'),
                         (item.get('poisson') or {}).get(prob_key_name),
                         item['match'].get('date'),
-                        odds=item.get('odds'), edge_pct=item.get('edge_pct'),
                     )}")
             return has_group
 
@@ -2198,39 +2079,6 @@ def main():
                 elif data["no"]["score"] >= max(1, MAX_BTTS_NO_SCORE - 4):
                     no_weak.append(data)
 
-    # Market cut: BTTS No has never been profitable (see BTTS_PUBLISH_NO in
-    # config.py). Clearing the buckets here removes it from the free/VIP/Telegram
-    # boards AND from the tracked picks, in one place.
-    if not BTTS_PUBLISH_NO:
-        no_perfect, no_qualified, no_close, no_weak = [], [], [], []
-
-    # ── Live odds value gate ─────────────────────────────────────────────
-    # Publish only BTTS picks whose model prob beats the market price by
-    # ODDS_MIN_EDGE_PCT; no real price -> dropped (ODDS_REQUIRE). See odds.py.
-    odds_book = _load_odds(scanned_dates)
-
-    def _btts_extract(side):
-        def _extract(item):
-            m = item.get("match", {}) or {}
-            prob = (item.get(side) or {}).get("prob")
-            if not m.get("date") or prob is None:
-                return None
-            return (m["date"], m.get("home"), m.get("away"), prob)
-        return _extract
-
-    _in_yes = len(yes_perfect) + len(yes_qualified) + len(yes_close)
-    _in_no = len(no_perfect) + len(no_qualified) + len(no_close)
-    yes_perfect, yes_qualified, yes_close, yes_weak = _gate_buckets(
-        [yes_perfect, yes_qualified, yes_close, yes_weak], odds_book, _MKT_BTTS_YES, _btts_extract("yes"))
-    no_perfect, no_qualified, no_close, no_weak = _gate_buckets(
-        [no_perfect, no_qualified, no_close, no_weak], odds_book, _MKT_BTTS_NO, _btts_extract("no"))
-    logger.info(
-        "[value-gate] BTTS kept yes %d/%d, no %d/%d (odds=%s)",
-        len(yes_perfect) + len(yes_qualified) + len(yes_close), _in_yes,
-        len(no_perfect) + len(no_qualified) + len(no_close), _in_no,
-        odds_book.coverage(),
-    )
-
     apply_portfolio_kelly(yes_perfect + yes_qualified + yes_close, "yes", args.bankroll, MAX_TOTAL_EXPOSURE / 2)
     apply_portfolio_kelly(no_perfect + no_qualified + no_close, "no", args.bankroll, MAX_TOTAL_EXPOSURE / 2)
 
@@ -2278,7 +2126,6 @@ def main():
 
     try:
         btts_picks = []
-        banker_picks = []
         # IMPORTANT: Use original tier buckets (not build_report's included_*) so
         # statistically-blocked leagues are still recorded with published=false.
         # record_predictions() handles the published flag internally via
@@ -2304,10 +2151,6 @@ def main():
                 "away_lambda": pick["poisson"]["away_lambda"],
                 "favourite_skew": favourite_skew,
             })
-            if pick["yes"].get("banker"):
-                banker_picks.append(banker_pick_entry(
-                    pick["match"], "btts", "yes", pick["yes"].get("banker_reason", "")
-                ))
         all_no = filter_pick_items_by_dates(no_perfect + no_qualified + no_close, publish_dates)
         for pick in all_no:
             tier = pick["no"].get("tier") or (
@@ -2328,7 +2171,6 @@ def main():
                 "away_lambda": pick["poisson"]["away_lambda"],
                 "favourite_skew": favourite_skew,
             })
-        write_banker_sidecar("btts", base_date, banker_picks)
         stats = record_predictions(base_date, btts_picks=btts_picks)
         if stats["added"]:
             print(f"Predictions recorded ({stats['added']} new)")

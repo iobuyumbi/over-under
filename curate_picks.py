@@ -24,76 +24,6 @@ CONSERVATIVE_LEAGUE_KEYWORDS = [
 TIER_PREMIUM = "Premium"
 TIER_SOLID = "Solid"
 TIER_WATCHLIST = "Watchlist"
-TIER_BANKER = "Banker"
-
-# Display labels for banker sidecars. Each engine writes banker_picks_<market>_<date>.json
-# (see banker.py); the market keys match each engine's sidecar stem.
-BANKER_MARKET_LABELS = {
-    "oo05": "Over 0.5 Team Goal",
-    "over_under": "Over / Under 2.5",
-    "home_win": "Home Win",
-    "btts": "BTTS",
-}
-
-# Which curated market/side a banker sidecar (market, side) corresponds to.
-# oo05 has no VIP report in the curation pipeline, so it is intentionally absent
-# here: its banker picks still surface in the BANKER (A+) section but promote no
-# curated pick line.
-BANKER_PICK_MATCH = {
-    ("over_under", "over"): ("Over/Under", "over"),
-    ("btts", "yes"): ("BTTS", "yes"),
-    ("home_win", ""): ("Home Win", ""),
-}
-
-BANKER_SIDE_LABELS = {
-    "home": "Home to score",
-    "away": "Away to score",
-    "over": "Over 2.5",
-    "yes": "BTTS Yes",
-    "": "Home Win",
-}
-
-
-def _norm(s: object) -> str:
-    return str(s or "").strip().lower()
-
-
-def load_banker_picks(today: str, base_dir: Path) -> list[dict]:
-    """Read every banker_picks_<market>_<date>.json sidecar for the run date."""
-    entries: list[dict] = []
-    for market in BANKER_MARKET_LABELS:
-        path = base_dir / f"banker_picks_{market}_{today}.json"
-        if not path.exists():
-            continue
-        try:
-            payload = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            continue
-        for entry in payload.get("picks", []):
-            entry = dict(entry)
-            entry.setdefault("market", market)
-            entries.append(entry)
-    return entries
-
-
-def _banker_side_of_pick(p: "Pick") -> str:
-    if p.market == "Over/Under":
-        return "over" if p.pick.startswith("Over ") else "under"
-    if p.market == "BTTS":
-        return "yes" if "yes" in p.pick.lower() else "no"
-    return ""
-
-
-def _banker_key_from_entry(entry: dict) -> tuple[str, str, str, str] | None:
-    mapping = BANKER_PICK_MATCH.get((entry.get("market", ""), entry.get("side", "")))
-    if mapping is None:
-        return None
-    fixture = f"{entry.get('home', '')} vs {entry.get('away', '')}"
-    return (_norm(fixture), str(entry.get("date", ""))[:10], mapping[0], mapping[1])
-
-
-def _banker_key_from_pick(p: "Pick") -> tuple[str, str, str, str]:
-    return (_norm(p.fixture), p.date, p.market, _banker_side_of_pick(p))
 
 
 @dataclass
@@ -311,24 +241,11 @@ def format_pick_line(idx: int, p: Pick) -> str:
     xg = ""
     if p.xg_home is not None and p.xg_away is not None:
         xg = f" · xG {p.xg_home:.2f}–{p.xg_away:.2f}"
-    tier_icon = {"Banker": "🏅", "Premium": "🔥", "Solid": "✅", "Watchlist": "👀"}.get(p.tier, "•")
+    tier_icon = {"Premium": "🔥", "Solid": "✅", "Watchlist": "👀"}.get(p.tier, "•")
     return (
         f"  {idx:>2}. {tier_icon} {p.fixture}  ({p.league})\n"
         f"      {p.pick} · {p.confidence_label} {p.confidence_pct:.1f}%{xg}\n"
         f"      Stake {p.stake_pct}  ·  EV {p.ev_per_dollar}"
-    )
-
-
-def format_banker_line(idx: int, entry: dict) -> str:
-    market_label = BANKER_MARKET_LABELS.get(entry.get("market", ""), entry.get("market", ""))
-    side_label = BANKER_SIDE_LABELS.get(entry.get("side", ""), "")
-    fixture = f"{entry.get('home', '')} vs {entry.get('away', '')}"
-    league = entry.get("league", "")
-    reason = entry.get("reason", "")
-    detail = " · ".join(x for x in (market_label, side_label, reason) if x)
-    return (
-        f"  {idx:>2}. 🏅 {fixture}  ({league})\n"
-        f"      {detail}"
     )
 
 
@@ -412,17 +329,6 @@ def main(argv: list[str]) -> int:
             p.reject_reason = reason
             rejected.append(p)
 
-    # Banker (A+) tier: each engine drops a banker_picks_<market>_<date>.json
-    # sidecar for picks that pass its strict, out-of-sample-validated form rule
-    # (see banker.py). Promote any accepted pick that is also a banker pick.
-    banker_entries = load_banker_picks(today, Path.cwd())
-    banker_keys = {
-        k for k in (_banker_key_from_entry(e) for e in banker_entries) if k is not None
-    }
-    for p in accepted:
-        if _banker_key_from_pick(p) in banker_keys:
-            p.tier = TIER_BANKER
-
     by_market: dict[str, list[Pick]] = {}
     for p in accepted:
         by_market.setdefault(p.market, []).append(p)
@@ -449,21 +355,6 @@ def main(argv: list[str]) -> int:
         else f"    • Today only ({today})"
     )
     sections.append("")
-    # ─── Banker (A+) — the strict, form-based near-certain cohort ───────────
-    banker_entries = sorted(
-        banker_entries,
-        key=lambda e: (e.get("market", ""), str(e.get("date", "")), e.get("home", "")),
-    )
-    sections.append(
-        f"━━━ 🏅 BANKER (A+)  ({len(banker_entries)} picks) ━━━"
-    )
-    sections.append("   Form-based, out-of-sample-validated near-certain cohort.")
-    sections.append("   Honest OOS hit-rates ~78–94% by rule, NOT a literal 100%.")
-    if not banker_entries:
-        sections.append("  (none)")
-    for idx, e in enumerate(banker_entries, 1):
-        sections.append(format_banker_line(idx, e))
-    sections.append("")
     total = 0
     for market, label in [
         ("Over/Under", "OVER / UNDER 2.5"),
@@ -481,7 +372,6 @@ def main(argv: list[str]) -> int:
 
     sections.append(f"📊 Summary: {total} curated picks")
     sections.append(f"   Parsed total: {len(parsed)}   Rejected: {len(rejected)}   Accepted: {len(accepted)}")
-    sections.append(f"   Banker (A+): {len(banker_entries)}")
     sections.append("")
     sections.append("---")
     sections.append("For informational purposes only · Gamble responsibly")
@@ -503,14 +393,8 @@ def main(argv: list[str]) -> int:
             "accepted": len(accepted),
             "rejected": len(rejected),
             "accepted_by_market": {m: len(by_market.get(m, [])) for m in ["Over/Under", "BTTS", "Home Win"]},
-            "banker": len(banker_entries),
-            "banker_by_market": {
-                m: sum(1 for e in banker_entries if e.get("market") == m)
-                for m in BANKER_MARKET_LABELS
-            },
         },
         "accepted": [asdict(p) for p in accepted],
-        "banker_picks": banker_entries,
         "rejected_top": [asdict(p) for p in sorted(rejected, key=lambda x: -x.confidence_pct)[:50]],
     }
     Path(args.out_json).write_text(

@@ -134,21 +134,7 @@ def write_telegram_section(body, path):
     return text
 
 
-def format_price_edge(odds, edge_pct=None):
-    """Real market price + model edge, e.g. ``@1.75 (+4.2% edge)``.
-
-    Returns "" when no live odds are attached, so callers can append it
-    unconditionally (the value gate may be disabled / a fixture unpriced).
-    """
-    if odds is None:
-        return ""
-    txt = f"@{odds:g}"
-    if edge_pct is not None:
-        txt += f" (+{edge_pct}% edge)"
-    return txt
-
-
-def format_compact_pick_line(home, away, market, tier=None, prob=None, date=None, *, show_tier_icon=False, odds=None, edge_pct=None):
+def format_compact_pick_line(home, away, market, tier=None, prob=None, date=None, *, show_tier_icon=False):
     """Single-line pick for Telegram. Per-pick tier icon is disabled by default - keep
     the icon only on the tier group header (🔥 Premium / ✅ Solid / 👀 Watchlist) to
     avoid visual noise on long new-season match lists."""
@@ -162,9 +148,6 @@ def format_compact_pick_line(home, away, market, tier=None, prob=None, date=None
     parts = [label, short]
     if prob is not None:
         parts.append(f"{prob}%")
-    price = format_price_edge(odds, edge_pct)
-    if price:
-        parts.append(price)
     if date:
         parts.append(str(date))
     return " · ".join(parts)
@@ -868,29 +851,15 @@ def add_to_manual_results_csv(date_str, home_team, away_team):
         
         # Write back to CSV
         try:
-            # Atomic write: a crash mid-write would otherwise truncate the CSV
-            # and a reader (update_manual_results.py) could then load a partial
-            # file. Write to a temp file in the same directory, then swap it in.
-            fd, tmp_path = tempfile.mkstemp(
-                dir=os.path.dirname(os.path.abspath(csv_path)), suffix=".tmp"
-            )
-            try:
-                with os.fdopen(fd, "w", encoding="utf-8", newline="") as f:
-                    writer = csv.DictWriter(f, fieldnames=["date", "home_team", "away_team", "score"])
-                    writer.writeheader()
-                    for row in existing_rows:
-                        # Ensure all fields exist
-                        for field in ["date", "home_team", "away_team", "score"]:
-                            if field not in row:
-                                row[field] = ""
-                        writer.writerow(row)
-                os.replace(tmp_path, csv_path)
-            except BaseException:
-                try:
-                    os.unlink(tmp_path)
-                except OSError:
-                    pass
-                raise
+            with open(csv_path, "w", encoding="utf-8", newline="") as f:
+                writer = csv.DictWriter(f, fieldnames=["date", "home_team", "away_team", "score"])
+                writer.writeheader()
+                for row in existing_rows:
+                    # Ensure all fields exist
+                    for field in ["date", "home_team", "away_team", "score"]:
+                        if field not in row:
+                            row[field] = ""
+                    writer.writerow(row)
             logger.info(f"Added to manual_results.csv: {date_str} - {home_team} vs {away_team}")
         except Exception as e:
             logger.error(f"Could not write to manual_results.csv: {e}")
@@ -1687,23 +1656,12 @@ def parse_final_score(score_str):
 
 
 def resolve_pick_result(pick):
-    """Normalize stored results.
-
-    Only the Home Win market turns a stored 'push' into a LOSS on a level
-    score: it is a 3-way market, so a draw really is a home-win defeat and
-    legacy rows sometimes stored it as 'push'. Every other market treats a
-    draw as a legitimate win/push, so a stored 'push' there must stay a
-    push — a void/refund is never a loss.
-    """
+    """Normalize stored results. Home-win draws are losses, not pushes."""
     result = pick.get("result")
-    if result != "push":
-        return result
-    section = str(pick.get("type") or pick.get("section") or "").strip().lower()
-    if section and section != "home_win":
-        return result
-    parsed = parse_final_score(pick.get("final_score"))
-    if parsed and parsed[0] == parsed[1]:
-        return "loss"
+    if result == "push":
+        parsed = parse_final_score(pick.get("final_score"))
+        if parsed and parsed[0] == parsed[1]:
+            return "loss"
     return result
 
 

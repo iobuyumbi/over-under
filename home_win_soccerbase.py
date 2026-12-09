@@ -32,8 +32,8 @@ from config import (
     HW_WEIGHT_RULES,
     HW_WEIGHT_MODEL,
     HW_WEIGHT_EDGE,
-    HW_TIER_PREMIUM_PROB,
-    HW_TIER_SOLID_PROB,
+    HW_TIER_PREMIUM_CUTOFF,
+    HW_TIER_SOLID_CUTOFF,
     HW_MIN_MODEL_PROB,
     HW_MIN_STRENGTH_GAP,
     HW_HALFLIFE,
@@ -41,18 +41,12 @@ from config import (
     # Home Win weak ROI / regression / H2H
     HW_WEAK_ROI_LEAGUE_KEYWORDS,
     HW_WEAK_ROI_MULTIPLIER,
-    HW_CUP_VETO_KEYWORDS,
     HW_REGRESSION_WIN_STREAK,
     HW_REGRESSION_PENALTY,
     HW_H2H_MIN_MEETINGS,
     HW_H2H_MAX_LOOKBACK,
     HW_H2H_AWAY_WIN_RATIO,
     HW_H2H_MIN_AWAY_WINS_FOR_ADVANTAGE,
-
-    # Home Win away road-attack volume veto (2026-12-08)
-    HW_AWAY_ROAD_ATTACK_WINDOW,
-    HW_AWAY_ROAD_ATTACK_GF,
-    HW_AWAY_ROAD_ATTACK_MIN_GAMES,
 )
 
 # Shared scraping/caching/date/staking helpers (see utils.py) — do not
@@ -92,8 +86,8 @@ from prediction_tracker import (
     format_pick_block,
     format_compact_pick_line,
     format_confidence_label,
-    format_price_edge,
     describe_pick_categories,
+    filter_pick_items_by_date,
     filter_pick_items_by_dates,
     is_static_blocked_fixture,
     write_telegram_section,
@@ -107,17 +101,6 @@ from prediction_tracker import (
     COMPACT_TIER_HEADER_STRONG,
     COMPACT_TIER_HEADER_WATCH,
     MARKET_HOME_WIN,
-)
-from banker import (
-    banker_home_win,
-    pick_entry as banker_pick_entry, write_banker_sidecar,
-)
-
-# ─── Live odds + value (edge) gate (see odds.py) ──────────────────────────
-from odds import (
-    load_odds as _load_odds,
-    gate_buckets as _gate_buckets,
-    HOME_WIN as _MKT_HOME_WIN,
 )
 
 # ─── Logging ──────────────────────────────────────────────────────────────
@@ -252,11 +235,6 @@ def _hw_load_league_baselines():
         result = row.get("result")
         lg = row.get("league", "")
         if not lg:
-            continue
-        # Only SETTLED picks (win/loss) belong in the denominator. Counting
-        # pending rows diluted the rate toward 0 and, since the away prior is
-        # derived as 1 - baseline, biased the model toward the away side.
-        if result not in ("win", "loss"):
             continue
         league_stats[lg]["n"] += 1
         if result == "win":
@@ -606,31 +584,6 @@ def _last_home_match_veto(home_data_6):
     return False, None
 
 
-def _home_recent_form_veto(home_overall_6, away_overall_6):
-    """Aggressive recent-form veto for Home Win (updated 2026-12-07).
-
-    A retrospective over every settled Home Win pick — rebuilding each team's
-    pre-match form from the Soccerbase cache — showed the sharpest common
-    failure signals sit on BOTH sides of the fixture: a home side in poor form
-    (LOST >= 2 of its last 6 overall) or an away side in strong form (UNBEATEN
-    >= 4 of its last 6 overall). Vetoing either pocket lifts the retained board
-    from 66.9% to 76.4% for a ~54% volume cost — the aggressive band (<= ~55%
-    drop), chosen after the earlier conservative single-axis version proved too
-    shallow.
-    """
-    h = (home_overall_6 or [])[:6]
-    if len(h) >= 4:
-        home_losses = sum(1 for m in h if m.get("result") == "L")
-        if home_losses >= 2:
-            return True, f"home_lost_{home_losses}_of_{len(h)}"
-    a = (away_overall_6 or [])[:6]
-    if len(a) >= 4:
-        away_unbeaten = sum(1 for m in a if m.get("result") in ("W", "D"))
-        if away_unbeaten >= 4:
-            return True, f"away_unbeaten_{away_unbeaten}_of_{len(a)}"
-    return False, None
-
-
 def _overall_form_symmetry_veto(home_overall_5, home_overall_6, away_overall_5, away_overall_6):
     """
     Block Home Win unless home is good overall AND away is bad overall.
@@ -771,61 +724,6 @@ def _away_recent_road_wins_veto(away_data_6):
     return False, None
 
 
-def _away_road_attack_volume_veto(away_venue_form):
-    """Block Home Win when the AWAY side scores freely on the road.
-
-    Added 2026-12-08. Sweeping the reconstructed settled Home Win board showed
-    every existing away-side veto is count/streak/rate based — "away unbeaten
-    >= 4 of 6", "away scored in >= 3 of 6", "away won >= 2 of last 3 away",
-    "away clean sheets" — but *none* of them weigh how MANY goals the away side
-    actually puts up on its travels. A team that scores 2-3 a game away yet
-    loses as often as it wins never trips the streak gates, and turns a "safe"
-    home pick into a shootout the away side can win or draw. This is the same
-    COUNT-vs-SEVERITY gap the O0.5TG opponent veto closed.
-
-    Fires when the away team's total goals across its last up to
-    HW_AWAY_ROAD_ATTACK_WINDOW away games reaches HW_AWAY_ROAD_ATTACK_GF, and a
-    full HW_AWAY_ROAD_ATTACK_MIN_GAMES sample exists (so a two-game blip cannot
-    trip it). Monotonic in the threshold and split-half stable on the settled
-    board.
-    """
-    form = (away_venue_form or [])[:HW_AWAY_ROAD_ATTACK_WINDOW]
-    if len(form) < HW_AWAY_ROAD_ATTACK_MIN_GAMES:
-        return False, None
-    gf_total = sum(m.get("gf", 0) for m in form)
-    if gf_total >= HW_AWAY_ROAD_ATTACK_GF:
-        return True, f"away_road_gf_{gf_total}_in_{len(form)}"
-    return False, None
-
-
-def _cup_competition_veto(league_name, home_win_prob):
-    """Block Home Win in cup competitions when the pick is only a close call.
-
-    Added 2026-12-08. Pooling every settled pick across all four markets and
-    splitting by competition type + confidence surfaced one weakness that is
-    both large and split-half stable: cup ties in the Home Win market settle
-    at 50.0% (15W-15L) overall and just 35.0% (7W-13L) in the close tier,
-    against 69.1% for the same close tier in leagues — a gap that holds in
-    both date-halves (H1 38.5%, H2 28.6%). Cup venue form is thin and
-    cross-competition, so a lower/part-time home side hosting a stronger
-    league side reads as a normal home edge (Stenh'semuir vs Hearts,
-    Hornchurch vs Blackpool, Stafford vs Grimsby all lost).
-
-    Only the close band is cut: cup picks that clear the Solid threshold
-    (prob >= HW_TIER_SOLID_PROB) held up (qualified 7W-2L), so the higher
-    tiers are kept. Over 2.5 is the opposite (better in cups) and BTTS Yes
-    already has its own cup veto, so this stays Home-Win-specific.
-    """
-    league = str(league_name or "").lower()
-    if not any(k in league for k in HW_CUP_VETO_KEYWORDS):
-        return False, None
-    if home_win_prob is None:
-        return False, None
-    if (home_win_prob / 100.0) < HW_TIER_SOLID_PROB:
-        return True, "cup_close_tier"
-    return False, None
-
-
 def _opponent_concession_gate(opp_venue_form, opp_overall_form):
     """Hard gate: away opponent must concede frequently for home win to be viable.
 
@@ -888,17 +786,10 @@ def hw_compute_confidence_score(rule_score, max_score, model_prob_pct, decimal_o
     return max(0.0, min(1.0, raw * data_mult))
 
 
-def hw_tier_from_prob(home_win_prob, gate_passes, is_perfect=True):
-    """Tier from the model probability, so the labels order by outcome.
-
-    ``home_win_prob`` is a percentage. Premium demands a clear favourite (a
-    widened strength gap → high probability) on a pick with every rule passed;
-    Solid is the rest of the qualified board.
-    """
-    prob = home_win_prob / 100.0
-    if prob >= HW_TIER_PREMIUM_PROB and gate_passes and is_perfect:
+def hw_tier_from_confidence(score, gate_passes, is_perfect=True):
+    if score >= HW_TIER_PREMIUM_CUTOFF and gate_passes and is_perfect:
         return "perfect"
-    if prob >= HW_TIER_SOLID_PROB:
+    if score >= HW_TIER_SOLID_CUTOFF:
         return "qualified"
     return "close"
 
@@ -940,10 +831,7 @@ def process_single_match(match, target_date, default_odds=2.8):
     try:
         league_name = match.get("league", "")
         home_form = get_team_form(match["home_team_id"], True, 6, target_date)
-        # Fetch one longer away-venue window so the road-attack VOLUME veto can
-        # see up to HW_AWAY_ROAD_ATTACK_WINDOW games; the first 6 stay exact.
-        away_venue_10 = get_team_form(match["away_team_id"], False, HW_AWAY_ROAD_ATTACK_WINDOW, target_date)
-        away_form = away_venue_10[:6]
+        away_form = get_team_form(match["away_team_id"], False, 6, target_date)
         home_overall_5 = get_team_overall_form(match["home_team_id"], 5, target_date)
         away_overall_5 = get_team_overall_form(match["away_team_id"], 5, target_date)
         home_overall_6 = get_team_overall_form(match["home_team_id"], 6, target_date)
@@ -976,9 +864,6 @@ def process_single_match(match, target_date, default_odds=2.8):
         draw_streak_veto, draw_streak_reason = _home_draw_streak_veto(home_form)
         away_cs_streak_veto, away_cs_streak_reason = _away_clean_sheet_streak_veto(away_form)
         last_home_veto, last_home_reason = _last_home_match_veto(home_form)
-        recent_form_veto, recent_form_reason = _home_recent_form_veto(
-            home_overall_6, away_overall_6
-        )
         symmetry_veto, symmetry_reason = _overall_form_symmetry_veto(
             home_overall_5, home_overall_6, away_overall_5, away_overall_6
         )
@@ -989,9 +874,7 @@ def process_single_match(match, target_date, default_odds=2.8):
             home_form, away_form
         )
         road_wins_veto, road_wins_reason = _away_recent_road_wins_veto(away_form)
-        road_attack_veto, road_attack_reason = _away_road_attack_volume_veto(away_venue_10)
         non_league_veto, non_league_reason = non_league_reliability_veto(league_name, home_form, away_form)
-        cup_veto, cup_reason = _cup_competition_veto(league_name, home_win_prob)
         away_def_pass, away_def_label = _opponent_concession_gate(away_form, away_overall_10)
 
         weak_league = is_weak_roi_league(league_name, HW_WEAK_ROI_LEAGUE_KEYWORDS)
@@ -1001,11 +884,8 @@ def process_single_match(match, target_date, default_odds=2.8):
             and not away_strength_veto and not draw_risk_veto
             and not draw_streak_veto and not away_cs_streak_veto
             and not last_home_veto and not symmetry_veto
-            and not recent_form_veto
             and not cold_attack_veto and not leaky_hot_veto
-            and not road_wins_veto and not road_attack_veto
-            and not non_league_veto and not cup_veto
-            and away_def_pass
+            and not road_wins_veto and not non_league_veto and away_def_pass
         )
 
         league_mult = HW_WEAK_ROI_MULTIPLIER if weak_league else 1.0
@@ -1015,7 +895,7 @@ def process_single_match(match, target_date, default_odds=2.8):
         conf_score = hw_compute_confidence_score(
             score, MAX_HOME_WIN_SCORE, home_win_prob, default_odds, final_mult
         )
-        tier = hw_tier_from_prob(home_win_prob, gate_passes, is_perfect) if qualifies else None
+        tier = hw_tier_from_confidence(conf_score, gate_passes, is_perfect) if qualifies else None
 
         if not qualifies:
             tier = None
@@ -1041,8 +921,6 @@ def process_single_match(match, target_date, default_odds=2.8):
             regressions.append(f"away clean sheet streak ({away_cs_streak_reason})")
         if last_home_veto:
             regressions.append(f"last home match not win ({last_home_reason})")
-        if recent_form_veto:
-            regressions.append(f"home recent form ({recent_form_reason})")
         if symmetry_veto:
             regressions.append(f"symmetry fail ({symmetry_reason})")
         if cold_attack_veto:
@@ -1051,20 +929,8 @@ def process_single_match(match, target_date, default_odds=2.8):
             regressions.append(f"leaky home + hot away shootout ({leaky_hot_reason})")
         if road_wins_veto:
             regressions.append(f"away recent road wins ({road_wins_reason})")
-        if road_attack_veto:
-            regressions.append(f"away road attack volume ({road_attack_reason})")
         if non_league_veto:
             regressions.append(f"non-league thin data ({non_league_reason})")
-        if cup_veto:
-            regressions.append(f"cup competition ({cup_reason})")
-
-        # Banker (A+) tier: strict form condition validated out-of-sample
-        # (see banker.py). Home team unbeaten over its last 5 overall games.
-        # banker_home_win expects (gf, ga) tuples, but this engine carries its
-        # forms as match dicts; convert first (passing the dicts raised
-        # "too many values to unpack" and errored out EVERY home-win match).
-        home_overall_5_tuples = [(m["gf"], m["ga"]) for m in (home_overall_5 or [])]
-        home_win_banker, home_win_banker_reason = banker_home_win(home_overall_5_tuples)
 
         return {
             "status": "success",
@@ -1075,8 +941,6 @@ def process_single_match(match, target_date, default_odds=2.8):
                 "details": details,
                 "is_perfect": is_perfect,
                 "tier": tier,
-                "banker": home_win_banker,
-                "banker_reason": home_win_banker_reason,
                 "confidence_score": round(conf_score * 100, 1),
                 "model": {
                     "home_strength": home_strength,
@@ -1098,8 +962,6 @@ def process_single_match(match, target_date, default_odds=2.8):
                 "away_cs_streak_reason": away_cs_streak_reason,
                 "last_home_veto": last_home_veto,
                 "last_home_reason": last_home_reason,
-                "recent_form_veto": recent_form_veto,
-                "recent_form_reason": recent_form_reason,
                 "symmetry_veto": symmetry_veto,
                 "symmetry_reason": symmetry_reason,
                 "cold_attack_veto": cold_attack_veto,
@@ -1108,8 +970,6 @@ def process_single_match(match, target_date, default_odds=2.8):
                 "leaky_hot_reason": leaky_hot_reason,
                 "road_wins_veto": road_wins_veto,
                 "road_wins_reason": road_wins_reason,
-                "road_attack_veto": road_attack_veto,
-                "road_attack_reason": road_attack_reason,
                 "non_league_veto": non_league_veto,
                 "non_league_reason": non_league_reason,
                 "away_defence_gate": {"passed": away_def_pass, "label": away_def_label},
@@ -1130,8 +990,6 @@ def process_single_match(match, target_date, default_odds=2.8):
                     "away_cs_streak_reason": away_cs_streak_reason,
                     "last_home_veto": last_home_veto,
                     "last_home_reason": last_home_reason,
-                    "recent_form_veto": recent_form_veto,
-                    "recent_form_reason": recent_form_reason,
                     "symmetry_veto": symmetry_veto,
                     "symmetry_reason": symmetry_reason,
                     "cold_attack_veto": cold_attack_veto,
@@ -1215,7 +1073,6 @@ def build_report(perfect, qualified, close_calls, scanned_dates, bankroll, odds,
                 lines.append(f"  {format_compact_pick_line(
                     m['home'], m['away'], 'HW', tier, p['home_win_prob'],
                     m['date'] if show_date else None,
-                    odds=item.get("odds"), edge_pct=item.get("edge_pct"),
                 )}")
                 continue
             extra = None
@@ -1250,8 +1107,7 @@ def build_report(perfect, qualified, close_calls, scanned_dates, bankroll, odds,
             )
             lines.extend(format_pick_block(
                 pick_idx[0], m["home"], m["away"], m["date"],
-                f"Home Win · {format_confidence_label(p['confidence'])} ({p['home_win_prob']}%)"
-                + (f" · {format_price_edge(item.get('odds'), item.get('edge_pct'))}" if item.get("odds") else ""),
+                f"Home Win · {format_confidence_label(p['confidence'])} ({p['home_win_prob']}%)",
                 extra,
                 league=m.get("league"),
                 categories=categories,
@@ -1439,26 +1295,6 @@ def main():
                     elif data["score"] >= MAX_HOME_WIN_SCORE - 2:
                         close_calls.append(data)
 
-    # ── Live odds value gate ─────────────────────────────────────────────
-    # Publish only Home Win picks whose model prob beats the market price by
-    # ODDS_MIN_EDGE_PCT; no real price -> dropped (ODDS_REQUIRE). See odds.py.
-    odds_book = _load_odds(scanned_dates)
-
-    def _hw_extract(item):
-        m = item.get("match", {}) or {}
-        prob = (item.get("model") or {}).get("home_win_prob")
-        if not m.get("date") or prob is None:
-            return None
-        return (m["date"], m.get("home"), m.get("away"), prob)
-
-    _in_hw = len(perfect) + len(qualified) + len(close_calls)
-    perfect, qualified, close_calls = _gate_buckets(
-        [perfect, qualified, close_calls], odds_book, _MKT_HOME_WIN, _hw_extract)
-    logger.info(
-        "[value-gate] HomeWin kept %d/%d (odds=%s)",
-        len(perfect) + len(qualified) + len(close_calls), _in_hw, odds_book.coverage(),
-    )
-
     # Apply portfolio Kelly cap
     all_recs = perfect + qualified + close_calls
     apply_portfolio_kelly(all_recs, args.bankroll, MAX_TOTAL_EXPOSURE)
@@ -1511,7 +1347,6 @@ def main():
     # is_statistical_block_only() and fully skips only static/integrity blocks.
     try:
         hw_picks = []
-        banker_picks = []
         # Record only the picks advertised on the publish window (see oo05).
         all_hw = filter_pick_items_by_dates(perfect + qualified + close_calls, publish_dates)
         for pick in all_hw:
@@ -1526,11 +1361,6 @@ def main():
                 "date": pick["match"]["date"],
                 "confidence": tier,
             })
-            if pick.get("banker"):
-                banker_picks.append(banker_pick_entry(
-                    pick["match"], "home_win", "", pick.get("banker_reason", "")
-                ))
-        write_banker_sidecar("home_win", base_date, banker_picks)
         stats = record_predictions(base_date, hw_picks, [])
         if stats["added"]:
             print(f"Predictions recorded for performance tracking ({stats['added']} new)")

@@ -9,9 +9,9 @@ flag style as the in-board auto-flags (⚠).
 
 Sources (per market):
   Over / Under 2.5     -> statarea.com/predictions      (over >=70, under <=40)
-  Home Win             -> forebet.com + statarea.com    (either home >=55)
+  Home Win             -> forebet.com + statarea.com    (either home >=60)
                           both percentages are shown side by side on the row,
-                          each flagged ✅ (>=55) / 🟠 (below) / ❔ (missing)
+                          each flagged ✅ (>=60) / 🟠 (below) / ❔ (missing)
   BTTS                 -> statarea.com/predictions      (Yes >=55, No <=45)
   Over 0.5 Team Goal   -> totalcorner.com/match/today/featured
                           (team "scored goal(s) in all of their last N"  OR
@@ -40,7 +40,7 @@ import os
 import re
 import sys
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, asdict
 from pathlib import Path
 from typing import List, Optional, Sequence, Tuple
 
@@ -54,7 +54,7 @@ import statarea_compare as sa
 # ---------------------------------------------------------------------------
 THRESH_OVER = 70        # statarea over-2.5 %  -> over  agrees
 THRESH_UNDER = 40       # statarea over-2.5 %  -> under agrees
-THRESH_HOME = 55        # forebet OR statarea home-win %  -> home agrees
+THRESH_HOME = 60        # forebet OR statarea home-win %  -> home agrees
 THRESH_BTTS = 55        # statarea BTTS %      -> BTTS Yes agrees (No mirrors)
 
 TOTALCORNER_URL = "https://www.totalcorner.com/match/today/featured"

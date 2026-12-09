@@ -65,14 +65,8 @@ _FIXTURE_RE = re.compile(r"^\s*\d+\.\s+(.+?)\s*$")
 _LEAGUE_RE = re.compile(r"^\s+League:\s*(.+?)\s*$")
 _DATE_RE = re.compile(r"^\s+Date:\s*(\d{4}-\d{2}-\d{2})\s*$")
 _PICK_RE = re.compile(
-    r"^\s+Pick:\s+(.+?)\s*·\s*(High|Medium|Low)\s+confidence\s+\((\d+(?:\.\d+)?)\%\)\s*"
-    r"(?:·\s*(.*))?$"
+    r"^\s+Pick:\s+(.+?)\s*·\s*(High|Medium|Low)\s+confidence\s+\((\d+(?:\.\d+)?)\%\)\s*$"
 )
-# The value gate appends the live price + model edge to each pick line, e.g.
-# "· @1.50 (+3.3% edge)". Captured (not required) so a board built with the gate
-# disabled still parses.
-_ODDS_RE = re.compile(r"@(\d+(?:\.\d+)?)")
-_EDGE_RE = re.compile(r"\+(\d+(?:\.\d+)?)\s*%")
 _TIER_ICON = {"Premium": "🔥", "Solid": "✅", "Watchlist": "👀"}
 _CONF_GROUPS = (
     ("🟢 HIGH CONFIDENCE", "High"),
@@ -102,25 +96,6 @@ _VARIANT_TITLES = {
     "Home to Score": "🏠 HOME TO SCORE",
     "Away to Score": "✈️ AWAY TO SCORE",
 }
-
-# Expected hit-rate of a leg, taken from our OWN settled tracking. Keyed by
-# (market, side/variant, tier) and listing only buckets with a real sample so
-# the numbers mean something. It is used to rank and shortlist the day's safest
-# legs for accumulators -- it never adds, drops, or changes a pick. To-score is
-# by far our most reliable market, so it naturally fills the shortlist; if
-# another market earns its way up, it appears automatically.
-_BANKER_RATES = {
-    ("Over 0.5 Team Goal", "Away to Score", "Premium"): 0.83,
-    ("Over 0.5 Team Goal", "Home to Score", "Premium"): 0.82,
-    ("Over 0.5 Team Goal", "Home to Score", "Solid"): 0.81,
-    ("Over 0.5 Team Goal", "Away to Score", "Solid"): 0.76,
-    ("Home Win", "", "Solid"): 0.69,
-    ("Home Win", "", "Watchlist"): 0.67,
-    ("Over/Under 2.5", "Over 2.5", "Solid"): 0.64,
-    ("BTTS", "BTTS Yes", "Solid"): 0.58,
-}
-_BANKER_MIN_RATE = 0.74   # only genuinely high-hit-rate legs make the shortlist
-_BANKER_MAX = 6           # keep the acca shortlist small
 
 
 def _variant_label(market, pick):
@@ -163,8 +138,6 @@ def parse_telegram_section(body, market):
                 "pct": 0.0,
                 "tier": "Solid",
                 "caution": False,
-                "odds": "",
-                "edge": "",
             }
             continue
         if current is None:
@@ -182,11 +155,6 @@ def parse_telegram_section(body, market):
             current["pick"] = pick.group(1).strip()
             current["label"] = pick.group(2)
             current["pct"] = float(pick.group(3))
-            suffix = pick.group(4) or ""
-            odd = _ODDS_RE.search(suffix)
-            current["odds"] = odd.group(1) if odd else ""
-            edge = _EDGE_RE.search(suffix)
-            current["edge"] = f"+{edge.group(1)}%" if edge else ""
             continue
         if "• Tier:" in line:
             if "Premium" in line:
@@ -225,20 +193,12 @@ def _render_table(rows, headers, caps):
     return out
 
 
-def _price_cell(pick):
-    """Compact "price edge" cell, e.g. ``1.50 +3.3%`` ("" when ungated)."""
-    if not pick.get("odds"):
-        return ""
-    return f"{pick['odds']} {pick['edge']}".strip()
-
-
-def _render_conf_groups(subset, headers, caps, show_date=False, show_odds=False):
+def _render_conf_groups(subset, headers, caps, show_date=False):
     """HIGH/MEDIUM/LOW blocks (each its own table) for one market or side.
 
     ``show_date`` adds a Date column; the board sets it only when the picks span
     several days (a multi-day publish window), so a single-day board keeps its
-    narrow columns. ``show_odds`` adds the live price + model edge column when
-    the value gate attached one.
+    narrow columns.
     """
     lines = []
     for title, label in _CONF_GROUPS:
@@ -256,51 +216,10 @@ def _render_conf_groups(subset, headers, caps, show_date=False, show_odds=False)
             row = [str(idx), p["fixture"]]
             if show_date:
                 row.append(p.get("date", ""))
-            row.append(p["league"])
-            if show_odds:
-                row.append(_price_cell(p))
-            row += [f"{p['pct']:.1f}%", icon + ("⚠" if p["caution"] else "")]
+            row += [p["league"], f"{p['pct']:.1f}%", icon + ("⚠" if p["caution"] else "")]
             rows.append(row)
         lines.extend(_render_table(rows, headers, caps))
         lines.append("")
-    return lines
-
-
-def build_banker_section(picks):
-    """The day's highest-hit-rate legs, for building accumulators.
-
-    Ranked by our own settled hit-rate for that market / side / tier
-    ([`_BANKER_RATES`]), then by the pick's own confidence. Only legs at or
-    above ``_BANKER_MIN_RATE`` are listed and the list is capped at
-    ``_BANKER_MAX`` so it stays a shortlist, not another full board. Advisory
-    only: it never adds, drops, or changes a pick.
-    """
-    rows = []
-    for p in picks:
-        variant = _variant_label(p["market"], p["pick"])
-        est = _BANKER_RATES.get((p["market"], variant, p["tier"]))
-        if est is None or est < _BANKER_MIN_RATE:
-            continue
-        label = variant or p["market"]
-        rows.append((est, p["pct"], p["fixture"], label))
-    if not rows:
-        return []
-    rows.sort(key=lambda r: (-r[0], -r[1], r[2]))
-    rows = rows[:_BANKER_MAX]
-    table = [
-        [str(i), fixture, label, f"{pct:.1f}%", f"{est * 100:.0f}%"]
-        for i, (est, pct, fixture, label) in enumerate(rows, 1)
-    ]
-    lines = [
-        "═══════════════════════════",
-        f"🏦 ACCA BANKERS · highest hit-rate legs  ({len(table)})",
-        "═══════════════════════════",
-    ]
-    lines.extend(_render_table(table, ["#", "Match", "Market / Side", "Conf", "Est"],
-                               [2, 30, 16, 6, 4]))
-    lines.append("")
-    lines.append("Est = our settled hit-rate for that market/side/tier · build a treble from 3")
-    lines.append("")
     return lines
 
 
@@ -481,22 +400,14 @@ def build_vip_board(date, ou_body, btts_body, hw_body, oo05_body, results=None,
         "",
     ]
 
-    lines.extend(build_banker_section(picks))
-
     lines.extend(build_yesterday_sections(results=results, details=details))
 
     # The pick itself is dropped from the table: the market, side and
     # confidence headers already state it, so the columns stay narrow. The
-    # Date column appears only on multi-day boards. The Odds column ("price
-    # edge", e.g. "1.50 +3.3%") appears only when the value gate priced the
-    # picks, so an ungated board keeps its old width.
-    show_odds = any(p.get("odds") for p in picks)
+    # Date column appears only on multi-day boards.
     if show_date:
-        headers = ["#", "Match", "Date", "League", "Odds", "Conf", "Tier"]
-        caps = [3, 26, 10, 18, 11, 7, 4]
-    elif show_odds:
-        headers = ["#", "Match", "League", "Odds", "Conf", "Tier"]
-        caps = [3, 30, 18, 11, 7, 4]
+        headers = ["#", "Match", "Date", "League", "Conf", "Tier"]
+        caps = [3, 26, 10, 18, 7, 4]
     else:
         headers = ["#", "Match", "League", "Conf", "Tier"]
         caps = [3, 32, 20, 7, 4]
@@ -513,7 +424,7 @@ def build_vip_board(date, ou_body, btts_body, hw_body, oo05_body, results=None,
 
         variants = _VARIANT_ORDER.get(market, ())
         if not variants:
-            lines.extend(_render_conf_groups(market_picks, headers, caps, show_date, show_odds))
+            lines.extend(_render_conf_groups(market_picks, headers, caps, show_date))
             continue
 
         for variant in variants:
@@ -521,7 +432,7 @@ def build_vip_board(date, ou_body, btts_body, hw_body, oo05_body, results=None,
             if not subset:
                 continue
             lines.append(f"── {_VARIANT_TITLES[variant]}  ({len(subset)}) ──")
-            lines.extend(_render_conf_groups(subset, headers, caps, show_date, show_odds))
+            lines.extend(_render_conf_groups(subset, headers, caps, show_date))
 
     lines.append("───────────")
     lines.append("Info only · gamble responsibly")

@@ -87,8 +87,8 @@ def fetch_soccerbase_fixtures(date_str, fetch_fn):
             score_or_v = cells[4].get_text(strip=True)
             away_raw = cells[5].get_text(strip=True)
 
-            home = re.sub(r"\s*\d+.*$", "", home_raw).strip() or home_raw.strip()
-            away = re.sub(r"\s*\d+.*$", "", away_raw).strip() or away_raw.strip()
+            home = re.sub(r"\s*\d+.*$", "", home_raw).strip()
+            away = re.sub(r"\s*\d+.*$", "", away_raw).strip()
 
             if not home or not away:
                 continue

@@ -58,16 +58,10 @@ from config import (
     OO05_OPP_OVERALL_LEAK_10,
     OO05_OPP_VENUE_ELITE_5,
     OO05_OPP_OVERALL_ELITE_10,
-    OO05_OPP_VENUE_GA6_VETO_HOME,
-    OO05_OPP_VENUE_GA6_VETO_AWAY,
-    OO05_OPP_VENUE_GA6_MIN,
 
     # OO.5 weak ROI
     OO05_WEAK_ROI_KEYWORDS,
     OO05_WEAK_ROI_MULTIPLIER,
-    OO05_AWAY_MIN_SCORE_BONUS,
-    OO05_DANGER_ROI_HOME_LEAGUES,
-    OO05_DANGER_ROI_AWAY_LEAGUES,
 
     # OO.5 tiers / weights
     OO05_WEIGHT_RULES,
@@ -97,23 +91,10 @@ from scraping import (
 from prediction_tracker import (
     record_predictions, format_vip_extra_lines, format_pick_block,
     format_compact_pick_line, format_confidence_label, describe_pick_categories,
-    format_price_edge,
-    filter_pick_items_by_dates, is_static_blocked_fixture, write_telegram_section,
+    filter_pick_items_by_date, filter_pick_items_by_dates, is_static_blocked_fixture, write_telegram_section,
     append_yesterday_section, format_vip_banner, format_vip_summary,
     PICK_TIER_PREMIUM, PICK_TIER_STRONG, PICK_TIER_VALUE,
     COMPACT_TIER_HEADER_PREMIUM, COMPACT_TIER_HEADER_STRONG, COMPACT_TIER_HEADER_WATCH,
-)
-from banker import (
-    banker_oo05_home, banker_oo05_away,
-    pick_entry as banker_pick_entry, write_banker_sidecar,
-)
-
-# ─── Live odds + value (edge) gate (see odds.py) ──────────────────────────
-from odds import (
-    load_odds as _load_odds,
-    gate_buckets as _gate_buckets,
-    OO05_HOME as _MKT_OO05_HOME,
-    OO05_AWAY as _MKT_OO05_AWAY,
 )
 
 # ─── Logging ──────────────────────────────────────────────────────────────
@@ -153,13 +134,6 @@ def get_h2h_meetings(home_team_id, away_team_id, target_date_str=None, limit=8):
 
 def _is_weak_roi_league(league_name):
     return _shared_is_weak_roi_league(league_name, OO05_WEAK_ROI_KEYWORDS)
-
-def _is_danger_roi_league(league_name, side):
-    """Worst-ROI leagues for this market, per side (>=15 settled). Home and away
-    leak in different leagues, so the flag is side-aware. These picks still
-    qualify, but the board flags them so the danger is visible."""
-    keywords = OO05_DANGER_ROI_HOME_LEAGUES if side == "home" else OO05_DANGER_ROI_AWAY_LEAGUES
-    return _shared_is_weak_roi_league(league_name, keywords)
 
 
 # =============================================================================
@@ -318,9 +292,7 @@ def apply_algorithm(team_form_20, opp_form_6, team_ov_20, opp_ov_10, team_v_6, o
         failed.append("Away scored road (>=2/6)"); details["Away scored road (>=2/6)"] = f"FAIL ({away_s6}/{away_n})"; is_perfect = False
 
     # 9 — HOME DEFENCE NOT ELITE (CS<=4/6)
-    # The FIXTURE HOME team's venue form. `team` is the home side when
-    # is_home, otherwise it is the away side (so the home team is `opp`).
-    home_form = team_v_6 if is_home else opp_v_6
+    home_form = opp_v_6 if is_home else team_v_6
     home_cs, home_n = _clean_sheets_in_last_n(home_form, 6)
     if home_cs is not None and home_n >= 4 and home_cs <= 4:
         passed.append("Home defence not elite (CS<=4/6)"); details["Home defence not elite (CS<=4/6)"] = f"PASS (CS {home_cs}/{home_n})"
@@ -520,75 +492,6 @@ def _opponent_defensive_wall_veto(opp_3):
         return True, "opponent_defensive_wall_2"
     return False, None
 
-
-def _home_scoring_form_veto(home_overall_20, away_form_20):
-    """Aggressive recent-form veto for Home-to-Score (updated 2026-12-07).
-
-    A retrospective over every settled Home-to-Score pick — rebuilding each
-    team's pre-match form from the Soccerbase cache — found the home side's own
-    recent winning form, plus the away side's road resilience, are the common
-    failure signals. Picks where the home team WON <= 2 of its last 6 overall,
-    or the away side LOST <= 1 of its last 6 away games, hit 87.2% versus an
-    80.9% baseline for a ~58% volume cost — the aggressive band (<= ~55% drop),
-    chosen after the earlier conservative version proved too shallow.
-    """
-    ho = (home_overall_20 or [])[:6]
-    aw = (away_form_20 or [])[:6]
-    if len(ho) >= 4:
-        wins = sum(1 for gf, ga in ho if gf > ga)
-        if wins <= 2:
-            return True, f"home_won_only_{wins}_of_{len(ho)}"
-    if len(aw) >= 3:
-        away_losses = sum(1 for gf, ga in aw if gf < ga)
-        if away_losses <= 1:
-            return True, f"away_lost_only_{away_losses}_of_{len(aw)}_away"
-    return False, None
-
-
-def _away_scoring_form_veto(away_form_20):
-    """Aggressive recent-form veto for Away-to-Score (added 2026-12-07).
-
-    The away-side mirror of the Home-to-Score veto: an away team cannot score
-    away if it has been blanked on the road. Rebuilding every settled
-    Away-to-Score pick from the Soccerbase cache showed picks where the away
-    side was BLANKED in >= 2 of its last 6 away games, or LOST >= 3 of its last
-    6 away games, hit 79.7% versus a 76.8% baseline for a ~53% volume cost.
-    This is the away-team analogue requested for this market, which had no veto
-    before.
-    """
-    aw = (away_form_20 or [])[:6]
-    if len(aw) >= 3:
-        blanks = sum(1 for gf, _ in aw if gf == 0)
-        if blanks >= 2:
-            return True, f"away_blanked_{blanks}_of_{len(aw)}_away"
-        away_losses = sum(1 for gf, ga in aw if gf < ga)
-        if away_losses >= 3:
-            return True, f"away_lost_{away_losses}_of_{len(aw)}_away"
-    return False, None
-
-
-def _opponent_venue_solidity_veto(opp_venue_20, ga_threshold, min_games=OO05_OPP_VENUE_GA6_MIN):
-    """Opponent venue-defence veto for O0.5TG (added 2026-12-08).
-
-    The shipped defence gate is COUNT based — it only asks whether the opponent
-    conceded in 4/5 venue or 8/10 overall — so a side that ships exactly one goal
-    most weeks passes it while still being a stingy, hard-to-score-against
-    defence. Rebuilding every settled O0.5TG pick from the Soccerbase cache
-    surfaced this missing SEVERITY axis: picks whose opponent had shipped very
-    few goals across its last 6 games at the relevant venue failed far more
-    often. The opponent's cumulative venue goals-conceded is compared against
-    `ga_threshold`; a full 6-game sample is required so a two-game blip cannot
-    trip it.
-    """
-    om = (opp_venue_20 or [])[:6]
-    if len(om) < min_games:
-        return False, None
-    conceded = sum(ga for _, ga in om)
-    if conceded <= ga_threshold:
-        return True, f"opp_venue_conceded_{conceded}_of_{len(om)}"
-    return False, None
-
-
 def _derby_veto(match):
     derby_pairs = {
         ("watford", "west ham"), ("west ham", "watford"),
@@ -653,10 +556,6 @@ def process_single_match(match, target_date, default_odds_home=OO05_DEFAULT_ODDS
         home_cold_veto, home_cold_reason = _combined_mutual_cold_start_veto(home_overall_20[:6], away_overall_20[:6])
         home_drought_veto, home_drought_reason = _scoring_drought_veto(home_form_20[:3])
         home_opp_wall_veto, home_opp_wall_reason = _opponent_defensive_wall_veto(away_form_20[:3])
-        home_form_veto, home_form_reason = _home_scoring_form_veto(home_overall_20, away_form_20)
-        home_opp_solid_veto, home_opp_solid_reason = _opponent_venue_solidity_veto(
-            away_form_20, OO05_OPP_VENUE_GA6_VETO_HOME
-        )
         derby_veto, derby_reason = _derby_veto(match)
 
         home_data_mult = data_volume_penalty(home_form_20, away_form_20[:6], home_overall_20, away_overall_20[:10])
@@ -674,7 +573,6 @@ def process_single_match(match, target_date, default_odds_home=OO05_DEFAULT_ODDS
             and home_streak_pass and home_def_pass  # BOTH gates required
             and not home_h2h_veto and not home_cold_veto
             and not home_drought_veto and not home_opp_wall_veto and not derby_veto
-            and not home_form_veto and not home_opp_solid_veto
         )
         home_tier = tier_from_confidence(home_conf_score, home_is_perfect, home_streak_label, home_combined_gpg, home_def_elite) if home_qualifies else None
         home_kelly = calculate_kelly(home_prob_pct / 100, default_odds_home, use_half=True) if home_qualifies else 0.0
@@ -695,10 +593,6 @@ def process_single_match(match, target_date, default_odds_home=OO05_DEFAULT_ODDS
         away_cold_veto, away_cold_reason = _combined_mutual_cold_start_veto(away_overall_20[:6], home_overall_20[:6])
         away_drought_veto, away_drought_reason = _scoring_drought_veto(away_form_20[:3])
         away_opp_wall_veto, away_opp_wall_reason = _opponent_defensive_wall_veto(home_form_20[:3])
-        away_form_veto, away_form_reason = _away_scoring_form_veto(away_form_20)
-        away_opp_solid_veto, away_opp_solid_reason = _opponent_venue_solidity_veto(
-            home_form_20, OO05_OPP_VENUE_GA6_VETO_AWAY
-        )
 
         away_data_mult = data_volume_penalty(away_form_20, home_form_20[:6], away_overall_20, home_overall_20[:10])
         away_final_mult = away_data_mult * home_league_mult * home_early_mult
@@ -706,15 +600,12 @@ def process_single_match(match, target_date, default_odds_home=OO05_DEFAULT_ODDS
         away_combined_gpg = (sum(gf+ga for gf,ga in (away_form_20[:6] or [])) + sum(gf+ga for gf,ga in (home_form_20[:6] or []))) / max(1, len(away_form_20[:6] or [])+len(home_form_20[:6] or []))
 
         away_conf_score = compute_confidence_score(away_score, OO05_MAX_SCORE, away_prob_pct, default_odds_away, away_final_mult)
-        # Away sides are blanked more often than home sides (all-time 77% vs
-        # 81%), so they must clear one extra rule pass (see OO05_AWAY_MIN_SCORE_BONUS).
-        away_min_score = home_min_score + OO05_AWAY_MIN_SCORE_BONUS
+        away_min_score = home_min_score
         away_qualifies = (
             away_passed is not None and away_score >= away_min_score
             and away_streak_pass and away_def_pass  # BOTH gates required
             and not away_h2h_veto and not away_cold_veto
             and not away_drought_veto and not away_opp_wall_veto and not derby_veto
-            and not away_form_veto and not away_opp_solid_veto
         )
         away_tier = tier_from_confidence(away_conf_score, away_is_perfect, away_streak_label, away_combined_gpg, away_def_elite) if away_qualifies else None
         away_kelly = calculate_kelly(away_prob_pct / 100, default_odds_away, use_half=True) if away_qualifies else 0.0
@@ -727,8 +618,6 @@ def process_single_match(match, target_date, default_odds_home=OO05_DEFAULT_ODDS
         if home_cold_veto: home_regressions.append(f"cold start ({home_cold_reason})")
         if home_drought_veto: home_regressions.append(f"drought ({home_drought_reason})")
         if home_opp_wall_veto: home_regressions.append(f"opp wall ({home_opp_wall_reason})")
-        if home_form_veto: home_regressions.append(f"home scoring form ({home_form_reason})")
-        if home_opp_solid_veto: home_regressions.append(f"opponent venue defence ({home_opp_solid_reason})")
         if derby_veto: home_regressions.append(f"derby ({derby_reason})")
         if home_early_mult < 1.0: home_regressions.append(f"early-season (x{home_early_mult})")
 
@@ -739,16 +628,8 @@ def process_single_match(match, target_date, default_odds_home=OO05_DEFAULT_ODDS
         if away_cold_veto: away_regressions.append(f"cold start ({away_cold_reason})")
         if away_drought_veto: away_regressions.append(f"drought ({away_drought_reason})")
         if away_opp_wall_veto: away_regressions.append(f"opp wall ({away_opp_wall_reason})")
-        if away_form_veto: away_regressions.append(f"away scoring form ({away_form_reason})")
-        if away_opp_solid_veto: away_regressions.append(f"opponent venue defence ({away_opp_solid_reason})")
         if derby_veto: away_regressions.append(f"derby ({derby_reason})")
         if home_early_mult < 1.0: away_regressions.append(f"early-season (x{home_early_mult})")
-
-        # Banker (A+) tier: strict form conditions validated out-of-sample (see
-        # banker.py). O0.5 Home looks at the opponent's away form; O0.5 Away at
-        # the away side's own overall form.
-        home_goals_banker, home_goals_banker_reason = banker_oo05_home(away_form_20)
-        away_goals_banker, away_goals_banker_reason = banker_oo05_away(away_overall_20)
 
         return {
             "status": "success",
@@ -758,7 +639,6 @@ def process_single_match(match, target_date, default_odds_home=OO05_DEFAULT_ODDS
                     "score": home_score, "passed": home_passed, "failed": home_failed,
                     "details": home_details, "is_perfect": home_is_perfect,
                     "tier": home_tier, "confidence_score": round(home_conf_score * 100, 1),
-                    "banker": home_goals_banker, "banker_reason": home_goals_banker_reason,
                     "prob": home_prob_pct, "confidence": "HIGH" if home_prob_pct >= 78 else ("MEDIUM" if home_prob_pct >= 68 else "LOW"),
                     "kelly": round(home_kelly * 100, 2), "xg": home_xg,
                     "streak_label": home_streak_label, "streak_passed": home_streak_pass,
@@ -768,7 +648,6 @@ def process_single_match(match, target_date, default_odds_home=OO05_DEFAULT_ODDS
                     "cold_veto": home_cold_veto, "cold_reason": home_cold_reason,
                     "drought_veto": home_drought_veto, "drought_reason": home_drought_reason,
                     "opp_wall_veto": home_opp_wall_veto, "opp_wall_reason": home_opp_wall_reason,
-                    "opp_solid_veto": home_opp_solid_veto, "opp_solid_reason": home_opp_solid_reason,
                     "derby_veto": derby_veto, "derby_reason": derby_reason,
                     "early_season_mult": round(home_early_mult, 2),
                     "data_mult": round(home_data_mult, 2), "weak_league_mult": round(home_league_mult, 2),
@@ -778,7 +657,6 @@ def process_single_match(match, target_date, default_odds_home=OO05_DEFAULT_ODDS
                     "score": away_score, "passed": away_passed, "failed": away_failed,
                     "details": away_details, "is_perfect": away_is_perfect,
                     "tier": away_tier, "confidence_score": round(away_conf_score * 100, 1),
-                    "banker": away_goals_banker, "banker_reason": away_goals_banker_reason,
                     "prob": away_prob_pct, "confidence": "HIGH" if away_prob_pct >= 75 else ("MEDIUM" if away_prob_pct >= 65 else "LOW"),
                     "kelly": round(away_kelly * 100, 2), "xg": away_xg,
                     "streak_label": away_streak_label, "streak_passed": away_streak_pass,
@@ -788,7 +666,6 @@ def process_single_match(match, target_date, default_odds_home=OO05_DEFAULT_ODDS
                     "cold_veto": away_cold_veto, "cold_reason": away_cold_reason,
                     "drought_veto": away_drought_veto, "drought_reason": away_drought_reason,
                     "opp_wall_veto": away_opp_wall_veto, "opp_wall_reason": away_opp_wall_reason,
-                    "opp_solid_veto": away_opp_solid_veto, "opp_solid_reason": away_opp_solid_reason,
                     "derby_veto": derby_veto, "derby_reason": derby_reason,
                     "early_season_mult": round(home_early_mult, 2),
                     "data_mult": round(away_data_mult, 2), "weak_league_mult": round(home_league_mult, 2),
@@ -810,14 +687,8 @@ def _append_pick(lines, idx, item, side, odds, detailed, compact=False):
     tgt = item[f"{side}_team_goals"]
     label = MARKET_LABEL_HOME if side == "home" else MARKET_LABEL_AWAY
     short = SHORT_MARKET_HOME if side == "home" else SHORT_MARKET_AWAY
-    # Worst-ROI league for this market (side-aware): keep the pick, mark the danger.
-    danger = _is_danger_roi_league(m.get("league", ""), side)
     if compact:
-        line = format_compact_pick_line(m["home"], m["away"], short, tgt.get("tier"), tgt["prob"], m.get("date"),
-                                        odds=item.get("odds"), edge_pct=item.get("edge_pct"))
-        if danger:
-            line += "  ⚠ ROI-risk"
-        lines.append(line)
+        lines.append(format_compact_pick_line(m["home"], m["away"], short, tgt.get("tier"), tgt["prob"], m.get("date")))
         return
     extra = None
     if detailed:
@@ -829,18 +700,13 @@ def _append_pick(lines, idx, item, side, odds, detailed, compact=False):
         extra = format_vip_extra_lines(
             tgt["kelly"], odds, tgt["score"], OO05_MAX_SCORE,
             home_lambda=tgt["xg"], away_lambda=None, model_prob=tgt["prob"],
-            market="over05_tg",
+            market="team_goals",
             h2h_note=f"streak={streak_note} · defence={def_note}{elite_mark} · {h2h_note}",
             rule_details=tgt.get("details"),
         )
-    categories = describe_pick_categories(m["home"], m["away"], m.get("league", ""), market="over05_tg", tier=tgt.get("tier"), weak_roi_league=bool(tgt.get("weak_league_mult", 1.0) < 1.0))
-    pick_line = f"{label} · {format_confidence_label(tgt['confidence'])} ({tgt['prob']}%)"
-    if item.get("odds"):
-        pick_line += f" · {format_price_edge(item.get('odds'), item.get('edge_pct'))}"
-    if danger:
-        pick_line += "  ⚠ ROI-risk league"
+    categories = describe_pick_categories(m["home"], m["away"], m.get("league", ""), market="team_goals", tier=tgt.get("tier"), weak_roi_league=bool(tgt.get("weak_league_mult", 1.0) < 1.0))
     lines.extend(format_pick_block(idx, m["home"], m["away"], m["date"],
-        pick_line, extra, league=m.get("league"), categories=categories))
+        f"{label} · {format_confidence_label(tgt['confidence'])} ({tgt['prob']}%)", extra, league=m.get("league"), categories=categories))
 
 
 def build_report(home_perfect, home_qualified, home_close, home_weak,
@@ -885,7 +751,7 @@ def build_report(home_perfect, home_qualified, home_close, home_weak,
                     lines.append(f"▸ {side_label.upper()}"); has_group = True
                 lines.append(f"  {tier_header}")
                 for it in tier_items:
-                    lines.append(f"  {format_compact_pick_line(it['match']['home'], it['match']['away'], SHORT_MARKET_HOME if side_key == 'home' else SHORT_MARKET_AWAY, it[f'{side_key}_team_goals'].get('tier'), it[f'{side_key}_team_goals']['prob'], it['match'].get('date'), odds=it.get('odds'), edge_pct=it.get('edge_pct'))}")
+                    lines.append(f"  {format_compact_pick_line(it['match']['home'], it['match']['away'], SHORT_MARKET_HOME if side_key == 'home' else SHORT_MARKET_AWAY, it[f'{side_key}_team_goals'].get('tier'), it[f'{side_key}_team_goals']['prob'], it['match'].get('date'))}")
             return has_group
         has_home = _group(included_home, "home", MARKET_LABEL_HOME)
         if has_home and included_away: lines.append("")
@@ -1007,36 +873,6 @@ def main():
                     elif at == "close": away_close.append(data)
                     elif data["away_team_goals"]["score"] >= max(1, OO05_MAX_SCORE - 3): away_weak.append(data)
 
-    # ── Live odds value gate ─────────────────────────────────────────────
-    # Publish only picks whose model probability clears the market's implied
-    # probability by ODDS_MIN_EDGE_PCT (see odds.py). With ODDS_REQUIRE, a
-    # fixture with no real price is dropped outright.
-    odds_book = _load_odds(scanned_dates)
-
-    def _oo05_extract(side):
-        def _extract(item):
-            m = item.get("match", {}) or {}
-            prob = (item.get(side) or {}).get("prob")
-            if not m.get("date") or prob is None:
-                return None
-            return (m["date"], m.get("home"), m.get("away"), prob)
-        return _extract
-
-    _ex_home = _oo05_extract("home_team_goals")
-    _ex_away = _oo05_extract("away_team_goals")
-    _in_home = len(home_perfect) + len(home_qualified) + len(home_close)
-    _in_away = len(away_perfect) + len(away_qualified) + len(away_close)
-    home_perfect, home_qualified, home_close, home_weak = _gate_buckets(
-        [home_perfect, home_qualified, home_close, home_weak], odds_book, _MKT_OO05_HOME, _ex_home)
-    away_perfect, away_qualified, away_close, away_weak = _gate_buckets(
-        [away_perfect, away_qualified, away_close, away_weak], odds_book, _MKT_OO05_AWAY, _ex_away)
-    logger.info(
-        "[value-gate] O0.5TG kept home %d/%d, away %d/%d (odds=%s)",
-        len(home_perfect) + len(home_qualified) + len(home_close), _in_home,
-        len(away_perfect) + len(away_qualified) + len(away_close), _in_away,
-        odds_book.coverage(),
-    )
-
     apply_portfolio_kelly(home_perfect + home_qualified + home_close, "home_team_goals", args.bankroll, OO05_MAX_TOTAL_EXPOSURE / 2)
     apply_portfolio_kelly(away_perfect + away_qualified + away_close, "away_team_goals", args.bankroll, OO05_MAX_TOTAL_EXPOSURE / 2)
 
@@ -1072,21 +908,15 @@ def main():
 
     try:
         picks = []
-        banker_picks = []
         # Record only the picks advertised on the publish window. The scan
         # window spans several days ahead, but only the publish window is shown,
         # so recording the rest would surface never-advertised picks in results.
         for pick in filter_pick_items_by_dates(home_perfect + home_qualified + home_close, publish_dates):
             tier = pick["home_team_goals"].get("tier") or ("perfect" if pick in home_perfect else "qualified" if pick in home_qualified else "close")
             picks.append({"league": pick["match"]["league"], "home": pick["match"]["home"], "away": pick["match"]["away"], "date": pick["match"]["date"], "prediction": "home_team_goals", "confidence": tier})
-            if pick["home_team_goals"].get("banker"):
-                banker_picks.append(banker_pick_entry(pick["match"], "oo05", "home", pick["home_team_goals"].get("banker_reason", "")))
         for pick in filter_pick_items_by_dates(away_perfect + away_qualified + away_close, publish_dates):
             tier = pick["away_team_goals"].get("tier") or ("perfect" if pick in away_perfect else "qualified" if pick in away_qualified else "close")
             picks.append({"league": pick["match"]["league"], "home": pick["match"]["home"], "away": pick["match"]["away"], "date": pick["match"]["date"], "prediction": "away_team_goals", "confidence": tier})
-            if pick["away_team_goals"].get("banker"):
-                banker_picks.append(banker_pick_entry(pick["match"], "oo05", "away", pick["away_team_goals"].get("banker_reason", "")))
-        write_banker_sidecar("oo05", base_date, banker_picks)
         # ``record_predictions`` stores this market under the oo05 section.
         # Keep the side in ``prediction``: settlement needs to know whether
         # the home or away team, rather than either team, was backed to score.

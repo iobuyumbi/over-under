@@ -58,19 +58,12 @@ from config import (
     WEAK_ROI_MULTIPLIER,
     WEAK_ROI_LEAGUE_KEYWORDS,
     WEAK_ROI_OVER_LAMBDA_BOOST,
-    OU_DANGER_ROI_OVER_LEAGUES,
 
     # OU H2H
     OU_H2H_MAX_LOOKBACK,
     OU_H2H_MIN_MEETINGS,
     OU_H2H_OVER_BLOCK_RATE,
     OU_H2H_UNDER_BLOCK_RATE,
-
-    # OU recent-form veto (2026-12-08)
-    OVER_AWAY_VENUE_GA_VETO,
-    OVER_HOME_DRAW_WINDOW,
-    OVER_HOME_DRAW_VETO_DRAWS,
-    OVER_HOME_DRAW_MIN_GAMES,
 )
 
 # ─── Shared infrastructure helpers ────────────────────────────────────────
@@ -109,8 +102,8 @@ from prediction_tracker import (
     format_pick_block,
     format_compact_pick_line,
     format_confidence_label,
-    format_price_edge,
     describe_pick_categories,
+    filter_pick_items_by_date,
     filter_pick_items_by_dates,
     is_static_blocked_fixture,
     write_telegram_section,
@@ -125,18 +118,6 @@ from prediction_tracker import (
     COMPACT_TIER_HEADER_WATCH,
     MARKET_OVER25,
     MARKET_UNDER25,
-)
-from banker import (
-    banker_over25,
-    pick_entry as banker_pick_entry, write_banker_sidecar,
-)
-
-# ─── Live odds + value (edge) gate (see odds.py) ──────────────────────────
-from odds import (
-    load_odds as _load_odds,
-    gate_buckets as _gate_buckets,
-    OVER25_OVER as _MKT_OVER25_OVER,
-    OVER25_UNDER as _MKT_OVER25_UNDER,
 )
 
 # ─── Logging ──────────────────────────────────────────────────────────────
@@ -220,17 +201,6 @@ def _one_sided_goal_volume(team_form, opp_form, team_len, opp_len):
     scored_min = _thin_total(OVER_SCORED_OR_CONCEDED_MIN_6, 6, team_len)
     conceded_min = _thin_total(OVER_SCORED_OR_CONCEDED_MIN_6, 6, opp_len)
     return scored, opp_conceded, scored >= scored_min or opp_conceded >= conceded_min
-
-
-def _both_teams_hot_goal_form(home_3, away_3):
-    """over25tips-style two-legged rule: BOTH the home side (last 3 at home)
-    and the away side (last 3 away) have scored 7+ goals — i.e. both legs are
-    in hot goal-scoring form, not just one. Needs 3 games each to fire."""
-    h = home_3 or []
-    a = away_3 or []
-    if len(h) < 3 or len(a) < 3:
-        return False
-    return sum(gf for gf, _ in h) >= 7 and sum(gf for gf, _ in a) >= 7
 
 
 def _count_under_25_overall(form):
@@ -719,69 +689,6 @@ def _scoring_consistency_veto(home_6, away_6):
         blanks = sum(1 for gf, ga in away_6[:3] if gf == 0)
         if blanks >= 2:
             return True, f"away_inconsistent_{blanks}_blanks_in_3"
-    return False, None
-
-
-def _home_low_scoring_over_veto(home_overall_6, away_overall_6):
-    """Aggressive recent-form veto for Over 2.5 (updated 2026-12-07).
-
-    Retrospective over every settled Over 2.5 pick (form rebuilt from the
-    Soccerbase cache): the home side's own recent scoring, plus a strong away
-    side, are the sharpest common failure signals for a low-scoring game. Picks
-    where the home team SCORED in <= 3 of its last 6 overall, or the away team
-    WON >= 3 of its last 6 overall, hit 66.7% versus a 64.1% baseline for a
-    ~53% volume cost — the aggressive band (<= ~55% drop). Over 2.5 has a low
-    ceiling (base ~64%), so even aggressive cuts only reach ~67%.
-    """
-    ho = (home_overall_6 or [])[:6]
-    ao = (away_overall_6 or [])[:6]
-    if len(ho) >= 4:
-        scored_in = sum(1 for gf, _ in ho if gf > 0)
-        if scored_in <= 3:
-            return True, f"home_scored_in_{scored_in}_of_{len(ho)}"
-    if len(ao) >= 4:
-        away_wins = sum(1 for gf, ga in ao if gf > ga)
-        if away_wins >= 3:
-            return True, f"away_won_{away_wins}_of_{len(ao)}"
-    return False, None
-
-
-def _away_extreme_leak_over_veto(away_6):
-    """Recent-form veto for Over 2.5 (added 2026-12-08).
-
-    Retrospective over every settled Over 2.5 pick (form rebuilt from the
-    Soccerbase cache): the away side's venue defence is the sharpest remaining
-    failure signal after the 2026-12-07 cut. Picks where the away team conceded
-    >= OVER_AWAY_VENUE_GA_VETO goals across its last 6 AWAY (venue) games hit
-    71.1% versus a 64.7% base-kept win rate for a ~42% volume cost. Extreme
-    venue leakiness mean-reverts, and those games are the ones that come up
-    short of three goals.
-    """
-    a6 = (away_6 or [])[:6]
-    if a6:
-        conceded = sum(ga for _, ga in a6)
-        if conceded >= OVER_AWAY_VENUE_GA_VETO:
-            return True, f"away_venue_conceded_{conceded}_of_{len(a6)}"
-    return False, None
-
-
-def _home_draw_heavy_over_veto(home_overall_5):
-    """Recent-form veto for Over 2.5 (added 2026-12-08).
-
-    Retrospective over every settled Over 2.5 pick (form rebuilt from the
-    Soccerbase cache): a home side that has DRAWN its way through the recent
-    stretch is the signature of tight, low-separating games where the 2.5 line
-    rarely clears. Picks where the home team drew >= OVER_HOME_DRAW_VETO_DRAWS
-    of its last OVER_HOME_DRAW_WINDOW all-venue games hit 40.5% over the full
-    history (breakeven 51.3%) and were P&L-negative; the vetoed group sat below
-    the kept rate in BOTH date halves.
-    """
-    form = (home_overall_5 or [])[:OVER_HOME_DRAW_WINDOW]
-    if len(form) < OVER_HOME_DRAW_MIN_GAMES:
-        return False, None
-    draws = sum(1 for gf, ga in form if gf == ga)
-    if draws >= OVER_HOME_DRAW_VETO_DRAWS:
-        return True, f"home_drew_{draws}_of_{len(form)}"
     return False, None
 
 
@@ -1999,11 +1906,6 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
         one_sided_blank_veto, one_sided_blank_reason = _one_sided_home_blank_away_midrange_veto(
             home_3, away_3
         )
-        home_low_scoring_veto, home_low_scoring_reason = _home_low_scoring_over_veto(
-            home_overall_6, away_overall_6
-        )
-        away_leak_veto, away_leak_reason = _away_extreme_leak_over_veto(away_6)
-        home_draw_veto, home_draw_reason = _home_draw_heavy_over_veto(home_overall_6)
 
         under3_result = apply_under_algorithm(home_3, away_3)
         if under3_result[0] is None:
@@ -2064,15 +1966,8 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
             over_min_score += 1
             under_min_score += 1
 
-        # Two-legged goal-volume fast-path (over25tips H1+A1): when BOTH legs
-        # are in hot scoring form, let the pick through even if the rule count
-        # fell short — but every gate/veto below still applies, and the lambda
-        # gate still decides value. This adds Over volume without loosening the
-        # safety net.
-        both_teams_hot = _both_teams_hot_goal_form(home_3, away_3)
-
         over_qualifies = (
-            bool(over_passed) and (over_score >= over_min_score or both_teams_hot) and over_gate
+            bool(over_passed) and over_score >= over_min_score and over_gate
             and btts_gate and venue_over_gate and not recent_cold_over_block
             and not h2h_over_blocked and not h2h_over_blocked_2
             and not scoring_drought_veto and not defensive_wall_veto
@@ -2086,9 +1981,6 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
             and not h2h_zero_bogey_veto and not borderline_one_veto
             and not one_sided_blank_veto and not venue_h2h_veto
             and not opponent_elite_defense_veto
-            and not home_low_scoring_veto
-            and not away_leak_veto
-            and not home_draw_veto
         )
         under_qualifies = (
             bool(under_passed) and under_score >= under_min_score and under_gate
@@ -2225,18 +2117,8 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
             regressions.append(f"0-or-1-goal cluster ({borderline_one_reason})")
         if one_sided_blank_veto:
             regressions.append(f"home blank + away mid-range ({one_sided_blank_reason})")
-        if home_low_scoring_veto:
-            regressions.append(f"recent scoring form ({home_low_scoring_reason})")
-        if away_leak_veto:
-            regressions.append(f"away venue goal leak ({away_leak_reason})")
-        if home_draw_veto:
-            regressions.append(f"home draw-heavy run ({home_draw_reason})")
         if early_mult < 1.0:
             regressions.append(f"early-season penalty (x{early_mult})")
-
-        # Banker (A+) tier: Over 2.5 only, when the away side is scoring heavily
-        # away from home (validated out-of-sample; see banker.py).
-        over_banker, over_banker_reason = banker_over25(away_6)
 
         return {
             "status": "success",
@@ -2248,7 +2130,6 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
                     "details": over_details,
                     "is_perfect": over_is_perfect,
                     "tier": over_tier,
-                    "banker": over_banker, "banker_reason": over_banker_reason,
                     "confidence_score": round(over_conf_score * 100, 1),
                     "prob": over25_prob_pct,
                     "confidence": over_confidence,
@@ -2420,12 +2301,6 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
 # =============================================================================
 # REPORTING
 # =============================================================================
-def _is_danger_roi_over_league(league_name):
-    """Worst-ROI leagues for Over 2.5 specifically (all-time, >=10 settled). These
-    Over picks still qualify, but the board flags them so the danger is visible."""
-    return is_weak_roi_league(league_name, OU_DANGER_ROI_OVER_LEAGUES)
-
-
 def _append_ou_pick(lines, idx, item, side, odds, detailed, compact=False):
     """Append one over/under pick with consistent spacing."""
     m = item["match"]
@@ -2435,17 +2310,11 @@ def _append_ou_pick(lines, idx, item, side, odds, detailed, compact=False):
     max_score = MAX_OVER_SCORE if side == "over" else MAX_UNDER_SCORE
     market_label = "Over 2.5" if side == "over" else "Under 2.5"
     market = MARKET_OVER25 if side == "over" else MARKET_UNDER25
-    # Worst-ROI league for Over 2.5: keep the pick, mark the danger.
-    danger = side == "over" and _is_danger_roi_over_league(m.get("league", ""))
     if compact:
-        line = format_compact_pick_line(
+        lines.append(format_compact_pick_line(
             m["home"], m["away"], "O2.5" if side == "over" else "U2.5",
             tgt.get("tier"), p[prob_key], m.get("date"),
-            odds=item.get("odds"), edge_pct=item.get("edge_pct"),
-        )
-        if danger:
-            line += "  ⚠ ROI-risk"
-        lines.append(line)
+        ))
         return
     extra = None
     if detailed:
@@ -2470,14 +2339,9 @@ def _append_ou_pick(lines, idx, item, side, odds, detailed, compact=False):
         tier=tgt.get("tier"),
         weak_roi_league=bool((item.get("guards") or {}).get("weak_roi_league")),
     )
-    pick_line = f"{market_label} · {format_confidence_label(tgt['confidence'])} ({p[prob_key]}%)"
-    if item.get("odds"):
-        pick_line += f" · {format_price_edge(item.get('odds'), item.get('edge_pct'))}"
-    if danger:
-        pick_line += "  ⚠ ROI-risk league"
     lines.extend(format_pick_block(
         idx, m["home"], m["away"], m["date"],
-        pick_line,
+        f"{market_label} · {format_confidence_label(tgt['confidence'])} ({p[prob_key]}%)",
         extra,
         league=m.get("league"),
         categories=categories,
@@ -2541,18 +2405,13 @@ def build_report(over_perfect, over_qualified, over_close, over_weak,
                     has_group = True
                 lines.append(f"  {tier_header}")
                 for item in items:
-                    is_over = side_label == 'OVER 2.5'
-                    compact_line = format_compact_pick_line(
+                    lines.append(f"  {format_compact_pick_line(
                         item['match']['home'], item['match']['away'],
-                        'over' if is_over else 'under',
-                        (item['over'] if is_over else item['under']).get('tier'),
-                        (item['poisson']['over25_prob'] if is_over else item['poisson']['under25_prob']),
+                        'over' if side_label == 'OVER 2.5' else 'under',
+                        (item['over'] if side_label == 'OVER 2.5' else item['under']).get('tier'),
+                        (item['poisson']['over25_prob'] if side_label == 'OVER 2.5' else item['poisson']['under25_prob']),
                         item['match'].get('date'),
-                        odds=item.get('odds'), edge_pct=item.get('edge_pct'),
-                    )
-                    if is_over and _is_danger_roi_over_league(item['match'].get('league', '')):
-                        compact_line += "  ⚠ ROI-risk"
-                    lines.append(f"  {compact_line}")
+                    )}")
             return has_group
 
         over_perfect_tier = [p for p in included_over if p in over_perfect]
@@ -2803,33 +2662,6 @@ def main():
                     elif data["under"]["score"] >= max(1, MAX_UNDER_SCORE - 3):
                         under_weak.append(data)
 
-    # ── Live odds value gate ─────────────────────────────────────────────
-    # Publish only Over/Under picks whose model prob beats the market price by
-    # ODDS_MIN_EDGE_PCT; no real price -> dropped (ODDS_REQUIRE). See odds.py.
-    odds_book = _load_odds(scanned_dates)
-
-    def _ou_extract(side):
-        def _extract(item):
-            m = item.get("match", {}) or {}
-            prob = (item.get(side) or {}).get("prob")
-            if not m.get("date") or prob is None:
-                return None
-            return (m["date"], m.get("home"), m.get("away"), prob)
-        return _extract
-
-    _in_over = len(over_perfect) + len(over_qualified) + len(over_close)
-    _in_under = len(under_perfect) + len(under_qualified) + len(under_close)
-    over_perfect, over_qualified, over_close, over_weak = _gate_buckets(
-        [over_perfect, over_qualified, over_close, over_weak], odds_book, _MKT_OVER25_OVER, _ou_extract("over"))
-    under_perfect, under_qualified, under_close, under_weak = _gate_buckets(
-        [under_perfect, under_qualified, under_close, under_weak], odds_book, _MKT_OVER25_UNDER, _ou_extract("under"))
-    logger.info(
-        "[value-gate] O/U2.5 kept over %d/%d, under %d/%d (odds=%s)",
-        len(over_perfect) + len(over_qualified) + len(over_close), _in_over,
-        len(under_perfect) + len(under_qualified) + len(under_close), _in_under,
-        odds_book.coverage(),
-    )
-
     # Apply portfolio Kelly cap separately for Over and Under
     apply_portfolio_kelly(over_perfect + over_qualified + over_close, "over", args.bankroll, MAX_TOTAL_EXPOSURE / 2)
     apply_portfolio_kelly(under_perfect + under_qualified + under_close, "under", args.bankroll, MAX_TOTAL_EXPOSURE / 2)
@@ -2904,7 +2736,6 @@ def main():
     # is_statistical_block_only() and fully skips only static/integrity blocks.
     try:
         ou_picks = []
-        banker_picks = []
         # Record only the picks advertised on the publish window (see oo05).
         all_over = filter_pick_items_by_dates(over_perfect + over_qualified + over_close, publish_dates)
         for pick in all_over:
@@ -2920,8 +2751,6 @@ def main():
                 "prediction": "over",
                 "confidence": tier,
             })
-            if pick["over"].get("banker"):
-                banker_picks.append(banker_pick_entry(pick["match"], "over_under", "over", pick["over"].get("banker_reason", "")))
         all_under = filter_pick_items_by_dates(under_perfect + under_qualified + under_close, publish_dates)
         for pick in all_under:
             tier = pick["under"].get("tier") or (
@@ -2936,7 +2765,6 @@ def main():
                 "prediction": "under",
                 "confidence": tier,
             })
-        write_banker_sidecar("over_under", base_date, banker_picks)
         stats = record_predictions(base_date, [], ou_picks)
         if stats["added"]:
             print(f"Predictions recorded for performance tracking ({stats['added']} new)")
