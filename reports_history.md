@@ -4,6 +4,61 @@ Consolidated archive of generated reports (newest first): weekly/monthly
 performance reports plus a compact per-day digest of the market picks.
 Maintained automatically by `consolidate_reports.py` -- do not edit by hand.
 
+<!-- report: daily 2026-12-10 -->
+## Daily Picks — 2026-12-10
+
+### Over/Under 2.5  (8)
+  ✅ Rennes vs Dinamo Zagreb (Europa League) — Over 2.5 · High 63.7%
+  ✅ AZ Alkmaar vs Sturm Graz (Europa League) — Over 2.5 · High 61.6%
+  ✅ B Leverkusen vs Besiktas (Europa League) — Over 2.5 · High 91.8%
+  ✅ Hearts vs B. Banja Luka (Europa Conference League) — Over 2.5 · High 75.3%
+  ✅ Hajduk Split vs Nordsjaelland (Europa Conference League) — Over 2.5 · High 67.7%
+  ✅ Sint-Truidense vs Ajax (Europa Conference League) — Over 2.5 · High 79.4%
+  ✅ Egnatia vs Kauno Zalgiris (Europa Conference League) — Over 2.5 · High 73.9%
+  ✅ FK Rad vs Partizan (Serbian League) — Over 2.5 · High 70.8%
+
+### Home Win  (5)
+  ✅ Anderlecht vs Hoffenheim (Europa League) — Home Win · High 80.9%
+  👀 Benfica vs OFI Crete (Europa League) — Home Win · High 76.1%
+  👀 Trabzonspor vs Jablonec (Europa Conference League) — Home Win · High 72.1%
+  👀 Egnatia vs Kauno Zalgiris (Europa Conference League) — Home Win · High 75.8%
+  👀 Leicester vs Sheff Wed (Football League One) — Home Win · High 78.9%
+
+### Team Goals Over 0.5  (32)
+  🔥 Anderlecht vs Hoffenheim (Europa League) — Home to Score · Medium 77.7%
+  🔥 AZ Alkmaar vs Sturm Graz (Europa League) — Home to Score · High 83.8%
+  🔥 B Leverkusen vs Besiktas (Europa League) — Home to Score · High 95.0%
+  🔥 FK Rad vs Partizan (Serbian League) — Home to Score · High 83.3%
+  ✅ Ararat-Armenia vs NEC Nijmegen (Europa League) — Home to Score · Medium 72.7%
+  ✅ O Nicosia vs Celtic (Europa League) — Home to Score · High 78.3%
+  ✅ Jagiellonia vs C Palace (Europa League) — Home to Score · High 83.3%
+  ✅ Marseille vs Celta Vigo (Europa League) — Home to Score · High 84.1%
+  ✅ RB Salzburg vs Sparta Prague (Europa League) — Home to Score · Low 67.4%
+  ✅ Riga FC vs Atalanta (Europa Conference League) — Home to Score · Medium 70.8%
+  ✅ Trabzonspor vs Jablonec (Europa Conference League) — Home to Score · High 83.0%
+  ✅ Copenhagen vs Lugano (Europa Conference League) — Home to Score · High 79.0%
+  ✅ Thun vs Gent (Europa Conference League) — Home to Score · High 88.9%
+  ✅ Brighton vs Monaco (Europa Conference League) — Home to Score · High 87.6%
+  ✅ Sint-Truidense vs Ajax (Europa Conference League) — Home to Score · High 87.0%
+  ✅ Hajduk Split vs Nordsjaelland (Europa Conference League) — Home to Score · High 86.7%
+  ✅ Egnatia vs Kauno Zalgiris (Europa Conference League) — Home to Score · High 92.6%
+  ✅ Leicester vs Sheff Wed (Football League One) — Home to Score · High 80.0%
+  🔥 Lech Poznan vs Ferencvaros (Europa League) — Away to Score · High 90.0%
+  ✅ Rennes vs Dinamo Zagreb (Europa League) — Away to Score · High 85.8%
+  ✅ AZ Alkmaar vs Sturm Graz (Europa League) — Away to Score · Medium 74.1%
+  ✅ H Beer Sheva vs Juventus (Europa League) — Away to Score · Low 61.3%
+  ✅ Milan vs Sunderland (Europa League) — Away to Score · Low 63.9%
+  ✅ B Leverkusen vs Besiktas (Europa League) — Away to Score · High 90.7%
+  ✅ Freiburg vs Panathinaikos (Europa Conference League) — Away to Score · High 81.2%
+  ✅ Riga FC vs Atalanta (Europa Conference League) — Away to Score · High 82.6%
+  ✅ Getafe vs Inter Club D'Escaldes (Europa Conference League) — Away to Score · High 83.3%
+  ✅ Brann vs Braga (Europa Conference League) — Away to Score · Medium 71.3%
+  ✅ KPS Kuopio vs CSKA Sofia (Europa Conference League) — Away to Score · High 83.0%
+  ✅ Hearts vs B. Banja Luka (Europa Conference League) — Away to Score · High 87.3%
+  ✅ Sint-Truidense vs Ajax (Europa Conference League) — Away to Score · High 88.0%
+  ✅ Egnatia vs Kauno Zalgiris (Europa Conference League) — Away to Score · Medium 67.4%
+
+
 <!-- report: daily 2026-12-09 -->
 ## Daily Picks — 2026-12-09
 
