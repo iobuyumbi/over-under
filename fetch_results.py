@@ -47,6 +47,24 @@ SETTLEMENT_RESCHEDULE_WINDOW_DAYS = 3
 FOOTBALL_DATA_KEY = os.environ.get("FOOTBALL_DATA_KEY", "")
 API_FOOTBALL_KEY = os.environ.get("API_FOOTBALL_KEY", "")
 
+# Flashscore: a free, key-less results feed.  The site's own XHR endpoint
+# returns the whole day's card (every league) in its compact "feed" format
+# (records split by '~', fields by '¬', each field "CODE÷value").  It only
+# serves roughly the last week of days, so it backfills recent settlement gaps
+# that Soccerbase misses — no API key or paid plan required.
+FLASHSCORE_FEED_URL = "https://global.flashscore.ninja/2/x/feed/f_1_{day}_3_en_1"
+FLASHSCORE_MAX_DAYS_BACK = 8
+FLASHSCORE_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/136.0.0.0 Safari/537.36"
+    ),
+    "Referer": "https://www.flashscore.com/",
+    "Origin": "https://www.flashscore.com",
+    "x-fsign": "SW9D1eZo",
+}
+
 # Setup logging
 logging.basicConfig(
     level=logging.INFO,
@@ -515,6 +533,81 @@ def fetch_soccerbase_results(date_str):
         return []
 
 # =============================================================================
+# SOURCE 5: FLASHSCORE FEED (FREE, KEY-LESS FALLBACK)
+# =============================================================================
+def fetch_flashscore_results(date_str):
+    """Scrape Flashscore's public XHR feed for a day's finished results.
+
+    The feed is key-less (only a static ``x-fsign`` header) and returns every
+    league's card in one response using the site's compact format: records are
+    separated by ``~``, each record's fields by ``¬``, and every field encoded
+    as ``CODE÷value``.  It only serves roughly the last week of days, so dates
+    outside that window return nothing instead of an error.
+    """
+    logger.info(f"[Flashscore] Fetching results for {date_str}...")
+    cache_key = f"flashscore_results_{date_str}"
+    cached = get_cache(cache_key)
+    if cached:
+        return cached
+
+    try:
+        target = datetime.strptime(date_str, "%Y-%m-%d").date()
+    except ValueError:
+        logger.warning(f"[Flashscore] Invalid date: {date_str}")
+        return []
+
+    offset = (target - datetime.now().date()).days
+    if offset > 0 or offset < -FLASHSCORE_MAX_DAYS_BACK:
+        logger.info(f"[Flashscore] {date_str} outside feed window (offset {offset}); skipping.")
+        return []
+
+    try:
+        session = requests.Session()
+        retry_strategy = Retry(
+            total=3,
+            backoff_factor=1.5,
+            status_forcelist=[429, 500, 502, 503, 504],
+        )
+        session.mount("https://", HTTPAdapter(max_retries=retry_strategy))
+        resp = session.get(
+            FLASHSCORE_FEED_URL.format(day=offset),
+            headers=FLASHSCORE_HEADERS,
+            timeout=30,
+        )
+        resp.raise_for_status()
+
+        matches = []
+        for block in resp.text.split("~"):
+            fields = {}
+            for pair in block.split("¬"):
+                if "÷" in pair:
+                    code, _, value = pair.partition("÷")
+                    fields[code] = value
+            home = fields.get("AE")
+            away = fields.get("AF")
+            if not home or not away:
+                continue
+            if fields.get("AB") != "3":  # 3 = finished; skip scheduled/live games
+                continue
+            hg = fields.get("AG")
+            ag = fields.get("AH")
+            if hg in (None, "") or ag in (None, ""):
+                continue
+            matches.append({
+                "home_team": home,
+                "away_team": away,
+                "score": f"{hg}-{ag}",
+                "source": "flashscore",
+            })
+
+        logger.info(f"[Flashscore] Found {len(matches)} matches")
+        set_cache(cache_key, matches)
+        return matches
+    except Exception as e:
+        logger.error(f"[Flashscore] Error: {e}")
+        return []
+
+# =============================================================================
 # COMBINED FETCH
 # =============================================================================
 def fetch_match_results(date_str):
@@ -523,11 +616,13 @@ def fetch_match_results(date_str):
 
     # First source wins for an identical fixture.  Manual input is explicitly
     # an override, followed by the documented primary and fallback APIs; the
-    # scrape is the least authoritative fallback.
+    # scrapes are the least authoritative fallbacks.  Flashscore precedes
+    # Soccerbase because its feed covers every league in one request.
     sources = [
         ("Manual Override", fetch_manual_override),
         ("Football-Data.org", fetch_football_data_org),
         ("API-Football", fetch_api_football),
+        ("Flashscore", fetch_flashscore_results),
         ("Soccerbase", fetch_soccerbase_results),
     ]
 
