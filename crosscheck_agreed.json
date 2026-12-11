@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T09:00:38",
+  "updated": "2026-12-11T17:28:26",
   "picks": [
     {
       "date": "2026-12-05",
@@ -3912,6 +3912,114 @@
       "source": "TotalCorner",
       "confidence": 83.0,
       "site": "scored 5 in a row"
+    },
+    {
+      "date": "2026-12-11",
+      "home": "Arbroath",
+      "away": "Partick",
+      "league": "Scottish Championship",
+      "market": "oo05",
+      "side": "away",
+      "pick_text": "Away to Score",
+      "source": "TotalCorner",
+      "confidence": 91.7,
+      "site": "scored 12 in a row + opp conceded 6 in a row"
+    },
+    {
+      "date": "2026-12-11",
+      "home": "Auxerre",
+      "away": "Toulouse",
+      "league": "French Ligue 1",
+      "market": "oo05",
+      "side": "away",
+      "pick_text": "Away to Score",
+      "source": "TotalCorner",
+      "confidence": 77.5,
+      "site": "opp conceded 10 in a row"
+    },
+    {
+      "date": "2026-12-11",
+      "home": "Bolton",
+      "away": "Wrexham",
+      "league": "Football League Championship",
+      "market": "btts",
+      "side": "yes",
+      "pick_text": "BTTS Yes",
+      "source": "Statarea",
+      "confidence": 50.4,
+      "site": "59%"
+    },
+    {
+      "date": "2026-12-11",
+      "home": "Bolton",
+      "away": "Wrexham",
+      "league": "Football League Championship",
+      "market": "oo05",
+      "side": "away",
+      "pick_text": "Away to Score",
+      "source": "TotalCorner",
+      "confidence": 76.1,
+      "site": "scored 7 in a row + opp conceded 6 in a row"
+    },
+    {
+      "date": "2026-12-11",
+      "home": "Bolton",
+      "away": "Wrexham",
+      "league": "Football League Championship",
+      "market": "oo05",
+      "side": "home",
+      "pick_text": "Home to Score",
+      "source": "TotalCorner",
+      "confidence": 72.2,
+      "site": "scored 9 in a row"
+    },
+    {
+      "date": "2026-12-11",
+      "home": "Elche",
+      "away": "Sevilla",
+      "league": "Spanish La Liga",
+      "market": "oo05",
+      "side": "away",
+      "pick_text": "Away to Score",
+      "source": "TotalCorner",
+      "confidence": 96.1,
+      "site": "opp conceded 7 in a row"
+    },
+    {
+      "date": "2026-12-11",
+      "home": "FC Magdeburg",
+      "away": "Nuremberg",
+      "league": "German Bundesliga 2",
+      "market": "oo05",
+      "side": "away",
+      "pick_text": "Away to Score",
+      "source": "TotalCorner",
+      "confidence": 67.0,
+      "site": "scored 6 in a row"
+    },
+    {
+      "date": "2026-12-11",
+      "home": "FC Magdeburg",
+      "away": "Nuremberg",
+      "league": "German Bundesliga 2",
+      "market": "oo05",
+      "side": "home",
+      "pick_text": "Home to Score",
+      "source": "TotalCorner",
+      "confidence": 96.0,
+      "site": "scored 7 in a row"
+    },
+    {
+      "date": "2026-12-11",
+      "home": "FC Magdeburg",
+      "away": "Nuremberg",
+      "league": "German Bundesliga 2",
+      "market": "over",
+      "side": "",
+      "pick_text": "Over 2.5",
+      "source": "Statarea",
+      "confidence": 82.3,
+      "site": "76%"
     }
   ]
 }

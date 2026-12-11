@@ -3514,18 +3514,19 @@ date,home_team,away_team,score
 2026-12-10,Thun,Gent,2-3
 2026-12-10,Trabzonspor,Jablonec,2-0
 2026-12-11,Arbroath,Partick,
-2026-12-11,Austria Lustenau,Hartberg,
-2026-12-11,Auxerre,Toulouse,
-2026-12-11,Bolton,Wrexham,
-2026-12-11,Corum,Amedspor,
-2026-12-11,Elche,Sevilla,
-2026-12-11,FC Magdeburg,Nuremberg,
+2026-12-11,Austria Lustenau,Hartberg,0-5
+2026-12-11,Auxerre,Toulouse,1-1
+2026-12-11,Bolton,Wrexham,1-0
+2026-12-11,Corum,Amedspor,0-4
+2026-12-11,Cruz Azul,Guadalajara,2-1
+2026-12-11,Elche,Sevilla,0-0
+2026-12-11,FC Magdeburg,Nuremberg,1-1
 2026-12-11,Genk,O-H Leuven,
-2026-12-11,HOB Hawthorn,Broxburn Ath,
+2026-12-11,HOB Hawthorn,Broxburn Ath,POSTPONED
 2026-12-11,Hamburg,Schalke,
 2026-12-11,Mushuc Runa,Deportivo Cuenca,
-2026-12-11,Udinese,Frosinone,
-2026-12-11,Wisla Plock,Rakow Czestochowa,
+2026-12-11,Udinese,Frosinone,2-3
+2026-12-11,Wisla Plock,Rakow Czestochowa,1-2
 2026-12-12,AFC Totton,Farnham Town,
 2026-12-12,Alanyaspor,Samsunspor,
 2026-12-12,Aldershot,Solihull M,
@@ -3790,4 +3791,3 @@ date,home_team,away_team,score
 2026-12-14,Piast Gliwice,Zaglebie Lubin,
 2026-12-14,Teplice,Sparta Prague,
 2026-12-14,Zlin,Viktoria Plzen,
-2026-12-11,Cruz Azul,Guadalajara,
