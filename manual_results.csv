@@ -3485,34 +3485,34 @@ date,home_team,away_team,score
 2026-12-09,Stuttgart,Lille,0-1
 2026-12-09,Troon,Newton S,4-0
 2026-12-09,Yeovil,Wealdstone,1-1
-2026-12-10,AZ Alkmaar,Sturm Graz,
-2026-12-10,Anderlecht,Hoffenheim,
-2026-12-10,Ararat-Armenia,NEC Nijmegen,
-2026-12-10,B Leverkusen,Besiktas,
-2026-12-10,Benfica,OFI Crete,
-2026-12-10,Brann,Braga,
-2026-12-10,Brighton,Monaco,
-2026-12-10,Copenhagen,Lugano,
-2026-12-10,Egnatia,Kauno Zalgiris,
-2026-12-10,FK Rad,Partizan,
-2026-12-10,Freiburg,Panathinaikos,
-2026-12-10,Getafe,Inter Club D'Escaldes,
-2026-12-10,H Beer Sheva,Juventus,
-2026-12-10,Hajduk Split,Nordsjaelland,
-2026-12-10,Hearts,B. Banja Luka,
-2026-12-10,Jagiellonia,C Palace,
-2026-12-10,KPS Kuopio,CSKA Sofia,
-2026-12-10,Lech Poznan,Ferencvaros,
-2026-12-10,Leicester,Sheff Wed,
-2026-12-10,Marseille,Celta Vigo,
-2026-12-10,Milan,Sunderland,
-2026-12-10,O Nicosia,Celtic,
-2026-12-10,RB Salzburg,Sparta Prague,
-2026-12-10,Rennes,Dinamo Zagreb,
-2026-12-10,Riga FC,Atalanta,
-2026-12-10,Sint-Truidense,Ajax,
-2026-12-10,Thun,Gent,
-2026-12-10,Trabzonspor,Jablonec,
+2026-12-10,AZ Alkmaar,Sturm Graz,1-0
+2026-12-10,Anderlecht,Hoffenheim,1-4
+2026-12-10,Ararat-Armenia,NEC Nijmegen,2-3
+2026-12-10,B Leverkusen,Besiktas,4-0
+2026-12-10,Benfica,OFI Crete,6-1
+2026-12-10,Brann,Braga,1-0
+2026-12-10,Brighton,Monaco,2-2
+2026-12-10,Copenhagen,Lugano,1-1
+2026-12-10,Egnatia,Kauno Zalgiris,3-1
+2026-12-10,FK Rad,Partizan,1-3
+2026-12-10,Freiburg,Panathinaikos,2-1
+2026-12-10,Getafe,Inter Club D'Escaldes,4-1
+2026-12-10,H Beer Sheva,Juventus,1-5
+2026-12-10,Hajduk Split,Nordsjaelland,0-4
+2026-12-10,Hearts,B. Banja Luka,1-0
+2026-12-10,Jagiellonia,C Palace,2-2
+2026-12-10,KPS Kuopio,CSKA Sofia,0-1
+2026-12-10,Lech Poznan,Ferencvaros,2-1
+2026-12-10,Leicester,Sheff Wed,2-0
+2026-12-10,Marseille,Celta Vigo,1-1
+2026-12-10,Milan,Sunderland,3-0
+2026-12-10,O Nicosia,Celtic,2-3
+2026-12-10,RB Salzburg,Sparta Prague,1-0
+2026-12-10,Rennes,Dinamo Zagreb,2-1
+2026-12-10,Riga FC,Atalanta,1-6
+2026-12-10,Sint-Truidense,Ajax,2-0
+2026-12-10,Thun,Gent,2-3
+2026-12-10,Trabzonspor,Jablonec,2-0
 2026-12-11,Arbroath,Partick,
 2026-12-11,Austria Lustenau,Hartberg,
 2026-12-11,Auxerre,Toulouse,
@@ -3790,3 +3790,4 @@ date,home_team,away_team,score
 2026-12-14,Piast Gliwice,Zaglebie Lubin,
 2026-12-14,Teplice,Sparta Prague,
 2026-12-14,Zlin,Viktoria Plzen,
+2026-12-11,Cruz Azul,Guadalajara,

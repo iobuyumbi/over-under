@@ -4,6 +4,39 @@ Consolidated archive of generated reports (newest first): weekly/monthly
 performance reports plus a compact per-day digest of the market picks.
 Maintained automatically by `consolidate_reports.py` -- do not edit by hand.
 
+<!-- report: daily 2026-12-11 -->
+## Daily Picks — 2026-12-11
+
+### Over/Under 2.5  (2)
+  ✅ Arbroath vs Partick (Scottish Championship) — Over 2.5 · High 76.5%
+  ✅ FC Magdeburg vs Nuremberg (German Bundesliga 2) — Over 2.5 · High 82.3%
+
+### BTTS  (1)
+  ✅ Bolton vs Wrexham (Football League Championship) — BTTS Yes · Low 50.4%
+
+### Home Win  (2)
+  👀 FC Magdeburg vs Nuremberg (German Bundesliga 2) — Home Win · High 83.1%
+  👀 Genk vs O-H Leuven (Belgium League) — Home Win · High 89.1%
+
+### Team Goals Over 0.5  (16)
+  ✅ Bolton vs Wrexham (Football League Championship) — Home to Score · Medium 72.2%
+  ✅ Hamburg vs Schalke (German Bundesliga) — Home to Score · High 87.6%
+  ✅ HOB Hawthorn vs Broxburn Ath (Scottish Lowland League) — Home to Score · High 85.8%
+  ✅ Wisla Plock vs Rakow Czestochowa (Polish Ekstraklasa) — Home to Score · Medium 69.9%
+  ✅ FC Magdeburg vs Nuremberg (German Bundesliga 2) — Home to Score · High 96.0%
+  ✅ Genk vs O-H Leuven (Belgium League) — Home to Score · High 86.5%
+  ✅ Cruz Azul vs Guadalajara (Mexican Primera Apertura) — Home to Score · High 82.6%
+  🔥 Bolton vs Wrexham (Football League Championship) — Away to Score · High 76.1%
+  ✅ Udinese vs Frosinone (Italian Serie A) — Away to Score · High 85.6%
+  ✅ Arbroath vs Partick (Scottish Championship) — Away to Score · High 91.7%
+  ✅ Elche vs Sevilla (Spanish La Liga) — Away to Score · High 96.1%
+  ✅ Auxerre vs Toulouse (French Ligue 1) — Away to Score · High 77.5%
+  ✅ Corum vs Amedspor (Turkish Super Lig) — Away to Score · High 89.6%
+  ✅ FC Magdeburg vs Nuremberg (German Bundesliga 2) — Away to Score · Medium 67.0%
+  ✅ Austria Lustenau vs Hartberg (Austrian Bundesliga) — Away to Score · High 84.9%
+  ✅ Mushuc Runa vs Deportivo Cuenca (Ecuador Liga Pro) — Away to Score · Medium 73.6%
+
+
 <!-- report: daily 2026-12-10 -->
 ## Daily Picks — 2026-12-10
 
