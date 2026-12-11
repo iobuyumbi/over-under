@@ -4,6 +4,315 @@ Consolidated archive of generated reports (newest first): weekly/monthly
 performance reports plus a compact per-day digest of the market picks.
 Maintained automatically by `consolidate_reports.py` -- do not edit by hand.
 
+<!-- report: daily 2026-12-12 -->
+## Daily Picks — 2026-12-12
+
+### Over/Under 2.5  (45)
+  ✅ Charlton vs Swansea (Football League Championship) — Over 2.5 · High 71.3%
+  ✅ Cardiff vs Southampton (Football League Championship) — Over 2.5 · High 79.2%
+  ✅ Burton vs Reading (Football League One) — Over 2.5 · High 67.0%
+  ✅ Bradford vs AFC W'bledon (Football League One) — Over 2.5 · High 82.2%
+  ✅ Shrewsbury vs Port Vale (Football League Two) — Over 2.5 · High 70.4%
+  ✅ Kilmarnock vs Dundee (Scottish Premier) — Over 2.5 · High 60.1%
+  ✅ Falkirk vs Aberdeen (Scottish Premier) — Over 2.5 · High 65.8%
+  ✅ Dundee Utd vs St Mirren (Scottish Premier) — Over 2.5 · High 77.8%
+  ✅ Alloa vs Ross County (Scottish League One) — Over 2.5 · High 81.1%
+  ✅ Montrose vs Airdrieonians (Scottish League One) — Over 2.5 · High 85.1%
+  ✅ East Kilbride vs East Fife (Scottish League One) — Over 2.5 · High 77.9%
+  ✅ Dunipace vs Cowdenbeath (Scottish Lowland League) — Over 2.5 · High 79.8%
+  ✅ B Dortmund vs Augsburg (German Bundesliga) — Over 2.5 · High 81.0%
+  ✅ Levante vs Alaves (Spanish La Liga) — Over 2.5 · High 70.1%
+  ✅ Malaga vs Barcelona (Spanish La Liga) — Over 2.5 · High 89.8%
+  ✅ Villarreal vs Rayo Vallecano (Spanish La Liga) — Over 2.5 · High 72.3%
+  ✅ Nice vs Lens (French Ligue 1) — Over 2.5 · High 88.8%
+  ✅ Alanyaspor vs Samsunspor (Turkish Super Lig) — Over 2.5 · High 70.8%
+  ✅ Wieczysta Krakow vs Radomiak Radom (Polish Ekstraklasa) — Over 2.5 · High 68.6%
+  ✅ Motor Lublin vs Widzew Lodz (Polish Ekstraklasa) — Over 2.5 · High 80.4%
+  ✅ Artis Brno vs Banik Ostrava (Czech Liga) — Over 2.5 · High 75.3%
+  ✅ Waregem vs St Liege (Belgium League) — Over 2.5 · High 79.0%
+  ✅ FC Zurich vs Grasshoppers (Swiss Super League) — Over 2.5 · High 69.5%
+  ✅ St Gallen vs Vaduz (Swiss Super League) — Over 2.5 · High 76.2%
+  ✅ Paksi SE vs Nyiregyhaza (Hungarian League) — Over 2.5 · High 81.5%
+  ✅ Folkestone vs Dorking W (Football Conference South) — Over 2.5 · High 73.6%
+  ✅ Cheshunt vs AFC Whyteleafe (Ryman Premier) — Over 2.5 · High 84.6%
+  ✅ Wingate & F vs Chatham Town (Ryman Premier) — Over 2.5 · High 70.1%
+  ✅ Brentwood T vs Carshalton (Ryman Premier) — Over 2.5 · High 82.8%
+  ✅ Ramsgate vs Welling (Ryman Premier) — Over 2.5 · High 78.7%
+  ✅ Basingstoke vs Yate (Southern League Premier) — Over 2.5 · High 67.7%
+  ✅ Sholing vs Hanworth Villa (Southern League Premier) — Over 2.5 · High 86.2%
+  ✅ Gloucester vs Gosport Bor (Southern League Premier) — Over 2.5 · High 80.4%
+  ✅ Chertsey Town vs Havant & W (Southern League Premier) — Over 2.5 · High 72.9%
+  ✅ FC Utd vs Redcar Athletic (Unibond Premier) — Over 2.5 · High 73.6%
+  ✅ Merthyr vs Woking (FA Trophy) — Over 2.5 · High 85.8%
+  ✅ Worthing vs Forest Green (FA Trophy) — Over 2.5 · High 76.2%
+  ✅ Tonbridge vs Yeovil (FA Trophy) — Over 2.5 · High 86.1%
+  ✅ Gateshead vs Telford (FA Trophy) — Over 2.5 · High 85.6%
+  ✅ Cray W vs Maidenhead (FA Trophy) — Over 2.5 · High 88.7%
+  ✅ Spalding Utd vs King's Lynn (FA Trophy) — Over 2.5 · High 67.9%
+  ✅ Hartlepool vs Ashton Utd (FA Trophy) — Over 2.5 · High 66.0%
+  ✅ Horsham vs Hashtag United (FA Trophy) — Over 2.5 · High 71.5%
+  ✅ Omiya Ardija vs Vegalta Sendai (Japanese J2 League) — Over 2.5 · High 62.2%
+  ✅ Orense vs Manta (Ecuador Liga Pro) — Over 2.5 · High 77.6%
+
+### BTTS  (6)
+  ✅ B Dortmund vs Augsburg (German Bundesliga) — BTTS Yes · High 74.7%
+  ✅ Motor Lublin vs Widzew Lodz (Polish Ekstraklasa) — BTTS Yes · High 75.9%
+  ✅ Waregem vs St Liege (Belgium League) — BTTS Yes · High 72.4%
+  ✅ Chertsey Town vs Havant & W (Southern League Premier) — BTTS Yes · High 70.7%
+  ✅ Worthing vs Forest Green (FA Trophy) — BTTS Yes · High 76.4%
+  ✅ Livyi Bereh vs Dynamo Kyiv (Ukrainian League) — BTTS No · High 65.6%
+
+### Home Win  (18)
+  ✅ Cove Rangers vs Queen of Sth (Scottish League One) — Home Win · High 84.3%
+  ✅ Brest vs Troyes (French Ligue 1) — Home Win · High 80.5%
+  ✅ Rylands vs Alfreton (Unibond Premier) — Home Win · High 85.8%
+  ✅ Weymouth vs Uxbridge (FA Trophy) — Home Win · High 87.6%
+  👀 Blackburn vs Derby (Football League Championship) — Home Win · High 83.2%
+  👀 Wolves vs Millwall (Football League Championship) — Home Win · High 81.9%
+  👀 Bradford vs AFC W'bledon (Football League One) — Home Win · High 86.2%
+  👀 Barnet vs Northampton (Football League Two) — Home Win · High 85.8%
+  👀 Dunfermline vs Stenh'semuir (Scottish Championship) — Home Win · High 87.8%
+  👀 Fraserburgh vs Buckie Thistle (Scottish Highland League) — Home Win · High 73.4%
+  👀 Holstein Kiel vs Hannover (German Bundesliga 2) — Home Win · Medium 61.5%
+  👀 Hertha Berlin vs Darmstadt (German Bundesliga 2) — Home Win · High 79.8%
+  👀 Dyn Dresden vs Cottbus (German Bundesliga 2) — Home Win · High 83.9%
+  👀 Artis Brno vs Banik Ostrava (Czech Liga) — Home Win · High 76.9%
+  👀 Heerenveen vs Go A Eagles (Netherlands League) — Home Win · High 85.9%
+  👀 M Tel Aviv vs Hapoel Jerusalem (Israeli League) — Home Win · High 86.2%
+  👀 Truro City vs Walton & H (FA Trophy) — Home Win · Medium 62.3%
+  👀 Morecambe vs Tamworth (FA Trophy) — Home Win · Medium 58.4%
+
+### Team Goals Over 0.5  (228)
+  🔥 Blackburn vs Derby (Football League Championship) — Home to Score · High 86.1%
+  🔥 Wolves vs Millwall (Football League Championship) — Home to Score · High 90.5%
+  🔥 Bradford vs AFC W'bledon (Football League One) — Home to Score · High 96.6%
+  🔥 Salford vs Colchester (Football League Two) — Home to Score · High 82.8%
+  🔥 Kilmarnock vs Dundee (Scottish Premier) — Home to Score · High 82.8%
+  🔥 Falkirk vs Aberdeen (Scottish Premier) — Home to Score · High 88.7%
+  🔥 Dundee Utd vs St Mirren (Scottish Premier) — Home to Score · High 85.2%
+  🔥 Dunfermline vs Stenh'semuir (Scottish Championship) — Home to Score · High 87.8%
+  🔥 East Kilbride vs East Fife (Scottish League One) — Home to Score · High 92.9%
+  🔥 Edusport Acad vs Troon (Scottish Lowland League) — Home to Score · High 95.6%
+  🔥 Malaga vs Barcelona (Spanish La Liga) — Home to Score · High 79.0%
+  🔥 Nice vs Lens (French Ligue 1) — Home to Score · High 94.1%
+  🔥 Las Palmas vs Celta de Vigo B (Spanish Segunda) — Home to Score · High 89.8%
+  🔥 Motor Lublin vs Widzew Lodz (Polish Ekstraklasa) — Home to Score · High 92.5%
+  🔥 Paksi SE vs Nyiregyhaza (Hungarian League) — Home to Score · High 92.1%
+  🔥 New England vs Charlotte FC (MLS) — Home to Score · High 86.7%
+  🔥 Ramsgate vs Welling (Ryman Premier) — Home to Score · High 91.6%
+  🔥 Sholing vs Hanworth Villa (Southern League Premier) — Home to Score · High 94.4%
+  🔥 Darlington vs Harrogate (FA Trophy) — Home to Score · High 86.1%
+  🔥 Tonbridge vs Yeovil (FA Trophy) — Home to Score · High 94.1%
+  ✅ Ipswich vs Newcastle (Premier League) — Home to Score · Medium 77.5%
+  ✅ Fulham vs Brentford (Premier League) — Home to Score · Low 67.7%
+  ✅ Man City vs Chelsea (Premier League) — Home to Score · High 84.0%
+  ✅ Liverpool vs Leeds (Premier League) — Home to Score · High 84.1%
+  ✅ Stoke vs West Brom (Football League Championship) — Home to Score · Low 67.4%
+  ✅ QPR vs Watford (Football League Championship) — Home to Score · High 87.0%
+  ✅ Portsmouth vs Birmingham (Football League Championship) — Home to Score · Low 67.7%
+  ✅ Charlton vs Swansea (Football League Championship) — Home to Score · High 88.7%
+  ✅ Sheff Utd vs Burnley (Football League Championship) — Home to Score · High 81.7%
+  ✅ Cardiff vs Southampton (Football League Championship) — Home to Score · High 90.1%
+  ✅ West Ham vs Bristol C (Football League Championship) — Home to Score · Medium 71.3%
+  ✅ Burton vs Reading (Football League One) — Home to Score · Medium 74.6%
+  ✅ Huddersfield vs Leyton Orient (Football League One) — Home to Score · High 85.0%
+  ✅ Doncaster vs Bromley (Football League One) — Home to Score · High 80.2%
+  ✅ Notts Co vs Plymouth (Football League One) — Home to Score · High 84.7%
+  ✅ Luton vs Wigan (Football League One) — Home to Score · High 82.6%
+  ✅ Tranmere vs York (Football League Two) — Home to Score · High 90.0%
+  ✅ MK Dons vs Cambridge U (Football League One) — Home to Score · High 93.1%
+  ✅ Chesterfield vs Grimsby (Football League Two) — Home to Score · High 87.6%
+  ✅ Shrewsbury vs Port Vale (Football League Two) — Home to Score · High 85.8%
+  ✅ Cheltenham vs Crewe (Football League Two) — Home to Score · High 81.4%
+  ✅ Barnet vs Northampton (Football League Two) — Home to Score · High 92.0%
+  ✅ Rotherham vs Walsall (Football League Two) — Home to Score · High 88.2%
+  ✅ Fleetwood vs Swindon (Football League Two) — Home to Score · Medium 76.1%
+  ✅ Exeter vs Rochdale (Football League Two) — Home to Score · High 85.5%
+  ✅ Inverness CT vs Queen's Park (Scottish Championship) — Home to Score · High 88.9%
+  ✅ Cove Rangers vs Queen of Sth (Scottish League One) — Home to Score · High 82.6%
+  ✅ Montrose vs Airdrieonians (Scottish League One) — Home to Score · Medium 77.0%
+  ✅ Peterhead vs Hamilton (Scottish League One) — Home to Score · High 79.6%
+  ✅ Clyde vs Elgin City (Scottish League Two) — Home to Score · High 94.1%
+  ✅ Dumbarton vs Kelty Hearts (Scottish League Two) — Home to Score · Medium 77.2%
+  ✅ Spartans vs Stirling (Scottish League Two) — Home to Score · High 86.1%
+  ✅ Stranraer vs Forfar (Scottish League Two) — Home to Score · High 87.4%
+  ✅ Fraserburgh vs Buckie Thistle (Scottish Highland League) — Home to Score · High 92.1%
+  ✅ Dalbeattie Star vs Renfrew (Scottish Lowland League) — Home to Score · Low 61.7%
+  ✅ Newton S vs Beith Juniors (Scottish Lowland League) — Home to Score · High 90.9%
+  ✅ Dunipace vs Cowdenbeath (Scottish Lowland League) — Home to Score · High 83.5%
+  ✅ Lecce vs Sassuolo (Italian Serie A) — Home to Score · High 79.4%
+  ✅ B Dortmund vs Augsburg (German Bundesliga) — Home to Score · High 85.6%
+  ✅ Stuttgart vs Union Berlin (German Bundesliga) — Home to Score · High 87.0%
+  ✅ Cologne vs RB Leipzig (German Bundesliga) — Home to Score · High 89.0%
+  ✅ Levante vs Alaves (Spanish La Liga) — Home to Score · Medium 73.0%
+  ✅ B M'gladbach vs E Frankfurt (German Bundesliga) — Home to Score · Medium 76.1%
+  ✅ Villarreal vs Rayo Vallecano (Spanish La Liga) — Home to Score · High 85.3%
+  ✅ PSG vs Paris FC (French Ligue 1) — Home to Score · Medium 77.7%
+  ✅ Le Havre vs Le Mans (French Ligue 1) — Home to Score · Low 62.5%
+  ✅ Brest vs Troyes (French Ligue 1) — Home to Score · High 84.7%
+  ✅ Braunschweig vs Karlsruhe (German Bundesliga 2) — Home to Score · High 90.0%
+  ✅ Holstein Kiel vs Hannover (German Bundesliga 2) — Home to Score · High 87.9%
+  ✅ Dyn Dresden vs Cottbus (German Bundesliga 2) — Home to Score · High 83.5%
+  ✅ Hertha Berlin vs Darmstadt (German Bundesliga 2) — Home to Score · High 91.4%
+  ✅ FCSB vs Sepsi Sfantu G (Romanian Liga 1) — Home to Score · Medium 74.3%
+  ✅ Real Oviedo vs Real Sociedad B (Spanish Segunda) — Home to Score · High 87.8%
+  ✅ Wieczysta Krakow vs Radomiak Radom (Polish Ekstraklasa) — Home to Score · High 84.3%
+  ✅ Mlada Boleslav vs Pardubice (Czech Liga) — Home to Score · High 79.8%
+  ✅ Artis Brno vs Banik Ostrava (Czech Liga) — Home to Score · High 90.1%
+  ✅ Hradec Kralove vs FC Brno (Czech Liga) — Home to Score · High 81.7%
+  ✅ W Beveren vs Cercle Bruges (Belgium League) — Home to Score · High 81.0%
+  ✅ RAAL La Louviere vs Royal Antwerp (Belgium League) — Home to Score · High 85.6%
+  ✅ Iraklis vs Aris Salonika (Greek Super League) — Home to Score · High 82.8%
+  ✅ Maritimo vs Rio Ave (Portuguese Liga) — Home to Score · Low 62.8%
+  ✅ Heerenveen vs Go A Eagles (Netherlands League) — Home to Score · High 93.8%
+  ✅ Swarovski Wattens vs Altach (Austrian Bundesliga) — Home to Score · Medium 76.5%
+  ✅ FC Zurich vs Grasshoppers (Swiss Super League) — Home to Score · High 89.4%
+  ✅ Rapid Vienna vs Ried (Austrian Bundesliga) — Home to Score · High 93.3%
+  ✅ Young Boys vs Lausanne (Swiss Super League) — Home to Score · High 81.4%
+  ✅ St Gallen vs Vaduz (Swiss Super League) — Home to Score · High 92.0%
+  ✅ Dynamo Kyiv vs Livyi Bereh (Ukrainian League) — Home to Score · High 83.5%
+  ✅ M Tel Aviv vs Hapoel Jerusalem (Israeli League) — Home to Score · High 88.2%
+  ✅ Gyori ETO vs Kisvarda (Hungarian League) — Home to Score · Medium 71.6%
+  ✅ Macclesfield vs Worksop (Football Conference North) — Home to Score · High 80.2%
+  ✅ Chester vs Chorley (Football Conference North) — Home to Score · Medium 76.8%
+  ✅ Folkestone vs Dorking W (Football Conference South) — Home to Score · High 78.6%
+  ✅ Stanway vs St Albans (Ryman Premier) — Home to Score · Medium 73.3%
+  ✅ Hemel vs Braintree (Football Conference South) — Home to Score · High 89.1%
+  ✅ Cheshunt vs AFC Whyteleafe (Ryman Premier) — Home to Score · High 83.6%
+  ✅ Three Bridges vs Dulwich H (Ryman Premier) — Home to Score · High 82.6%
+  ✅ Wingate & F vs Chatham Town (Ryman Premier) — Home to Score · High 87.8%
+  ✅ Brentwood T vs Carshalton (Ryman Premier) — Home to Score · High 93.4%
+  ✅ Plymouth P vs Berkhamsted (Southern League Premier) — Home to Score · High 82.6%
+  ✅ Basingstoke vs Yate (Southern League Premier) — Home to Score · High 88.6%
+  ✅ Gloucester vs Gosport Bor (Southern League Premier) — Home to Score · High 83.5%
+  ✅ Chertsey Town vs Havant & W (Southern League Premier) — Home to Score · High 90.4%
+  ✅ Malvern Town vs Poole Town (Southern League Premier) — Home to Score · High 78.1%
+  ✅ FC Utd vs Redcar Athletic (Unibond Premier) — Home to Score · High 80.6%
+  ✅ Hyde vs Bamber Br. (Unibond Premier) — Home to Score · High 88.9%
+  ✅ Leek vs Workington (Unibond Premier) — Home to Score · High 88.5%
+  ✅ Rylands vs Alfreton (Unibond Premier) — Home to Score · High 93.3%
+  ✅ Whitby vs Quorn (Unibond Premier) — Home to Score · Medium 76.1%
+  ✅ Merthyr vs Woking (FA Trophy) — Home to Score · High 90.3%
+  ✅ Worthing vs Forest Green (FA Trophy) — Home to Score · High 85.9%
+  ✅ Chesham vs Wealdstone (FA Trophy) — Home to Score · High 87.0%
+  ✅ Dover vs Brackley (FA Trophy) — Home to Score · Medium 71.9%
+  ✅ Gateshead vs Telford (FA Trophy) — Home to Score · High 79.0%
+  ✅ Bridlington T vs South Shields (FA Trophy) — Home to Score · High 80.6%
+  ✅ Southend vs Dartford (FA Trophy) — Home to Score · High 87.6%
+  ✅ Slough vs Billericay (FA Trophy) — Home to Score · High 79.6%
+  ✅ Aldershot vs Solihull M (FA Trophy) — Home to Score · Medium 76.5%
+  ✅ Cray W vs Maidenhead (FA Trophy) — Home to Score · High 94.6%
+  ✅ Altrincham vs Buxton (FA Trophy) — Home to Score · High 81.9%
+  ✅ Spalding Utd vs King's Lynn (FA Trophy) — Home to Score · High 88.6%
+  ✅ Barrow vs Avro (FA Trophy) — Home to Score · High 83.5%
+  ✅ Truro City vs Walton & H (FA Trophy) — Home to Score · High 94.8%
+  ✅ Oxford C vs Eastbourne (FA Trophy) — Home to Score · High 85.2%
+  ✅ Morecambe vs Tamworth (FA Trophy) — Home to Score · High 91.7%
+  ✅ Scunthorpe vs Hebburn Town (FA Trophy) — Home to Score · High 91.9%
+  ✅ Fylde vs Halifax (FA Trophy) — Home to Score · High 82.1%
+  ✅ Omiya Ardija vs Vegalta Sendai (Japanese J2 League) — Home to Score · High 81.9%
+  ✅ Iwaki vs Tokushima Vortis (Japanese J2 League) — Home to Score · High 78.6%
+  ✅ Gwangju vs Seoul E-Land (Korean Play-offs 1/2) — Home to Score · High 79.2%
+  ✅ Orense vs Manta (Ecuador Liga Pro) — Home to Score · High 89.7%
+  🔥 Ipswich vs Newcastle (Premier League) — Away to Score · High 81.2%
+  🔥 Ayr vs Livingston (Scottish Championship) — Away to Score · High 86.2%
+  🔥 Dalbeattie Star vs Renfrew (Scottish Lowland League) — Away to Score · High 97.0%
+  🔥 Levante vs Alaves (Spanish La Liga) — Away to Score · High 89.9%
+  🔥 Utrecht vs F. Sittard (Netherlands League) — Away to Score · High 87.1%
+  🔥 Macclesfield vs Worksop (Football Conference North) — Away to Score · High 87.8%
+  🔥 Three Bridges vs Dulwich H (Ryman Premier) — Away to Score · High 76.8%
+  🔥 Fylde vs Halifax (FA Trophy) — Away to Score · High 81.0%
+  🔥 Gwangju vs Seoul E-Land (Korean Play-offs 1/2) — Away to Score · High 84.1%
+  ✅ Fulham vs Brentford (Premier League) — Away to Score · High 84.6%
+  ✅ Man City vs Chelsea (Premier League) — Away to Score · Medium 66.7%
+  ✅ Preston vs Middlesbrough (Football League Championship) — Away to Score · Medium 71.1%
+  ✅ Portsmouth vs Birmingham (Football League Championship) — Away to Score · Medium 72.5%
+  ✅ Charlton vs Swansea (Football League Championship) — Away to Score · Medium 74.6%
+  ✅ Cardiff vs Southampton (Football League Championship) — Away to Score · High 84.7%
+  ✅ Burton vs Reading (Football League One) — Away to Score · High 85.8%
+  ✅ Doncaster vs Bromley (Football League One) — Away to Score · High 75.6%
+  ✅ Mansfield vs Wycombe (Football League One) — Away to Score · High 87.5%
+  ✅ Peterborough vs Barnsley (Football League One) — Away to Score · Medium 71.6%
+  ✅ Tranmere vs York (Football League Two) — Away to Score · Low 64.3%
+  ✅ MK Dons vs Cambridge U (Football League One) — Away to Score · Medium 66.4%
+  ✅ Chesterfield vs Grimsby (Football League Two) — Away to Score · High 87.3%
+  ✅ Shrewsbury vs Port Vale (Football League Two) — Away to Score · High 79.8%
+  ✅ Cheltenham vs Crewe (Football League Two) — Away to Score · High 82.4%
+  ✅ Oldham vs Gillingham (Football League Two) — Away to Score · Medium 68.7%
+  ✅ Crawley vs Newport Co (Football League Two) — Away to Score · High 84.9%
+  ✅ Kilmarnock vs Dundee (Scottish Premier) — Away to Score · High 76.3%
+  ✅ Alloa vs Ross County (Scottish League One) — Away to Score · High 97.0%
+  ✅ Montrose vs Airdrieonians (Scottish League One) — Away to Score · High 94.5%
+  ✅ East Kilbride vs East Fife (Scottish League One) — Away to Score · High 77.9%
+  ✅ Dumbarton vs Kelty Hearts (Scottish League Two) — Away to Score · High 80.2%
+  ✅ Spartans vs Stirling (Scottish League Two) — Away to Score · High 81.5%
+  ✅ Fraserburgh vs Buckie Thistle (Scottish Highland League) — Away to Score · Medium 69.6%
+  ✅ Dunipace vs Cowdenbeath (Scottish Lowland League) — Away to Score · High 90.5%
+  ✅ B Dortmund vs Augsburg (German Bundesliga) — Away to Score · High 87.6%
+  ✅ B M'gladbach vs E Frankfurt (German Bundesliga) — Away to Score · High 79.4%
+  ✅ Villarreal vs Rayo Vallecano (Spanish La Liga) — Away to Score · High 83.8%
+  ✅ Malaga vs Barcelona (Spanish La Liga) — Away to Score · High 97.0%
+  ✅ Le Havre vs Le Mans (French Ligue 1) — Away to Score · High 85.5%
+  ✅ Alanyaspor vs Samsunspor (Turkish Super Lig) — Away to Score · High 76.5%
+  ✅ Slaven vs NK Rudes (Croatian HNL) — Away to Score · Medium 74.1%
+  ✅ HNK Gorica vs NK Istra (Croatian HNL) — Away to Score · High 88.0%
+  ✅ Eyupspor vs Galatasaray (Turkish Super Lig) — Away to Score · High 96.6%
+  ✅ Corvinul Hunedoara vs Botosani (Romanian Liga 1) — Away to Score · Low 56.0%
+  ✅ Wieczysta Krakow vs Radomiak Radom (Polish Ekstraklasa) — Away to Score · High 80.6%
+  ✅ Motor Lublin vs Widzew Lodz (Polish Ekstraklasa) — Away to Score · High 80.2%
+  ✅ Slask Wroclaw vs Gornik Zabrze (Polish Ekstraklasa) — Away to Score · High 79.6%
+  ✅ Artis Brno vs Banik Ostrava (Czech Liga) — Away to Score · High 77.5%
+  ✅ Kortrijk vs Lommel (Belgium League) — Away to Score · High 85.9%
+  ✅ Waregem vs St Liege (Belgium League) — Away to Score · High 88.2%
+  ✅ Estoril vs Santa Clara (Portuguese Liga) — Away to Score · High 86.1%
+  ✅ FC Zurich vs Grasshoppers (Swiss Super League) — Away to Score · Medium 73.0%
+  ✅ St Gallen vs Vaduz (Swiss Super League) — Away to Score · High 75.1%
+  ✅ Kudrivka vs Shakhtar (Ukrainian League) — Away to Score · High 93.7%
+  ✅ Ironi Kiryat S vs M. Petah Tikva (Israeli League) — Away to Score · High 81.5%
+  ✅ Paksi SE vs Nyiregyhaza (Hungarian League) — Away to Score · High 82.8%
+  ✅ Vasas vs Ujpest Dozsa (Hungarian League) — Away to Score · High 77.0%
+  ✅ New England vs Charlotte FC (MLS) — Away to Score · High 77.5%
+  ✅ Hereford vs Harborough T (Football Conference North) — Away to Score · Low 60.9%
+  ✅ AFC Totton vs Farnham Town (Football Conference South) — Away to Score · High 79.0%
+  ✅ Folkestone vs Dorking W (Football Conference South) — Away to Score · High 86.1%
+  ✅ Farnborough vs Maidstone (Football Conference South) — Away to Score · High 88.9%
+  ✅ Cheshunt vs AFC Whyteleafe (Ryman Premier) — Away to Score · High 92.9%
+  ✅ Brentwood T vs Carshalton (Ryman Premier) — Away to Score · High 81.2%
+  ✅ Whitehawk vs Enfield T (Ryman Premier) — Away to Score · High 93.7%
+  ✅ Lewes vs Aveley (Ryman Premier) — Away to Score · Medium 70.5%
+  ✅ Gloucester vs Gosport Bor (Southern League Premier) — Away to Score · High 89.1%
+  ✅ Chertsey Town vs Havant & W (Southern League Premier) — Away to Score · Medium 74.6%
+  ✅ Sholing vs Hanworth Villa (Southern League Premier) — Away to Score · High 83.0%
+  ✅ Bracknell vs Bath City (Southern League Premier) — Away to Score · High 84.4%
+  ✅ Malvern Town vs Poole Town (Southern League Premier) — Away to Score · High 77.0%
+  ✅ Chichester C vs Taunton Town (Southern League Premier) — Away to Score · High 88.7%
+  ✅ FC Utd vs Redcar Athletic (Unibond Premier) — Away to Score · High 88.1%
+  ✅ Leek vs Workington (Unibond Premier) — Away to Score · High 75.1%
+  ✅ Ilkeston vs Bury (Unibond Premier) — Away to Score · High 84.4%
+  ✅ Lancaster vs Guiseley (Unibond Premier) — Away to Score · High 84.1%
+  ✅ Whitby vs Quorn (Unibond Premier) — Away to Score · High 91.7%
+  ✅ Merthyr vs Woking (FA Trophy) — Away to Score · High 89.0%
+  ✅ Darlington vs Harrogate (FA Trophy) — Away to Score · Low 63.9%
+  ✅ Worthing vs Forest Green (FA Trophy) — Away to Score · High 84.0%
+  ✅ Gateshead vs Telford (FA Trophy) — Away to Score · High 94.5%
+  ✅ Weston S-M. vs Ebbsfleet (FA Trophy) — Away to Score · High 83.5%
+  ✅ Southend vs Dartford (FA Trophy) — Away to Score · High 81.9%
+  ✅ Slough vs Billericay (FA Trophy) — Away to Score · High 84.4%
+  ✅ Cray W vs Maidenhead (FA Trophy) — Away to Score · High 85.2%
+  ✅ Altrincham vs Buxton (FA Trophy) — Away to Score · High 76.3%
+  ✅ Boston Utd vs Marine (FA Trophy) — Away to Score · High 79.8%
+  ✅ Boreham W vs Salisbury FC (FA Trophy) — Away to Score · High 89.5%
+  ✅ Hartlepool vs Ashton Utd (FA Trophy) — Away to Score · High 82.3%
+  ✅ Omiya Ardija vs Vegalta Sendai (Japanese J2 League) — Away to Score · Medium 73.8%
+  ✅ Iwaki vs Tokushima Vortis (Japanese J2 League) — Away to Score · Medium 65.4%
+  ✅ Oita Trinita vs Tegevajaro Miyazaki (Japanese J2 League) — Away to Score · High 88.1%
+  ✅ Cerezo Osaka vs Machida Zelvia (Japanese J1 League) — Away to Score · High 91.4%
+  ✅ Shimizu S-Pulse vs Vissel Kobe (Japanese J1 League) — Away to Score · High 81.7%
+  ✅ Gamba Osaka vs Tokyo Verdy (Japanese J1 League) — Away to Score · Medium 69.9%
+  ✅ Carabobo FC vs Deportivo Tachira (Venezuela Primera Division) — Away to Score · Medium 74.1%
+  ✅ Delfin vs Tecnico Universitario (Ecuador Liga Pro) — Away to Score · High 84.0%
+
+
 <!-- report: daily 2026-12-11 -->
 ## Daily Picks — 2026-12-11
 
