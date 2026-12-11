@@ -149,6 +149,17 @@ HW_WEAK_ROI_LEAGUE_KEYWORDS = (
     "peru", "paraguay", "venezuela", "colombia",
 )
 HW_WEAK_ROI_MULTIPLIER = 0.82
+
+# Cup / European competitions: Home Win is chronically weaker here. All-time
+# settled HW picks split LEAGUE 69.8% (n=225) vs CUP/EURO 56.8% (n=81) — a 13pp
+# gap driven by two-legged ties, rotation and quality mismatches that blunt home
+# advantage (draws inflate ~1.5x). Rather than drop these picks, tax the
+# confidence score so they settle into the Watchlist tier instead of Solid.
+HW_CUP_COMPETITION_KEYWORDS = (
+    "cup", "copa", "coupe", "trophy", "pokal",
+    "europa", "conference league", "champions league",
+)
+HW_CUP_MULTIPLIER = 0.85
 HW_REGRESSION_WIN_STREAK = 5
 HW_REGRESSION_PENALTY = 0.08
 HW_H2H_MIN_MEETINGS = 2

@@ -41,6 +41,8 @@ from config import (
     # Home Win weak ROI / regression / H2H
     HW_WEAK_ROI_LEAGUE_KEYWORDS,
     HW_WEAK_ROI_MULTIPLIER,
+    HW_CUP_COMPETITION_KEYWORDS,
+    HW_CUP_MULTIPLIER,
     HW_REGRESSION_WIN_STREAK,
     HW_REGRESSION_PENALTY,
     HW_H2H_MIN_MEETINGS,
@@ -889,8 +891,10 @@ def process_single_match(match, target_date, default_odds=2.8):
         )
 
         league_mult = HW_WEAK_ROI_MULTIPLIER if weak_league else 1.0
+        cup_competition = is_weak_roi_league(league_name, HW_CUP_COMPETITION_KEYWORDS)
+        cup_mult = HW_CUP_MULTIPLIER if cup_competition else 1.0
         reg_mult = _hw_regression_penalty(home_form, away_form)
-        final_mult = data_mult * league_mult * reg_mult
+        final_mult = data_mult * league_mult * cup_mult * reg_mult
 
         conf_score = hw_compute_confidence_score(
             score, MAX_HOME_WIN_SCORE, home_win_prob, default_odds, final_mult
@@ -905,6 +909,8 @@ def process_single_match(match, target_date, default_odds=2.8):
             kelly_half = 0.0
 
         regressions = []
+        if cup_competition:
+            regressions.append("cup/European home edge tax")
         if reg_mult < 1.0:
             regressions.append("home win streak")
         if not away_def_pass:
@@ -975,6 +981,8 @@ def process_single_match(match, target_date, default_odds=2.8):
                 "away_defence_gate": {"passed": away_def_pass, "label": away_def_label},
                 "data_mult": round(data_mult, 2),
                 "weak_league_mult": round(league_mult, 2),
+                "cup_competition": cup_competition,
+                "cup_competition_mult": round(cup_mult, 2),
                 "regression_mult": round(reg_mult, 2),
                 "min_score_threshold": min_score,
                 "kelly": round(kelly_half * 100, 2),
