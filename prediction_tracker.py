@@ -1136,6 +1136,61 @@ def print_summary():
         print(f"  Wins: {s['wins']} | Losses: {s['losses']} | Pending: {s['pending']}") 
  
  
+CALIBRATION_TIER_ORDER = ("perfect", "qualified", "close", "unknown")
+CALIBRATION_MIN_SAMPLE = 30
+
+
+def get_tier_calibration():
+    """Empirical hit rate for every (market, confidence-tier) across all history.
+
+    The board labels picks Premium / Solid / Watchlist; this measures how those
+    labels have actually performed, so an inflated label can be spotted instead
+    of trusted.  Returns ``{market: {tier: {"win", "loss", "push"}}}``.
+    """
+    history = load_history()
+    calib = {}
+    for market in ("home_win", "over_under", "btts", "oo05"):
+        per_tier = {}
+        for pick in history.get(market, []):
+            result = resolve_pick_result(pick)
+            if result not in SETTLED_RESULTS:
+                continue
+            tier = str(pick.get("confidence") or "unknown").strip().lower()
+            bucket = per_tier.setdefault(tier, {"win": 0, "loss": 0, "push": 0})
+            bucket[result] += 1
+        calib[market] = per_tier
+    return calib
+
+
+def print_calibration():
+    """Print the honest, all-time hit rate behind each market/confidence label."""
+    calib = get_tier_calibration()
+    print("\n\U0001F3AF CONFIDENCE CALIBRATION (all time, settled picks)")
+    print("=" * 54)
+    print(f"{'market':12s} {'tier':10s} {'decided':>8s} {'win%':>7s}")
+
+    totals = {tier: {"win": 0, "loss": 0} for tier in CALIBRATION_TIER_ORDER}
+    for market in ("home_win", "over_under", "btts", "oo05"):
+        for tier in CALIBRATION_TIER_ORDER:
+            bucket = calib.get(market, {}).get(tier)
+            if not bucket:
+                continue
+            decided = bucket["win"] + bucket["loss"]
+            hit = (100.0 * bucket["win"] / decided) if decided else 0.0
+            flag = "" if decided >= CALIBRATION_MIN_SAMPLE else "  (low sample)"
+            print(f"{market:12s} {tier:10s} {decided:8d} {hit:6.1f}%{flag}")
+            totals[tier]["win"] += bucket["win"]
+            totals[tier]["loss"] += bucket["loss"]
+
+    print("-" * 54)
+    for tier in CALIBRATION_TIER_ORDER:
+        decided = totals[tier]["win"] + totals[tier]["loss"]
+        if not decided:
+            continue
+        hit = 100.0 * totals[tier]["win"] / decided
+        print(f"{'ALL':12s} {tier:10s} {decided:8d} {hit:6.1f}%")
+
+
 def get_pending_predictions(days_old=None, due_only=True):
     """Get pending predictions (no result recorded yet).
 
@@ -2404,6 +2459,7 @@ def generate_weekly_report():
  
 def main(): 
     print_summary()
+    print_calibration()
 
 if __name__ == "__main__": 
     main()
