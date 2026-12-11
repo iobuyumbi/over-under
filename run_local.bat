@@ -189,6 +189,7 @@ call :step_fetch
 if errorlevel 1 goto :error
 call :step_update_manual
 if errorlevel 1 goto :error
+call :step_stats
 echo.
 pause
 goto menu
@@ -231,6 +232,7 @@ call :step_fetch
 if errorlevel 1 goto :error
 call :step_update_manual
 if errorlevel 1 goto :error
+call :step_stats
 call :step_engines
 if errorlevel 1 goto :error
 call :step_board
@@ -308,6 +310,19 @@ echo === UPDATE MANUAL (auto-fill scores, mark never-played rows) ===
 python update_manual_results.py
 if errorlevel 1 exit /b 1
 echo --- done ---
+exit /b 0
+
+:step_stats
+echo.
+echo === COLLECT FLASHSCORE SHOT STATS (forward-accumulating dataset) ===
+REM Optional and flag-only: appends per-match shots/possession/corners to
+REM flashscore_stats.db for a later analysis layer. Never touches picks.
+python collect_flashscore_stats.py --days 3
+if errorlevel 1 (
+  echo   WARNING: collect_flashscore_stats.py returned non-zero ^(optional step; picks unchanged^)
+) else (
+  echo   --- done ^(shot stats appended^) ---
+)
 exit /b 0
 
 :step_engines

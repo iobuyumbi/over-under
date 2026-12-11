@@ -7,6 +7,7 @@ import unittest
 from datetime import datetime, timedelta
 from unittest.mock import patch
 
+import collect_flashscore_stats
 import fetch_results
 import generate_weekly_report
 import over25_soccerbase
@@ -572,6 +573,50 @@ class ConflictResolverTests(unittest.TestCase):
         self.assertTrue(resolve_git_conflicts.is_regenerable("ou_telegram.txt"))
         self.assertTrue(resolve_git_conflicts.is_regenerable("curated.json"))
         self.assertFalse(resolve_git_conflicts.is_regenerable("app.py"))
+
+
+class FlashscoreStatsTests(unittest.TestCase):
+    DAY_FEED = (
+        "ZA\u00f7ENGLAND: Premier League\u00ac~"
+        "AA\u00f7abc\u00acAE\u00f7Arsenal\u00acAF\u00f7Hull\u00acAG\u00f74\u00acAH\u00f72\u00acAB\u00f73\u00ac~"
+        "AA\u00f7def\u00acAE\u00f7Chelsea\u00acAF\u00f7Fulham\u00acAG\u00f71\u00acAH\u00f71\u00acAB\u00f73\u00ac~"
+        "ZA\u00f7SPAIN: LaLiga\u00ac~"
+        "AA\u00f7ghi\u00acAE\u00f7Real\u00acAF\u00f7Barca\u00acAG\u00f72\u00acAH\u00f71\u00acAB\u00f73\u00ac"
+    )
+    STATS_FEED = (
+        "SE\u00f7Match\u00ac~SF\u00f7Top stats\u00ac~"
+        "SD\u00f712\u00acSG\u00f7Ball possession\u00acSH\u00f758%\u00acSI\u00f742%\u00ac~"
+        "SD\u00f734\u00acSG\u00f7Total shots\u00acSH\u00f720\u00acSI\u00f75\u00ac~"
+        "SE\u00f71st Half\u00ac~"
+        "SD\u00f734\u00acSG\u00f7Total shots\u00acSH\u00f710\u00acSI\u00f71\u00ac"
+    )
+
+    def test_day_feed_carries_league_onto_each_match(self):
+        cards = collect_flashscore_stats.parse_day_feed(self.DAY_FEED)
+        self.assertEqual(len(cards), 3)
+        self.assertEqual(cards[0]["league"], "ENGLAND: Premier League")
+        self.assertEqual(cards[1]["league"], "ENGLAND: Premier League")
+        self.assertEqual(cards[2]["league"], "SPAIN: LaLiga")
+        self.assertEqual(cards[0]["home_goals"], 4)
+        self.assertEqual(cards[0]["status"], "3")
+
+    def test_stats_feed_splits_periods_and_strips_percent(self):
+        stats = collect_flashscore_stats.parse_stats(self.STATS_FEED)
+        self.assertEqual(stats["Match"]["Ball possession"], (58, 42))
+        self.assertEqual(stats["Match"]["Total shots"], (20, 5))
+        self.assertEqual(stats["1st Half"]["Total shots"], (10, 1))
+
+    def test_stored_ids_are_skipped_on_re_runs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            db = os.path.join(directory, "stats.db")
+            conn = collect_flashscore_stats.open_db(db)
+            card = {"match_id": "abc", "league": "L", "home_team": "A",
+                    "away_team": "B", "home_goals": 1, "away_goals": 0}
+            collect_flashscore_stats.store_match(conn, "2026-12-11", card,
+                                                 {"Match": {"Total shots": (3, 1)}})
+            conn.commit()
+            self.assertIn("abc", collect_flashscore_stats.stored_ids(conn))
+            conn.close()
 
 
 if __name__ == "__main__":
