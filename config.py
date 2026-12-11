@@ -123,7 +123,12 @@ HW_MIN_DATA_GAMES = 3
 HW_WEIGHT_RULES = 0.40
 HW_WEIGHT_MODEL = 0.40
 HW_WEIGHT_EDGE = 0.20
-HW_TIER_PREMIUM_CUTOFF = 0.62
+# All-time calibration showed Home Win tiers barely separate:
+# Premium 66.7% (n=9) / Solid 67.9% (n=56) / Watchlist 65.4% (n=272).
+# The 🔥 label carried no extra signal, so raise the Premium bar to make it
+# genuinely selective (rarer + stronger). This only relabels picks — every
+# qualifying pick still publishes, just under a more honest header.
+HW_TIER_PREMIUM_CUTOFF = 0.66
 HW_TIER_SOLID_CUTOFF = 0.53
 HW_MIN_MODEL_PROB = 0.55
 HW_MIN_STRENGTH_GAP = 0.12
@@ -160,8 +165,11 @@ MAX_BTTS_NO_SCORE = 14
 
 MIN_COMBINED_LAMBDA_BTTS_YES = 2.50
 MAX_COMBINED_LAMBDA_BTTS_NO = 2.80
-PREMIUM_COMBINED_LAMBDA_BTTS_YES = 2.90
-PREMIUM_COMBINED_LAMBDA_BTTS_NO = 2.20
+# Premium 🔥 for BTTS also demands a decisive lambda split (raised from 2.90/
+# 2.20): the 🔥 label should only appear when the scoreline profile is clearly
+# lopsided, not on near-coin-flip games.
+PREMIUM_COMBINED_LAMBDA_BTTS_YES = 3.05
+PREMIUM_COMBINED_LAMBDA_BTTS_NO = 2.05
 
 DEFAULT_ODDS_BTTS_YES = 1.90
 DEFAULT_ODDS_BTTS_NO = 1.85
@@ -174,7 +182,12 @@ O25TIPS_FORM_WINDOW = 6
 BTTS_WEIGHT_RULES = 0.40
 BTTS_WEIGHT_MODEL = 0.40
 BTTS_WEIGHT_EDGE = 0.20
-BTTS_TIER_PREMIUM_CUTOFF = 0.62
+# BTTS is the weakest market (all-time 57.7%) and its 🔥 label was noise:
+# Premium 60.9% (n=23) vs Solid 57.1% (n=140) — barely separated. Raising the
+# Premium cutoff from 0.62 to 0.68 reserves 🔥 for only the very strongest
+# BTTS signals; the rest stay Solid/Watchlist. Purely a relabel — no pick is
+# dropped.
+BTTS_TIER_PREMIUM_CUTOFF = 0.68
 BTTS_TIER_SOLID_CUTOFF = 0.54
 BTTS_MIN_DATA_GAMES = 5
 BTTS_MIN_FORM_HALFLIFE = 3.0
