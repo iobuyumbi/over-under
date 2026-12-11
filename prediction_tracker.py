@@ -1139,13 +1139,20 @@ def print_summary():
 CALIBRATION_TIER_ORDER = ("perfect", "qualified", "close", "unknown")
 CALIBRATION_MIN_SAMPLE = 30
 
+# Drift guardrail: a label whose recent hit rate has slumped this far below its
+# long-run rate is flagged so label inflation is caught without a manual recheck.
+CALIBRATION_DRIFT_WINDOW_DAYS = 30
+CALIBRATION_DRIFT_MIN_RECENT = 20
+CALIBRATION_DRIFT_TOLERANCE_PP = 8.0
 
-def get_tier_calibration():
-    """Empirical hit rate for every (market, confidence-tier) across all history.
+
+def get_tier_calibration(since=None):
+    """Empirical hit rate for every (market, confidence-tier).
 
     The board labels picks Premium / Solid / Watchlist; this measures how those
     labels have actually performed, so an inflated label can be spotted instead
-    of trusted.  Returns ``{market: {tier: {"win", "loss", "push"}}}``.
+    of trusted.  ``since`` (a date) restricts to fixtures on/after that day;
+    None means all history.  Returns ``{market: {tier: {"win","loss","push"}}}``.
     """
     history = load_history()
     calib = {}
@@ -1155,11 +1162,55 @@ def get_tier_calibration():
             result = resolve_pick_result(pick)
             if result not in SETTLED_RESULTS:
                 continue
+            if since is not None:
+                pick_date = _pick_date_obj(pick)
+                if pick_date is None or pick_date < since:
+                    continue
             tier = str(pick.get("confidence") or "unknown").strip().lower()
             bucket = per_tier.setdefault(tier, {"win": 0, "loss": 0, "push": 0})
             bucket[result] += 1
         calib[market] = per_tier
     return calib
+
+
+def _calib_hit_rate(bucket):
+    """(hit%, decided_count) for one calibration bucket, or (None, 0)."""
+    if not bucket:
+        return None, 0
+    decided = bucket["win"] + bucket["loss"]
+    if not decided:
+        return None, 0
+    return 100.0 * bucket["win"] / decided, decided
+
+
+def detect_calibration_drift():
+    """Flag (market, tier) labels whose recent hit rate fell below their long-run rate.
+
+    Compares the last CALIBRATION_DRIFT_WINDOW_DAYS against all-time for each
+    confidence label.  A drop of at least CALIBRATION_DRIFT_TOLERANCE_PP points
+    with enough recent settles is reported so a degrading label surfaces itself
+    instead of needing a manual calibration pass.
+    """
+    all_time = get_tier_calibration()
+    since = datetime.now().date() - timedelta(days=CALIBRATION_DRIFT_WINDOW_DAYS)
+    recent = get_tier_calibration(since=since)
+    warnings = []
+    for market in ("home_win", "over_under", "btts", "oo05"):
+        for tier in ("perfect", "qualified", "close"):
+            all_hit, all_n = _calib_hit_rate(all_time.get(market, {}).get(tier))
+            rec_hit, rec_n = _calib_hit_rate(recent.get(market, {}).get(tier))
+            if all_hit is None or rec_hit is None:
+                continue
+            if all_n < CALIBRATION_MIN_SAMPLE or rec_n < CALIBRATION_DRIFT_MIN_RECENT:
+                continue
+            drop = all_hit - rec_hit
+            if drop >= CALIBRATION_DRIFT_TOLERANCE_PP:
+                warnings.append(
+                    f"{market} {tier}: last {CALIBRATION_DRIFT_WINDOW_DAYS}d "
+                    f"{rec_hit:.1f}% (n={rec_n}) vs all-time {all_hit:.1f}% "
+                    f"(n={all_n}) -> {drop:.1f}pp below, review the label"
+                )
+    return warnings
 
 
 def print_calibration():
@@ -1189,6 +1240,17 @@ def print_calibration():
             continue
         hit = 100.0 * totals[tier]["win"] / decided
         print(f"{'ALL':12s} {tier:10s} {decided:8d} {hit:6.1f}%")
+
+    drift = detect_calibration_drift()
+    if drift:
+        print("\n\U000026A0\U0000FE0F LABEL DRIFT (\u2265"
+              f"{CALIBRATION_DRIFT_TOLERANCE_PP:.0f}pp drop, last "
+              f"{CALIBRATION_DRIFT_WINDOW_DAYS}d vs all-time)")
+        for line in drift:
+            print(f"  - {line}")
+    else:
+        print(f"\n\u2705 No label drift (\u2264{CALIBRATION_DRIFT_TOLERANCE_PP:.0f}pp) "
+              f"in the last {CALIBRATION_DRIFT_WINDOW_DAYS} days.")
 
 
 def get_pending_predictions(days_old=None, due_only=True):
