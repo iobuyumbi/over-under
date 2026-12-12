@@ -9,45 +9,45 @@ Tier: 🔥 Premium · ✅ Solid · 👀 Watchlist    ⚠ weak-ROI caution
 ═══════════════════════════
 📊 YESTERDAY · 2026-12-11
 ═══════════════════════════
-Market / Side  Tier       Tot  W  L  P  Pend  Win%
---------------------------------------------------
-Over 2.5       Solid      2    0  1  0  1     0.0%
-BTTS Yes       Solid      1    0  1  0  0     0.0%
-Home Win       Watchlist  2    0  1  0  1     0.0%
-Home to Score  Solid      7    4  0  1  2     100.0%
-Away to Score  Premium    1    0  1  0  0     0.0%
-Away to Score  Solid      8    5  1  0  2     83.3%
-Away to Score  ALL        9    5  2  0  2     71.4%
-TOTAL                     21   9  5  1  6     64.3%
+Market / Side  Tier       Tot  W   L  P  Pend  Win%
+---------------------------------------------------
+Over 2.5       Solid      2    1   1  0  0     50.0%
+BTTS Yes       Solid      1    0   1  0  0     0.0%
+Home Win       Watchlist  2    0   2  0  0     0.0%
+Home to Score  Solid      7    5   1  1  0     83.3%
+Away to Score  Premium    1    0   1  0  0     0.0%
+Away to Score  Solid      8    7   1  0  0     87.5%
+Away to Score  ALL        9    7   2  0  0     77.8%
+TOTAL                     21   13  7  1  0     65.0%
 
 Tot = picks · W-L-P = win-loss-push (void) · Pend awaits settlement · Win% = W/(W+L)
 
 ═══════════════════════════
 📋 YESTERDAY PICKS · 2026-12-11
 ═══════════════════════════
-Market / Side  Match                       League            Result   Score   Flag
-----------------------------------------------------------------------------------
-Over 2.5       Arbroath vs Partick         Scottish Champi…  Pending  -
-Over 2.5       FC Magdeburg vs Nuremberg   German Bundesli…  Loss     1-1
-BTTS Yes       Bolton vs Wrexham           Football League…  Loss     1-0
-Home Win       FC Magdeburg vs Nuremberg   German Bundesli…  Loss     1-1
-Home Win       Genk vs O-H Leuven          Belgium League    Pending  -
-Home to Score  HOB Hawthorn vs Broxburn …  Scottish Lowlan…  Push     POSTP…
-Home to Score  Bolton vs Wrexham           Football League…  Win      1-0
-Home to Score  Hamburg vs Schalke          German Bundesli…  Pending  -
-Home to Score  Wisla Plock vs Rakow Czes…  Polish Ekstrakl…  Win      1-2
-Home to Score  FC Magdeburg vs Nuremberg   German Bundesli…  Win      1-1
-Home to Score  Genk vs O-H Leuven          Belgium League    Pending  -
-Home to Score  Cruz Azul vs Guadalajara    Mexican Primera…  Win      2-1
-Away to Score  Bolton vs Wrexham           Football League…  Loss     1-0
-Away to Score  Udinese vs Frosinone        Italian Serie A   Win      2-3
-Away to Score  Arbroath vs Partick         Scottish Champi…  Pending  -
-Away to Score  Corum vs Amedspor           Turkish Super L…  Win      0-4
-Away to Score  Elche vs Sevilla            Spanish La Liga   Loss     0-0
-Away to Score  Auxerre vs Toulouse         French Ligue 1    Win      1-1
-Away to Score  FC Magdeburg vs Nuremberg   German Bundesli…  Win      1-1
-Away to Score  Austria Lustenau vs Hartb…  Austrian Bundes…  Win      0-5
-Away to Score  Mushuc Runa vs Deportivo …  Ecuador Liga Pro  Pending  -
+Market / Side  Match                       League            Result  Score   Flag
+---------------------------------------------------------------------------------
+Over 2.5       Arbroath vs Partick         Scottish Champi…  Win     1-4
+Over 2.5       FC Magdeburg vs Nuremberg   German Bundesli…  Loss    1-1
+BTTS Yes       Bolton vs Wrexham           Football League…  Loss    1-0
+Home Win       FC Magdeburg vs Nuremberg   German Bundesli…  Loss    1-1
+Home Win       Genk vs O-H Leuven          Belgium League    Loss    0-2
+Home to Score  HOB Hawthorn vs Broxburn …  Scottish Lowlan…  Push    POSTP…
+Home to Score  Bolton vs Wrexham           Football League…  Win     1-0
+Home to Score  Hamburg vs Schalke          German Bundesli…  Win     1-3
+Home to Score  Wisla Plock vs Rakow Czes…  Polish Ekstrakl…  Win     1-2
+Home to Score  FC Magdeburg vs Nuremberg   German Bundesli…  Win     1-1
+Home to Score  Genk vs O-H Leuven          Belgium League    Loss    0-2
+Home to Score  Cruz Azul vs Guadalajara    Mexican Primera…  Win     2-1
+Away to Score  Bolton vs Wrexham           Football League…  Loss    1-0
+Away to Score  Udinese vs Frosinone        Italian Serie A   Win     2-3
+Away to Score  Arbroath vs Partick         Scottish Champi…  Win     1-4
+Away to Score  Corum vs Amedspor           Turkish Super L…  Win     0-4
+Away to Score  Elche vs Sevilla            Spanish La Liga   Loss    0-0
+Away to Score  Auxerre vs Toulouse         French Ligue 1    Win     1-1
+Away to Score  FC Magdeburg vs Nuremberg   German Bundesli…  Win     1-1
+Away to Score  Austria Lustenau vs Hartb…  Austrian Bundes…  Win     0-5
+Away to Score  Mushuc Runa vs Deportivo …  Ecuador Liga Pro  Win     1-1
 
 ⚠ = league keeps failing (auto-blocked on that market)
 
@@ -76,11 +76,11 @@ Away to Score  Mushuc Runa vs Deportivo …  Ecuador Liga Pro  Pending  -
 16  Motor Lublin vs Widzew Lodz       Polish Ekstraklasa    80.4%  ✅
 17  Dunipace vs Cowdenbeath           Scottish Lowland Le…  79.8%  ✅
 18  Cardiff vs Southampton            Football League Cha…  79.2%  ✅⚠
-19  Waregem vs St Liege               Belgium League        79.0%  ✅
-20  Ramsgate vs Welling               Ryman Premier         78.7%  ✅⚠
-21  East Kilbride vs East Fife        Scottish League One   77.9%  ✅
-22  Dundee Utd vs St Mirren           Scottish Premier      77.8%  ✅
-23  Orense vs Manta                   Ecuador Liga Pro      77.6%  ✅⚠
+19  Ramsgate vs Welling               Ryman Premier         78.7%  ✅⚠
+20  East Kilbride vs East Fife        Scottish League One   77.9%  ✅
+21  Dundee Utd vs St Mirren           Scottish Premier      77.8%  ✅
+22  Orense vs Manta                   Ecuador Liga Pro      77.6%  ✅⚠
+23  Waregem vs St Liege               Belgium League        77.6%  ✅
 24  St Gallen vs Vaduz                Swiss Super League    76.2%  ✅
 25  Worthing vs Forest Green          FA Trophy             76.2%  ✅⚠
 26  Artis Brno vs Banik Ostrava       Czech Liga            75.3%  ✅
@@ -114,7 +114,7 @@ Away to Score  Mushuc Runa vs Deportivo …  Ecuador Liga Pro  Pending  -
 1  Worthing vs Forest Green     FA Trophy             76.4%  ✅⚠
 2  Motor Lublin vs Widzew Lodz  Polish Ekstraklasa    75.9%  ✅
 3  B Dortmund vs Augsburg       German Bundesliga     74.7%  ✅
-4  Waregem vs St Liege          Belgium League        72.4%  ✅
+4  Waregem vs St Liege          Belgium League        72.8%  ✅
 5  Chertsey Town vs Havant & W  Southern League Pre…  70.7%  ✅
 
 ── 🚫 BTTS NO  (1) ──
@@ -218,10 +218,10 @@ Away to Score  Mushuc Runa vs Deportivo …  Ecuador Liga Pro  Pending  -
 57   Blackburn vs Derby                Football League Cha…  86.1%  🔥
 58   Darlington vs Harrogate           FA Trophy             86.1%  🔥
 59   Spartans vs Stirling              Scottish League Two   86.1%  ✅
-60   Worthing vs Forest Green          FA Trophy             85.9%  ✅
-61   Shrewsbury vs Port Vale           Football League Two   85.8%  ✅
-62   B Dortmund vs Augsburg            German Bundesliga     85.6%  ✅
-63   RAAL La Louviere vs Royal Antwe…  Belgium League        85.6%  ✅
+60   RAAL La Louviere vs Royal Antwe…  Belgium League        85.9%  ✅
+61   Worthing vs Forest Green          FA Trophy             85.9%  ✅
+62   Shrewsbury vs Port Vale           Football League Two   85.8%  ✅
+63   B Dortmund vs Augsburg            German Bundesliga     85.6%  ✅
 64   Exeter vs Rochdale                Football League Two   85.5%  ✅
 65   Villarreal vs Rayo Vallecano      Spanish La Liga       85.3%  ✅
 66   Dundee Utd vs St Mirren           Scottish Premier      85.2%  🔥
@@ -252,7 +252,7 @@ Away to Score  Mushuc Runa vs Deportivo …  Ecuador Liga Pro  Pending  -
 91   Sheff Utd vs Burnley              Football League Cha…  81.7%  ✅
 92   Cheltenham vs Crewe               Football League Two   81.4%  ✅
 93   Young Boys vs Lausanne            Swiss Super League    81.4%  ✅
-94   W Beveren vs Cercle Bruges        Belgium League        81.0%  ✅
+94   W Beveren vs Cercle Bruges        Belgium League        81.2%  ✅
 95   Bridlington T vs South Shields    FA Trophy             80.6%  ✅
 96   FC Utd vs Redcar Athletic         Unibond Premier       80.6%  ✅
 97   Doncaster vs Bromley              Football League One   80.2%  ✅
@@ -321,21 +321,21 @@ Away to Score  Mushuc Runa vs Deportivo …  Ecuador Liga Pro  Pending  -
 16  Merthyr vs Woking                 FA Trophy             89.0%  ✅
 17  Farnborough vs Maidstone          Football Conference…  88.9%  ✅
 18  Chichester C vs Taunton Town      Southern League Pre…  88.7%  ✅
-19  Waregem vs St Liege               Belgium League        88.2%  ✅
-20  FC Utd vs Redcar Athletic         Unibond Premier       88.1%  ✅
-21  Oita Trinita vs Tegevajaro Miya…  Japanese J2 League    88.1%  ✅
-22  HNK Gorica vs NK Istra            Croatian HNL          88.0%  ✅
-23  Macclesfield vs Worksop           Football Conference…  87.8%  🔥
-24  B Dortmund vs Augsburg            German Bundesliga     87.6%  ✅
+19  FC Utd vs Redcar Athletic         Unibond Premier       88.1%  ✅
+20  Oita Trinita vs Tegevajaro Miya…  Japanese J2 League    88.1%  ✅
+21  HNK Gorica vs NK Istra            Croatian HNL          88.0%  ✅
+22  Macclesfield vs Worksop           Football Conference…  87.8%  🔥
+23  B Dortmund vs Augsburg            German Bundesliga     87.6%  ✅
+24  Waregem vs St Liege               Belgium League        87.6%  ✅
 25  Mansfield vs Wycombe              Football League One   87.5%  ✅
 26  Chesterfield vs Grimsby           Football League Two   87.3%  ✅
 27  Utrecht vs F. Sittard             Netherlands League    87.1%  🔥
 28  Ayr vs Livingston                 Scottish Championsh…  86.2%  🔥
 29  Estoril vs Santa Clara            Portuguese Liga       86.1%  ✅
 30  Folkestone vs Dorking W           Football Conference…  86.1%  ✅
-31  Kortrijk vs Lommel                Belgium League        85.9%  ✅
-32  Burton vs Reading                 Football League One   85.8%  ✅
-33  Le Havre vs Le Mans               French Ligue 1        85.5%  ✅
+31  Burton vs Reading                 Football League One   85.8%  ✅
+32  Le Havre vs Le Mans               French Ligue 1        85.5%  ✅
+33  Kortrijk vs Lommel                Belgium League        85.3%  ✅
 34  Cray W vs Maidenhead              FA Trophy             85.2%  ✅
 35  Crawley vs Newport Co             Football League Two   84.9%  ✅
 36  Cardiff vs Southampton            Football League Cha…  84.7%  ✅
@@ -343,9 +343,9 @@ Away to Score  Mushuc Runa vs Deportivo …  Ecuador Liga Pro  Pending  -
 38  Bracknell vs Bath City            Southern League Pre…  84.4%  ✅
 39  Ilkeston vs Bury                  Unibond Premier       84.4%  ✅
 40  Slough vs Billericay              FA Trophy             84.4%  ✅
-41  Gwangju vs Seoul E-Land           Korean Play-offs 1/2  84.1%  🔥
-42  Lancaster vs Guiseley             Unibond Premier       84.1%  ✅
-43  Delfin vs Tecnico Universitario   Ecuador Liga Pro      84.0%  ✅
+41  Lancaster vs Guiseley             Unibond Premier       84.1%  ✅
+42  Delfin vs Tecnico Universitario   Ecuador Liga Pro      84.0%  ✅
+43  Gwangju vs Seoul E-Land           Korean Play-offs 1/2  84.0%  🔥
 44  Worthing vs Forest Green          FA Trophy             84.0%  ✅
 45  Villarreal vs Rayo Vallecano      Spanish La Liga       83.8%  ✅
 46  Weston S-M. vs Ebbsfleet          FA Trophy             83.5%  ✅

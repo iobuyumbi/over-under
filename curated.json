@@ -210,25 +210,6 @@
       "reject_reason": null
     },
     {
-      "fixture": "Malaga vs Barcelona",
-      "date": "2026-12-12",
-      "league": "Spanish La Liga",
-      "market": "Over/Under",
-      "pick": "Over 2.5",
-      "confidence_pct": 89.8,
-      "confidence_label": "High",
-      "tier": "Solid",
-      "xg_home": 1.49,
-      "xg_away": 3.8,
-      "stake_pct": "0.3% @ 2.0",
-      "ev_per_dollar": "+79.6c/$  ·  Edge +79.6%",
-      "has_weak_flag": false,
-      "has_thin_data": false,
-      "profile_checks": "Profile: 18/15 checks passed",
-      "notes": [],
-      "reject_reason": null
-    },
-    {
       "fixture": "Villarreal vs Rayo Vallecano",
       "date": "2026-12-12",
       "league": "Spanish La Liga",
@@ -247,6 +228,25 @@
       "notes": [
         "Missed: Away over 2.5 (last 3) (1/3); Away over 2.5 (last 6) (2/6) (+3 more)"
       ],
+      "reject_reason": null
+    },
+    {
+      "fixture": "Malaga vs Barcelona",
+      "date": "2026-12-12",
+      "league": "Spanish La Liga",
+      "market": "Over/Under",
+      "pick": "Over 2.5",
+      "confidence_pct": 89.8,
+      "confidence_label": "High",
+      "tier": "Solid",
+      "xg_home": 1.49,
+      "xg_away": 3.8,
+      "stake_pct": "0.3% @ 2.0",
+      "ev_per_dollar": "+79.6c/$  ·  Edge +79.6%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 18/15 checks passed",
+      "notes": [],
       "reject_reason": null
     },
     {
@@ -335,13 +335,13 @@
       "league": "Belgium League",
       "market": "Over/Under",
       "pick": "Over 2.5",
-      "confidence_pct": 79.0,
+      "confidence_pct": 77.6,
       "confidence_label": "High",
       "tier": "Solid",
-      "xg_home": 1.45,
-      "xg_away": 2.75,
+      "xg_home": 1.53,
+      "xg_away": 2.57,
       "stake_pct": "0.2% @ 2.0",
-      "ev_per_dollar": "+58.0c/$  ·  Edge +58.0%",
+      "ev_per_dollar": "+55.2c/$  ·  Edge +55.2%",
       "has_weak_flag": false,
       "has_thin_data": false,
       "profile_checks": "Profile: 17/15 checks passed",
@@ -434,11 +434,11 @@
       "league": "Belgium League",
       "market": "BTTS",
       "pick": "BTTS Yes",
-      "confidence_pct": 72.4,
+      "confidence_pct": 72.8,
       "confidence_label": "High",
       "tier": "Solid",
-      "xg_home": 1.57,
-      "xg_away": 2.46,
+      "xg_home": 1.64,
+      "xg_away": 2.34,
       "stake_pct": "1.0% @ 1.9",
       "ev_per_dollar": "",
       "has_weak_flag": false,
@@ -1254,27 +1254,6 @@
       "reject_reason": "outside publish window (2026-12-14)"
     },
     {
-      "fixture": "Mechelen vs Union St Gilloise",
-      "date": "2026-12-13",
-      "league": "Belgium League",
-      "market": "Over/Under",
-      "pick": "Over 2.5",
-      "confidence_pct": 81.7,
-      "confidence_label": "High",
-      "tier": "Solid",
-      "xg_home": 0.79,
-      "xg_away": 3.63,
-      "stake_pct": "0.2% @ 2.0",
-      "ev_per_dollar": "+63.4c/$  ·  Edge +63.4%",
-      "has_weak_flag": false,
-      "has_thin_data": false,
-      "profile_checks": "Profile: 15/15 checks passed",
-      "notes": [
-        "Missed: Away total goals (last 6) (16); Home goal volume (last 6) (scored 9, opp conceded 4)"
-      ],
-      "reject_reason": "outside publish window (2026-12-13)"
-    },
-    {
       "fixture": "Fredrikstad vs Molde",
       "date": "2026-12-13",
       "league": "Norwegian Tippeligaen",
@@ -1379,6 +1358,27 @@
         "Missed: Away overall form (5) (3W-2L in 5)"
       ],
       "reject_reason": "tier Watchlist"
+    },
+    {
+      "fixture": "Mechelen vs Union St Gilloise",
+      "date": "2026-12-13",
+      "league": "Belgium League",
+      "market": "Over/Under",
+      "pick": "Over 2.5",
+      "confidence_pct": 79.5,
+      "confidence_label": "High",
+      "tier": "Solid",
+      "xg_home": 0.84,
+      "xg_away": 3.4,
+      "stake_pct": "0.2% @ 2.0",
+      "ev_per_dollar": "+59.0c/$  ·  Edge +59.0%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 15/15 checks passed",
+      "notes": [
+        "Missed: Away total goals (last 6) (16); Home goal volume (last 6) (scored 9, opp conceded 4)"
+      ],
+      "reject_reason": "outside publish window (2026-12-13)"
     },
     {
       "fixture": "Cardiff vs Southampton",
