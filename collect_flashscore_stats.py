@@ -163,7 +163,15 @@ def fetch_match_stats(match_id):
 # STORE
 # =============================================================================
 def open_db(path=STATS_DB):
-    conn = sqlite3.connect(path)
+    # WAL lets a reader (an ad-hoc query, a second run) work while a writer is
+    # appending, and the busy timeout waits out the brief writer-vs-writer
+    # windows instead of raising "database is locked".
+    conn = sqlite3.connect(path, timeout=30)
+    conn.execute("PRAGMA busy_timeout = 30000")
+    try:
+        conn.execute("PRAGMA journal_mode = WAL")
+    except sqlite3.OperationalError:
+        pass
     conn.execute("""
         CREATE TABLE IF NOT EXISTS match_stats (
             match_id    TEXT PRIMARY KEY,
@@ -234,6 +242,11 @@ def collect(days=3, delay=0.2, refresh=False, max_per_day=0):
             store_match(conn, date_str, card, stats)
             known.add(card["match_id"])
             new += 1
+            # Commit in batches: a short write transaction keeps the DB open to
+            # any concurrent reader instead of holding one lock across a whole
+            # day of matches.
+            if new % 50 == 0:
+                conn.commit()
             time.sleep(delay)
 
         conn.commit()
