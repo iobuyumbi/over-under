@@ -4922,9 +4922,12 @@
       "home_team": "Genk",
       "away_team": "O-H Leuven",
       "confidence": "close",
-      "result": "pending",
+      "result": "loss",
       "recorded_at": "2026-12-09T14:01:56.863154",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-12T00:10:24.699586",
+      "final_score": "0-2",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-12",
@@ -15846,9 +15849,12 @@
       "prediction": "over",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-09T13:53:17.947182",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-12T00:10:24.703186",
+      "final_score": "1-4",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-11",
@@ -69252,9 +69258,12 @@
       "prediction": "home_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-09T14:27:13.449306",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-12T00:10:24.707777",
+      "final_score": "1-3",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-11",
@@ -69297,9 +69306,12 @@
       "prediction": "home_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "loss",
       "recorded_at": "2026-12-09T14:27:13.583458",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-12T00:10:24.710972",
+      "final_score": "0-2",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-12",
@@ -72104,9 +72116,12 @@
       "prediction": "away_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-09T14:27:22.517768",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-12T00:10:24.715778",
+      "final_score": "1-4",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-11",
@@ -72197,9 +72212,12 @@
       "prediction": "away_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-09T14:27:22.790007",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-12T00:10:24.719343",
+      "final_score": "1-1",
+      "result_source": "soccerbase"
     },
     {
       "date": "2026-12-12",
