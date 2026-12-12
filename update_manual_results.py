@@ -78,37 +78,94 @@ _POSTPONED_API_STATUSES = frozenset({"PST", "CANC", "ABD", "SUSP", "WO", "AWD", 
 _fixture_cache = {}
 
 
-def _fixtures_for_date(date):
-    """Fixtures for a date (finished + voided), memoised for this run.
+def _team_match(predicted, candidate):
+    """Loose team-name match: either name contains the other."""
+    a, b = predicted.lower(), candidate.lower()
+    return a in b or b in a
 
-    Returns (fixtures, ok). ok is False when every API request for the date
-    failed, which lets callers tell "no result yet" apart from "API unreachable".
-    Fetching per date rather than per match keeps a backlog of unresolved rows
-    down to two API calls per distinct date instead of two per fixture.
+
+def _flashscore_fixtures_for_date(date):
+    """Finished matches for a date from Flashscore's free feed.
+
+    Returns (fixtures, covered). ``covered`` is True only when the date falls
+    inside the feed's ~8-day window, i.e. the source genuinely looked and either
+    found the card or found nothing -- as opposed to being unable to answer.
+    """
+    try:
+        from fetch_results import fetch_flashscore_results, FLASHSCORE_MAX_DAYS_BACK
+    except Exception as e:
+        print(f"  [warn] Flashscore source unavailable: {type(e).__name__}: {e}")
+        return [], False
+    try:
+        target = datetime.strptime(date, "%Y-%m-%d").date()
+    except ValueError:
+        return [], False
+    offset = (target - datetime.now().date()).days
+    if offset > 0 or offset < -FLASHSCORE_MAX_DAYS_BACK:
+        return [], False  # outside the feed's window; it cannot answer
+    fixtures = [
+        {"home": r["home_team"], "away": r["away_team"],
+         "score": r["score"], "not_played": False}
+        for r in fetch_flashscore_results(date)
+    ]
+    return fixtures, True
+
+
+def _api_fixtures_for_date(date):
+    """Finished + voided fixtures for a date from API-Football (needs a key)."""
+    url = f"https://{API_FOOTBALL_HOST}/fixtures"
+    headers = {"x-rapidapi-key": API_FOOTBALL_KEY, "x-rapidapi-host": API_FOOTBALL_HOST}
+    fixtures, ok = [], False
+    for status_param in ("FT", "PST-CANC-ABD-SUSP-WO-AWD-BT"):
+        params = {"date": date, "status": status_param}
+        try:
+            resp = requests.get(url, headers=headers, params=params, timeout=30)
+            resp.raise_for_status()
+        except (requests.Timeout, requests.ConnectionError, requests.HTTPError, requests.RequestException) as e:
+            print(f"  [warn] API fetch failed status={status_param} date={date}: {type(e).__name__}: {e}")
+            continue
+        try:
+            raw = resp.json().get("response", [])
+        except (ValueError, TypeError) as e:
+            print(f"  [warn] API parse error date={date}: {type(e).__name__}: {e}")
+            continue
+        ok = True
+        for fixture in raw:
+            try:
+                status_short = (fixture.get("fixture", {}).get("status", {}) or {}).get("short", "")
+                gh = fixture["goals"]["home"]
+                ga = fixture["goals"]["away"]
+                fixtures.append({
+                    "home": fixture["teams"]["home"]["name"],
+                    "away": fixture["teams"]["away"]["name"],
+                    "score": f"{gh}-{ga}" if gh is not None and ga is not None else None,
+                    "not_played": status_short in _POSTPONED_API_STATUSES,
+                })
+            except (ValueError, KeyError, TypeError) as e:
+                print(f"  [warn] API fixture parse error for {date}: {type(e).__name__}: {e}")
+    return fixtures, ok
+
+
+def _fixtures_for_date(date):
+    """Fixtures for a date from every available source, memoised for this run.
+
+    Each fixture is normalised to {"home", "away", "score", "not_played"} so the
+    paid API and the free Flashscore feed are interchangeable.  ``ok`` is True
+    when at least one source actually covered the date, which lets callers tell
+    "no result yet" apart from "nobody could answer".  Fetching per date rather
+    than per match keeps a backlog of unresolved rows down to a handful of
+    requests instead of two per fixture.
     """
     if date in _fixture_cache:
         return _fixture_cache[date]
-    fixtures = []
-    ok = False
+    fixtures, ok = [], False
     if API_FOOTBALL_KEY:
-        url = f"https://{API_FOOTBALL_HOST}/fixtures"
-        headers = {
-            "x-rapidapi-key": API_FOOTBALL_KEY,
-            "x-rapidapi-host": API_FOOTBALL_HOST,
-        }
-        for status_param in ("FT", "PST-CANC-ABD-SUSP-WO-AWD-BT"):
-            params = {"date": date, "status": status_param}
-            try:
-                resp = requests.get(url, headers=headers, params=params, timeout=30)
-                resp.raise_for_status()
-            except (requests.Timeout, requests.ConnectionError, requests.HTTPError, requests.RequestException) as e:
-                print(f"  [warn] API fetch failed status={status_param} date={date}: {type(e).__name__}: {e}")
-                continue
-            try:
-                fixtures.extend(resp.json().get("response", []))
-                ok = True
-            except (ValueError, TypeError) as e:
-                print(f"  [warn] API parse error date={date}: {type(e).__name__}: {e}")
+        api_fixtures, api_ok = _api_fixtures_for_date(date)
+        fixtures.extend(api_fixtures)
+        ok = ok or api_ok
+    fs_fixtures, fs_ok = _flashscore_fixtures_for_date(date)
+    fixtures.extend(fs_fixtures)
+    ok = ok or fs_ok
     _fixture_cache[date] = (fixtures, ok)
     return _fixture_cache[date]
 
@@ -116,26 +173,17 @@ def _fixtures_for_date(date):
 def fetch_online(date, home, away):
     """Look up one match. Returns a score string, POSTPONED_MARKER, or None."""
     fixtures, _ = _fixtures_for_date(date)
-    try:
-        for fixture in fixtures:
-            status_short = (fixture.get("fixture", {}).get("status", {}) or {}).get("short", "")
-            api_home = fixture["teams"]["home"]["name"]
-            api_away = fixture["teams"]["away"]["name"]
-            if (home.lower() in api_home.lower() or api_home.lower() in home.lower()) and \
-               (away.lower() in api_away.lower() or api_away.lower() in away.lower()):
-                if status_short in _POSTPONED_API_STATUSES:
-                    return POSTPONED_MARKER
-                gh = fixture["goals"]["home"]
-                ga = fixture["goals"]["away"]
-                if gh is not None and ga is not None:
-                    return f"{gh}-{ga}"
-    except (ValueError, KeyError, TypeError) as e:
-        print(f"  [warn] fetch_online parse error for {date} {home} vs {away}: {type(e).__name__}: {e}")
+    for fixture in fixtures:
+        if _team_match(home, fixture["home"]) and _team_match(away, fixture["away"]):
+            if fixture["not_played"]:
+                return POSTPONED_MARKER
+            if fixture["score"]:
+                return fixture["score"]
     return None
 
 
 def date_lookup_ok(date):
-    """True when the API answered for this date, so a missing score is meaningful."""
+    """True when some source covered this date, so a missing score is meaningful."""
     return _fixtures_for_date(date)[1]
 
 
@@ -175,25 +223,26 @@ def main():
 
     found_new = 0
     marked = 0
+    # Auto-fill runs on whatever source can answer: the paid API-Football when a
+    # key is present, and the free Flashscore feed (last ~8 days) otherwise.
     if not API_FOOTBALL_KEY:
-        print("  [warn] API_FOOTBALL_KEY not set — skipping auto-fill and NOT PLAYED marking.")
-    else:
-        for date, home, away in unresolved:
-            score = fetch_online(date, home, away)
-            if score:
-                csv_data[(date, home, away)] = score
-                found_new += 1
-                print(f"  [NEW] {date} {home} vs {away} = {score}")
+        print("  [info] API_FOOTBALL_KEY not set — using the free Flashscore feed only.")
+    for date, home, away in unresolved:
+        score = fetch_online(date, home, away)
+        if score:
+            csv_data[(date, home, away)] = score
+            found_new += 1
+            print(f"  [NEW] {date} {home} vs {away} = {score}")
 
-        # 3) Anything still blank past the grace window never produced a result.
-        #    Only rows whose date the API actually answered for are marked, so a
-        #    transient outage can't relabel real fixtures as never played.
-        stale_cutoff = (datetime.now() - timedelta(days=_STALE_DAYS)).strftime("%Y-%m-%d")
-        for key, score in csv_data.items():
-            if score or key[0] >= stale_cutoff or not date_lookup_ok(key[0]):
-                continue
-            csv_data[key] = NOT_PLAYED_MARKER
-            marked += 1
+    # 3) Anything still blank past the grace window never produced a result.
+    #    Only rows whose date a source actually answered for are marked, so a
+    #    transient outage can't relabel real fixtures as never played.
+    stale_cutoff = (datetime.now() - timedelta(days=_STALE_DAYS)).strftime("%Y-%m-%d")
+    for key, score in csv_data.items():
+        if score or key[0] >= stale_cutoff or not date_lookup_ok(key[0]):
+            continue
+        csv_data[key] = NOT_PLAYED_MARKER
+        marked += 1
 
     write_csv(csv_data)
 
@@ -204,7 +253,7 @@ def main():
     if added_rows:
         print(f"  CSV rows added (backfill): {added_rows}")
     print(f"  Blank past rows checked:   {len(unresolved)}")
-    print(f"  New scores (from API):     {found_new}")
+    print(f"  New scores (auto-filled):  {found_new}")
     print(f"  Marked NOT PLAYED:         {marked}")
     print(f"  Total CSV rows:            {len(csv_data)}")
     print(f"  CSV rows with score:       {len(csv_data) - blank - void}")
