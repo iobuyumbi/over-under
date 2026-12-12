@@ -7,6 +7,7 @@ import unittest
 from datetime import datetime, timedelta
 from unittest.mock import patch
 
+import backtest_shot_luck
 import collect_flashscore_stats
 import fetch_results
 import generate_weekly_report
@@ -617,6 +618,107 @@ class FlashscoreStatsTests(unittest.TestCase):
             conn.commit()
             self.assertIn("abc", collect_flashscore_stats.stored_ids(conn))
             conn.close()
+
+
+class ShotLuckBacktestTests(unittest.TestCase):
+    """The shot-luck back-test must measure the signal without hindsight."""
+
+    # Home plays three matches before the fixture being predicted, then the
+    # fixture itself and a later match -- neither of which may leak in.
+    MATCHES = [
+        {"date": "2026-12-01", "home_team": "Home", "away_team": "X",
+         "home_goals": 1, "away_goals": 0, "home_shots": 10, "away_shots": 5,
+         "home_sot": 5, "away_sot": 2},
+        {"date": "2026-12-03", "home_team": "Y", "away_team": "Home",
+         "home_goals": 0, "away_goals": 1, "home_shots": 8, "away_shots": 9,
+         "home_sot": 3, "away_sot": 4},
+        {"date": "2026-12-05", "home_team": "Home", "away_team": "Z",
+         "home_goals": 0, "away_goals": 1, "home_shots": 14, "away_shots": 6,
+         "home_sot": 7, "away_sot": 2},
+        {"date": "2026-12-10", "home_team": "Home", "away_team": "W",
+         "home_goals": 9, "away_goals": 0, "home_shots": 30, "away_shots": 1,
+         "home_sot": 20, "away_sot": 0},
+        {"date": "2026-12-12", "home_team": "Home", "away_team": "V",
+         "home_goals": 9, "away_goals": 0, "home_shots": 30, "away_shots": 1,
+         "home_sot": 20, "away_sot": 0},
+    ]
+
+    def test_expected_goals_prefers_shots_on_target(self):
+        self.assertAlmostEqual(backtest_shot_luck.expected_goals(None, 10), 3.2)
+        self.assertAlmostEqual(backtest_shot_luck.expected_goals(20, None), 2.2)
+        self.assertIsNone(backtest_shot_luck.expected_goals(None, None))
+
+    def test_team_luck_uses_only_past_matches(self):
+        index = backtest_shot_luck.build_team_index(self.MATCHES)
+        luck = backtest_shot_luck.team_luck(index, "Home", "2026-12-10")
+        self.assertEqual(luck["matches"], 3)
+        self.assertEqual(luck["goals"], 2)
+        expected = (5 + 4 + 7) * backtest_shot_luck.SOT_TO_GOAL
+        self.assertAlmostEqual(luck["expected"], round(expected, 2))
+        self.assertLess(luck["luck"], 0)
+
+    def test_team_luck_needs_enough_matches(self):
+        index = backtest_shot_luck.build_team_index(self.MATCHES)
+        self.assertIsNone(backtest_shot_luck.team_luck(index, "W", "2026-12-10"))
+
+    def test_build_team_index_orients_stats_per_side(self):
+        index = backtest_shot_luck.build_team_index(self.MATCHES)
+        # Y hosted Home 0-1: from Y's own point of view it scored 0.
+        self.assertEqual(index["y"][0]["gf"], 0)
+        self.assertEqual(index["home"][1]["gf"], 1)  # Home scored 1 as the away side
+
+    def test_alignment_maps_each_market_to_its_regression_direction(self):
+        due, lucky = {"luck_pm": -0.5}, {"luck_pm": 0.5}
+        a = backtest_shot_luck.alignment
+        self.assertTrue(a("over_under", "over", due, due))
+        self.assertFalse(a("over_under", "over", lucky, lucky))
+        self.assertTrue(a("over_under", "under", lucky, lucky))
+        self.assertTrue(a("btts", "yes", due, due))
+        self.assertTrue(a("btts", "no", lucky, lucky))
+        self.assertTrue(a("oo05", "home_team_goals", due, lucky))
+        self.assertFalse(a("oo05", "home_team_goals", lucky, due))
+        self.assertTrue(a("oo05", "away_team_goals", lucky, due))
+        self.assertTrue(a("home_win", None, due, lucky))
+        self.assertFalse(a("home_win", None, lucky, due))
+        self.assertIsNone(a("mystery", None, due, due))
+
+    def test_evaluate_joins_picks_to_prior_shot_history(self):
+        matches = []
+        for day in ("01", "03", "05"):
+            matches.append({
+                "date": f"2026-12-{day}", "home_team": "Alpha", "away_team": "Beta",
+                "home_goals": 1, "away_goals": 1, "home_shots": 10, "away_shots": 10,
+                "home_sot": 5, "away_sot": 5,
+            })
+        index = backtest_shot_luck.build_team_index(matches)
+        history = {"oo05": [{"date": "2026-12-10", "home_team": "Alpha",
+                             "away_team": "Beta", "prediction": "home_team_goals",
+                             "result": "win"}]}
+        per_market, _ = backtest_shot_luck.evaluate(history, index)
+        # Alpha: 3 goals on 15 shots on target (expected 4.8) -> due to score,
+        # so the over-0.5 pick is aligned and the win lands in that bucket.
+        self.assertEqual(per_market["oo05"]["usable"], 1)
+        self.assertEqual(per_market["oo05"]["aligned"]["win"], 1)
+
+    def test_evaluate_excludes_picks_without_shot_history(self):
+        index = backtest_shot_luck.build_team_index(self.MATCHES)
+        history = {"oo05": [{"date": "2026-12-10", "home_team": "Gamma",
+                             "away_team": "Delta", "prediction": "home_team_goals",
+                             "result": "win"}]}
+        per_market, _ = backtest_shot_luck.evaluate(history, index)
+        self.assertEqual(per_market["oo05"]["usable"], 0)
+        self.assertEqual(per_market["oo05"]["no_history"], 1)
+
+    def test_two_prop_z_signs_and_guards(self):
+        self.assertGreater(backtest_shot_luck.two_prop_z(60, 100, 40, 100), 0)
+        self.assertLess(backtest_shot_luck.two_prop_z(30, 100, 50, 100), 0)
+        self.assertAlmostEqual(backtest_shot_luck.two_prop_z(50, 100, 50, 100), 0.0)
+        self.assertIsNone(backtest_shot_luck.two_prop_z(1, 0, 1, 0))
+
+    def test_team_names_match_loosely_but_not_across_clubs(self):
+        self.assertEqual(backtest_shot_luck.normalize_team("Hamburger SV"), "hamburger sv")
+        self.assertTrue(backtest_shot_luck.teams_match("Hamburg", "Hamburger SV"))
+        self.assertFalse(backtest_shot_luck.teams_match("Arsenal", "Aston Villa"))
 
 
 if __name__ == "__main__":
