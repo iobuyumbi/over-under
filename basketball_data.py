@@ -63,37 +63,65 @@ BBALL_HEADERS = {
 # BBL, Serie A, Super League) are qualified with their country so we do not
 # accidentally pull in Bulgaria's NBL, Chile's LNB, etc.
 MAJOR_BBALL_LEAGUES = (
-    # International / continental
-    "euroleague", "eurocup", "champions league",
-    # USA
-    "usa: nba", "usa: ncaa", "usa: nba g league", "usa: wnba",
-    # Spain
-    "spain: liga acb", "spain: liga endesa",
-    # Italy
-    "italy: serie a", "italy: legabasket",
-    # Germany
+    # --- Continental club competitions ---
+    "euroleague", "eurocup", "europe: champions league",
+    "champions league americas", "aba league", "adriatic",
+    "bnxt league", "latvian-estonian",
+    # --- USA ---
+    "usa: nba", "usa: ncaa", "usa: nba g league",
+    # --- Top European domestic leagues ---
+    "spain: acb", "spain: liga acb", "spain: liga endesa",
+    "italy: lega a", "italy: legabasket",
     "germany: bbl",
-    # France
-    "france: lnb", "france: pro a",
-    # Australia
-    "australia: nbl",
-    # China
-    "china: cba",
-    # Turkey
-    "turkey: bsl", "turkey: super league",
-    # Greece
-    "greece: gbl", "greece: basket league",
-    # Russia
+    "france: lnb", "france: pro a", "france: betclic",
+    "turkey: super lig", "turkey: bsl",
+    "greece: basket league", "greece: gbl",
     "russia: vtb",
-    # Israel
-    "israel: bsl", "israel: winner league",
-    # Argentina
-    "argentina: liga a", "argentina: lnb",
-    # Lithuania
+    "israel: super league", "israel: winner league",
+    "poland: basket liga",
     "lithuania: lkl",
-    # Adriatic
-    "aba league", "adriatic",
+    "czech republic: nbl",
+    "hungary: nb i. a",
+    "sweden: basketligan",
+    "finland: korisliiga",
+    "croatia: premijer liga",
+    "slovenia: liga otp banka",
+    "romania: divizia a",
+    "bulgaria: nbl",
+    "ukraine: fbu superleague",
+    "austria: superliga",
+    "portugal: lpb",
+    "denmark: basketligaen",
+    "norway: blno",
+    "iceland: premier league",
+    "united kingdom: slb",
+    # --- Asia / Oceania ---
+    "china: cba", "japan: b.league", "south korea: kbl",
+    "lebanon: division 1",
+    "australia: nbl",
+    # --- Americas ---
+    "argentina: liga a", "brazil: nbb", "uruguay: liga uruguaya",
+    "chile: lnb",
+    # --- Women's top leagues (top division only) ---
+    "china: wcba", "japan: w league", "south korea: wkbl",
+    "spain: liga femenina", "italy: serie a1 women",
+    "france: lfb", "germany: dbbl",
+    "turkey: kbsl", "greece: wbl",
+    "russia: premier league women",
+    "israel: wbl", "czech republic: zbl",
+    "slovenia: 1. skl", "romania: liga national",
+    "ukraine: superleague women", "portugal: lfb",
+    "belgium: top division", "netherlands: wbl",
+    "lithuania: moteru lyga", "slovakia: extraliga",
+    "kosovo: superliga", "belarus: premier league women",
+    "bosnia", "north macedonia: prva liga women",
+    "new zealand: tauihi", "argentina: liga femenina women",
+    "australia: wnbl",
 )
+
+# Competitions to drop even when a broad whitelist key above would match them.
+# Women's leagues are intentionally kept; this only prunes youth and 3x3.
+BBALL_EXCLUDED_LEAGUES = ("u21", "espoirs", "youth", "3x3")
 
 _session = None
 
@@ -227,10 +255,12 @@ def fetch_day_cards(offset, use_cache=True):
 # League filtering
 # ---------------------------------------------------------------------------
 def is_major_league(league_name):
-    """True when the league is one of the major basketball competitions."""
+    """True when the league is one of the major senior men's competitions."""
     if not league_name:
         return False
     text = league_name.lower()
+    if any(bad in text for bad in BBALL_EXCLUDED_LEAGUES):
+        return False
     return any(keyword in text for keyword in MAJOR_BBALL_LEAGUES)
 
 

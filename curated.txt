@@ -1,6 +1,8 @@
 ✦ CURATED PICKS · 2026-12-14
   Input reports:
+    OU   → over_under_vip_report_2026-12-14.txt
     BTTS → btts_vip_report_2026-12-14.txt
+    HW   → home_win_vip_report_2026-12-14.txt
 
   Calibrated from the 30/08/2026 8/8 winning 28.56-odds accumulator:
     • Tier: Premium/Solid only (Watchlist dropped)
@@ -11,8 +13,10 @@
     • Conservative league keywords (MLS / Mexican / Bulgarian / Conference N&S etc.) → blocked
     • Today only (2026-12-14)
 
-━━━ OVER / UNDER 2.5  (0 accepted) ━━━
-  (none)
+━━━ OVER / UNDER 2.5  (1 accepted) ━━━
+   1. ✅ Juventus vs Monza  (Italian Serie A)
+      Over 2.5 · High 77.3% · xG 2.84–1.24
+      Stake 2.0% @ 2.0  ·  EV +54.6c/$  ·  Edge +54.6%
 
 ━━━ BTTS (Yes / No)  (1 accepted) ━━━
    1. ✅ Eldense vs FC Andorra  (Spanish Segunda)
@@ -22,8 +26,8 @@
 ━━━ HOME WIN  (0 accepted) ━━━
   (none)
 
-📊 Summary: 1 curated picks
-   Parsed total: 6   Rejected: 5   Accepted: 1
+📊 Summary: 2 curated picks
+   Parsed total: 22   Rejected: 20   Accepted: 2
 
 ---
 For informational purposes only · Gamble responsibly
