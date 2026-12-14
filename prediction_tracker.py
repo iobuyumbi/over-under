@@ -29,10 +29,13 @@ MARKET_UNDER25 = "under25"
 MARKET_BTTS_YES = "btts_yes"
 MARKET_BTTS_NO = "btts_no"
 MARKET_OVER05_TG = "over05_tg"
+MARKET_BB_HOME_WIN = "bb_home_win"
+MARKET_BB_Q4_UNDER = "bb_q4_under"
 SUPPORTED_MARKETS = frozenset({
     MARKET_HOME_WIN, MARKET_OVER25, MARKET_UNDER25,
     MARKET_BTTS_YES, MARKET_BTTS_NO,
     MARKET_OVER05_TG,
+    MARKET_BB_HOME_WIN, MARKET_BB_Q4_UNDER,
 })
 
 # User-facing label helpers
@@ -63,6 +66,8 @@ def market_short_label(market_label):
         "btts_no": "BTTS-", "bttsno": "BTTS-", "no": "BTTS-",
         "over05_tg": "O0.5TG", "over_0.5_team_goal": "O0.5TG",
         "oo05": "O0.5TG", "o0.5tg": "O0.5TG",
+        "bb_home_win": "BB-HW", "bb_homewin": "BB-HW",
+        "bb_q4_under": "Q4U", "q4_under": "Q4U", "q4under": "Q4U",
     }
     return mapping.get(key, str(market_label or "").strip())
 
@@ -869,6 +874,22 @@ def oo05_key(pick):
     )
 
 
+def bb_home_win_key(pick):
+    """Basketball home-win dedup key: date + teams (no draws in hoops)."""
+    return (pick["date"], pick.get("home_team", pick.get("home")),
+            pick.get("away_team", pick.get("away")))
+
+
+def bb_q4_under_key(pick):
+    """Basketball Q4-under dedup key: date + teams + line."""
+    return (
+        pick["date"],
+        pick.get("home_team", pick.get("home")),
+        pick.get("away_team", pick.get("away")),
+        str(pick.get("line", "")),
+    )
+
+
 def _pick_better(existing, new):
     """Prefer settled results; otherwise keep the most recent entry."""
     existing_settled = existing.get("result") in SETTLED_RESULTS
@@ -969,7 +990,8 @@ def add_to_manual_results_csv(date_str, home_team, away_team):
 
 
 def load_history():
-    default = {"home_win": [], "over_under": [], "btts": [], "oo05": [], "stats": {}}
+    default = {"home_win": [], "over_under": [], "btts": [], "oo05": [],
+               "bb_home_win": [], "bb_q4_under": [], "stats": {}}
     if not os.path.exists(HISTORY_FILE):
         return default
     try:
@@ -1187,6 +1209,80 @@ def record_predictions(date_str, home_win_picks=None, over_under_picks=None, btt
     if added > 0:
         save_history(history)
         print(f"[OK] Recorded {added} new predictions for {date_str}")
+
+    return {"added": added, "skipped": skipped}
+
+
+def record_basketball_predictions(date_str, bb_home_win_picks=None, bb_q4_under_picks=None):
+    """Record basketball predictions (Home Win and/or 4th Quarter Under).
+
+    Mirrors record_predictions() but for the two basketball markets.  Picks
+    are stored under the "bb_home_win" and "bb_q4_under" history keys.  The
+    static/statistical block logic is skipped for basketball (the football
+    blocklists are sport-specific); basketball picks are always published.
+    """
+    history = load_history()
+    existing_bb_hw = {bb_home_win_key(p) for p in history.get("bb_home_win", [])}
+    existing_bb_q4 = {bb_q4_under_key(p) for p in history.get("bb_q4_under", [])}
+    added = 0
+    skipped = 0
+
+    if bb_home_win_picks:
+        for pick in bb_home_win_picks:
+            home = pick.get("home", pick.get("home_team", ""))
+            away = pick.get("away", pick.get("away_team", ""))
+            entry = {
+                "date": pick.get("date", date_str),
+                "type": "bb_home_win",
+                "sport": "basketball",
+                "league": pick.get("league"),
+                "home_team": home,
+                "away_team": away,
+                "confidence": pick.get("confidence", MEDIUM),
+                "prob": pick.get("prob"),
+                "result": "pending",
+                "recorded_at": datetime.now().isoformat(),
+                "published": True,
+            }
+            key = bb_home_win_key(entry)
+            if key in existing_bb_hw:
+                skipped += 1
+                continue
+            history.setdefault("bb_home_win", []).append(entry)
+            existing_bb_hw.add(key)
+            added += 1
+
+    if bb_q4_under_picks:
+        for pick in bb_q4_under_picks:
+            home = pick.get("home", pick.get("home_team", ""))
+            away = pick.get("away", pick.get("away_team", ""))
+            line = pick.get("line")
+            entry = {
+                "date": pick.get("date", date_str),
+                "type": "bb_q4_under",
+                "sport": "basketball",
+                "league": pick.get("league"),
+                "home_team": home,
+                "away_team": away,
+                "prediction": "under",
+                "line": line,
+                "confidence": pick.get("confidence", MEDIUM),
+                "prob": pick.get("prob"),
+                "result": "pending",
+                "recorded_at": datetime.now().isoformat(),
+                "published": True,
+            }
+            key = bb_q4_under_key(entry)
+            if key in existing_bb_q4:
+                skipped += 1
+                continue
+            history.setdefault("bb_q4_under", []).append(entry)
+            existing_bb_q4.add(key)
+            added += 1
+
+    if added > 0:
+        save_history(history)
+        print(f"[OK] Recorded {added} new basketball predictions for {date_str}")
 
     return {"added": added, "skipped": skipped}
 

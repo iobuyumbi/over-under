@@ -261,3 +261,63 @@ OO05_WEIGHT_EDGE = 0.20
 
 OO05_TIER_PREMIUM_CUTOFF = 0.65
 OO05_TIER_SOLID_CUTOFF = 0.55
+
+# =============================================================================
+# BASKETBALL  (Home Win  &  4th Quarter Under)
+# =============================================================================
+BBALL_CACHE_DB = "basketball_cache.db"
+BBALL_RESULTS_DB = "basketball_results.db"
+
+# Minimum games of form history before a team's numbers are trusted.
+# The Flashscore day feed only reaches ~8 days back, so a team typically has
+# 2-4 games in the store; 2 is the floor that still gives a usable signal.
+BBALL_MIN_DATA_GAMES = 2
+
+# Shrinkage: pull a team's raw stats this far toward the league average so a
+# thin sample (early season) cannot masquerade as a real edge.
+BBALL_SHRINKAGE_WEIGHT = 0.55
+
+# ----- Home Win -----
+BB_HW_MAX_SCORE = 10
+BB_HW_MIN_DATA_GAMES = 2
+BB_HW_MIN_MODEL_PROB = 0.60
+BB_HW_MIN_STRENGTH_GAP = 4.0          # avg point-diff edge (home - away)
+BB_HW_TIER_PREMIUM_CUTOFF = 0.72
+BB_HW_TIER_SOLID_CUTOFF = 0.62
+BB_HW_BANKER_MIN_PROB = 0.82
+
+# Form gate: favour a home side whose recent win rate clears this bar, against
+# an opponent below it.  Mirrors the football "favourite >50% vs <50%" rule.
+BB_HW_HOME_WIN_PCT_MIN = 0.55
+BB_HW_AWAY_WIN_PCT_MAX = 0.50
+
+# ----- 4th Quarter Under -----
+# Default line: Under 55.5 combined Q4 points.  League-specific overrides live
+# in BB_Q4_LINE_BY_LEAGUE (keyed by a case-insensitive substring of the league
+# name).  NBA empirically sits around 55.3, so 55.5 is the global default.
+BB_Q4_DEFAULT_LINE = 55.5
+BB_Q4_LINE_BY_LEAGUE = {
+    "nba": 55.5,
+    "ncaa": 52.5,
+    "euroleague": 41.5,
+    "eurocup": 42.5,
+    "liga acb": 43.5,
+    "liga endesa": 43.5,
+    "serie a": 43.5,
+    "bbl": 46.5,
+    "lnb": 44.5,
+    "pro a": 44.5,
+    "nbl": 48.5,
+    "cba": 51.5,
+    "bsl": 45.5,
+}
+BB_Q4_MAX_SCORE = 10
+BB_Q4_MIN_DATA_GAMES = 2
+# Model probability that the combined Q4 total lands under the line.
+BB_Q4_MIN_MODEL_PROB = 0.58
+BB_Q4_TIER_PREMIUM_CUTOFF = 0.72
+BB_Q4_TIER_SOLID_CUTOFF = 0.62
+
+# How far under the line the combined expected Q4 total must sit for the edge
+# to count (points of buffer).
+BB_Q4_EDGE_BUFFER = 2.0

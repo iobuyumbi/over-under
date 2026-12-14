@@ -4,6 +4,41 @@ Consolidated archive of generated reports (newest first): weekly/monthly
 performance reports plus a compact per-day digest of the market picks.
 Maintained automatically by `consolidate_reports.py` -- do not edit by hand.
 
+<!-- report: daily 2026-12-14 -->
+## Daily Picks — 2026-12-14
+
+### Over/Under 2.5  (2)
+  ✅ Juventus vs Monza (Italian Serie A) — Over 2.5 · High 77.3%
+  ✅ Eldense vs FC Andorra (Spanish Segunda) — Over 2.5 · High 69.2%
+
+### BTTS  (2)
+  ✅ Eldense vs FC Andorra (Spanish Segunda) — BTTS Yes · High 70.9%
+  ✅ Guadalajara vs Cruz Azul (Mexican Primera Apertura) — BTTS Yes · High 59.9%
+
+### Home Win  (3)
+  👀 Juventus vs Monza (Italian Serie A) — Home Win · High 94.2%
+  👀 Benfica vs Braga (Portuguese Liga) — Home Win · High 88.8%
+  👀 Karpaty Lvov vs Kryvbas (Ukrainian League) — Home Win · High 87.5%
+
+### Team Goals Over 0.5  (16)
+  🔥 Juventus vs Monza (Italian Serie A) — Home to Score · High 96.3%
+  ✅ Atalanta vs Genoa (Italian Serie A) — Home to Score · High 87.3%
+  ✅ Teplice vs Sparta Prague (Czech Liga) — Home to Score · Low 56.0%
+  ✅ Piast Gliwice vs Zaglebie Lubin (Polish Ekstraklasa) — Home to Score · High 84.4%
+  ✅ Eldense vs FC Andorra (Spanish Segunda) — Home to Score · High 85.6%
+  ✅ H. Haifa vs H Beer Sheva (Israeli League) — Home to Score · High 78.3%
+  ✅ Guadalajara vs Cruz Azul (Mexican Primera Apertura) — Home to Score · High 79.6%
+  ✅ Hull vs Tottenham (Premier League) — Away to Score · Medium 65.0%
+  ✅ Zlin vs Viktoria Plzen (Czech Liga) — Away to Score · High 87.3%
+  ✅ Gazisehir vs Besiktas (Turkish Super Lig) — Away to Score · High 88.8%
+  ✅ Piast Gliwice vs Zaglebie Lubin (Polish Ekstraklasa) — Away to Score · Medium 65.4%
+  ✅ Otelul Galati vs Petrolul (Romanian Liga 1) — Away to Score · Medium 73.6%
+  ✅ Loko. Zagreb vs Dinamo Zagreb (Croatian HNL) — Away to Score · High 81.0%
+  ✅ Eldense vs FC Andorra (Spanish Segunda) — Away to Score · High 78.8%
+  ✅ H. Haifa vs H Beer Sheva (Israeli League) — Away to Score · High 81.0%
+  ✅ Aveley vs Enfield T (Ryman Premier) — Away to Score · High 80.0%
+
+
 <!-- report: daily 2026-12-12 -->
 ## Daily Picks — 2026-12-12
 
