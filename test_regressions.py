@@ -10,6 +10,7 @@ from unittest.mock import patch
 import backtest_shot_luck
 import basketball_data
 import basketball_q4_under
+import btts_soccerbase
 import collect_flashscore_stats
 import fetch_results
 import generate_weekly_report
@@ -951,6 +952,92 @@ class OO05VenueStreakGateTests(unittest.TestCase):
         )
         self.assertTrue(passed)
         self.assertTrue(label.startswith("overall_"))
+
+
+class O25TipsOverHardGateTests(unittest.TestCase):
+    """Over 2.5 must satisfy all six published over25tips.com conditions."""
+
+    def _conditions(self, home_3, away_3):
+        return over25_soccerbase._o25tips_over_conditions(home_3, away_3)
+
+    def test_all_six_conditions_pass(self):
+        # home: 8 total goals, 2 of 3 over 2.5 -> H1, H2 pass
+        # away: 9 total, last match 4 goals, scored 3/3, 2 of 3 over 2.5 -> A1-A4
+        home_3 = [(3, 1), (2, 1), (1, 0)]
+        away_3 = [(2, 2), (2, 1), (1, 1)]
+        ok, conditions = self._conditions(home_3, away_3)
+        self.assertTrue(ok)
+        self.assertTrue(all(conditions.values()))
+
+    def test_home_goal_total_below_seven_fails_h1(self):
+        home_3 = [(1, 0), (1, 0), (1, 0)]
+        away_3 = [(2, 2), (2, 1), (1, 1)]
+        ok, conditions = self._conditions(home_3, away_3)
+        self.assertFalse(ok)
+        self.assertFalse(conditions["H1"])
+
+    def test_home_over_frequency_below_two_fails_h2(self):
+        home_3 = [(4, 0), (2, 0), (1, 0)]  # 7 total (H1 ok) but only 1 over 2.5
+        away_3 = [(2, 2), (2, 1), (1, 1)]
+        ok, conditions = self._conditions(home_3, away_3)
+        self.assertFalse(ok)
+        self.assertTrue(conditions["H1"])
+        self.assertFalse(conditions["H2"])
+
+    def test_away_last_match_below_two_goals_fails_a2(self):
+        home_3 = [(3, 1), (2, 1), (1, 0)]
+        away_3 = [(1, 0), (2, 1), (2, 1)]  # previous away match had 1 goal
+        ok, conditions = self._conditions(home_3, away_3)
+        self.assertFalse(ok)
+        self.assertFalse(conditions["A2"])
+
+    def test_away_blank_in_majority_fails_a3(self):
+        home_3 = [(3, 1), (2, 1), (1, 0)]
+        away_3 = [(0, 2), (0, 2), (1, 1)]  # scored in only 1 of 3
+        ok, conditions = self._conditions(home_3, away_3)
+        self.assertFalse(ok)
+        self.assertFalse(conditions["A3"])
+
+    def test_empty_away_form_does_not_crash_and_fails(self):
+        # A side with no venue form on record must not raise on away_3[0];
+        # the gate closes (A2 unconfirmable) instead of crashing the engine.
+        ok, conditions = self._conditions([(3, 1), (2, 1), (1, 0)], [])
+        self.assertFalse(ok)
+        self.assertFalse(conditions["A2"])
+
+
+class BTTSHotVenueGateTests(unittest.TestCase):
+    """BTTS Yes needs at least one side with a perfect over-2.5 venue record."""
+
+    def _gate(self, home_6, away_6):
+        return btts_soccerbase._hot_venue_over_gate(home_6, away_6)
+
+    def test_home_six_of_six_over_25_passes(self):
+        passed, details = self._gate([(2, 1)] * 6, [(1, 1)] * 6)
+        self.assertTrue(passed)
+        self.assertTrue(details["hot_venue_home"])
+        self.assertFalse(details["hot_venue_away"])
+
+    def test_away_short_perfect_sample_passes(self):
+        passed, details = self._gate([(1, 1)] * 6, [(2, 1)] * 5)
+        self.assertTrue(passed)
+        self.assertTrue(details["hot_venue_away"])
+
+    def test_four_of_four_minimum_window_passes(self):
+        passed, _ = self._gate([(2, 1)] * 4, [(1, 1)] * 4)
+        self.assertTrue(passed)
+
+    def test_neither_side_hot_fails(self):
+        passed, details = self._gate([(1, 1)] * 6, [(1, 0)] * 6)
+        self.assertFalse(passed)
+        self.assertTrue(details["hot_venue_evaluated"])
+
+    def test_too_little_venue_data_does_not_block(self):
+        # Neither side has the minimum venue games to judge a perfect record,
+        # so the requirement is skipped rather than failing the pick.
+        passed, details = self._gate([(1, 1)] * 3, [(1, 1)] * 3)
+        self.assertTrue(passed)
+        self.assertFalse(details["hot_venue_evaluated"])
 
 
 class CautionTrackingTests(unittest.TestCase):

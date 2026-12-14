@@ -91,6 +91,17 @@ NON_BTTS_MIN_6 = 3
 # combined "total goals >= 18" rule needs BOTH legs busy; this is the OR case.
 OVER_SCORED_OR_CONCEDED_MIN_6 = 10
 
+# over25tips.com's published Over-2.5 ruleset is six conditions. They are already
+# scored inside apply_over_algorithm(); this flag additionally makes all six
+# MANDATORY — an Over pick only qualifies when every condition holds:
+#   H1 home team 7+ goals across its last 3 home matches
+#   H2 2 or 3 of the home side's last 3 home matches ended over 2.5
+#   A1 away team 7+ goals across its last 3 away matches
+#   A2 the away side's previous match had 2+ goals in total
+#   A3 the away side scored in 2 or 3 of its last 3 matches
+#   A4 2 or 3 of the away side's last 3 away matches ended over 2.5
+O25TIPS_OVER_HARD_GATE = True
+
 # Lambda thresholds
 # Over gate raised 2.75 -> 3.10 (combined-lambda equivalent of a ~60% model
 # Over probability). Settled Over 2.5 picks at >=60% model probability have
@@ -207,6 +218,15 @@ DEFAULT_ODDS_BTTS_NO = 1.85
 MIN_O25TIPS_BTTS_YES_POINTS = 7.0
 MAX_O25TIPS_BTTS_NO_POINTS = 3.0
 O25TIPS_FORM_WINDOW = 6
+
+# BTTS Yes must also clear a venue "heat" requirement (mirrors the OO0.5
+# perfect-venue gate): at least one side must have EVERY one of its last venue
+# games (home side at home, away side away) end over 2.5. Judged over the
+# longest window on record (6/6, 5/5 or 4/4); fewer than 4 venue games cannot
+# satisfy it, and the requirement is skipped when no side has enough data.
+BTTS_YES_REQUIRE_HOT_VENUE = True
+BTTS_HOT_VENUE_WINDOW = 6
+BTTS_HOT_VENUE_MIN_GAMES = 4
 
 BTTS_WEIGHT_RULES = 0.40
 BTTS_WEIGHT_MODEL = 0.40

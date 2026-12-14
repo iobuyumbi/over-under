@@ -42,6 +42,9 @@ from config import (
     BTTS_MIN_6,
     NON_BTTS_MIN_6,
 
+    # over25tips.com Over-2.5 six-condition hard gate
+    O25TIPS_OVER_HARD_GATE,
+
     # One-sided goal volume (scored OR opponent conceded, last 6)
     OVER_SCORED_OR_CONCEDED_MIN_6,
 
@@ -1073,6 +1076,30 @@ def _one_sided_home_blank_away_midrange_veto(home_3, away_3):
 # =============================================================================
 # OVER 2.5 ALGORITHM (10-Check Rules + Overall Form)
 # =============================================================================
+def _o25tips_over_conditions(home_3, away_3):
+    """over25tips.com's published Over-2.5 algorithm as six named conditions.
+
+    home_3 / away_3 are VENUE form (home team at home, away team away). The
+    scored rule set in apply_over_algorithm() already reports each of these
+    under a prose name; this helper lets the qualification gate require all six
+    at once (O25TIPS_OVER_HARD_GATE). Thresholds mirror the scored rules exactly
+    — thin-data scaling included — so the gate and the board never disagree.
+
+    Returns (all_passed, {H1..A4: bool}).
+    """
+    home_3, away_3 = home_3 or [], away_3 or []
+    hn3, an3 = len(home_3), len(away_3)
+    conditions = {
+        "H1": sum(gf + ga for gf, ga in home_3) >= _thin_total(7, 3, hn3),
+        "H2": sum(1 for gf, ga in home_3 if gf + ga > 2.5) >= _thin_count(2, 3, hn3),
+        "A1": sum(gf + ga for gf, ga in away_3) >= _thin_total(7, 3, an3),
+        "A2": bool(away_3) and (away_3[0][0] + away_3[0][1]) >= 2,
+        "A3": sum(1 for gf, _ in away_3 if gf > 0) >= _thin_count(2, 3, an3),
+        "A4": sum(1 for gf, ga in away_3 if gf + ga > 2.5) >= _thin_count(2, 3, an3),
+    }
+    return all(conditions.values()), conditions
+
+
 def apply_over_algorithm(home_3, away_3, home_6, away_6, home_overall_6=None, away_overall_6=None):
     if len(home_3) < 2 or len(away_3) < 2:
         return None, None, {"error": "Insufficient data"}, False
@@ -1851,6 +1878,9 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
         if _chaos_rule_over(home_6, away_6):
             over_score += 1
 
+        # over25tips.com Over-2.5 algorithm: all six published conditions must hold.
+        o25tips_over_ok, o25tips_over_checks = _o25tips_over_conditions(home_3, away_3)
+
         home_btts_6 = _count_btts(home_6)
         away_btts_6 = _count_btts(away_6)
         home_non_btts_6 = _count_non_btts(home_6)
@@ -1969,6 +1999,7 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
 
         over_qualifies = (
             bool(over_passed) and over_score >= over_min_score and over_gate
+            and (o25tips_over_ok or not O25TIPS_OVER_HARD_GATE)
             and btts_gate and venue_over_gate and not recent_cold_over_block
             and not h2h_over_blocked and not h2h_over_blocked_2
             and not scoring_drought_veto and not defensive_wall_veto
@@ -2183,6 +2214,8 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
                     "data_mult": round(data_mult, 2),
                     "weak_league_mult": round(league_mult, 2),
                     "regression_mult": round(over_regression_penalty, 2),
+                    "o25tips_over_ok": o25tips_over_ok,
+                    "o25tips_over_conditions": o25tips_over_checks,
                     "min_score_threshold": over_min_score,
                 },
                 "under": {
