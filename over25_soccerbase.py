@@ -93,6 +93,7 @@ from scraping import (
     _count_btts,
     _count_non_btts,
     _count_over25,
+    world_telegram_name,
 )
 
 # ─── Prediction tracker I/O ───────────────────────────────────────────────
@@ -2690,7 +2691,7 @@ def main():
     print("\n===EMAIL_START===")
     print(free_report)
     print("===EMAIL_END===")
-    write_telegram_section(telegram_report, "ou_telegram.txt")
+    write_telegram_section(telegram_report, world_telegram_name("ou_telegram.txt"))
 
     # Save detailed report to file
     detailed_report_path = f"over_under_vip_report_{base_date}.txt"

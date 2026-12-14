@@ -95,6 +95,10 @@ ou.txt
 hw.txt
 btts.txt
 oo05.txt
+ou_world.txt
+hw_world.txt
+btts_world.txt
+oo05_world.txt
 bb_hw.txt
 bb_q4.txt
 telegram.txt
@@ -114,6 +118,13 @@ soccerbase_cache*.zip
 !oo05_telegram.txt
 !bb_hw_telegram.txt
 !bb_q4_telegram.txt
+# World-league sections (SOCCER_SOURCE=flashscore pass): same reasoning - the
+# CI publish-daily job merges these into the free/VIP board, so they must be
+# committed even though the generic *_telegram*.txt rule above ignores them.
+!ou_telegram_world.txt
+!btts_telegram_world.txt
+!hw_telegram_world.txt
+!oo05_telegram_world.txt
 
 # --- GitHub Actions self-hosted runner ---
 # NEVER commit a runner folder to git. It contains:

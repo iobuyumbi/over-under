@@ -19,12 +19,37 @@ overlapping schedules and merging cache write access needs its own
 concurrency review first.
 """
 
+import os
 import re
 import logging
 
 from bs4 import BeautifulSoup
 
 logger = logging.getLogger(__name__)
+
+
+def _world_soccer_enabled():
+    """True when SOCCER_SOURCE=flashscore, routing fixtures/form to soccer_data.
+
+    Default ("soccerbase") keeps today's behaviour exactly.  The world pass is
+    run as a second engine invocation with this env var set, so the European
+    leagues keep their richer Soccerbase history while the worldwide leagues
+    Soccerbase omits (Egypt, Oman, ...) are added from the Flashscore feed.
+    """
+    return os.getenv("SOCCER_SOURCE", "soccerbase").strip().lower() == "flashscore"
+
+
+def world_telegram_name(base_name):
+    """Section filename for the active source.
+
+    The world pass writes a distinct file (``ou_world_telegram.txt``) so it does
+    not overwrite the Soccerbase pass's section; build_telegram_daily.py then
+    merges the two into one market.  Default source returns base_name unchanged.
+    """
+    if not _world_soccer_enabled():
+        return base_name
+    stem, dot, ext = base_name.partition(".")
+    return f"{stem}_world{dot}{ext}"
 
 
 def _thin_count(needed, of_window, available):
@@ -46,7 +71,16 @@ def _thin_total(goal_sum, of_window, available):
 
 
 def fetch_soccerbase_fixtures(date_str, fetch_fn):
-    """Scrape the fixtures/results list for a given date.
+    """Fixtures for a day, from whichever source SOCCER_SOURCE selects."""
+    if _world_soccer_enabled():
+        import soccer_data
+
+        return soccer_data.fetch_fixtures(date_str)
+    return _scrape_soccerbase_fixtures(date_str, fetch_fn)
+
+
+def _scrape_soccerbase_fixtures(date_str, fetch_fn):
+    """Scrape the Soccerbase fixtures/results list for a given date.
 
     fetch_fn: the calling engine's own fetch(url) wrapper (bound to its
     session/cache), so each engine keeps its own caching behavior.
@@ -129,7 +163,16 @@ def fetch_soccerbase_fixtures(date_str, fetch_fn):
 
 
 def fetch_soccerbase_team_results(team_id, fetch_fn):
-    """Scrape a team's recent results.
+    """A team's recent results, from whichever source SOCCER_SOURCE selects."""
+    if _world_soccer_enabled():
+        import soccer_data
+
+        return soccer_data.team_results(team_id)
+    return _scrape_soccerbase_team_results(team_id, fetch_fn)
+
+
+def _scrape_soccerbase_team_results(team_id, fetch_fn):
+    """Scrape a team's recent results from Soccerbase.
 
     Returns dicts with gf/ga/total/is_home/result/date_str/opponent_team_id.
     "total" and "result" are included for every engine (a harmless extra

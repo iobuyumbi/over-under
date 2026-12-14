@@ -100,6 +100,7 @@ from scraping import (
     _count_non_btts,
     _count_clean_sheets,
     _count_failed_to_score,
+    world_telegram_name,
 )
 
 from prediction_tracker import (
@@ -2104,7 +2105,7 @@ def main():
     print("\n===EMAIL_START===")
     print(free_report)
     print("===EMAIL_END===")
-    write_telegram_section(telegram_report, "btts_telegram.txt")
+    write_telegram_section(telegram_report, world_telegram_name("btts_telegram.txt"))
 
     vip_path = f"btts_vip_report_{base_date}.txt"
     with open(vip_path, "w", encoding="utf-8") as f:

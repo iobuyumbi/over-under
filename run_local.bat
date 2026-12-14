@@ -270,8 +270,8 @@ echo.
 type telegram.txt
 echo.
 echo ============================================================
-echo  Files: ou.txt, hw.txt, btts.txt, oo05.txt, bb_hw.txt, bb_q4.txt, telegram.txt, curated.txt, curated.json
-echo  Telegram sections: ou_telegram.txt, btts_telegram.txt, hw_telegram.txt, oo05_telegram.txt, bb_hw_telegram.txt, bb_q4_telegram.txt
+echo  Files: ou.txt, hw.txt, btts.txt, oo05.txt, ou_world.txt, hw_world.txt, btts_world.txt, oo05_world.txt, bb_hw.txt, bb_q4.txt, telegram.txt, curated.txt, curated.json
+echo  Telegram sections: ou_telegram.txt, btts_telegram.txt, hw_telegram.txt, oo05_telegram.txt, bb_hw_telegram.txt, bb_q4_telegram.txt (+ the *_world.txt world-league sections)
 echo  VIP reports: btts_vip_report_*.txt, over_under_vip_report_*.txt, home_win_vip_report_*.txt, over05_team_goal_vip_report_*.txt, basketball_home_win_vip_report_*.txt, basketball_q4_under_vip_report_*.txt
 echo  Resend to Telegram:  run_local.bat %RUN_DATE% --no-push  then pick [5]
 echo ============================================================
@@ -364,7 +364,33 @@ echo === OVER 0.5 TEAM GOAL ===
 python oo05_soccerbase.py %RUN_DATE% --publish-date %RUN_DATE% --publish-days %PUBLISH_DAYS% > oo05.txt 2> oo05_errors.txt
 if errorlevel 1 exit /b 1
 echo --- done ---
+call :step_world
 call :step_bball
+exit /b 0
+
+:step_world
+REM World-league pass: the same four engines again with SOCCER_SOURCE=flashscore,
+REM so fixtures + form come from the Flashscore day/match feeds. That covers the
+REM worldwide leagues Soccerbase omits (Egypt, Oman, Saudi, ...). Best-effort: a
+REM feed hiccup only warns and leaves the previous *_telegram_world.txt in place.
+echo.
+echo === WORLD-LEAGUE PASS (SOCCER_SOURCE=flashscore) ===
+REM Grow the forward-accumulated results store that the engine form merge reads.
+python soccer_data.py --collect --days 8
+if errorlevel 1 echo   WARNING: soccer_data.py --collect returned non-zero ^(optional; picks unchanged^)
+set "_SOCCER_SOURCE_SAVED=%SOCCER_SOURCE%"
+set "SOCCER_SOURCE=flashscore"
+python over25_soccerbase.py %RUN_DATE% --publish-date %RUN_DATE% --publish-days %PUBLISH_DAYS% > ou_world.txt 2> ou_world_errors.txt
+if errorlevel 1 echo   WARNING: world over/under pass returned non-zero ^(optional^)
+python home_win_soccerbase.py %RUN_DATE% --publish-date %RUN_DATE% --publish-days %PUBLISH_DAYS% > hw_world.txt 2> hw_world_errors.txt
+if errorlevel 1 echo   WARNING: world home-win pass returned non-zero ^(optional^)
+python btts_soccerbase.py %RUN_DATE% --publish-date %RUN_DATE% --publish-days %PUBLISH_DAYS% > btts_world.txt 2> btts_world_errors.txt
+if errorlevel 1 echo   WARNING: world btts pass returned non-zero ^(optional^)
+python oo05_soccerbase.py %RUN_DATE% --publish-date %RUN_DATE% --publish-days %PUBLISH_DAYS% > oo05_world.txt 2> oo05_world_errors.txt
+if errorlevel 1 echo   WARNING: world over-0.5 pass returned non-zero ^(optional^)
+set "SOCCER_SOURCE=%_SOCCER_SOURCE_SAVED%"
+set "_SOCCER_SOURCE_SAVED="
+echo --- done ---
 exit /b 0
 
 :step_bball
@@ -393,7 +419,7 @@ exit /b 0
 :step_board
 echo.
 echo === TELEGRAM BUILD ===
-python build_telegram_daily.py --date %RUN_DATE% --ou-output ou_telegram.txt --btts-output btts_telegram.txt --hw-output hw_telegram.txt --oo05-output oo05_telegram.txt --bb-hw-output bb_hw_telegram.txt --bb-q4-output bb_q4_telegram.txt --out telegram.txt
+python build_telegram_daily.py --date %RUN_DATE% --ou-output ou_telegram.txt --btts-output btts_telegram.txt --hw-output hw_telegram.txt --oo05-output oo05_telegram.txt --bb-hw-output bb_hw_telegram.txt --bb-q4-output bb_q4_telegram.txt --ou-world-output ou_telegram_world.txt --btts-world-output btts_telegram_world.txt --hw-world-output hw_telegram_world.txt --oo05-world-output oo05_telegram_world.txt --out telegram.txt
 if errorlevel 1 exit /b 1
 echo --- done ---
 exit /b 0
@@ -552,7 +578,7 @@ set "ERRLEV=%errorlevel%"
 echo.
 echo ############################################################
 echo Pipeline failed with exit code %ERRLEV%.
-echo Check error files: ou_errors.txt, hw_errors.txt, btts_errors.txt, oo05_errors.txt
+echo Check error files: ou_errors.txt, hw_errors.txt, btts_errors.txt, oo05_errors.txt (world pass: *_world_errors.txt)
 echo ############################################################
 pause
 if defined INTERACTIVE goto menu

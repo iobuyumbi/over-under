@@ -58,6 +58,7 @@
     {"name": "Maccabi Tel Aviv"},
     {"name": "Real Madrid"},
     {"name": "Atletico Madrid", "aliases": ["Atl Madrid"]},
-    {"name": "Real Betis", "aliases": ["Betis"]}
+    {"name": "Real Betis", "aliases": ["Betis"]},
+    {"name": "Nordsjaelland", "aliases": ["Nordsjælland", "FC Nordsjaelland"]}
   ]
 }

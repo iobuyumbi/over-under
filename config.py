@@ -316,3 +316,34 @@ BB_Q4_EDGE_BUFFER = 2.0
 # listed here falls back to BB_Q4_MIN_MODEL_PROB / BB_Q4_EDGE_BUFFER.
 BB_Q4_LINE_MIN_MODEL_PROB = {40.0: 0.42, 43.0: 0.50}
 BB_Q4_LINE_EDGE_BUFFER = {40.0: 1.0, 43.0: 1.5}
+
+# =============================================================================
+# World football (Flashscore-backed extra leagues)
+# =============================================================================
+# The football predictors normally scrape Soccerbase, which only lists a
+# rotating subset of European/American competitions.  For the remaining
+# worldwide leagues (Egypt, Oman, Morocco, Saudi, etc. and the long tail) we
+# use Flashscore's free day feed for fixtures plus a forward-accumulated local
+# results store (soccer_results.db) for team form -- the same pattern as
+# basketball_data.py.  Activated per-run with the SOCCER_SOURCE=flashscore env
+# var; the default (soccerbase) is unchanged.
+SOCCER_FEED_URL = "https://global.flashscore.ninja/2/x/feed/f_1_{day}_3_en_1"
+SOCCER_RESULTS_DB = "soccer_results.db"
+SOCCER_MAX_DAYS_BACK = 8
+# The day feed also serves a few days ahead, which the engines' publish-ahead
+# window (--publish-days) needs.  Beyond this the feed returns nothing.
+SOCCER_MAX_DAYS_FORWARD = 7
+
+# Per-fixture feed: each of the two teams' recent matches plus their head-to-
+# head history.  This is what gives the world pass real form on day one -- the
+# day feed alone only ever holds ~8 days, i.e. about one game per team.
+SOCCER_H2H_URL = "https://global.flashscore.ninja/2/x/feed/df_hh_1_{match_id}_3_en_1"
+SOCCER_H2H_MAX_PER_TEAM = 12
+SOCCER_H2H_DELAY = 0.15
+
+# Competitions dropped from the world pass (youth / reserve / friendlies noise).
+# Women's leagues are kept.
+WORLD_SOCCER_EXCLUDED_KEYWORDS = (
+    "u15", "u16", "u17", "u18", "u19", "u20", "u21", "u22", "u23",
+    "youth", "reserve", "espoirs", "academy", "friendl",
+)

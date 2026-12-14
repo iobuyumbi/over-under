@@ -87,6 +87,7 @@ from scraping import (
     get_team_overall_form as _shared_get_team_overall_form,
     get_h2h_meetings as _shared_get_h2h_meetings,
     _thin_count,
+    world_telegram_name,
 )
 from prediction_tracker import (
     record_predictions, format_vip_extra_lines, format_pick_block,
@@ -893,7 +894,7 @@ def main():
     print("\n===EMAIL_START===")
     print(free_report)
     print("===EMAIL_END===")
-    write_telegram_section(telegram_report, "oo05_telegram.txt")
+    write_telegram_section(telegram_report, world_telegram_name("oo05_telegram.txt"))
 
     detailed_report_path = f"over05_team_goal_vip_report_{base_date}.txt"
     with open(detailed_report_path, "w", encoding="utf-8") as f:

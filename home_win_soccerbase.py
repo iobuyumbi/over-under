@@ -79,6 +79,7 @@ from scraping import (
     get_h2h_meetings as _shared_get_h2h_meetings,
     _thin_count,
     _thin_total,
+    world_telegram_name,
 )
 
 
@@ -1412,7 +1413,7 @@ def main():
     print("\n===EMAIL_START===")
     print(free_report)
     print("===EMAIL_END===")
-    write_telegram_section(telegram_report, "hw_telegram.txt")
+    write_telegram_section(telegram_report, world_telegram_name("hw_telegram.txt"))
 
     # Save detailed report to file
     detailed_report_path = f"home_win_vip_report_{base_date}.txt"

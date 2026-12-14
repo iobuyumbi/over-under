@@ -38,6 +38,7 @@ import requests
 from build_telegram_daily import (
     build_daily_message,
     build_vip_board,
+    join_sections,
     read_telegram_section,
     split_pre_chunks,
 )
@@ -149,10 +150,14 @@ def _send_chunks(token, chat_id, text, label="message", as_pre=False):
 
 
 def build_free_message(date):
-    ou = read_telegram_section("ou_telegram.txt")
-    btts = read_telegram_section("btts_telegram.txt")
-    hw = read_telegram_section("hw_telegram.txt")
-    oo05 = read_telegram_section("oo05_telegram.txt")
+    ou = join_sections(read_telegram_section("ou_telegram.txt"),
+                       read_telegram_section("ou_telegram_world.txt"))
+    btts = join_sections(read_telegram_section("btts_telegram.txt"),
+                         read_telegram_section("btts_telegram_world.txt"))
+    hw = join_sections(read_telegram_section("hw_telegram.txt"),
+                       read_telegram_section("hw_telegram_world.txt"))
+    oo05 = join_sections(read_telegram_section("oo05_telegram.txt"),
+                         read_telegram_section("oo05_telegram_world.txt"))
     bb_hw = read_telegram_section("bb_hw_telegram.txt")
     bb_q4 = read_telegram_section("bb_q4_telegram.txt")
     return build_daily_message(date, ou, btts, hw, oo05,
@@ -169,10 +174,14 @@ def build_vip_message(date):
     basketball sections (bb_hw_telegram.txt / bb_q4_telegram.txt) are appended
     verbatim when the local run committed them.
     """
-    ou = read_telegram_section("ou_telegram.txt")
-    btts = read_telegram_section("btts_telegram.txt")
-    hw = read_telegram_section("hw_telegram.txt")
-    oo05 = read_telegram_section("oo05_telegram.txt")
+    ou = join_sections(read_telegram_section("ou_telegram.txt"),
+                       read_telegram_section("ou_telegram_world.txt"))
+    btts = join_sections(read_telegram_section("btts_telegram.txt"),
+                         read_telegram_section("btts_telegram_world.txt"))
+    hw = join_sections(read_telegram_section("hw_telegram.txt"),
+                       read_telegram_section("hw_telegram_world.txt"))
+    oo05 = join_sections(read_telegram_section("oo05_telegram.txt"),
+                         read_telegram_section("oo05_telegram_world.txt"))
     bb_hw = read_telegram_section("bb_hw_telegram.txt")
     bb_q4 = read_telegram_section("bb_q4_telegram.txt")
     return build_vip_board(

@@ -64,8 +64,10 @@ except ImportError:  # optional dependency: fall back to a minimal .env parser
 from build_telegram_daily import (
     build_daily_message,
     build_vip_board,
+    join_sections,
     read_telegram_section,
     split_pre_chunks,
+    world_section_name,
 )
 from prediction_tracker import (
     get_yesterday_market_breakdown,
@@ -166,10 +168,14 @@ def main():
         print("  Put the real token from @BotFather in .env, e.g. TELEGRAM_BOT_TOKEN=123456789:AA...")
         return 4
 
-    ou_body = read_telegram_section(OU_FILE)
-    btts_body = read_telegram_section(BTTS_FILE)
-    hw_body = read_telegram_section(HW_FILE)
-    oo05_body = read_telegram_section(OO05_FILE)
+    ou_body = join_sections(read_telegram_section(OU_FILE),
+                            read_telegram_section(world_section_name(OU_FILE)))
+    btts_body = join_sections(read_telegram_section(BTTS_FILE),
+                              read_telegram_section(world_section_name(BTTS_FILE)))
+    hw_body = join_sections(read_telegram_section(HW_FILE),
+                            read_telegram_section(world_section_name(HW_FILE)))
+    oo05_body = join_sections(read_telegram_section(OO05_FILE),
+                              read_telegram_section(world_section_name(OO05_FILE)))
     bb_hw_body = read_telegram_section(BB_HW_FILE)
     bb_q4_body = read_telegram_section(BB_Q4_FILE)
 

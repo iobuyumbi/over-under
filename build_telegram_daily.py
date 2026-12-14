@@ -45,6 +45,36 @@ def read_telegram_section(path):
         return ""
 
 
+# An engine with no picks writes this placeholder; treat it as "no body" so a
+# headline Soccerbase section merges cleanly with the world-league section.
+_EMPTY_SECTION = "— none"
+
+
+def join_sections(*bodies):
+    """Concatenate per-market bodies (e.g. the Soccerbase pass + world pass).
+
+    Both passes emit the same block layout, and the board re-numbers picks as
+    it renders, so the two bodies can simply be joined.
+    """
+    parts = [
+        b.strip() for b in bodies
+        if b and b.strip() and b.strip() != _EMPTY_SECTION
+    ]
+    return "\n".join(parts)
+
+
+def world_section_name(base_name):
+    """World-league counterpart of a section filename.
+
+    ``ou_telegram.txt`` -> ``ou_telegram_world.txt``: the section the
+    SOCCER_SOURCE=flashscore pass writes.  Mirrors scraping.world_telegram_name
+    (which the engines use to name their output) so the senders, which rebuild
+    the board from the per-market section files, pick the world pass up too.
+    """
+    stem, dot, ext = base_name.partition(".")
+    return f"{stem}_world{dot}{ext}"
+
+
 def build_daily_message(date, ou_body, btts_body, hw_body, oo05_body,
                         bb_hw_body="", bb_q4_body=""):
     """Free-tier message: the same board as VIP, under the free title.
@@ -65,6 +95,12 @@ def build_daily_message(date, ou_body, btts_body, hw_body, oo05_body,
 
 
 _FIXTURE_RE = re.compile(r"^\s*\d+\.\s+(.+?)\s*$")
+# Bankers live in their own 💷 lane (headline + one un-numbered line per club).
+# They carry a League:/Date: line but no Pick: line, so parse_telegram_section
+# must still treat each as a fixture boundary -- otherwise their League: line
+# bleeds into the last real pick above them and the board shows the wrong
+# league for that pick.
+_BANKER_FIXTURE_RE = re.compile(r"^\s*💷\s+(.+?)\s*$")
 _LEAGUE_RE = re.compile(r"^\s+League:\s*(.+?)\s*$")
 _DATE_RE = re.compile(r"^\s+Date:\s*(\d{4}-\d{2}-\d{2})\s*$")
 _PICK_RE = re.compile(
@@ -127,7 +163,7 @@ def parse_telegram_section(body, market):
     current = None
     for raw in (body or "").splitlines():
         line = raw.rstrip()
-        fixture = _FIXTURE_RE.match(line)
+        fixture = _FIXTURE_RE.match(line) or _BANKER_FIXTURE_RE.match(line)
         if fixture:
             if current:
                 picks.append(current)
@@ -500,13 +536,23 @@ def main():
     parser.add_argument("--oo05-output", default="oo05_telegram.txt")
     parser.add_argument("--bb-hw-output", default="bb_hw_telegram.txt")
     parser.add_argument("--bb-q4-output", default="bb_q4_telegram.txt")
+    # World-league pass (SOCCER_SOURCE=flashscore): same markets, worldwide
+    # leagues Soccerbase omits.  Merged into the matching market section.
+    parser.add_argument("--ou-world-output", default="ou_telegram_world.txt")
+    parser.add_argument("--btts-world-output", default="btts_telegram_world.txt")
+    parser.add_argument("--hw-world-output", default="hw_telegram_world.txt")
+    parser.add_argument("--oo05-world-output", default="oo05_telegram_world.txt")
     parser.add_argument("--out", default="telegram_daily.txt")
     args = parser.parse_args()
 
-    ou = read_telegram_section(args.ou_output)
-    btts = read_telegram_section(args.btts_output)
-    hw = read_telegram_section(args.hw_output)
-    oo05 = read_telegram_section(args.oo05_output)
+    ou = join_sections(read_telegram_section(args.ou_output),
+                       read_telegram_section(args.ou_world_output))
+    btts = join_sections(read_telegram_section(args.btts_output),
+                         read_telegram_section(args.btts_world_output))
+    hw = join_sections(read_telegram_section(args.hw_output),
+                       read_telegram_section(args.hw_world_output))
+    oo05 = join_sections(read_telegram_section(args.oo05_output),
+                         read_telegram_section(args.oo05_world_output))
     bb_hw = read_telegram_section(args.bb_hw_output)
     bb_q4 = read_telegram_section(args.bb_q4_output)
     message = build_daily_message(args.date, ou, btts, hw, oo05,
