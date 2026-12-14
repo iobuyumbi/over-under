@@ -84541,6 +84541,36 @@
       "result": "pending",
       "recorded_at": "2026-12-14T16:20:45.991952",
       "published": true
+    },
+    {
+      "date": "2026-12-14",
+      "type": "bb_q4_under",
+      "sport": "basketball",
+      "league": "CHINA: CBA",
+      "home_team": "Guangdong",
+      "away_team": "Sichuan",
+      "prediction": "under",
+      "line": 43.0,
+      "confidence": "close",
+      "prob": 54.4,
+      "result": "pending",
+      "recorded_at": "2026-12-14T16:33:09.015941",
+      "published": true
+    },
+    {
+      "date": "2026-12-14",
+      "type": "bb_q4_under",
+      "sport": "basketball",
+      "league": "CZECH REPUBLIC: NBL",
+      "home_team": "Slavia Prague ERA NBK",
+      "away_team": "NH Ostrava",
+      "prediction": "under",
+      "line": 43.0,
+      "confidence": "close",
+      "prob": 55.6,
+      "result": "pending",
+      "recorded_at": "2026-12-14T16:33:09.015941",
+      "published": true
     }
   ]
 }

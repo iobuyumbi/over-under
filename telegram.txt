@@ -1,8 +1,9 @@
 📅 Daily Soccer Picks · 2026-12-14
 Every fixture, split by market and side, grouped by confidence.
 
-📊 Over/Under 2.5 2 · BTTS 2 · Home Win 3 · Over 0.5 Team Goal 16
-   Total: 23 picks
+📊 Over/Under 2.5 5 · BTTS 5 · Home Win 3 · Over 0.5 Team Goal 41
+   Total: 54 picks
+   Window: 2026-12-14 → 2026-12-15
 
 Tier: 🔥 Premium · ✅ Solid · 👀 Watchlist    ⚠ weak-ROI caution
 
@@ -171,71 +172,110 @@ Away to Score  Universidad Catolica vs L…  Ecuador Liga Pro  Win      1-2
 ⚠ = league keeps failing (auto-blocked on that market)
 
 ═══════════════════════════
-⚽️ OVER / UNDER 2.5  (2)
+⚽️ OVER / UNDER 2.5  (5)
 ═══════════════════════════
-── ⬆️ OVER 2.5  (2) ──
-━━━ 🟢 HIGH CONFIDENCE  (2) ━━━
-#  Match                  League           Conf   Tier
-------------------------------------------------------
-1  Juventus vs Monza      Italian Serie A  77.3%  ✅
-2  Eldense vs FC Andorra  Spanish Segunda  69.2%  ✅
+── ⬆️ OVER 2.5  (5) ──
+━━━ 🟢 HIGH CONFIDENCE  (5) ━━━
+#  Match                   Date        League              Conf   Tier
+----------------------------------------------------------------------
+1  Ashton Utd vs Bury      2026-12-15  Unibond Premier     83.8%  ✅
+2  Juventus vs Monza       2026-12-14  Italian Serie A     77.3%  ✅
+3  Eldense vs FC Andorra   2026-12-14  Spanish Segunda     69.2%  ✅
+4  Barrow vs Forest Green  2026-12-15  National League     62.0%  ✅
+5  Spartans vs Dumbarton   2026-12-15  Scottish League T…  62.0%  ✅
 
 ═══════════════════════════
-🎯 BTTS (YES / NO)  (2)
+🎯 BTTS (YES / NO)  (5)
 ═══════════════════════════
-── ✅ BTTS YES  (2) ──
-━━━ 🟢 HIGH CONFIDENCE  (2) ━━━
-#  Match                     League                Conf   Tier
---------------------------------------------------------------
-1  Eldense vs FC Andorra     Spanish Segunda       70.9%  ✅
-2  Guadalajara vs Cruz Azul  Mexican Primera Ape…  59.9%  ✅⚠
+── ✅ BTTS YES  (5) ──
+━━━ 🟢 HIGH CONFIDENCE  (5) ━━━
+#  Match                       Date        League              Conf   Tier
+--------------------------------------------------------------------------
+1  Eldense vs FC Andorra       2026-12-14  Spanish Segunda     70.9%  ✅
+2  Barrow vs Forest Green      2026-12-15  National League     63.8%  ✅
+3  Chichester C vs Gloucester  2026-12-15  Southern League P…  59.9%  ✅
+4  Guadalajara vs Cruz Azul    2026-12-14  Mexican Primera A…  59.9%  ✅⚠
+5  St Albans vs Brentwood T    2026-12-15  Ryman Premier       59.7%  ✅
 
 ═══════════════════════════
 🏠 HOME WIN  (3)
 ═══════════════════════════
 ━━━ 🟢 HIGH CONFIDENCE  (3) ━━━
-#  Match                    League            Conf   Tier
----------------------------------------------------------
-1  Juventus vs Monza        Italian Serie A   94.2%  👀
-2  Karpaty Lvov vs Kryvbas  Ukrainian League  87.5%  👀
-3  Benfica vs Braga         Portuguese Liga   85.7%  👀
+#  Match                    Date        League            Conf   Tier
+---------------------------------------------------------------------
+1  Juventus vs Monza        2026-12-14  Italian Serie A   94.2%  👀
+2  Karpaty Lvov vs Kryvbas  2026-12-14  Ukrainian League  87.5%  👀
+3  Benfica vs Braga         2026-12-15  Unibond Premier   85.7%  👀
 
 ═══════════════════════════
-🎯 OVER 0.5 TEAM GOAL  (16)
+🎯 OVER 0.5 TEAM GOAL  (41)
 ═══════════════════════════
-── 🏠 HOME TO SCORE  (7) ──
-━━━ 🟢 HIGH CONFIDENCE  (6) ━━━
-#  Match                            League                Conf   Tier
----------------------------------------------------------------------
-1  Juventus vs Monza                Italian Serie A       96.3%  🔥
-2  Atalanta vs Genoa                Italian Serie A       87.3%  ✅
-3  Eldense vs FC Andorra            Spanish Segunda       85.6%  ✅
-4  Piast Gliwice vs Zaglebie Lubin  Polish Ekstraklasa    84.4%  ✅
-5  Guadalajara vs Cruz Azul         Mexican Primera Ape…  79.6%  ✅
-6  H. Haifa vs H Beer Sheva         Israeli League        78.3%  ✅
+── 🏠 HOME TO SCORE  (19) ──
+━━━ 🟢 HIGH CONFIDENCE  (17) ━━━
+#   Match                       Date        League              Conf   Tier
+---------------------------------------------------------------------------
+1   Juventus vs Monza           2026-12-14  Italian Serie A     96.3%  🔥
+2   Gainsborough vs Alfreton    2026-12-15  Unibond Premier     90.7%  ✅
+3   Dunfermline vs Morton       2026-12-15  Scottish Champion…  89.8%  ✅
+4   Guiseley vs Bamber Br.      2026-12-15  Unibond Premier     89.0%  ✅
+5   Atalanta vs Genoa           2026-12-14  Italian Serie A     87.3%  ✅
+6   Ashton Utd vs Bury          2026-12-15  Unibond Premier     86.9%  ✅
+7   Spartans vs Dumbarton       2026-12-15  Scottish League T…  86.5%  ✅
+8   Eldense vs FC Andorra       2026-12-14  Spanish Segunda     85.6%  ✅
+9   Piast Gliwice vs Zaglebie…  2026-12-14  Polish Ekstraklasa  84.4%  ✅
+10  Cray W vs Leatherhead       2026-12-15  Ryman Premier       84.1%  ✅
+11  Chichester C vs Gloucester  2026-12-15  Southern League P…  83.6%  ✅
+12  Barrow vs Forest Green      2026-12-15  National League     83.1%  🔥
+13  Cove Rangers vs East Kilb…  2026-12-15  Scottish League O…  80.4%  ✅
+14  St Albans vs Brentwood T    2026-12-15  Ryman Premier       80.2%  ✅
+15  Guadalajara vs Cruz Azul    2026-12-14  Mexican Primera A…  79.6%  ✅
+16  Barnsley vs MK Dons         2026-12-15  Football League O…  79.2%  ✅
+17  H. Haifa vs H Beer Sheva    2026-12-14  Israeli League      78.3%  ✅
+
+━━━ 🟡 MEDIUM CONFIDENCE  (1) ━━━
+#  Match                Date        League              Conf   Tier
+-------------------------------------------------------------------
+1  Doncaster vs Oxford  2026-12-15  Football League O…  71.9%  🔥
 
 ━━━ 🔵 LOW CONFIDENCE  (1) ━━━
-#  Match                     League      Conf   Tier
-----------------------------------------------------
-1  Teplice vs Sparta Prague  Czech Liga  56.0%  ✅
-
-── ✈️ AWAY TO SCORE  (9) ──
-━━━ 🟢 HIGH CONFIDENCE  (6) ━━━
-#  Match                          League             Conf   Tier
+#  Match                     Date        League      Conf   Tier
 ----------------------------------------------------------------
-1  Gazisehir vs Besiktas          Turkish Super Lig  88.8%  ✅
-2  Zlin vs Viktoria Plzen         Czech Liga         87.3%  ✅
-3  H. Haifa vs H Beer Sheva       Israeli League     81.0%  ✅
-4  Loko. Zagreb vs Dinamo Zagreb  Croatian HNL       81.0%  ✅
-5  Aveley vs Enfield T            Ryman Premier      80.0%  ✅
-6  Eldense vs FC Andorra          Spanish Segunda    78.8%  ✅
+1  Teplice vs Sparta Prague  2026-12-14  Czech Liga  56.0%  ✅
 
-━━━ 🟡 MEDIUM CONFIDENCE  (3) ━━━
-#  Match                            League              Conf   Tier
--------------------------------------------------------------------
-1  Otelul Galati vs Petrolul        Romanian Liga 1     73.6%  ✅
-2  Piast Gliwice vs Zaglebie Lubin  Polish Ekstraklasa  65.4%  ✅
-3  Hull vs Tottenham                Premier League      65.0%  ✅
+── ✈️ AWAY TO SCORE  (22) ──
+━━━ 🟢 HIGH CONFIDENCE  (14) ━━━
+#   Match                       Date        League              Conf   Tier
+---------------------------------------------------------------------------
+1   Ashton Utd vs Bury          2026-12-15  Unibond Premier     90.8%  ✅
+2   Gazisehir vs Besiktas       2026-12-14  Turkish Super Lig   88.8%  ✅
+3   Zlin vs Viktoria Plzen      2026-12-14  Czech Liga          87.3%  ✅
+4   Peterborough vs Notts Co    2026-12-15  Football League O…  86.2%  ✅
+5   Torquay vs Dover            2026-12-15  Football Conferen…  85.3%  🔥
+6   H. Haifa vs H Beer Sheva    2026-12-14  Israeli League      81.0%  ✅
+7   Loko. Zagreb vs Dinamo Za…  2026-12-14  Croatian HNL        81.0%  ✅
+8   Barnsley vs MK Dons         2026-12-15  Football League O…  80.4%  🔥
+9   Weston S-M. vs Billericay   2026-12-15  Football Conferen…  80.4%  ✅
+10  Aveley vs Enfield T         2026-12-14  Ryman Premier       80.0%  ✅
+11  Man City vs Bradford        2026-12-15  English League Cup  79.4%  ✅
+12  Eldense vs FC Andorra       2026-12-14  Spanish Segunda     78.8%  ✅
+13  Spartans vs Dumbarton       2026-12-15  Scottish League T…  75.6%  ✅
+14  Barrow vs Forest Green      2026-12-15  National League     75.3%  ✅
+
+━━━ 🟡 MEDIUM CONFIDENCE  (7) ━━━
+#  Match                       Date        League              Conf   Tier
+--------------------------------------------------------------------------
+1  St Albans vs Brentwood T    2026-12-15  Ryman Premier       74.6%  ✅
+2  Otelul Galati vs Petrolul   2026-12-14  Romanian Liga 1     73.6%  ✅
+3  Doncaster vs Oxford         2026-12-15  Football League O…  72.7%  ✅
+4  Cray W vs Leatherhead       2026-12-15  Ryman Premier       69.6%  ✅
+5  Chichester C vs Gloucester  2026-12-15  Southern League P…  69.0%  ✅
+6  Piast Gliwice vs Zaglebie…  2026-12-14  Polish Ekstraklasa  65.4%  ✅
+7  Hull vs Tottenham           2026-12-14  Premier League      65.0%  ✅
+
+━━━ 🔵 LOW CONFIDENCE  (1) ━━━
+#  Match                     Date        League              Conf   Tier
+------------------------------------------------------------------------
+1  Hanwell Town vs Uxbridge  2026-12-15  Southern League P…  63.2%  ✅
 
 ═══════════════════════════
 🏀 BASKETBALL
@@ -262,8 +302,10 @@ Slavia Prague ERA NBK vs NH Ostrava · Q4U 51.0 · 86.0%
 LG Sakers vs Seoul Thunders · Q4U 43.0 · 66.2%
 Liaoning vs Tianjin · Q4U 51.0 · 67.7%
 
-👀 Watchlist (1)
+👀 Watchlist (3)
+Guangdong vs Sichuan · Q4U 43.0 · 54.4%
 LG Sakers vs Seoul Thunders · Q4U 40.0 · 52.6%
+Slavia Prague ERA NBK vs NH Ostrava · Q4U 43.0 · 55.6%
 
 ───────────
 Info only · gamble responsibly

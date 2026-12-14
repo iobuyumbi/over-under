@@ -314,5 +314,5 @@ BB_Q4_EDGE_BUFFER = 2.0
 # structurally lower than the 51 line's; a single threshold tuned for 51 would
 # starve it.  These looser values let the tighter lines surface.  Any line not
 # listed here falls back to BB_Q4_MIN_MODEL_PROB / BB_Q4_EDGE_BUFFER.
-BB_Q4_LINE_MIN_MODEL_PROB = {40.0: 0.52}
-BB_Q4_LINE_EDGE_BUFFER = {40.0: 1.0}
+BB_Q4_LINE_MIN_MODEL_PROB = {40.0: 0.42, 43.0: 0.50}
+BB_Q4_LINE_EDGE_BUFFER = {40.0: 1.0, 43.0: 1.5}

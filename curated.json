@@ -1,6 +1,6 @@
 {
   "date": "2026-12-14",
-  "publish_days": 1,
+  "publish_days": 2,
   "rules": {
     "allow_watchlist": false,
     "allow_weak_league": false,
@@ -216,7 +216,7 @@
       "has_thin_data": false,
       "profile_checks": "Profile: 18/15 checks passed",
       "notes": [],
-      "reject_reason": "outside publish window (2026-12-15)"
+      "reject_reason": "conservative league keyword: Unibond"
     },
     {
       "fixture": "Fleetwood vs Everton",
@@ -342,7 +342,7 @@
       "has_thin_data": false,
       "profile_checks": "",
       "notes": [],
-      "reject_reason": "outside publish window (2026-12-15)"
+      "reject_reason": "confidence 63.8% < 70.0%"
     },
     {
       "fixture": "Lugano vs Sint-Truidense",
@@ -382,7 +382,7 @@
       "notes": [
         "Missed: Away goal volume (last 6) (scored 9, opp conceded 7); Away over 2.5 (last 6) (3/6) (+2 more)"
       ],
-      "reject_reason": "outside publish window (2026-12-15)"
+      "reject_reason": "confidence 62.0% < 70.0%"
     },
     {
       "fixture": "Spartans vs Dumbarton",
@@ -403,7 +403,7 @@
       "notes": [
         "Missed: Home over 2.5 (last 6) (2/6)"
       ],
-      "reject_reason": "outside publish window (2026-12-15)"
+      "reject_reason": "confidence 62.0% < 70.0%"
     },
     {
       "fixture": "Girona vs Alaves",
@@ -481,7 +481,7 @@
       "has_thin_data": false,
       "profile_checks": "",
       "notes": [],
-      "reject_reason": "outside publish window (2026-12-15)"
+      "reject_reason": "confidence 59.9% < 70.0%"
     },
     {
       "fixture": "St Albans vs Brentwood T",
@@ -500,7 +500,7 @@
       "has_thin_data": false,
       "profile_checks": "",
       "notes": [],
-      "reject_reason": "outside publish window (2026-12-15)"
+      "reject_reason": "confidence 59.7% < 70.0%"
     }
   ]
 }
