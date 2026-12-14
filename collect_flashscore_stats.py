@@ -36,6 +36,22 @@ logging.basicConfig(level=logging.INFO)
 
 STATS_DB = "flashscore_stats.db"
 STATS_FEED_URL = "https://global.flashscore.ninja/2/x/feed/df_st_1_{match_id}"
+REQUEST_TIMEOUT = 12  # seconds; bounds one slow request so it can't stall the run
+
+_session = None
+
+
+def _get_session():
+    """One keep-alive session reused across every request in the run.
+
+    Reusing the connection skips a fresh TCP/TLS handshake per match, which is
+    the bulk of the per-request cost when a busy day needs ~900 fetches.
+    """
+    global _session
+    if _session is None:
+        import requests
+        _session = requests.Session()
+    return _session
 
 
 # =============================================================================
@@ -131,9 +147,9 @@ def fetch_day_cards(offset):
     cached = get_cache(cache_key)
     if cached is not None:
         return cached
-    import requests
-    resp = requests.get(
-        FLASHSCORE_FEED_URL.format(day=offset), headers=FLASHSCORE_HEADERS, timeout=30
+    resp = _get_session().get(
+        FLASHSCORE_FEED_URL.format(day=offset), headers=FLASHSCORE_HEADERS,
+        timeout=REQUEST_TIMEOUT,
     )
     resp.raise_for_status()
     cards = parse_day_feed(resp.text)
@@ -147,9 +163,9 @@ def fetch_match_stats(match_id):
     cached = get_cache(cache_key)
     if cached is not None:
         return cached
-    import requests
-    resp = requests.get(
-        STATS_FEED_URL.format(match_id=match_id), headers=FLASHSCORE_HEADERS, timeout=20
+    resp = _get_session().get(
+        STATS_FEED_URL.format(match_id=match_id), headers=FLASHSCORE_HEADERS,
+        timeout=REQUEST_TIMEOUT,
     )
     if resp.status_code != 200 or resp.text.strip() in ("", "0"):
         stats = {}
@@ -213,15 +229,19 @@ def store_match(conn, date_str, card, stats):
 # =============================================================================
 # MAIN
 # =============================================================================
-def collect(days=3, delay=0.2, refresh=False, max_per_day=0):
+def collect(days=3, delay=0.2, refresh=False, max_per_day=0, max_seconds=240):
     conn = open_db()
     known = stored_ids(conn)
-    total_new = total_seen = 0
+    total_new = total_seen = total_errors = 0
+    started = time.time()
 
     offsets = range(-(days - 1), 1)  # e.g. days=3 -> -2, -1, 0
     for offset in offsets:
         if offset < -FLASHSCORE_MAX_DAYS_BACK:
             continue
+        if time.time() - started >= max_seconds:
+            print(f"  time budget ({max_seconds}s) reached; stopping cleanly")
+            break
         date_str = (datetime.now().date() + timedelta(days=offset)).isoformat()
         try:
             cards = fetch_day_cards(offset)
@@ -235,8 +255,17 @@ def collect(days=3, delay=0.2, refresh=False, max_per_day=0):
             pending = pending[:max_per_day]
 
         new = 0
-        for card in pending:
-            stats = fetch_match_stats(card["match_id"])
+        for i, card in enumerate(pending, 1):
+            if time.time() - started >= max_seconds:
+                print(f"  {date_str}: time budget ({max_seconds}s) reached mid-day; stopping cleanly")
+                break
+            try:
+                stats = fetch_match_stats(card["match_id"])
+            except Exception as e:
+                # One slow/broken match must never stall or abort the whole run.
+                total_errors += 1
+                logger.debug(f"[stats] {card['match_id']} failed: {e}")
+                continue
             if not stats:
                 continue
             store_match(conn, date_str, card, stats)
@@ -247,6 +276,10 @@ def collect(days=3, delay=0.2, refresh=False, max_per_day=0):
             # day of matches.
             if new % 50 == 0:
                 conn.commit()
+            # Progress every 25 checked matches, so a long day never looks frozen.
+            if i % 25 == 0:
+                print(f"  {date_str}: {i}/{len(pending)} checked, {new} new, "
+                      f"{time.time() - started:.0f}s elapsed")
             time.sleep(delay)
 
         conn.commit()
@@ -259,6 +292,10 @@ def collect(days=3, delay=0.2, refresh=False, max_per_day=0):
     ).fetchone()
     conn.close()
     print(f"\nStored {total_new} new match-stat rows ({total_seen} finished seen).")
+    if total_errors:
+        print(f"  ({total_errors} match request(s) failed and were skipped)")
+    if time.time() - started >= max_seconds:
+        print("  (time budget reached - re-run to continue; stored matches are skipped next time)")
     print(f"Store now holds {count} matches ({first} .. {last}) in {STATS_DB}.")
 
 
@@ -272,9 +309,14 @@ def main():
                         help="re-fetch matches already stored")
     parser.add_argument("--max-per-day", type=int, default=0,
                         help="cap matches per day, 0 = no cap (default 0)")
+    parser.add_argument("--max-seconds", type=int, default=240,
+                        help="wall-clock budget for the whole step in seconds "
+                             "(default 240); stops cleanly when reached so the "
+                             "pipeline never appears to hang")
     args = parser.parse_args()
     collect(days=args.days, delay=args.delay,
-            refresh=args.refresh, max_per_day=args.max_per_day)
+            refresh=args.refresh, max_per_day=args.max_per_day,
+            max_seconds=args.max_seconds)
 
 
 if __name__ == "__main__":

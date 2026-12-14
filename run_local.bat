@@ -319,7 +319,10 @@ echo.
 echo === COLLECT FLASHSCORE SHOT STATS (forward-accumulating dataset) ===
 REM Optional and flag-only: appends per-match shots/possession/corners to
 REM flashscore_stats.db for a later analysis layer. Never touches picks.
-python collect_flashscore_stats.py --days 3
+REM --max-seconds bounds the step so a busy day (hundreds of matches) can never
+REM make the pipeline look hung; it stops cleanly and the next run resumes where
+REM it left off (already-stored matches are skipped).
+python collect_flashscore_stats.py --days 3 --max-seconds 240
 if errorlevel 1 (
   echo   WARNING: collect_flashscore_stats.py returned non-zero ^(optional step; picks unchanged^)
 ) else (
