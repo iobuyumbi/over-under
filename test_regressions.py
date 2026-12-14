@@ -825,5 +825,58 @@ class HomeWinTeamBlockTests(unittest.TestCase):
         self.assertNotIn("Caution", report2)
 
 
+class CautionTrackingTests(unittest.TestCase):
+    """Blocked home-win clubs are tracked in their own file, never as picks."""
+
+    def test_caution_picks_are_stored_apart_from_the_main_history(self):
+        with tempfile.TemporaryDirectory() as directory:
+            old_cwd = os.getcwd()
+            try:
+                os.chdir(directory)
+                with patch.object(prediction_tracker, "CAUTION_HISTORY_FILE", "caution.json"), \
+                     patch.object(prediction_tracker, "HISTORY_FILE", "history.json"):
+                    first = prediction_tracker.record_caution_predictions("2026-12-01", [{
+                        "home": "Real Madrid", "away": "Getafe",
+                        "league": "Spanish La Liga", "date": "2026-12-01",
+                        "prob": 71, "confidence": "qualified",
+                    }])
+                    second = prediction_tracker.record_caution_predictions("2026-12-01", [{
+                        "home": "Real Madrid", "away": "Getafe",
+                        "league": "Spanish La Liga", "date": "2026-12-01",
+                    }])
+                    caution = prediction_tracker.load_caution_history()
+                    main_history_written = os.path.exists("history.json")
+            finally:
+                os.chdir(old_cwd)
+        self.assertEqual(first["added"], 1)
+        self.assertEqual(second["added"], 0)
+        self.assertEqual(len(caution["caution"]), 1)
+        self.assertEqual(caution["caution"][0]["result"], "pending")
+        # Nothing leaked into the picks' history file.
+        self.assertFalse(main_history_written)
+
+    def test_settle_caution_predictions_reads_results_and_stays_separate(self):
+        with tempfile.TemporaryDirectory() as directory:
+            old_cwd = os.getcwd()
+            try:
+                os.chdir(directory)
+                with patch.object(prediction_tracker, "CAUTION_HISTORY_FILE", "caution.json"):
+                    prediction_tracker.record_caution_predictions("2026-12-01", [{
+                        "home": "Real Madrid", "away": "Getafe",
+                        "league": "Spanish La Liga", "date": "2026-12-01",
+                    }])
+                    with patch.object(fetch_results, "fetch_match_results", return_value=[{
+                        "home_team": "Real Madrid", "away_team": "Getafe",
+                        "score": "1-1", "source": "test",
+                    }]):
+                        out = prediction_tracker.settle_caution_predictions()
+                    caution = prediction_tracker.load_caution_history()
+            finally:
+                os.chdir(old_cwd)
+        self.assertEqual(out["settled"], 1)
+        self.assertEqual(caution["caution"][0]["result"], "loss")  # a draw is a Home Win loss
+        self.assertEqual(caution["caution"][0]["final_score"], "1-1")
+
+
 if __name__ == "__main__":
     unittest.main()

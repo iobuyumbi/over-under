@@ -190,6 +190,7 @@ if errorlevel 1 goto :error
 call :step_update_manual
 if errorlevel 1 goto :error
 call :step_stats
+call :step_caution
 echo.
 pause
 goto menu
@@ -233,6 +234,7 @@ if errorlevel 1 goto :error
 call :step_update_manual
 if errorlevel 1 goto :error
 call :step_stats
+call :step_caution
 call :step_engines
 if errorlevel 1 goto :error
 call :step_board
@@ -322,6 +324,19 @@ if errorlevel 1 (
   echo   WARNING: collect_flashscore_stats.py returned non-zero ^(optional step; picks unchanged^)
 ) else (
   echo   --- done ^(shot stats appended^) ---
+)
+exit /b 0
+
+:step_caution
+echo.
+echo === SETTLE CAUTION PICKS (blocked clubs, tracked separately) ===
+REM Settles pending home-win caution picks into caution_history.json. These are
+REM never picks and never touch the main stats. Optional: never fails the run.
+python -c "import prediction_tracker; prediction_tracker.settle_caution_predictions()"
+if errorlevel 1 (
+  echo   WARNING: caution settlement returned non-zero ^(optional step^)
+) else (
+  echo   --- done ---
 )
 exit /b 0
 

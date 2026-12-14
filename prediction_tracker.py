@@ -18,6 +18,7 @@ logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO) 
  
 HISTORY_FILE = "prediction_history.json" 
+CAUTION_HISTORY_FILE = "caution_history.json"
 BLACKLIST_FILE = "blacklist.json"
 SETTLED_RESULTS = frozenset({"win", "loss", "push"})
 MEDIUM = "MEDIUM"
@@ -988,21 +989,52 @@ def load_history():
     return data
  
  
-def save_history(history):
+def _atomic_write_json(path, data):
     # Atomic write: a crash or concurrent writer can otherwise leave a
-    # truncated file, which load_history() would then reject as corrupt.
-    directory = os.path.dirname(os.path.abspath(HISTORY_FILE))
+    # truncated file, which the matching loader would then reject as corrupt.
+    directory = os.path.dirname(os.path.abspath(path))
     fd, tmp = tempfile.mkstemp(dir=directory, suffix=".tmp")
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as f:
-            json.dump(history, f, indent=2, default=str)
-        os.replace(tmp, HISTORY_FILE)
+            json.dump(data, f, indent=2, default=str)
+        os.replace(tmp, path)
     except BaseException:
         try:
             os.unlink(tmp)
         except OSError:
             pass
         raise
+
+
+def save_history(history):
+    _atomic_write_json(HISTORY_FILE, history)
+
+
+def load_caution_history():
+    """Separate store for home-win caution picks (blocked clubs).
+
+    Kept entirely apart from prediction_history.json so these never appear in
+    the picks, the win/loss stats, or the results reports. Used only to check,
+    after the fact, whether blocking the club was the right call.
+    """
+    default = {"caution": []}
+    if not os.path.exists(CAUTION_HISTORY_FILE):
+        return default
+    try:
+        with open(CAUTION_HISTORY_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+    except json.JSONDecodeError as exc:
+        raise RuntimeError(
+            f"{CAUTION_HISTORY_FILE} is not valid JSON ({exc}); refusing to load "
+            "so the corrupt file cannot be silently overwritten."
+        ) from exc
+    if not isinstance(data.get("caution"), list):
+        data["caution"] = []
+    return data
+
+
+def save_caution_history(history):
+    _atomic_write_json(CAUTION_HISTORY_FILE, history)
  
  
 def record_predictions(date_str, home_win_picks=None, over_under_picks=None, btts_picks=None, oo05_picks=None):
@@ -1154,6 +1186,99 @@ def record_predictions(date_str, home_win_picks=None, over_under_picks=None, btt
         print(f"[OK] Recorded {added} new predictions for {date_str}")
 
     return {"added": added, "skipped": skipped}
+
+
+def record_caution_predictions(date_str, picks):
+    """Record home-win caution picks (blocked clubs) in a SEPARATE file.
+
+    These fixtures are never published as picks, so they must not touch
+    prediction_history.json or the stats. They are logged only so the block can
+    be reviewed later (did the favourite actually avoid winning?). Deduped on
+    (date, home, away) so repeated runs on the same board add nothing.
+    """
+    picks = list(picks or [])
+    if not picks:
+        return {"added": 0, "skipped": 0}
+
+    history = load_caution_history()
+    existing = {
+        (p.get("date"), p.get("home_team"), p.get("away_team"))
+        for p in history["caution"]
+    }
+    added = skipped = 0
+    for pick in picks:
+        home = pick.get("home", pick.get("home_team", ""))
+        away = pick.get("away", pick.get("away_team", ""))
+        entry = {
+            "date": pick.get("date", date_str),
+            "type": "home_win_caution",
+            "league": pick.get("league"),
+            "home_team": home,
+            "away_team": away,
+            "confidence": pick.get("confidence", MEDIUM),
+            "prob": pick.get("prob"),
+            "result": "pending",
+            "recorded_at": datetime.now().isoformat(),
+        }
+        key = (entry["date"], home, away)
+        if not (home and away) or key in existing:
+            skipped += 1
+            continue
+        history["caution"].append(entry)
+        existing.add(key)
+        added += 1
+
+    if added:
+        save_caution_history(history)
+        print(f"[OK] Recorded {added} caution pick(s) for {date_str}")
+    return {"added": added, "skipped": skipped}
+
+
+def settle_caution_predictions(dry_run=False):
+    """Settle pending home-win caution picks against real results.
+
+    Reuses the tracker's own score sources and Home Win win/loss rule (lazy
+    import keeps this out of the fetch_results <-> prediction_tracker import
+    cycle). Results land only in caution_history.json.
+    """
+    history = load_caution_history()
+    pending = [p for p in history["caution"] if p.get("result") == "pending"]
+    if not pending:
+        return {"settled": 0, "pending": 0}
+
+    from fetch_results import fetch_match_results, find_matching_result, determine_home_win_result
+
+    today = datetime.now().strftime("%Y-%m-%d")
+    dates = sorted({
+        str(p.get("date", ""))[:10] for p in pending
+        if str(p.get("date", ""))[:10] and str(p.get("date", ""))[:10] <= today
+    })
+
+    settled = 0
+    for date_str in dates:
+        results = fetch_match_results(date_str)
+        if not results:
+            continue
+        for pick in pending:
+            if pick.get("result") != "pending" or str(pick.get("date", ""))[:10] != date_str:
+                continue
+            match = find_matching_result(pick, results)
+            if not match:
+                continue
+            result = determine_home_win_result(pick, [match])
+            if not result:
+                continue
+            if not dry_run:
+                pick["result"] = result
+                pick["final_score"] = match.get("score")
+                pick["result_source"] = match.get("source")
+                pick["updated_at"] = datetime.now().isoformat()
+            settled += 1
+
+    if settled and not dry_run:
+        save_caution_history(history)
+    print(f"[OK] Caution picks settled: {settled} (pending checked: {len(pending)})")
+    return {"settled": settled, "pending": len(pending)}
  
  
 def update_result(date_str, home_team, away_team, result, prediction_type="over_under"): 

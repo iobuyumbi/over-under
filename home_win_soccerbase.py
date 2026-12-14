@@ -84,6 +84,7 @@ from scraping import (
 # Import prediction tracker
 from prediction_tracker import (
     record_predictions,
+    record_caution_predictions,
     format_vip_extra_lines,
     format_pick_block,
     format_compact_pick_line,
@@ -1416,6 +1417,28 @@ def main():
             print(f"Predictions already recorded ({stats['skipped']} skipped)")
     except Exception as e:
         print(f"Could not record predictions: {e}")
+
+    # Track the blocked clubs in a SEPARATE file so the picks/stats stay clean,
+    # but the block can still be reviewed later.
+    try:
+        caution_picks = []
+        for pick in filter_pick_items_by_dates(perfect + qualified + close_calls, publish_dates):
+            m = pick.get("match", {})
+            if is_home_win_team_blocked_fixture(m):
+                caution_picks.append({
+                    "league": m.get("league"),
+                    "home": m.get("home"),
+                    "away": m.get("away"),
+                    "date": m.get("date"),
+                    "confidence": pick.get("tier") or "qualified",
+                    "prob": (pick.get("model") or {}).get("home_win_prob"),
+                })
+        if caution_picks:
+            cstats = record_caution_predictions(base_date, caution_picks)
+            if cstats["added"]:
+                print(f"Caution picks tracked separately ({cstats['added']} new)")
+    except Exception as e:
+        print(f"Could not record caution picks: {e}")
 
     print(f"\nReport saved: {output_path}")
     print(f"VIP report saved: {detailed_report_path}")
