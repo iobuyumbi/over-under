@@ -1040,6 +1040,41 @@ class BTTSHotVenueGateTests(unittest.TestCase):
         self.assertFalse(details["hot_venue_evaluated"])
 
 
+class BTTSHotBttsVenueGateTests(unittest.TestCase):
+    """BTTS Yes also needs at least one side with a perfect 6/6 BTTS venue record."""
+
+    def _gate(self, home_6, away_6):
+        return btts_soccerbase._hot_venue_btts_gate(home_6, away_6)
+
+    def test_home_perfect_btts_venue_passes(self):
+        passed, details = self._gate([(2, 1)] * 6, [(1, 0)] * 6)
+        self.assertTrue(passed)
+        self.assertTrue(details["hot_btts_venue_home"])
+        self.assertFalse(details["hot_btts_venue_away"])
+
+    def test_away_perfect_btts_venue_passes(self):
+        passed, details = self._gate([(1, 0)] * 6, [(1, 1)] * 6)
+        self.assertTrue(passed)
+        self.assertTrue(details["hot_btts_venue_away"])
+
+    def test_one_all_games_count_as_btts(self):
+        # 1-1 is BTTS but NOT over 2.5, so this distinguishes this gate from the
+        # over-2.5 heat gate above.
+        passed, details = self._gate([(1, 1)] * 6, [(2, 2)] * 6)
+        self.assertTrue(passed)
+        self.assertTrue(details["hot_btts_venue_home"])
+
+    def test_neither_side_hot_fails(self):
+        passed, details = self._gate([(1, 0)] * 6, [(0, 1)] * 6)
+        self.assertFalse(passed)
+        self.assertTrue(details["hot_btts_venue_evaluated"])
+
+    def test_too_little_venue_data_does_not_block(self):
+        passed, details = self._gate([(1, 1)] * 3, [(1, 1)] * 3)
+        self.assertTrue(passed)
+        self.assertFalse(details["hot_btts_venue_evaluated"])
+
+
 class CautionTrackingTests(unittest.TestCase):
     """Blocked home-win clubs are tracked in their own file, never as picks."""
 

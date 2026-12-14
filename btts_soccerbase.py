@@ -53,6 +53,9 @@ from config import (
     BTTS_HOT_VENUE_WINDOW,
     BTTS_HOT_VENUE_MIN_GAMES,
 
+    # BTTS Yes perfect BTTS-venue requirement
+    BTTS_YES_REQUIRE_HOT_BTTS_VENUE,
+
     # BTTS tiers / weights / data
     BTTS_WEIGHT_RULES,
     BTTS_WEIGHT_MODEL,
@@ -239,6 +242,37 @@ def _hot_venue_over_gate(home_6, away_6):
         "hot_venue_home": home_hot,
         "hot_venue_away": away_hot,
         "hot_venue_evaluated": enough,
+    }
+
+
+def _hot_venue_btts(form):
+    """True if the side's VENUE games ALL ended with BOTH teams scoring.
+
+    Same window rules as _hot_venue_over: judged over the longest window on
+    record (capped at BTTS_HOT_VENUE_WINDOW), so a perfect 6/6, 5/5 or 4/4
+    counts. Fewer than BTTS_HOT_VENUE_MIN_GAMES venue games cannot satisfy it.
+    """
+    n = min(len(form or []), BTTS_HOT_VENUE_WINDOW)
+    if n < BTTS_HOT_VENUE_MIN_GAMES:
+        return False
+    return all(gf > 0 and ga > 0 for gf, ga in form[:n])
+
+
+def _hot_venue_btts_gate(home_6, away_6):
+    """BTTS Yes venue requirement: at least one side has a perfect BTTS venue
+    record (every venue game both teams scored). Returns (passed, details)."""
+    home_hot = _hot_venue_btts(home_6)
+    away_hot = _hot_venue_btts(away_6)
+    enough = (
+        min(len(home_6 or []), BTTS_HOT_VENUE_WINDOW) >= BTTS_HOT_VENUE_MIN_GAMES
+        or min(len(away_6 or []), BTTS_HOT_VENUE_WINDOW) >= BTTS_HOT_VENUE_MIN_GAMES
+    )
+    # No side has enough venue data to judge a perfect record — don't block on it.
+    passed = (home_hot or away_hot) if enough else True
+    return passed, {
+        "hot_btts_venue_home": home_hot,
+        "hot_btts_venue_away": away_hot,
+        "hot_btts_venue_evaluated": enough,
     }
 
 
@@ -1528,6 +1562,7 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
         o25tips_yes_ok = o25tips_details["o25tips_yes_ok"]
         o25tips_no_ok = o25tips_details["o25tips_no_ok"]
         hot_venue_ok, hot_venue_details = _hot_venue_over_gate(home_6, away_6)
+        hot_btts_venue_ok, hot_btts_venue_details = _hot_venue_btts_gate(home_6, away_6)
 
         drought_veto, drought_reason = _scoring_drought_veto(home_3, away_3)
         wall_veto, wall_reason = _defensive_wall_veto(home_3, away_3)
@@ -1595,6 +1630,7 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
             bool(yes_passed) and yes_score >= yes_min and yes_gate
             and btts_gate and o25tips_yes_ok
             and (hot_venue_ok or not BTTS_YES_REQUIRE_HOT_VENUE)
+            and (hot_btts_venue_ok or not BTTS_YES_REQUIRE_HOT_BTTS_VENUE)
             and not h2h_btts_yes_blocked
             and not h2h_btts_yes_blocked_2
             and not drought_veto
@@ -1764,6 +1800,8 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
                     "o25tips_passed": o25tips_yes_ok,
                     "hot_venue_ok": hot_venue_ok,
                     "hot_venue_details": hot_venue_details,
+                    "hot_btts_venue_ok": hot_btts_venue_ok,
+                    "hot_btts_venue_details": hot_btts_venue_details,
                     "min_score_threshold": yes_min,
                 },
                 "no": {

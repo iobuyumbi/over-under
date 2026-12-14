@@ -219,14 +219,19 @@ MIN_O25TIPS_BTTS_YES_POINTS = 7.0
 MAX_O25TIPS_BTTS_NO_POINTS = 3.0
 O25TIPS_FORM_WINDOW = 6
 
-# BTTS Yes must also clear a venue "heat" requirement (mirrors the OO0.5
-# perfect-venue gate): at least one side must have EVERY one of its last venue
-# games (home side at home, away side away) end over 2.5. Judged over the
-# longest window on record (6/6, 5/5 or 4/4); fewer than 4 venue games cannot
-# satisfy it, and the requirement is skipped when no side has enough data.
-BTTS_YES_REQUIRE_HOT_VENUE = True
+# BTTS Yes venue "heat" requirement — RETIRED in favour of the BTTS venue rule
+# below (which matches this market's intent better). The helper is still computed
+# and recorded for telemetry, but this flag is off so it no longer gates a pick.
+BTTS_YES_REQUIRE_HOT_VENUE = False
 BTTS_HOT_VENUE_WINDOW = 6
 BTTS_HOT_VENUE_MIN_GAMES = 4
+
+# BTTS Yes venue requirement (the active one): at least one side must have EVERY
+# one of its last venue games (home side at home, away side away) end with BOTH
+# teams scoring. Judged over the longest window on record (6/6, 5/5 or 4/4);
+# fewer than 4 venue games cannot satisfy it, and the requirement is skipped
+# when no side has enough data.
+BTTS_YES_REQUIRE_HOT_BTTS_VENUE = True
 
 BTTS_WEIGHT_RULES = 0.40
 BTTS_WEIGHT_MODEL = 0.40
