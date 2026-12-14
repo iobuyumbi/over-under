@@ -9,6 +9,7 @@ import json
 import os
 import csv
 import logging
+import re
 import tempfile
 from datetime import datetime, timedelta
 from collections import defaultdict
@@ -237,6 +238,84 @@ def _load_blocked_regions():
 
 
 BLOCKED_REGIONS = _load_blocked_regions()
+
+
+def _load_blocked_home_win_teams():
+    """Clubs excluded from HOME WIN picks only, from blacklist.json.
+
+    These are strong favourites the user keeps backing that settle as draws, so
+    the block is deliberately market-scoped: the same side can still be a good
+    Over/Under, BTTS or team-to-score pick.  Each entry is a club name or an
+    object ``{"name": ..., "aliases": [...]}``.
+    """
+    blacklist_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), BLACKLIST_FILE)
+    if not os.path.exists(blacklist_path):
+        return []
+    try:
+        with open(blacklist_path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+    except (json.JSONDecodeError, OSError) as exc:
+        logger.warning("Failed to parse blacklist.json (%s); home-win team blocks disabled", exc)
+        return []
+    entries = data.get("blocked_home_win_teams")
+    if not isinstance(entries, list) or not entries:
+        return []
+    normalized = []
+    for entry in entries:
+        if isinstance(entry, str):
+            name, aliases = entry, []
+        elif isinstance(entry, dict):
+            name = entry.get("name", "")
+            aliases = entry.get("aliases", []) or []
+        else:
+            continue
+        # _normalize_label() is defined further down the module, so the loader
+        # (which runs at import time) normalises inline with the same rule.
+        name = str(name or "").strip().lower()
+        if not name:
+            continue
+        normalized.append({
+            "name": name,
+            "aliases": [str(a).strip().lower() for a in aliases if str(a).strip()],
+        })
+    if normalized:
+        logger.info("Loaded %d home-win team block(s) from blacklist.json", len(normalized))
+    return normalized
+
+
+BLOCKED_HOME_WIN_TEAMS = _load_blocked_home_win_teams()
+
+
+def _team_name_matches(normalized, candidate):
+    """Exact club-name match, plus a whole-word form for multi-word entries.
+
+    Exact matching is what keeps a short, ambiguous name like ``inter`` from
+    catching ``inter miami cf``, and it is why entries carry aliases for clubs
+    the engine stores under a shortened name.  Only a multi-word entry may also
+    match a LONGER stored name (``real madrid`` catches ``real madrid castilla``);
+    a shorter name never matches a longer entry, so ``independiente`` does not
+    catch ``independiente del valle``.
+    """
+    if not normalized or not candidate:
+        return False
+    if normalized == candidate:
+        return True
+    if " " in candidate and re.search(rf"(^|\s){re.escape(candidate)}(\s|$)", normalized):
+        return True
+    return False
+
+
+def is_blocked_home_win_team(team_name):
+    """True when a club is on the home-win team blocklist."""
+    normalized = _normalize_label(team_name)
+    if not normalized:
+        return False
+    for entry in BLOCKED_HOME_WIN_TEAMS:
+        for candidate in [entry["name"], *entry["aliases"]]:
+            if _team_name_matches(normalized, candidate):
+                return True
+    return False
+
 
 _AUTO_BLOCK_POOR_LEAGUES = str(os.getenv("AUTO_BLOCK_POOR_LEAGUES", "1")).strip().lower() not in {"0", "false", "no"}
 _AUTO_BLOCK_LEAGUE_WINDOW_DAYS = int(os.getenv("AUTO_BLOCK_LEAGUE_WINDOW_DAYS", "120"))
@@ -668,24 +747,32 @@ def _is_static_blocked_league(league):
     return False
 
 
-def is_static_blocked_match(home, away, league=""):
+def is_static_blocked_match(home, away, league="", market=None):
     """Integrity/static blocking only (BLOCKED_REGIONS team/league).
 
     Statistical auto-blocks (weak ROI, poor-league win rates) are explicitly
     NOT checked here. This lets predictors still compute picks for
     statistically-blocked leagues so the history stats can be built.
+
+    ``market=MARKET_HOME_WIN`` additionally consults the home-win team
+    blocklist, which names clubs excluded from Home Win picks alone.
     """
     if _is_static_blocked_league(league):
         return True
-    return is_blocked_team(home) or is_blocked_team(away)
+    if is_blocked_team(home) or is_blocked_team(away):
+        return True
+    if market == MARKET_HOME_WIN:
+        return is_blocked_home_win_team(home) or is_blocked_home_win_team(away)
+    return False
 
 
-def is_static_blocked_fixture(fixture):
+def is_static_blocked_fixture(fixture, market=None):
     """Integrity/static-only block equivalent of is_blocked_fixture()."""
     return is_static_blocked_match(
         fixture.get("home", fixture.get("home_team", "")),
         fixture.get("away", fixture.get("away_team", "")),
         fixture.get("league", ""),
+        market=market,
     )
 
 
@@ -924,7 +1011,7 @@ def record_predictions(date_str, home_win_picks=None, over_under_picks=None, btt
             home = pick.get("home", pick.get("home_team", ""))
             away = pick.get("away", pick.get("away_team", ""))
             league = pick.get("league", "")
-            if is_static_blocked_match(home, away, league):
+            if is_static_blocked_match(home, away, league, market=MARKET_HOME_WIN):
                 skipped += 1
                 continue
             published = not is_statistical_block_only(home, away, league, MARKET_HOME_WIN)

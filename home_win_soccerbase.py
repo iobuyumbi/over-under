@@ -1033,9 +1033,11 @@ def build_report(perfect, qualified, close_calls, scanned_dates, bankroll, odds,
     Build a clean, mobile-friendly report with all qualifying picks across scanned days.
     Returns: (report, base_date, included_perfect, included_qualified, included_close)
     """
-    included_perfect = [item for item in perfect if not is_static_blocked_fixture(item.get("match", {}))]
-    included_qualified = [item for item in qualified if not is_static_blocked_fixture(item.get("match", {}))]
-    included_close = [item for item in close_calls if not is_static_blocked_fixture(item.get("match", {}))]
+    # market=MARKET_HOME_WIN also applies the home-win team blocklist, so clubs
+    # that keep drawing as favourites are dropped here and only here.
+    included_perfect = [item for item in perfect if not is_static_blocked_fixture(item.get("match", {}), market=MARKET_HOME_WIN)]
+    included_qualified = [item for item in qualified if not is_static_blocked_fixture(item.get("match", {}), market=MARKET_HOME_WIN)]
+    included_close = [item for item in close_calls if not is_static_blocked_fixture(item.get("match", {}), market=MARKET_HOME_WIN)]
     # The publish window: a list of dates for a multi-day board (see
     # --publish-days), or the single report_date when only one day is published.
     window = report_dates or ([report_date] if report_date else None)

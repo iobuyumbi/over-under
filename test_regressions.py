@@ -721,5 +721,72 @@ class ShotLuckBacktestTests(unittest.TestCase):
         self.assertFalse(backtest_shot_luck.teams_match("Arsenal", "Aston Villa"))
 
 
+class HomeWinTeamBlockTests(unittest.TestCase):
+    """Home-win team blocks must be market-scoped and name-precise."""
+
+    ENTRIES = [
+        {"name": "inter milan", "aliases": ["inter", "internazionale"]},
+        {"name": "real madrid", "aliases": []},
+        {"name": "independiente del valle", "aliases": ["independiente d v"]},
+    ]
+
+    def setUp(self):
+        patcher = patch.object(prediction_tracker, "BLOCKED_HOME_WIN_TEAMS", self.ENTRIES)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        self.blocked = prediction_tracker.is_blocked_home_win_team
+        self.static_match = prediction_tracker.is_static_blocked_match
+
+    def test_listed_clubs_are_blocked(self):
+        self.assertTrue(self.blocked("Inter"))
+        self.assertTrue(self.blocked("Real Madrid"))
+        self.assertFalse(self.blocked("Arsenal"))
+        self.assertFalse(self.blocked("Real Sociedad"))
+
+    def test_ambiguous_short_name_does_not_catch_other_clubs(self):
+        self.assertFalse(self.blocked("Inter Miami CF"))
+        self.assertFalse(self.blocked("Internacional"))
+        self.assertFalse(self.blocked("FC Inter"))
+        self.assertFalse(self.blocked("Independiente"))
+
+    def test_aliases_cover_the_names_the_engine_actually_stores(self):
+        # blacklist.json is edited with everyday club names, but the engine
+        # stores shortened forms for some of them ("Independiente d V").
+        self.assertTrue(self.blocked("Independiente d V"))
+        self.assertTrue(self.blocked("Independiente del Valle"))
+        self.assertTrue(self.blocked("Internazionale"))
+
+    def test_block_applies_to_home_win_only(self):
+        self.assertTrue(self.static_match(
+            "Real Madrid", "Getafe", "Spanish La Liga",
+            market=prediction_tracker.MARKET_HOME_WIN))
+        self.assertFalse(self.static_match(
+            "Real Madrid", "Getafe", "Spanish La Liga", market="over25"))
+        self.assertFalse(self.static_match("Real Madrid", "Getafe", "Spanish La Liga"))
+
+    def test_other_static_blocks_still_apply_to_every_market(self):
+        with patch.object(prediction_tracker, "BLOCKED_REGIONS", [{
+            "name": "Testland", "league_keywords": ["testland"],
+            "team_keywords": ["banned fc"],
+        }]):
+            self.assertTrue(self.static_match("Banned FC", "Anyone", "Some League",
+                                              market="over25"))
+
+    def test_shipped_blacklist_lists_the_requested_clubs(self):
+        # Read the shipped file directly: setUp patches the module attribute,
+        # which would otherwise hide the real list.  Accept a club's display
+        # name or any of its aliases, since some are stored shortened.
+        shipped = prediction_tracker._load_blocked_home_win_teams()
+        labels = set()
+        for entry in shipped:
+            labels.add(entry["name"])
+            labels.update(entry["aliases"])
+        for expected in ("real madrid", "atletico madrid", "real betis", "monaco",
+                         "inter milan", "club brugge", "dynamo kyiv",
+                         "rb salzburg", "maccabi tel aviv",
+                         "independiente del valle", "shakhtar donetsk"):
+            self.assertIn(expected, labels)
+
+
 if __name__ == "__main__":
     unittest.main()
