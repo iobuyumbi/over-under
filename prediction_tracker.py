@@ -776,6 +776,21 @@ def is_static_blocked_fixture(fixture, market=None):
     )
 
 
+def is_home_win_team_blocked_fixture(fixture):
+    """True when the ONLY reason a fixture is excluded is the home-win club list.
+
+    These are the clubs that keep drawing as favourites. They are still
+    analysed and shown, but parked in a separate caution block instead of the
+    picks. Fixtures blocked for integrity reasons (blocked leagues/teams) are
+    NOT included here — those stay hard-blocked and invisible.
+    """
+    home = fixture.get("home", fixture.get("home_team", ""))
+    away = fixture.get("away", fixture.get("away_team", ""))
+    if is_static_blocked_match(home, away, fixture.get("league", "")):
+        return False
+    return is_blocked_home_win_team(home) or is_blocked_home_win_team(away)
+
+
 def is_statistical_block_only(home, away, league, market):
     """True when the fixture is blocked ONLY by statistical auto-blocks.
 

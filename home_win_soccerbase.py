@@ -92,6 +92,7 @@ from prediction_tracker import (
     filter_pick_items_by_date,
     filter_pick_items_by_dates,
     is_static_blocked_fixture,
+    is_home_win_team_blocked_fixture,
     write_telegram_section,
     append_yesterday_section,
     format_vip_banner,
@@ -1045,6 +1046,17 @@ def build_report(perfect, qualified, close_calls, scanned_dates, bankroll, odds,
         included_perfect = filter_pick_items_by_dates(included_perfect, window)
         included_qualified = filter_pick_items_by_dates(included_qualified, window)
         included_close = filter_pick_items_by_dates(included_close, window)
+
+    # Home-win team blocklist: these clubs keep drawing as favourites. They are
+    # still analysed, but parked in a separate caution block so they stay
+    # visible while never entering the picks. Integrity blocks (blocked
+    # leagues/teams) are not surfaced here — those stay hard-blocked.
+    caution_items = [
+        item for item in (perfect + qualified + close_calls)
+        if is_home_win_team_blocked_fixture(item.get("match", {}))
+    ]
+    if window:
+        caution_items = filter_pick_items_by_dates(caution_items, window)
     included_dates = scanned_dates
 
     base_date = scanned_dates[0] if scanned_dates else datetime.now().strftime("%Y-%m-%d")
@@ -1153,6 +1165,32 @@ def build_report(perfect, qualified, close_calls, scanned_dates, bankroll, odds,
             lines.append(f"  {PICK_TIER_VALUE}")
             lines.append("")
             append_items(included_close, "close")
+
+    # Separate caution block: analysed but never picked. Kept apart from the
+    # tiers above so the picks stay clean.
+    if caution_items:
+        lines.append("")
+        if compact:
+            lines.append("  ⚠ Caution (not picked)")
+            for item in caution_items:
+                m = item["match"]
+                lines.append(f"  {format_compact_pick_line(
+                    m['home'], m['away'], 'HW', None, item['model']['home_win_prob'],
+                    m['date'] if show_date else None,
+                )} · ⚠ not picked")
+        else:
+            lines.append("  ⚠ Caution — analysed, not picked")
+            lines.append("  Clubs on the home-win blocklist (they keep drawing as favourites):")
+            for item in caution_items:
+                m = item["match"]
+                p = item["model"]
+                lines.append("")
+                lines.append(f"  ⚠ {m['home']} vs {m['away']}")
+                lines.append(f"     Date: {m['date']}")
+                if m.get("league"):
+                    lines.append(f"     League: {m['league']}")
+                lines.append(f"     Model: Home Win {p['home_win_prob']}% · on the home-win caution list")
+                lines.append("     Not picked — kept separate for review")
 
     if not compact and include_footer:
         if detailed:

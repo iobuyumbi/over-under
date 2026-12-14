@@ -787,6 +787,43 @@ class HomeWinTeamBlockTests(unittest.TestCase):
                          "independiente del valle", "shakhtar donetsk"):
             self.assertIn(expected, labels)
 
+    def test_caution_predicate_flags_club_list_only(self):
+        self.assertTrue(prediction_tracker.is_home_win_team_blocked_fixture(
+            {"home": "Real Madrid", "away": "Getafe", "league": "Spanish La Liga"}))
+        self.assertFalse(prediction_tracker.is_home_win_team_blocked_fixture(
+            {"home": "Arsenal", "away": "Getafe", "league": "Premier League"}))
+        # Integrity blocks are never surfaced as caution.
+        with patch.object(prediction_tracker, "BLOCKED_REGIONS", [{
+            "name": "Testland", "league_keywords": ["testland"], "team_keywords": [],
+        }]):
+            self.assertFalse(prediction_tracker.is_home_win_team_blocked_fixture(
+                {"home": "Real Madrid", "away": "Getafe", "league": "Testland League"}))
+
+    def test_blocked_home_win_pick_is_shown_in_a_caution_section(self):
+        import home_win_soccerbase
+
+        blocked = {
+            "match": {"home": "Real Madrid", "away": "Getafe",
+                      "date": "2026-12-20", "league": "Spanish La Liga"},
+            "model": {"home_win_prob": 71, "confidence": "HIGH"},
+        }
+        report, *_ = home_win_soccerbase.build_report(
+            [blocked], [], [], ["2026-12-20"], 1000, {},
+            include_yesterday=False, include_header=False, include_footer=False)
+        self.assertIn("Caution", report)
+        self.assertIn("Real Madrid vs Getafe", report)
+        self.assertIn("Not picked", report)
+
+        clean = {
+            "match": {"home": "Arsenal", "away": "Getafe",
+                      "date": "2026-12-20", "league": "Premier League"},
+            "model": {"home_win_prob": 71, "confidence": "HIGH"},
+        }
+        report2, *_ = home_win_soccerbase.build_report(
+            [clean], [], [], ["2026-12-20"], 1000, {},
+            include_yesterday=False, include_header=False, include_footer=False)
+        self.assertNotIn("Caution", report2)
+
 
 if __name__ == "__main__":
     unittest.main()
