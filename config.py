@@ -134,6 +134,13 @@ HW_MIN_MODEL_PROB = 0.55
 HW_MIN_STRENGTH_GAP = 0.12
 HW_HALFLIFE = 3.0
 
+# "Home banker" lane: a SEPARATE, additive block for home teams the model rates
+# very highly (strong home favourite) that the value rules did NOT qualify —
+# e.g. they missed the 9/11 rule-score bar or were knocked out by a veto. These
+# are shown apart from the value picks and tracked in their own list, so the
+# value model is never loosened. None of this changes which picks qualify.
+HW_BANKER_MIN_PROB = 82.0
+
 HW_WEAK_ROI_LEAGUE_KEYWORDS = (
     "swedish allsvenskan",
     "allsvenskan",

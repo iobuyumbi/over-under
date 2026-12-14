@@ -37,6 +37,7 @@ from config import (
     HW_MIN_MODEL_PROB,
     HW_MIN_STRENGTH_GAP,
     HW_HALFLIFE,
+    HW_BANKER_MIN_PROB,
 
     # Home Win weak ROI / regression / H2H
     HW_WEAK_ROI_LEAGUE_KEYWORDS,
@@ -1030,7 +1031,8 @@ def process_single_match(match, target_date, default_odds=2.8):
 # REPORTING
 # =============================================================================
 def build_report(perfect, qualified, close_calls, scanned_dates, bankroll, odds, detailed=False, compact=False,
-                 include_yesterday=True, include_header=True, include_footer=True, report_date=None, report_dates=None):
+                 include_yesterday=True, include_header=True, include_footer=True, report_date=None, report_dates=None,
+                 bankers=None):
     """
     Build a clean, mobile-friendly report with all qualifying picks across scanned days.
     Returns: (report, base_date, included_perfect, included_qualified, included_close)
@@ -1058,6 +1060,16 @@ def build_report(perfect, qualified, close_calls, scanned_dates, bankroll, odds,
     ]
     if window:
         caution_items = filter_pick_items_by_dates(caution_items, window)
+
+    # Home banker lane: strong home favourites the value rules did not qualify.
+    # Blocked fixtures (integrity blocks and the home-win blacklist) are already
+    # excluded — the blacklist is surfaced separately as caution above.
+    banker_items = [
+        item for item in (bankers or [])
+        if not is_static_blocked_fixture(item.get("match", {}), market=MARKET_HOME_WIN)
+    ]
+    if window:
+        banker_items = filter_pick_items_by_dates(banker_items, window)
     included_dates = scanned_dates
 
     base_date = scanned_dates[0] if scanned_dates else datetime.now().strftime("%Y-%m-%d")
@@ -1166,6 +1178,31 @@ def build_report(perfect, qualified, close_calls, scanned_dates, bankroll, odds,
             lines.append(f"  {PICK_TIER_VALUE}")
             lines.append("")
             append_items(included_close, "close")
+
+    # Separate banker lane: strong home favourites the value rules didn't
+    # qualify. Shown apart so the value picks above are never diluted.
+    if banker_items:
+        lines.append("")
+        if compact:
+            lines.append("  💷 Home bankers (not value picks)")
+            for item in banker_items:
+                m = item["match"]
+                lines.append(f"  {format_compact_pick_line(
+                    m['home'], m['away'], 'HW', None, item['model']['home_win_prob'],
+                    m['date'] if show_date else None,
+                )} · banker")
+        else:
+            lines.append("  💷 Home bankers — strong home favourites (separate lane)")
+            lines.append("  Model rates these high, but they are NOT value picks:")
+            for item in banker_items:
+                m = item["match"]
+                p = item["model"]
+                lines.append("")
+                lines.append(f"  💷 {m['home']} vs {m['away']}")
+                lines.append(f"     Date: {m['date']}")
+                if m.get("league"):
+                    lines.append(f"     League: {m['league']}")
+                lines.append(f"     Model: Home Win {p['home_win_prob']}% · banker (not a value pick)")
 
     # Separate caution block: analysed but never picked. Kept apart from the
     # tiers above so the picks stay clean.
@@ -1288,6 +1325,7 @@ def main():
     ]
     scan_days = max(scan_days, (publish_start - start_date).days + publish_days)
     perfect, qualified, close_calls = [], [], []
+    bankers = []
     scanned_dates = []
 
     print(f"Starting Home Win analysis from {args.date}...")
@@ -1330,6 +1368,7 @@ def main():
                 elif res["status"] == "success":
                     data = res["data"]
                     tier = data.get("tier")
+                    prob = (data.get("model") or {}).get("home_win_prob") or 0
                     if tier == "perfect":
                         perfect.append(data)
                     elif tier == "qualified":
@@ -1343,6 +1382,11 @@ def main():
                         close_calls.append(data)
                     elif data["score"] >= MAX_HOME_WIN_SCORE - 2:
                         close_calls.append(data)
+                    # Separate "banker" lane: the model rates this a very strong
+                    # home favourite, but the value rules did not qualify it
+                    # (missed the score bar / a veto fired). Never a value pick.
+                    if tier is None and prob >= HW_BANKER_MIN_PROB:
+                        bankers.append(data)
 
     # Apply portfolio Kelly cap
     all_recs = perfect + qualified + close_calls
@@ -1350,16 +1394,18 @@ def main():
 
     # Build and output reports (both free and detailed)
     free_report, base_date, included_perfect, included_qualified, included_close = build_report(
-        perfect, qualified, close_calls, scanned_dates, args.bankroll, args.odds, detailed=False
+        perfect, qualified, close_calls, scanned_dates, args.bankroll, args.odds, detailed=False,
+        bankers=bankers,
     )
     telegram_report, _, _, _, _ = build_report(
         perfect, qualified, close_calls, scanned_dates, args.bankroll, args.odds,
         detailed=False, compact=False,
         include_yesterday=False, include_header=False, include_footer=False,
-        report_dates=publish_dates,
+        report_dates=publish_dates, bankers=bankers,
     )
     detailed_report, _, _, _, _ = build_report(
-        perfect, qualified, close_calls, scanned_dates, args.bankroll, args.odds, detailed=True
+        perfect, qualified, close_calls, scanned_dates, args.bankroll, args.odds, detailed=True,
+        bankers=bankers,
     )
 
     # Output free report (default)
@@ -1386,7 +1432,8 @@ def main():
             },
             "perfect": perfect,
             "qualified": qualified,
-            "close_calls": close_calls
+            "close_calls": close_calls,
+            "bankers": bankers
         }, f, indent=2, default=str)
 
     # Record predictions for tracking
@@ -1439,6 +1486,29 @@ def main():
                 print(f"Caution picks tracked separately ({cstats['added']} new)")
     except Exception as e:
         print(f"Could not record caution picks: {e}")
+
+    # Track the banker lane in the SAME separate file (its own list), so the
+    # value stats stay clean but the banker lane can be measured on its own.
+    try:
+        banker_picks = []
+        for pick in filter_pick_items_by_dates(bankers, publish_dates):
+            m = pick.get("match", {})
+            if is_static_blocked_fixture(m, market=MARKET_HOME_WIN):
+                continue
+            banker_picks.append({
+                "league": m.get("league"),
+                "home": m.get("home"),
+                "away": m.get("away"),
+                "date": m.get("date"),
+                "confidence": (pick.get("model") or {}).get("confidence"),
+                "prob": (pick.get("model") or {}).get("home_win_prob"),
+            })
+        if banker_picks:
+            bstats = record_caution_predictions(base_date, banker_picks, kind="banker")
+            if bstats["added"]:
+                print(f"Banker picks tracked separately ({bstats['added']} new)")
+    except Exception as e:
+        print(f"Could not record banker picks: {e}")
 
     print(f"\nReport saved: {output_path}")
     print(f"VIP report saved: {detailed_report_path}")

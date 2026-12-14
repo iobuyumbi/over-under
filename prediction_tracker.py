@@ -1011,13 +1011,15 @@ def save_history(history):
 
 
 def load_caution_history():
-    """Separate store for home-win caution picks (blocked clubs).
+    """Separate store for the home-win side lanes (caution + banker).
 
     Kept entirely apart from prediction_history.json so these never appear in
-    the picks, the win/loss stats, or the results reports. Used only to check,
-    after the fact, whether blocking the club was the right call.
+    the picks, the win/loss stats, or the results reports. Two lists:
+      - "caution": blocked clubs (blacklist) — logged to review the block.
+      - "banker" : high-probability home favourites the value rules didn't
+                   qualify — logged so the banker lane can be measured alone.
     """
-    default = {"caution": []}
+    default = {"caution": [], "banker": []}
     if not os.path.exists(CAUTION_HISTORY_FILE):
         return default
     try:
@@ -1028,8 +1030,9 @@ def load_caution_history():
             f"{CAUTION_HISTORY_FILE} is not valid JSON ({exc}); refusing to load "
             "so the corrupt file cannot be silently overwritten."
         ) from exc
-    if not isinstance(data.get("caution"), list):
-        data["caution"] = []
+    for key in ("caution", "banker"):
+        if not isinstance(data.get(key), list):
+            data[key] = []
     return data
 
 
@@ -1188,22 +1191,23 @@ def record_predictions(date_str, home_win_picks=None, over_under_picks=None, btt
     return {"added": added, "skipped": skipped}
 
 
-def record_caution_predictions(date_str, picks):
-    """Record home-win caution picks (blocked clubs) in a SEPARATE file.
+def record_caution_predictions(date_str, picks, kind="caution"):
+    """Record a home-win side lane (caution/banker) in a SEPARATE file.
 
-    These fixtures are never published as picks, so they must not touch
-    prediction_history.json or the stats. They are logged only so the block can
-    be reviewed later (did the favourite actually avoid winning?). Deduped on
-    (date, home, away) so repeated runs on the same board add nothing.
+    These fixtures are never published as normal value picks, so they must not
+    touch prediction_history.json or the stats. ``kind`` selects the list:
+    "caution" (blocked clubs) or "banker" (high-probability home favourites the
+    rules didn't qualify). Deduped on (date, home, away).
     """
     picks = list(picks or [])
     if not picks:
         return {"added": 0, "skipped": 0}
 
     history = load_caution_history()
+    bucket = history.setdefault(kind, [])
     existing = {
         (p.get("date"), p.get("home_team"), p.get("away_team"))
-        for p in history["caution"]
+        for p in bucket
     }
     added = skipped = 0
     for pick in picks:
@@ -1211,7 +1215,7 @@ def record_caution_predictions(date_str, picks):
         away = pick.get("away", pick.get("away_team", ""))
         entry = {
             "date": pick.get("date", date_str),
-            "type": "home_win_caution",
+            "type": "home_win_caution" if kind == "caution" else "home_win_banker",
             "league": pick.get("league"),
             "home_team": home,
             "away_team": away,
@@ -1224,25 +1228,30 @@ def record_caution_predictions(date_str, picks):
         if not (home and away) or key in existing:
             skipped += 1
             continue
-        history["caution"].append(entry)
+        bucket.append(entry)
         existing.add(key)
         added += 1
 
     if added:
         save_caution_history(history)
-        print(f"[OK] Recorded {added} caution pick(s) for {date_str}")
+        print(f"[OK] Recorded {added} {kind} pick(s) for {date_str}")
     return {"added": added, "skipped": skipped}
 
 
-def settle_caution_predictions(dry_run=False):
-    """Settle pending home-win caution picks against real results.
+def settle_caution_predictions(dry_run=False, kind=None):
+    """Settle pending side-lane picks (caution/banker) against real results.
 
     Reuses the tracker's own score sources and Home Win win/loss rule (lazy
     import keeps this out of the fetch_results <-> prediction_tracker import
-    cycle). Results land only in caution_history.json.
+    cycle). ``kind`` limits to one list; the default settles both. Results land
+    only in caution_history.json.
     """
     history = load_caution_history()
-    pending = [p for p in history["caution"] if p.get("result") == "pending"]
+    kinds = [kind] if kind else ["caution", "banker"]
+    pending = [
+        p for k in kinds for p in history.get(k, [])
+        if p.get("result") == "pending"
+    ]
     if not pending:
         return {"settled": 0, "pending": 0}
 
@@ -1277,7 +1286,7 @@ def settle_caution_predictions(dry_run=False):
 
     if settled and not dry_run:
         save_caution_history(history)
-    print(f"[OK] Caution picks settled: {settled} (pending checked: {len(pending)})")
+    print(f"[OK] Side-lane picks settled: {settled} (pending checked: {len(pending)})")
     return {"settled": settled, "pending": len(pending)}
  
  

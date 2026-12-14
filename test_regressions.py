@@ -878,5 +878,89 @@ class CautionTrackingTests(unittest.TestCase):
         self.assertEqual(caution["caution"][0]["final_score"], "1-1")
 
 
+class HomeBankerTests(unittest.TestCase):
+    """The add-on 'Home banker' lane must stay separate from value picks."""
+
+    ENTRIES = [{"name": "real madrid", "aliases": []}]
+
+    def _banker(self, home, away="Getafe", prob=88.6):
+        return {
+            "match": {"home": home, "away": away, "date": "2026-12-20", "league": "Test Liga"},
+            "model": {"home_win_prob": prob, "confidence": "HIGH"},
+        }
+
+    def test_banker_is_shown_in_its_own_block(self):
+        import home_win_soccerbase
+
+        report, *_ = home_win_soccerbase.build_report(
+            [], [], [], ["2026-12-20"], 1000, {},
+            include_yesterday=False, include_header=False, include_footer=False,
+            bankers=[self._banker("LASK Linz")])
+        self.assertIn("Home bankers", report)
+        self.assertIn("LASK Linz vs Getafe", report)
+        self.assertIn("not a value pick", report)
+
+    def test_blocked_club_is_not_a_banker(self):
+        import home_win_soccerbase
+
+        with patch.object(prediction_tracker, "BLOCKED_HOME_WIN_TEAMS", self.ENTRIES):
+            report, *_ = home_win_soccerbase.build_report(
+                [], [], [], ["2026-12-20"], 1000, {},
+                include_yesterday=False, include_header=False, include_footer=False,
+                bankers=[self._banker("Real Madrid")])
+        self.assertNotIn("Home bankers", report)
+
+    def test_banker_goes_to_the_banker_list_only(self):
+        with tempfile.TemporaryDirectory() as directory:
+            old_cwd = os.getcwd()
+            try:
+                os.chdir(directory)
+                with patch.object(prediction_tracker, "CAUTION_HISTORY_FILE", "caution.json"), \
+                     patch.object(prediction_tracker, "HISTORY_FILE", "history.json"):
+                    prediction_tracker.record_caution_predictions(
+                        "2026-12-01",
+                        [{"home": "LASK Linz", "away": "Aus. Vienna",
+                          "league": "Austrian Bundesliga", "date": "2026-12-01", "prob": 88.6}],
+                        kind="banker")
+                    caution = prediction_tracker.load_caution_history()
+                    main_history_written = os.path.exists("history.json")
+            finally:
+                os.chdir(old_cwd)
+        self.assertEqual(len(caution["banker"]), 1)
+        self.assertEqual(caution["banker"][0]["type"], "home_win_banker")
+        self.assertEqual(caution["caution"], [])
+        self.assertFalse(main_history_written)
+
+    def test_settle_covers_both_lists(self):
+        with tempfile.TemporaryDirectory() as directory:
+            old_cwd = os.getcwd()
+            try:
+                os.chdir(directory)
+                with patch.object(prediction_tracker, "CAUTION_HISTORY_FILE", "caution.json"):
+                    prediction_tracker.record_caution_predictions(
+                        "2026-12-01",
+                        [{"home": "LASK Linz", "away": "Aus. Vienna",
+                          "league": "Austrian Bundesliga", "date": "2026-12-01"}],
+                        kind="banker")
+                    prediction_tracker.record_caution_predictions(
+                        "2026-12-01",
+                        [{"home": "Real Madrid", "away": "Getafe",
+                          "league": "Spanish La Liga", "date": "2026-12-01"}],
+                        kind="caution")
+                    with patch.object(fetch_results, "fetch_match_results", return_value=[
+                        {"home_team": "LASK Linz", "away_team": "Aus. Vienna",
+                         "score": "2-0", "source": "test"},
+                        {"home_team": "Real Madrid", "away_team": "Getafe",
+                         "score": "1-1", "source": "test"},
+                    ]):
+                        out = prediction_tracker.settle_caution_predictions()
+                    caution = prediction_tracker.load_caution_history()
+            finally:
+                os.chdir(old_cwd)
+        self.assertEqual(out["settled"], 2)
+        self.assertEqual(caution["banker"][0]["result"], "win")
+        self.assertEqual(caution["caution"][0]["result"], "loss")
+
+
 if __name__ == "__main__":
     unittest.main()
