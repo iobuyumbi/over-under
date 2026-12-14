@@ -153,7 +153,10 @@ def build_free_message(date):
     btts = read_telegram_section("btts_telegram.txt")
     hw = read_telegram_section("hw_telegram.txt")
     oo05 = read_telegram_section("oo05_telegram.txt")
-    return build_daily_message(date, ou, btts, hw, oo05)
+    bb_hw = read_telegram_section("bb_hw_telegram.txt")
+    bb_q4 = read_telegram_section("bb_q4_telegram.txt")
+    return build_daily_message(date, ou, btts, hw, oo05,
+                               bb_hw_body=bb_hw, bb_q4_body=bb_q4)
 
 
 def build_vip_message(date):
@@ -162,16 +165,21 @@ def build_vip_message(date):
     Built from the same *_telegram.txt inputs the free message uses, so the
     VIP channel shows the full board (not just a curated subset) rendered as
     a confidence-grouped monospace table, preceded by yesterday's record
-    split by market and side, then a per-pick list of actual results.
+    split by market and side, then a per-pick list of actual results.  The two
+    basketball sections (bb_hw_telegram.txt / bb_q4_telegram.txt) are appended
+    verbatim when the local run committed them.
     """
     ou = read_telegram_section("ou_telegram.txt")
     btts = read_telegram_section("btts_telegram.txt")
     hw = read_telegram_section("hw_telegram.txt")
     oo05 = read_telegram_section("oo05_telegram.txt")
+    bb_hw = read_telegram_section("bb_hw_telegram.txt")
+    bb_q4 = read_telegram_section("bb_q4_telegram.txt")
     return build_vip_board(
         date, ou, btts, hw, oo05,
         results=get_yesterday_market_breakdown(),
         details=get_yesterday_pick_results(),
+        bb_hw_body=bb_hw, bb_q4_body=bb_q4,
     )
 
 

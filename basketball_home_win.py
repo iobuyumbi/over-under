@@ -68,17 +68,21 @@ def _shrink(value, baseline, weight=BBALL_SHRINKAGE_WEIGHT):
     return value * (1.0 - weight) + baseline * weight
 
 
-def _team_strength(conn, team_id, league, games=10):
+def _team_strength(conn, team_id, league, games=10, team_name=None):
     """Shrinkage-adjusted average point differential for a team (overall form).
 
     Uses overall (not venue-specific) form because the day-feed history only
     reaches ~8 days, so venue-specific samples are usually 0-1 games.  Home
     court advantage is applied separately via HOME_COURT_ADVANTAGE.
 
+    team_name is passed alongside the id because Flashscore rotates team ids
+    between days; see basketball_data._team_games.
+
     Returns (strength, form_dict) where strength is the per-game point diff
     (positive = outscores opponents) regressed toward league parity.
     """
-    form = bbdata.team_form(conn, team_id, venue=None, games=games)
+    form = bbdata.team_form(conn, team_id, team_name=team_name, venue=None,
+                            games=games)
     if form["n"] == 0:
         return None, form
     bbdata.league_ave(conn, league)
@@ -108,9 +112,11 @@ def process_match(conn, card, games=10):
     date_str = card.get("date") or datetime.now().strftime("%Y-%m-%d")
 
     home_str, home_form = _team_strength(conn, card.get("home_team_id"),
-                                         league, games)
+                                         league, games,
+                                         team_name=card.get("home_team"))
     away_str, away_form = _team_strength(conn, card.get("away_team_id"),
-                                         league, games)
+                                         league, games,
+                                         team_name=card.get("away_team"))
 
     # Thin-data veto: both sides need at least the minimum overall games.
     if home_form["n"] < BB_HW_MIN_DATA_GAMES or away_form["n"] < BB_HW_MIN_DATA_GAMES:

@@ -159,7 +159,7 @@ jobs:
         run: |
           DATE="${{ steps.date.outputs.date }}"
           echo "=== Checking today's committed files for $DATE ==="
-          for f in ou_telegram.txt btts_telegram.txt hw_telegram.txt oo05_telegram.txt telegram.txt curated.txt curated.json; do
+          for f in ou_telegram.txt btts_telegram.txt hw_telegram.txt oo05_telegram.txt bb_hw_telegram.txt bb_q4_telegram.txt telegram.txt curated.txt curated.json; do
             if [ -f "$f" ]; then echo "OK  $f ($(wc -c < "$f") bytes)"; else echo "MISSING $f (expected from run_local.bat commit)"; fi
           done
           echo ""
@@ -190,6 +190,8 @@ jobs:
             btts_telegram.txt
             hw_telegram.txt
             oo05_telegram.txt
+            bb_hw_telegram.txt
+            bb_q4_telegram.txt
             telegram.txt
             curated.txt
             curated.json

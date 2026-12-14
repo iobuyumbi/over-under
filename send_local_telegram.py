@@ -152,6 +152,8 @@ def main():
     BTTS_FILE = _env_or("BTTS_TELEGRAM_FILE", "btts_telegram.txt")
     HW_FILE = _env_or("HW_TELEGRAM_FILE", "hw_telegram.txt")
     OO05_FILE = _env_or("OO05_TELEGRAM_FILE", "oo05_telegram.txt")
+    BB_HW_FILE = _env_or("BB_HW_TELEGRAM_FILE", "bb_hw_telegram.txt")
+    BB_Q4_FILE = _env_or("BB_Q4_TELEGRAM_FILE", "bb_q4_telegram.txt")
 
     if not TOKEN or not CHAT:
         print("ERROR: Set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID env vars before running.")
@@ -168,8 +170,11 @@ def main():
     btts_body = read_telegram_section(BTTS_FILE)
     hw_body = read_telegram_section(HW_FILE)
     oo05_body = read_telegram_section(OO05_FILE)
+    bb_hw_body = read_telegram_section(BB_HW_FILE)
+    bb_q4_body = read_telegram_section(BB_Q4_FILE)
 
-    msg = build_daily_message(DATE, ou_body, btts_body, hw_body, oo05_body)
+    msg = build_daily_message(DATE, ou_body, btts_body, hw_body, oo05_body,
+                              bb_hw_body=bb_hw_body, bb_q4_body=bb_q4_body)
 
     if not msg or msg.strip() == "":
         print("ERROR: Assembled Telegram message is empty.")
@@ -184,6 +189,7 @@ def main():
             DATE, ou_body, btts_body, hw_body, oo05_body,
             results=get_yesterday_market_breakdown(),
             details=get_yesterday_pick_results(),
+            bb_hw_body=bb_hw_body, bb_q4_body=bb_q4_body,
         )
         ok = _send(TOKEN, VIP, vip_msg, "VIP", as_pre=True) and ok
 

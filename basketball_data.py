@@ -369,9 +369,11 @@ def _normalize_name(name):
 def _team_games(conn, team_id=None, team_name=None, venue=None, limit=20):
     """Recent finished games for a team, newest first.
 
-    Looks up by team_id first; if that yields nothing (Flashscore team ids are
-    not stable across days for some leagues), falls back to a normalized name
-    match on home_team / away_team.
+    Flashscore team ids are not stable: the same club turns up under several
+    ids across days (in the current store 943 of 2505 teams carry more than
+    one), so an id-only lookup silently finds nothing for a large share of
+    teams.  Rows are therefore collected by id *and* by normalized team name
+    and merged, whichever identifier the feed happened to use.
 
     venue: None (any), 'home', or 'away'.
     Returns a list of dicts with the team's perspective:
@@ -383,13 +385,24 @@ def _team_games(conn, team_id=None, team_name=None, venue=None, limit=20):
 
     base = ("SELECT date, league, home_team, away_team, "
             "home_team_id, away_team_id, "
-            "home_score, away_score, q4_home, q4_away "
+            "home_score, away_score, "
+            "q1_home, q1_away, q2_home, q2_away, q3_home, q3_away, "
+            "q4_home, q4_away "
             "FROM bball_results "
             "WHERE home_score IS NOT NULL AND away_score IS NOT NULL ")
 
     rows = []
+    seen = set()
 
-    # Try team_id first.
+    def _add(fetched):
+        for r in fetched:
+            key = (r[0], r[2], r[3])
+            if key in seen:
+                continue
+            seen.add(key)
+            rows.append(r)
+
+    # By team_id.
     if team_id:
         if venue is None:
             where = "AND (home_team_id = ? OR away_team_id = ?) "
@@ -400,43 +413,79 @@ def _team_games(conn, team_id=None, team_name=None, venue=None, limit=20):
         else:
             where = "AND away_team_id = ? "
             params = (team_id,)
-        cur = conn.execute(base + where + "ORDER BY date DESC LIMIT ?",
-                           params + (limit,))
-        rows = cur.fetchall()
+        _add(conn.execute(base + where + "ORDER BY date DESC LIMIT ?",
+                          params + (limit,)).fetchall())
 
-    # Fall back to normalized name match.
-    if not rows and team_name:
+    # By normalized name, so an id that the feed has since rotated still
+    # resolves to the club's history.
+    if team_name:
         norm = _normalize_name(team_name)
-        cur = conn.execute(base + "ORDER BY date DESC")
-        for r in cur.fetchall():
-            ht, at = r[2], r[3]
-            h_norm = _normalize_name(ht)
-            a_norm = _normalize_name(at)
+        for r in conn.execute(base + "ORDER BY date DESC").fetchall():
+            h_norm = _normalize_name(r[2])
+            a_norm = _normalize_name(r[3])
             if venue == "home" and h_norm != norm:
                 continue
             if venue == "away" and a_norm != norm:
                 continue
             if venue is None and h_norm != norm and a_norm != norm:
                 continue
-            rows.append(r)
+            _add([r])
             if len(rows) >= limit:
                 break
 
-    return _rows_to_team_perspective(rows, team_id=team_id, team_name=team_name)
+    rows.sort(key=lambda r: r[0] or "", reverse=True)
+    return _rows_to_team_perspective(rows[:limit], team_id=team_id,
+                                     team_name=team_name)
+
+
+def _quarters_valid(final, q1, q2, q3, q4):
+    """True when four real quarter scores are present and sum to the final.
+
+    A quarter is essentially never scoreless, and a finished game's four
+    quarters must add up to the final score.  Some competitions (notably NCAA
+    men's, which the day feed delivers as two HALVES) fail this second test in
+    a way a plain sum cannot catch, because [0, H1, 0, H2] still sums to the
+    final; those are rejected by _is_halves() as well.
+    """
+    if None in (q1, q2, q3, q4):
+        return False
+    return q1 + q2 + q3 + q4 == final
+
+
+def _is_halves(q1_home, q1_away, q3_home, q3_away):
+    """True when a record is stored as two halves rather than four quarters.
+
+    A real game never leaves BOTH the 1st and 3rd quarters empty on BOTH sides;
+    that pattern only appears when the feed's "quarters" are actually two
+    halves (q2/q4 hold the halves, q1/q3 are blank).
+    """
+    return (q1_home in (0, None) and q1_away in (0, None)
+            and q3_home in (0, None) and q3_away in (0, None))
 
 
 def _rows_to_team_perspective(rows, team_id=None, team_name=None):
     norm = _normalize_name(team_name) if team_name else None
     out = []
-    for (date, league, ht, at, hid, aid, hs, as_, q4h, q4a) in rows:
-        if team_id is not None:
+    for (date, league, ht, at, hid, aid, hs, as_,
+         q1h, q1a, q2h, q2a, q3h, q3a, q4h, q4a) in rows:
+        h_norm = _normalize_name(ht)
+        a_norm = _normalize_name(at)
+        # Whichever identifier selected this row decides which side we are.
+        if team_id is not None and (hid == team_id or aid == team_id):
             is_home = (hid == team_id)
-        elif norm is not None:
-            is_home = (_normalize_name(ht) == norm)
+        elif norm is not None and (h_norm == norm or a_norm == norm):
+            is_home = (h_norm == norm)
         else:
             is_home = True
         pts_for = hs if is_home else as_
         pts_against = as_ if is_home else hs
+        # Quarter scores only feed the Q4 averages when they are real quarters;
+        # a halves competition would otherwise contribute a ~2x "Q4" value.
+        halves = _is_halves(q1h, q1a, q3h, q3a)
+        home_q4_ok = _quarters_valid(hs, q1h, q2h, q3h, q4h) and not halves
+        away_q4_ok = _quarters_valid(as_, q1a, q2a, q3a, q4a) and not halves
+        for_ok = home_q4_ok if is_home else away_q4_ok
+        against_ok = away_q4_ok if is_home else home_q4_ok
         out.append({
             "date": date,
             "league": league,
@@ -444,8 +493,8 @@ def _rows_to_team_perspective(rows, team_id=None, team_name=None):
             "pts_for": pts_for,
             "pts_against": pts_against,
             "result": "W" if pts_for > pts_against else "L",
-            "q4_for": q4h if is_home else q4a,
-            "q4_against": q4a if is_home else q4h,
+            "q4_for": (q4h if is_home else q4a) if for_ok else None,
+            "q4_against": (q4a if is_home else q4h) if against_ok else None,
             "opponent_id": at if is_home else ht,
         })
     return out
@@ -492,10 +541,14 @@ def league_ave(conn, league, limit=400):
     """League-wide average points per game (both teams) and avg Q4 total.
 
     Used as a shrinkage baseline so thin team samples regress toward the
-    league norm instead of looking like outliers.
+    league norm instead of looking like outliers.  The Q4 total only counts
+    games whose stored quarter scores are real quarters (see
+    ``_quarters_valid`` / ``_is_halves``); a halves competition is excluded so
+    its ~2x "Q4" cannot inflate the baseline.
     """
     cur = conn.execute(
-        "SELECT home_score, away_score, q4_home, q4_away "
+        "SELECT home_score, away_score, "
+        "q1_home, q1_away, q2_home, q2_away, q3_home, q3_away, q4_home, q4_away "
         "FROM bball_results "
         "WHERE league = ? AND home_score IS NOT NULL "
         "ORDER BY date DESC LIMIT ?",
@@ -504,15 +557,79 @@ def league_ave(conn, league, limit=400):
     rows = cur.fetchall()
     if not rows:
         return {"n": 0, "avg_total": None, "avg_q4_total": None}
-    totals = [h + a for (h, a, _, _) in rows
-              if h is not None and a is not None]
-    q4s = [qh + qa for (_, _, qh, qa) in rows
-           if qh is not None and qa is not None]
+    totals = []
+    q4s = []
+    for (h, a, q1h, q1a, q2h, q2a, q3h, q3a, q4h, q4a) in rows:
+        if h is None or a is None:
+            continue
+        totals.append(h + a)
+        if (_quarters_valid(h, q1h, q2h, q3h, q4h)
+                and _quarters_valid(a, q1a, q2a, q3a, q4a)
+                and not _is_halves(q1h, q1a, q3h, q3a)):
+            q4s.append(q4h + q4a)
     return {
         "n": len(rows),
         "avg_total": (sum(totals) / len(totals)) if totals else None,
         "avg_q4_total": (sum(q4s) / len(q4s)) if q4s else None,
     }
+
+
+def find_result(conn, date_str, home_team, away_team, window=1):
+    """The stored finished match for a fixture, or None.
+
+    Settlement reads basketball scores straight from the local store (no
+    results source covers hoops).  Names are matched normalized (case and
+    punctuation insensitive) because the pick and the stored row both come from
+    the day feed but may differ in spacing.  ``window`` widens the search to
+    +/- that many days, since a late US tip-off can be stamped on the next
+    calendar day.
+    """
+    h_norm = _normalize_name(home_team)
+    a_norm = _normalize_name(away_team)
+    try:
+        base_day = datetime.strptime(str(date_str)[:10], "%Y-%m-%d").date()
+    except (TypeError, ValueError):
+        return None
+    for offset in range(0, window + 1):
+        for day in ({base_day, base_day + timedelta(days=offset),
+                     base_day - timedelta(days=offset)}
+                    if offset else {base_day}):
+            for row in conn.execute(
+                "SELECT home_team, away_team, home_score, away_score, "
+                "q1_home, q1_away, q2_home, q2_away, q3_home, q3_away, "
+                "q4_home, q4_away FROM bball_results WHERE date = ?",
+                (day.isoformat(),),
+            ):
+                if (_normalize_name(row[0]) == h_norm
+                        and _normalize_name(row[1]) == a_norm):
+                    return {
+                        "home_team": row[0], "away_team": row[1],
+                        "home_score": row[2], "away_score": row[3],
+                        "q1_home": row[4], "q1_away": row[5],
+                        "q2_home": row[6], "q2_away": row[7],
+                        "q3_home": row[8], "q3_away": row[9],
+                        "q4_home": row[10], "q4_away": row[11],
+                    }
+    return None
+
+
+def q4_total_if_valid(game):
+    """Combined Q4 total of a stored game, or None when it is untrustworthy.
+
+    Returns None when the game has no final score, or when its quarter scores
+    are not real quarters (missing / wrong sum, or a two-halves record), so a
+    Q4 market is never settled on a bogus number.
+    """
+    hs, as_ = game.get("home_score"), game.get("away_score")
+    q1h, q1a = game.get("q1_home"), game.get("q1_away")
+    q2h, q2a = game.get("q2_home"), game.get("q2_away")
+    q3h, q3a = game.get("q3_home"), game.get("q3_away")
+    q4h, q4a = game.get("q4_home"), game.get("q4_away")
+    if not (_quarters_valid(hs, q1h, q2h, q3h, q4h)
+            and _quarters_valid(as_, q1a, q2a, q3a, q4a)
+            and not _is_halves(q1h, q1a, q3h, q3a)):
+        return None
+    return q4h + q4a
 
 
 # ---------------------------------------------------------------------------

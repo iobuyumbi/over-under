@@ -45,7 +45,8 @@ def read_telegram_section(path):
         return ""
 
 
-def build_daily_message(date, ou_body, btts_body, hw_body, oo05_body):
+def build_daily_message(date, ou_body, btts_body, hw_body, oo05_body,
+                        bb_hw_body="", bb_q4_body=""):
     """Free-tier message: the same board as VIP, under the free title.
 
     The free channel gets the identical market/side/confidence tables plus the
@@ -58,6 +59,8 @@ def build_daily_message(date, ou_body, btts_body, hw_body, oo05_body):
         results=get_yesterday_market_breakdown(),
         details=get_yesterday_pick_results(),
         title=f"📅 Daily Soccer Picks · {date}",
+        bb_hw_body=bb_hw_body,
+        bb_q4_body=bb_q4_body,
     )
 
 
@@ -351,7 +354,7 @@ def build_yesterday_sections(results=None, details=None):
 
 
 def build_vip_board(date, ou_body, btts_body, hw_body, oo05_body, results=None,
-                    details=None, title=None):
+                    details=None, title=None, bb_hw_body="", bb_q4_body=""):
     """Every fixture, split by market, then by side, then by confidence level.
 
     Markets are never blended, and neither are the sides inside a market:
@@ -369,6 +372,12 @@ def build_vip_board(date, ou_body, btts_body, hw_body, oo05_body, results=None,
 
     ``title`` overrides the header line so the same board can be published
     under a different name (e.g. the free channel); it defaults to VIP.
+
+    ``bb_hw_body`` / ``bb_q4_body`` are the two basketball engines' Telegram
+    sections (``bb_hw_telegram.txt`` / ``bb_q4_telegram.txt``).  They come
+    pre-grouped by tier and use a different column layout from the soccer
+    markets, so they are appended verbatim under their own labelled blocks
+    instead of being re-tabulated.
     """
     picks = []
     picks += parse_telegram_section(ou_body, "Over/Under 2.5")
@@ -434,9 +443,30 @@ def build_vip_board(date, ou_body, btts_body, hw_body, oo05_body, results=None,
             lines.append(f"── {_VARIANT_TITLES[variant]}  ({len(subset)}) ──")
             lines.extend(_render_conf_groups(subset, headers, caps, show_date))
 
+    if bb_hw_body or bb_q4_body:
+        lines.append("═══════════════════════════")
+        lines.append("🏀 BASKETBALL")
+        lines.append("═══════════════════════════")
+        lines.extend(_render_bball_section("🏠 HOME WIN", bb_hw_body))
+        lines.extend(_render_bball_section("🎯 4TH QUARTER UNDER", bb_q4_body))
+
     lines.append("───────────")
     lines.append("Info only · gamble responsibly")
     return "\n".join(lines).strip()
+
+
+def _render_bball_section(title, body):
+    """One basketball engine's tier-grouped section, embedded verbatim.
+
+    The engines emit their own compact, tier-grouped lines (one pick per line),
+    so this just labels the block and drops the pre-formatted rows in as-is --
+    no re-parsing into the soccer market/side tables.
+    """
+    text = (body or "").strip()
+    lines = [f"── {title} ──"]
+    lines.extend(text.splitlines() if text else ["— none"])
+    lines.append("")
+    return lines
 
 
 def split_pre_chunks(body, limit=3500):
@@ -468,6 +498,8 @@ def main():
     parser.add_argument("--btts-output", default="btts_telegram.txt")
     parser.add_argument("--hw-output", default="hw_telegram.txt")
     parser.add_argument("--oo05-output", default="oo05_telegram.txt")
+    parser.add_argument("--bb-hw-output", default="bb_hw_telegram.txt")
+    parser.add_argument("--bb-q4-output", default="bb_q4_telegram.txt")
     parser.add_argument("--out", default="telegram_daily.txt")
     args = parser.parse_args()
 
@@ -475,7 +507,10 @@ def main():
     btts = read_telegram_section(args.btts_output)
     hw = read_telegram_section(args.hw_output)
     oo05 = read_telegram_section(args.oo05_output)
-    message = build_daily_message(args.date, ou, btts, hw, oo05)
+    bb_hw = read_telegram_section(args.bb_hw_output)
+    bb_q4 = read_telegram_section(args.bb_q4_output)
+    message = build_daily_message(args.date, ou, btts, hw, oo05,
+                                  bb_hw_body=bb_hw, bb_q4_body=bb_q4)
 
     with open(args.out, "w", encoding="utf-8") as f:
         f.write(message)

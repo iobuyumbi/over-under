@@ -1190,6 +1190,14 @@ def main():
         total_updated += updated
         all_unmatched.extend(unmatched)
 
+    # Basketball picks are settled from the local results store (no football
+    # results source covers hoops), so run that pass alongside the football one.
+    try:
+        from prediction_tracker import settle_basketball_predictions
+        total_updated += settle_basketball_predictions(dry_run=args.dry_run).get("settled", 0)
+    except Exception as exc:
+        logger.warning("Basketball settlement skipped: %s", exc)
+
     history = load_history()
     write_selected_results_report(dates_to_check, history, dry_run=args.dry_run)
 

@@ -1287,6 +1287,90 @@ def record_basketball_predictions(date_str, bb_home_win_picks=None, bb_q4_under_
     return {"added": added, "skipped": skipped}
 
 
+def settle_basketball_predictions(dry_run=False):
+    """Settle pending basketball picks from the local results store.
+
+    No football results source covers hoops, but the final scores (and quarter
+    splits) already sit in basketball_results.db, accumulated daily by the
+    basketball engines, so settlement is fully offline.  Home Win is decided by
+    the final score; Q4 Under by the combined 4th-quarter total -- and a
+    fixture whose stored quarters are really two halves is left pending rather
+    than settled from a bogus Q4 number (see basketball_data.q4_total_if_valid).
+
+    Returns {"settled", "pending", "skipped_q4"}.
+    """
+    history = load_history()
+    pending_hw = [p for p in history.get("bb_home_win", [])
+                  if p.get("result") == "pending"]
+    pending_q4 = [p for p in history.get("bb_q4_under", [])
+                  if p.get("result") == "pending"]
+    if not pending_hw and not pending_q4:
+        return {"settled": 0, "pending": 0, "skipped_q4": 0}
+
+    import basketball_data as bbdata
+
+    today = datetime.now().strftime("%Y-%m-%d")
+    settled = 0
+    skipped_q4 = 0
+    conn = bbdata.open_results_db()
+    try:
+        for pick in pending_hw:
+            date_str = str(pick.get("date", ""))[:10]
+            if not date_str or date_str > today:
+                continue
+            game = bbdata.find_result(conn, date_str, pick.get("home_team"),
+                                      pick.get("away_team"))
+            if not game or game["home_score"] is None or game["away_score"] is None:
+                continue
+            hs, as_ = game["home_score"], game["away_score"]
+            result = "win" if hs > as_ else ("loss" if hs < as_ else "push")
+            if not dry_run:
+                pick["result"] = result
+                pick["final_score"] = f"{hs}-{as_}"
+                pick["result_source"] = "basketball_results.db"
+                pick["updated_at"] = datetime.now().isoformat()
+            settled += 1
+
+        for pick in pending_q4:
+            date_str = str(pick.get("date", ""))[:10]
+            if not date_str or date_str > today:
+                continue
+            game = bbdata.find_result(conn, date_str, pick.get("home_team"),
+                                      pick.get("away_team"))
+            if not game:
+                continue
+            q4_total = bbdata.q4_total_if_valid(game)
+            if q4_total is None:
+                skipped_q4 += 1
+                continue
+            try:
+                line = float(pick.get("line"))
+            except (TypeError, ValueError):
+                continue
+            if q4_total < line:
+                result = "win"
+            elif q4_total > line:
+                result = "loss"
+            else:
+                result = "push"
+            if not dry_run:
+                pick["result"] = result
+                pick["q4_total"] = q4_total
+                pick["final_score"] = f"{game['home_score']}-{game['away_score']}"
+                pick["result_source"] = "basketball_results.db"
+                pick["updated_at"] = datetime.now().isoformat()
+            settled += 1
+    finally:
+        conn.close()
+
+    if settled and not dry_run:
+        save_history(history)
+    print(f"[OK] Basketball picks settled: {settled} "
+          f"(pending checked: {len(pending_hw) + len(pending_q4)})")
+    return {"settled": settled, "pending": len(pending_hw) + len(pending_q4),
+            "skipped_q4": skipped_q4}
+
+
 def record_caution_predictions(date_str, picks, kind="caution"):
     """Record a home-win side lane (caution/banker) in a SEPARATE file.
 

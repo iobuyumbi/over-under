@@ -270,9 +270,9 @@ echo.
 type telegram.txt
 echo.
 echo ============================================================
-echo  Files: ou.txt, hw.txt, btts.txt, oo05.txt, telegram.txt, curated.txt, curated.json
-echo  Telegram sections: ou_telegram.txt, btts_telegram.txt, hw_telegram.txt, oo05_telegram.txt
-echo  VIP reports: btts_vip_report_*.txt, over_under_vip_report_*.txt, home_win_vip_report_*.txt, over05_team_goal_vip_report_*.txt
+echo  Files: ou.txt, hw.txt, btts.txt, oo05.txt, bb_hw.txt, bb_q4.txt, telegram.txt, curated.txt, curated.json
+echo  Telegram sections: ou_telegram.txt, btts_telegram.txt, hw_telegram.txt, oo05_telegram.txt, bb_hw_telegram.txt, bb_q4_telegram.txt
+echo  VIP reports: btts_vip_report_*.txt, over_under_vip_report_*.txt, home_win_vip_report_*.txt, over05_team_goal_vip_report_*.txt, basketball_home_win_vip_report_*.txt, basketball_q4_under_vip_report_*.txt
 echo  Resend to Telegram:  run_local.bat %RUN_DATE% --no-push  then pick [5]
 echo ============================================================
 if defined INTERACTIVE goto menu_pause
@@ -364,12 +364,36 @@ echo === OVER 0.5 TEAM GOAL ===
 python oo05_soccerbase.py %RUN_DATE% --publish-date %RUN_DATE% --publish-days %PUBLISH_DAYS% > oo05.txt 2> oo05_errors.txt
 if errorlevel 1 exit /b 1
 echo --- done ---
+call :step_bball
+exit /b 0
+
+:step_bball
+REM Basketball engines: optional and network-dependent (Flashscore day feed).
+REM They also refresh basketball_results.db, which the settlement pass in
+REM fetch_results.py reads. A feed hiccup must not fail the whole run, so any
+REM non-zero exit only warns and leaves the previous bb_*_telegram.txt in place.
+echo.
+echo === BASKETBALL HOME WIN ===
+python basketball_home_win.py %RUN_DATE% --publish-date %RUN_DATE% --publish-days %PUBLISH_DAYS% > bb_hw.txt 2> bb_hw_errors.txt
+if errorlevel 1 (
+  echo   WARNING: basketball_home_win.py returned non-zero ^(needs the Flashscore feed; optional^)
+) else (
+  echo   --- done ---
+)
+echo.
+echo === BASKETBALL 4TH QUARTER UNDER ===
+python basketball_q4_under.py %RUN_DATE% --publish-date %RUN_DATE% --publish-days %PUBLISH_DAYS% > bb_q4.txt 2> bb_q4_errors.txt
+if errorlevel 1 (
+  echo   WARNING: basketball_q4_under.py returned non-zero ^(needs the Flashscore feed; optional^)
+) else (
+  echo   --- done ---
+)
 exit /b 0
 
 :step_board
 echo.
 echo === TELEGRAM BUILD ===
-python build_telegram_daily.py --date %RUN_DATE% --ou-output ou_telegram.txt --btts-output btts_telegram.txt --hw-output hw_telegram.txt --oo05-output oo05_telegram.txt --out telegram.txt
+python build_telegram_daily.py --date %RUN_DATE% --ou-output ou_telegram.txt --btts-output btts_telegram.txt --hw-output hw_telegram.txt --oo05-output oo05_telegram.txt --bb-hw-output bb_hw_telegram.txt --bb-q4-output bb_q4_telegram.txt --out telegram.txt
 if errorlevel 1 exit /b 1
 echo --- done ---
 exit /b 0

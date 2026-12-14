@@ -33,8 +33,7 @@ from datetime import datetime, timedelta
 
 from config import (
     BBALL_RESULTS_DB,
-    BB_Q4_DEFAULT_LINE,
-    BB_Q4_LINE_BY_LEAGUE,
+    BB_Q4_LINES,
     BB_Q4_MAX_SCORE,
     BB_Q4_MIN_DATA_GAMES,
     BB_Q4_MIN_MODEL_PROB,
@@ -58,15 +57,6 @@ from prediction_tracker import (
 Q4_TOTAL_STDDEV = 8.5
 
 
-def _line_for_league(league):
-    """Pick the Q4 line for a league, falling back to the global default."""
-    text = (league or "").lower()
-    for key, line in BB_Q4_LINE_BY_LEAGUE.items():
-        if key in text:
-            return line
-    return BB_Q4_DEFAULT_LINE
-
-
 def _shrink(value, baseline, weight=BBALL_SHRINKAGE_WEIGHT):
     if value is None:
         return baseline
@@ -83,13 +73,17 @@ def _normal_cdf(x, mean, stddev):
     return 0.5 * (1.0 + math.erf(z / math.sqrt(2.0)))
 
 
-def _team_q4_scoring(conn, team_id, league, games=10):
+def _team_q4_scoring(conn, team_id, league, games=10, team_name=None):
     """Return (avg_q4_for, avg_q4_against, form) for a team (overall form).
 
     Uses overall (not venue-specific) form because the day-feed history only
     reaches ~8 days, so venue-specific samples are usually 0-1 games.
+
+    team_name is passed alongside the id because Flashscore rotates team ids
+    between days; see basketball_data._team_games.
     """
-    form = bbdata.team_form(conn, team_id, venue=None, games=games)
+    form = bbdata.team_form(conn, team_id, team_name=team_name, venue=None,
+                            games=games)
     if form["n"] == 0:
         return None, None, form
     league_ave = bbdata.league_ave(conn, league)
@@ -101,100 +95,112 @@ def _team_q4_scoring(conn, team_id, league, games=10):
 
 
 def process_match(conn, card, games=10):
+    """Evaluate one fixture against every configured Q4 line.
+
+    Returns a list of pick dicts -- one per line the fixture clears -- because
+    the same game can be a value Under at 40, 43 and 51 with different
+    probabilities.  Returns [] when the fixture lacks enough data or the
+    expected Q4 total cannot be estimated.
+    """
     home = card["home_team"]
     away = card["away_team"]
     league = card.get("league", "")
     date_str = card.get("date") or datetime.now().strftime("%Y-%m-%d")
 
     home_q4_for, home_q4_against, home_form = _team_q4_scoring(
-        conn, card.get("home_team_id"), league, games)
+        conn, card.get("home_team_id"), league, games,
+        team_name=card.get("home_team"))
     away_q4_for, away_q4_against, away_form = _team_q4_scoring(
-        conn, card.get("away_team_id"), league, games)
+        conn, card.get("away_team_id"), league, games,
+        team_name=card.get("away_team"))
 
     if (home_form["n"] < BB_Q4_MIN_DATA_GAMES
             or away_form["n"] < BB_Q4_MIN_DATA_GAMES):
-        return None
+        return []
     if home_q4_for is None or away_q4_for is None:
-        return None
-
-    line = _line_for_league(league)
+        return []
 
     # Expected combined Q4 total.  Use a blend of each team's offence and the
     # opponent's defence: home contributes the average of (home_q4_for,
     # away_q4_against); away contributes the average of (away_q4_for,
-    # home_q4_against).  This accounts for both sides of the ball.
+    # home_q4_against).  This accounts for both sides of the ball.  It does not
+    # depend on the line, so it is computed once and reused for every line.
     home_contrib = (home_q4_for + away_q4_against) / 2.0
     away_contrib = (away_q4_for + home_q4_against) / 2.0
     expected_total = home_contrib + away_contrib
 
-    prob_under = _normal_cdf(line - 0.5, expected_total, Q4_TOTAL_STDDEV)
+    picks = []
+    for line in BB_Q4_LINES:
+        prob_under = _normal_cdf(line - 0.5, expected_total, Q4_TOTAL_STDDEV)
 
-    score = 0
-    details = {}
-    checks = [
-        ("edge_buffer", (line - expected_total) >= BB_Q4_EDGE_BUFFER,
-         f"expected {expected_total:.1f} is {line - expected_total:+.1f} under line {line}"),
-        ("home_low_q4", home_q4_for <= (line / 2.0),
-         f"home Q4 {home_q4_for:.1f} <= {line / 2.0:.1f}"),
-        ("away_low_q4", away_q4_for <= (line / 2.0),
-         f"away Q4 {away_q4_for:.1f} <= {line / 2.0:.1f}"),
-        ("home_defence_strong", home_q4_against <= (line / 2.0),
-         f"home concedes Q4 {home_q4_against:.1f} <= {line / 2.0:.1f}"),
-        ("away_defence_strong", away_q4_against <= (line / 2.0),
-         f"away concedes Q4 {away_q4_against:.1f} <= {line / 2.0:.1f}"),
-        ("model_prob", prob_under >= BB_Q4_MIN_MODEL_PROB,
-         f"under prob {prob_under:.0%} >= {BB_Q4_MIN_MODEL_PROB:.0%}"),
-        ("not_high_pace", expected_total < line,
-         f"expected {expected_total:.1f} < line {line}"),
-    ]
-    for name, passed, note in checks:
-        if passed:
-            score += 1
-        details[name] = ("OK " + note) if passed else ("FAIL " + note)
+        score = 0
+        details = {}
+        checks = [
+            ("edge_buffer", (line - expected_total) >= BB_Q4_EDGE_BUFFER,
+             f"expected {expected_total:.1f} is {line - expected_total:+.1f} under line {line}"),
+            ("home_low_q4", home_q4_for <= (line / 2.0),
+             f"home Q4 {home_q4_for:.1f} <= {line / 2.0:.1f}"),
+            ("away_low_q4", away_q4_for <= (line / 2.0),
+             f"away Q4 {away_q4_for:.1f} <= {line / 2.0:.1f}"),
+            ("home_defence_strong", home_q4_against <= (line / 2.0),
+             f"home concedes Q4 {home_q4_against:.1f} <= {line / 2.0:.1f}"),
+            ("away_defence_strong", away_q4_against <= (line / 2.0),
+             f"away concedes Q4 {away_q4_against:.1f} <= {line / 2.0:.1f}"),
+            ("model_prob", prob_under >= BB_Q4_MIN_MODEL_PROB,
+             f"under prob {prob_under:.0%} >= {BB_Q4_MIN_MODEL_PROB:.0%}"),
+            ("not_high_pace", expected_total < line,
+             f"expected {expected_total:.1f} < line {line}"),
+        ]
+        for name, passed, note in checks:
+            if passed:
+                score += 1
+            details[name] = ("OK " + note) if passed else ("FAIL " + note)
 
-    if prob_under < BB_Q4_MIN_MODEL_PROB:
-        return None
+        if prob_under < BB_Q4_MIN_MODEL_PROB:
+            continue
 
-    if prob_under >= BB_Q4_TIER_PREMIUM_CUTOFF:
-        confidence = "perfect"
-        tier = "Premium"
-    elif prob_under >= BB_Q4_TIER_SOLID_CUTOFF:
-        confidence = "qualified"
-        tier = "Solid"
-    else:
-        confidence = "close"
-        tier = "Watchlist"
+        if prob_under >= BB_Q4_TIER_PREMIUM_CUTOFF:
+            confidence = "perfect"
+            tier = "Premium"
+        elif prob_under >= BB_Q4_TIER_SOLID_CUTOFF:
+            confidence = "qualified"
+            tier = "Solid"
+        else:
+            confidence = "close"
+            tier = "Watchlist"
 
-    return {
-        "match": {
-            "home_team": home,
-            "away_team": away,
+        picks.append({
+            "match": {
+                "home_team": home,
+                "away_team": away,
+                "league": league,
+                "date": date_str,
+            },
+            "home": home,
+            "away": away,
             "league": league,
             "date": date_str,
-        },
-        "home": home,
-        "away": away,
-        "league": league,
-        "date": date_str,
-        "prediction": "under",
-        "line": line,
-        "expected_q4_total": round(expected_total, 1),
-        "prob": round(prob_under * 100, 1),
-        "confidence": confidence,
-        "tier": tier,
-        "score": score,
-        "max_score": len(checks),
-        "model": {"under_prob": round(prob_under, 4),
-                  "expected_q4_total": round(expected_total, 2),
-                  "line": line,
-                  "home_q4_for": round(home_q4_for, 2),
-                  "away_q4_for": round(away_q4_for, 2)},
-        "home_form": {k: home_form[k] for k in
-                      ("n", "avg_q4_for", "avg_q4_against")},
-        "away_form": {k: away_form[k] for k in
-                      ("n", "avg_q4_for", "avg_q4_against")},
-        "rule_details": details,
-    }
+            "prediction": "under",
+            "line": line,
+            "expected_q4_total": round(expected_total, 1),
+            "prob": round(prob_under * 100, 1),
+            "confidence": confidence,
+            "tier": tier,
+            "score": score,
+            "max_score": len(checks),
+            "model": {"under_prob": round(prob_under, 4),
+                      "expected_q4_total": round(expected_total, 2),
+                      "line": line,
+                      "home_q4_for": round(home_q4_for, 2),
+                      "away_q4_for": round(away_q4_for, 2)},
+            "home_form": {k: home_form[k] for k in
+                          ("n", "avg_q4_for", "avg_q4_against")},
+            "away_form": {k: away_form[k] for k in
+                          ("n", "avg_q4_for", "avg_q4_against")},
+            "rule_details": details,
+        })
+
+    return picks
 
 
 def collect_fixtures(dates):
@@ -224,6 +230,9 @@ def collect_fixtures(dates):
 
 
 def build_report(picks, scanned_dates, publish_dates):
+    # A fixture can carry up to one pick per line; keep those adjacent and in
+    # ascending line order so the same game's 40/43/51 rows stay together.
+    picks = sorted(picks, key=lambda p: (p["home"], p["away"], p["line"]))
     premium = [p for p in picks if p["tier"] == "Premium"]
     solid = [p for p in picks if p["tier"] == "Solid"]
     watch = [p for p in picks if p["tier"] == "Watchlist"]
@@ -306,9 +315,7 @@ def main():
     conn = bbdata.open_results_db()
     try:
         for card in fixtures:
-            pick = process_match(conn, card, games=args.games)
-            if pick:
-                picks.append(pick)
+            picks.extend(process_match(conn, card, games=args.games))
     finally:
         conn.close()
 

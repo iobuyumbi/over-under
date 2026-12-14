@@ -292,25 +292,12 @@ BB_HW_HOME_WIN_PCT_MIN = 0.55
 BB_HW_AWAY_WIN_PCT_MAX = 0.50
 
 # ----- 4th Quarter Under -----
-# Default line: Under 55.5 combined Q4 points.  League-specific overrides live
-# in BB_Q4_LINE_BY_LEAGUE (keyed by a case-insensitive substring of the league
-# name).  NBA empirically sits around 55.3, so 55.5 is the global default.
-BB_Q4_DEFAULT_LINE = 55.5
-BB_Q4_LINE_BY_LEAGUE = {
-    "nba": 55.5,
-    "ncaa": 52.5,
-    "euroleague": 41.5,
-    "eurocup": 42.5,
-    "liga acb": 43.5,
-    "liga endesa": 43.5,
-    "serie a": 43.5,
-    "bbl": 46.5,
-    "lnb": 44.5,
-    "pro a": 44.5,
-    "nbl": 48.5,
-    "cba": 51.5,
-    "bsl": 45.5,
-}
+# Fixed Q4 under lines (combined Q4 points, both teams).  Every qualifying
+# fixture is scored against each of these lines and gets one pick per line that
+# clears the edge/probability gates, so a subscriber can take whichever line
+# their bookmaker offers.  40 is the tight (most selective) line, 51 the loose
+# one.  Each line is tracked separately (see prediction_tracker.bb_q4_under_key).
+BB_Q4_LINES = (40.0, 43.0, 51.0)
 BB_Q4_MAX_SCORE = 10
 BB_Q4_MIN_DATA_GAMES = 2
 # Model probability that the combined Q4 total lands under the line.
