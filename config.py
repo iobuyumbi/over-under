@@ -141,6 +141,17 @@ HW_HALFLIFE = 3.0
 # value model is never loosened. None of this changes which picks qualify.
 HW_BANKER_MIN_PROB = 82.0
 
+# Strong-favourite override: a genuinely dominant home side (very high model
+# prob AND a big strength gap) may skip the two shootout guards (draw-risk /
+# leaky-home-hot-away) and clear the rule-score bar by one point. Marginal
+# favourites keep every guard, so this only promotes the top end.
+# Added after Viking 3-0 HamKam (2026-12-13, Eliteserien): 92.9% prob and a
+# 0.64 strength gap, yet the shootout vetoes plus an 8/11 score demoted a
+# winner to the banker lane.
+HW_STRONG_FAVOURITE_MIN_PROB = 88.0
+HW_STRONG_FAVOURITE_MIN_GAP = 0.45
+HW_STRONG_FAVOURITE_SCORE_TOLERANCE = 1
+
 HW_WEAK_ROI_LEAGUE_KEYWORDS = (
     "swedish allsvenskan",
     "allsvenskan",
@@ -239,8 +250,13 @@ OO05_MAX_SCORE = 12
 # Streak gates (team scoring)
 OO05_OVERALL_STREAK_10 = (8, 10)
 OO05_OVERALL_STREAK_12 = (9, 12)
-OO05_VENUE_STREAK_6 = (5, 6)
-OO05_VENUE_STREAK_5 = (4, 5)
+# Venue branch demands a perfect record: the backed side must have scored in
+# every one of its venue games (home team at home, away team away), judged over
+# the longest window on record.  Short but perfect records count: 6/6, 5/5 or
+# 4/4.  Fewer than four venue games and the overall branch takes over.
+OO05_VENUE_STREAK_6 = (6, 6)
+OO05_VENUE_STREAK_5 = (5, 5)
+OO05_VENUE_STREAK_4 = (4, 4)
 
 # Defence gates (opponent conceding) — HARD VETO
 OO05_OPP_VENUE_LEAK_5 = (4, 5)
@@ -314,8 +330,11 @@ BB_Q4_EDGE_BUFFER = 2.0
 # structurally lower than the 51 line's; a single threshold tuned for 51 would
 # starve it.  These looser values let the tighter lines surface.  Any line not
 # listed here falls back to BB_Q4_MIN_MODEL_PROB / BB_Q4_EDGE_BUFFER.
+# The 43 edge buffer was raised 1.5 -> 2.0 after Slavia Prague ERA NBK vs NH
+# Ostrava (2026-12-14) cleared 43 by only +1.7 on a 2-game cross-competition
+# sample and lost; 43 picks now need a real margin, not a coin-flip.
 BB_Q4_LINE_MIN_MODEL_PROB = {40.0: 0.42, 43.0: 0.50}
-BB_Q4_LINE_EDGE_BUFFER = {40.0: 1.0, 43.0: 1.5}
+BB_Q4_LINE_EDGE_BUFFER = {40.0: 1.0, 43.0: 2.0}
 
 # =============================================================================
 # World football (Flashscore-backed extra leagues)

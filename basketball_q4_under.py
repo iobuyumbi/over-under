@@ -163,7 +163,10 @@ def process_match(conn, card, games=10):
                 score += 1
             details[name] = ("OK " + note) if passed else ("FAIL " + note)
 
-        if prob_under < min_prob:
+        # Hard gates: the expected total must clear the line by the edge buffer
+        # (a real margin, not a coin-flip) and the model under-probability must
+        # clear the line's floor.
+        if (line - expected_total) < edge_buffer or prob_under < min_prob:
             continue
 
         if prob_under >= BB_Q4_TIER_PREMIUM_CUTOFF:

@@ -8,9 +8,11 @@ Scoring streak alone is not enough. A team that scores in 10 straight
 games but faces a defence that kept 4 clean sheets in the last 5 will
 likely be shut out. The defence gate prevents this mismatch.
 
-STREAK GATE (team must pass ONE):
-  • Overall: scored in >= 8/10 or >= 9/12
-  • Venue: scored in >= 5/6 or >= 4/5
+STREAK GATE (venue branch is the binding requirement):
+  • Venue (primary): the backed side scored in EVERY venue game — 6/6, or
+    5/5, or 4/4 when the record is that short.
+  • Overall (fallback): scored in >= 8/10 or >= 9/12, consulted ONLY when
+    there is too little venue data (< 4 games) to judge a perfect record.
 
 DEFENCE GATE (opponent must pass ONE) — HARD VETO:
   • Venue: opponent conceded in >= 4/5 of last venue games
@@ -52,6 +54,7 @@ from config import (
     OO05_OVERALL_STREAK_12,
     OO05_VENUE_STREAK_6,
     OO05_VENUE_STREAK_5,
+    OO05_VENUE_STREAK_4,
 
     # OO.5 defence gates (opponent conceding) — HARD VETO
     OO05_OPP_VENUE_LEAK_5,
@@ -157,16 +160,35 @@ def _conceded_in_n_of_m(form, n, m):
     return _shared_conceded_in_n_of_m(form, n, m)
 
 
+# Perfect-record windows for the venue streak branch, longest first.  Distances
+# come from config so the short-sample allowance stays a single tunable knob.
+_VENUE_WINDOWS = [OO05_VENUE_STREAK_6, OO05_VENUE_STREAK_5, OO05_VENUE_STREAK_4]
+_VENUE_WINDOW_SIZES = [of for _need, of in _VENUE_WINDOWS]
+
+
 def check_streak_gate(overall_form, venue_form):
-    """Team scoring gate. Returns (passed, label, scored, sample_size)."""
-    for need, of in [OO05_OVERALL_STREAK_10, OO05_OVERALL_STREAK_12]:
-        passed, scored, n = _scored_in_n_of_m(overall_form, need, of)
-        if passed:
-            return True, f"overall_{scored}/{n}", scored, n
-    for need, of in [OO05_VENUE_STREAK_6, OO05_VENUE_STREAK_5]:
-        passed, scored, n = _scored_in_n_of_m(venue_form, need, of)
-        if passed:
+    """Team scoring gate. Returns (passed, label, scored, sample_size).
+
+    The venue branch is primary and binding: the backed side must show a
+    perfect venue scoring record (home team at home, away team away).  The
+    record is judged over the longest window on record, capped at the largest
+    configured window, so short but perfect samples count (6/6, 5/5 or 4/4).
+    The overall branch is demoted to a fallback used only when there is too
+    little venue data (< the smallest configured window) to judge one.
+    """
+    venue = venue_form or []
+    n = min(len(venue), max(_VENUE_WINDOW_SIZES))
+    if n in _VENUE_WINDOW_SIZES:
+        scored = sum(1 for gf, _ in venue[:n] if gf >= 1)
+        if scored >= n:
             return True, f"venue_{scored}/{n}", scored, n
+    # Overall form no longer overrides a failed venue record; it only covers
+    # the case where there are too few venue games to evaluate one.
+    if len(venue) < min(_VENUE_WINDOW_SIZES):
+        for need, of in [OO05_OVERALL_STREAK_10, OO05_OVERALL_STREAK_12]:
+            passed, scored, n = _scored_in_n_of_m(overall_form, need, of)
+            if passed:
+                return True, f"overall_{scored}/{n}", scored, n
     o_scored = sum(1 for gf, _ in (overall_form or [])[:10] if gf >= 1)
     v_scored = sum(1 for gf, _ in (venue_form or [])[:6] if gf >= 1)
     return False, f"best_o{o_scored}/10_v{v_scored}/6", o_scored, min(len(overall_form or []), 10)

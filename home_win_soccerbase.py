@@ -38,6 +38,9 @@ from config import (
     HW_MIN_STRENGTH_GAP,
     HW_HALFLIFE,
     HW_BANKER_MIN_PROB,
+    HW_STRONG_FAVOURITE_MIN_PROB,
+    HW_STRONG_FAVOURITE_MIN_GAP,
+    HW_STRONG_FAVOURITE_SCORE_TOLERANCE,
 
     # Home Win weak ROI / regression / H2H
     HW_WEAK_ROI_LEAGUE_KEYWORDS,
@@ -885,12 +888,26 @@ def process_single_match(match, target_date, default_odds=2.8):
 
         weak_league = is_weak_roi_league(league_name, HW_WEAK_ROI_LEAGUE_KEYWORDS)
         min_score = MAX_HOME_WIN_SCORE - 1 if weak_league else MAX_HOME_WIN_SCORE - 2
+
+        # Strong-favourite override: a genuinely dominant home side may skip the
+        # two shootout guards (draw-risk / leaky-home-hot-away) and clear the
+        # score bar by one point.  Marginal favourites keep every guard.
+        strong_favourite = (
+            home_win_prob >= HW_STRONG_FAVOURITE_MIN_PROB
+            and (home_strength - away_strength) >= HW_STRONG_FAVOURITE_MIN_GAP
+        )
+        effective_min_score = min_score
+        if strong_favourite:
+            effective_min_score = max(0, min_score - HW_STRONG_FAVOURITE_SCORE_TOLERANCE)
+
         qualifies = (
-            score >= min_score and gate_passes and not h2h_blocked
-            and not away_strength_veto and not draw_risk_veto
+            score >= effective_min_score and gate_passes and not h2h_blocked
+            and not away_strength_veto
+            and not (draw_risk_veto and not strong_favourite)
             and not draw_streak_veto and not away_cs_streak_veto
             and not last_home_veto and not symmetry_veto
-            and not cold_attack_veto and not leaky_hot_veto
+            and not cold_attack_veto
+            and not (leaky_hot_veto and not strong_favourite)
             and not road_wins_veto and not non_league_veto and away_def_pass
         )
 
@@ -989,9 +1006,12 @@ def process_single_match(match, target_date, default_odds=2.8):
                 "cup_competition_mult": round(cup_mult, 2),
                 "regression_mult": round(reg_mult, 2),
                 "min_score_threshold": min_score,
+                "effective_min_score": effective_min_score,
+                "strong_favourite_override": strong_favourite,
                 "kelly": round(kelly_half * 100, 2),
                 "guards": {
                     "weak_roi_league": weak_league,
+                    "strong_favourite_override": strong_favourite,
                     "away_strength_veto": away_strength_veto,
                     "away_strength_reason": away_strength_reason,
                     "draw_risk_veto": draw_risk_veto,
@@ -1374,7 +1394,13 @@ def main():
                         perfect.append(data)
                     elif tier == "qualified":
                         q_last_home_ok = not data.get("last_home_veto", False)
-                        q_draw_risk_ok = not data.get("draw_risk_veto", False)
+                        # The strong-favourite override already waved the draw-risk
+                        # veto through in process_single_match, so don't re-demote
+                        # those picks to the watchlist here.
+                        q_draw_risk_ok = (
+                            not data.get("draw_risk_veto", False)
+                            or data.get("strong_favourite_override", False)
+                        )
                         if q_last_home_ok and q_draw_risk_ok:
                             qualified.append(data)
                         else:

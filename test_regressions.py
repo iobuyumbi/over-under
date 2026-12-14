@@ -8,9 +8,12 @@ from datetime import datetime, timedelta
 from unittest.mock import patch
 
 import backtest_shot_luck
+import basketball_data
+import basketball_q4_under
 import collect_flashscore_stats
 import fetch_results
 import generate_weekly_report
+import oo05_soccerbase
 import over25_soccerbase
 import prediction_tracker
 import resolve_git_conflicts
@@ -823,6 +826,131 @@ class HomeWinTeamBlockTests(unittest.TestCase):
             [clean], [], [], ["2026-12-20"], 1000, {},
             include_yesterday=False, include_header=False, include_footer=False)
         self.assertNotIn("Caution", report2)
+
+
+class Q4UnderEdgeGateTests(unittest.TestCase):
+    """The per-line Q4 edge buffer is a hard gate, not just a score column."""
+
+    def _conn_with_games(self, directory, league, home_q4, away_q4):
+        """Two finished games for a home side and two for an away side.
+
+        With every game carrying the same q4 pair, the shrinkage against the
+        league baseline leaves the expected Q4 total exactly home_q4+away_q4,
+        so the edge to any line can be set precisely.
+        """
+        conn = basketball_data.open_results_db(os.path.join(directory, "bb.db"))
+        rows = [
+            ("g1", "2026-12-01", league, "Home FC", "Rival One"),
+            ("g2", "2026-12-02", league, "Home FC", "Rival Two"),
+            ("g3", "2026-12-03", league, "Rival Three", "Away FC"),
+            ("g4", "2026-12-04", league, "Rival Four", "Away FC"),
+        ]
+        for mid, date, lg, ht, at in rows:
+            # q1-q3 are non-zero so the row is a real four-quarter game (not a
+            # two-half record) and the quarters sum to the final score.
+            q1 = q2 = q3 = 20
+            hs = q1 + q2 + q3 + home_q4
+            as_ = q1 + q2 + q3 + away_q4
+            conn.execute(
+                "INSERT INTO bball_results (match_id, date, league, home_team, "
+                "away_team, home_score, away_score, q1_home, q1_away, q2_home, "
+                "q2_away, q3_home, q3_away, q4_home, q4_away) "
+                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (mid, date, lg, ht, at, hs, as_,
+                 q1, q1, q2, q2, q3, q3, home_q4, away_q4),
+            )
+        conn.commit()
+        return conn
+
+    def test_marginal_43_line_is_dropped(self):
+        with tempfile.TemporaryDirectory() as directory:
+            # Expected Q4 total 42 clears 43 by only 1.0, under the 2.0 buffer.
+            conn = self._conn_with_games(directory, "TEST: Edge42", 22, 20)
+            card = {"home_team": "Home FC", "away_team": "Away FC",
+                    "league": "TEST: Edge42", "date": "2026-12-14"}
+            try:
+                picks = basketball_q4_under.process_match(conn, card)
+            finally:
+                conn.close()
+        self.assertNotIn(43.0, {p["line"] for p in picks})
+        self.assertIn(51.0, {p["line"] for p in picks})
+
+    def test_43_line_with_a_real_margin_survives(self):
+        with tempfile.TemporaryDirectory() as directory:
+            # Expected Q4 total 41 clears 43 by 2.0, exactly the buffer.
+            conn = self._conn_with_games(directory, "TEST: Edge41", 21, 20)
+            card = {"home_team": "Home FC", "away_team": "Away FC",
+                    "league": "TEST: Edge41", "date": "2026-12-14"}
+            try:
+                picks = basketball_q4_under.process_match(conn, card)
+            finally:
+                conn.close()
+        self.assertIn(43.0, {p["line"] for p in picks})
+
+
+class OO05VenueStreakGateTests(unittest.TestCase):
+    """Team-Games-O0.5 venue branch now demands a perfect scoring record."""
+
+    # Never lets the overall branch of the streak gate pass.
+    WEAK_OVERALL = [(0, 1)] * 10
+
+    def _gate(self, venue):
+        return oo05_soccerbase.check_streak_gate(self.WEAK_OVERALL, venue)
+
+    def test_full_six_game_venue_record_must_be_perfect(self):
+        passed, _, scored, n = self._gate([(1, 1)] * 6)
+        self.assertTrue(passed)
+        self.assertEqual((scored, n), (6, 6))
+
+    def test_six_game_record_with_one_blank_fails(self):
+        # A blank six games ago with the last five all scored used to clear the
+        # shorter venue window; the perfect-record rule now rejects it.
+        passed, _, _, _ = self._gate([(0, 1)] + [(1, 1)] * 5)
+        self.assertFalse(passed)
+
+    def test_short_sample_of_five_all_scored_passes(self):
+        passed, _, scored, n = self._gate([(1, 1)] * 5)
+        self.assertTrue(passed)
+        self.assertEqual((scored, n), (5, 5))
+
+    def test_short_sample_with_a_blank_fails(self):
+        passed, _, _, _ = self._gate([(0, 1)] + [(1, 1)] * 4)
+        self.assertFalse(passed)
+
+    def test_short_sample_of_four_all_scored_passes(self):
+        passed, _, scored, n = self._gate([(1, 1)] * 4)
+        self.assertTrue(passed)
+        self.assertEqual((scored, n), (4, 4))
+
+    def test_three_game_venue_record_is_too_short(self):
+        # Below the smallest configured window, so the venue branch cannot
+        # judge it; a weak overall form leaves the pick rejected.
+        passed, _, _, _ = self._gate([(1, 1)] * 3)
+        self.assertFalse(passed)
+
+    def test_three_game_venue_record_defers_to_overall(self):
+        passed, label, _, _ = oo05_soccerbase.check_streak_gate(
+            [(1, 1)] * 10, [(1, 1)] * 3
+        )
+        self.assertTrue(passed)
+        self.assertTrue(label.startswith("overall_"))
+
+    def test_overall_form_no_longer_overrides_a_failed_venue_record(self):
+        # 10/10 overall but only 5/6 at venue: the demoted overall branch must
+        # not rescue a side that lacks a perfect venue record.
+        passed, _, _, _ = oo05_soccerbase.check_streak_gate(
+            [(1, 1)] * 10, [(0, 1)] + [(1, 1)] * 5
+        )
+        self.assertFalse(passed)
+
+    def test_overall_form_still_covers_thin_venue_data(self):
+        # Only two venue games on record: too few to judge a perfect record,
+        # so the overall fallback applies.
+        passed, label, _, _ = oo05_soccerbase.check_streak_gate(
+            [(1, 1)] * 10, [(1, 1), (1, 1)]
+        )
+        self.assertTrue(passed)
+        self.assertTrue(label.startswith("overall_"))
 
 
 class CautionTrackingTests(unittest.TestCase):

@@ -4,6 +4,115 @@ Consolidated archive of generated reports (newest first): weekly/monthly
 performance reports plus a compact per-day digest of the market picks.
 Maintained automatically by `consolidate_reports.py` -- do not edit by hand.
 
+<!-- report: daily 2026-12-15 -->
+## Daily Picks — 2026-12-15
+
+### Over/Under 2.5  (28)
+  ✅ Greenbay Hoppers vs Potters (ANTIGUA & BARBUDA: ABFA Premier League) — Over 2.5 · High 73.3%
+  ✅ Racing Club Aruba vs Bubali (ARUBA: Division di Honor) — Over 2.5 · High 67.2%
+  ✅ Omonia Aradippou vs Omonia (CYPRUS: Cyprus League) — Over 2.5 · High 80.3%
+  ✅ Colchester U21 vs Coventry U21 (ENGLAND: Professional Development League) — Over 2.5 · High 87.6%
+  ✅ Fleetwood U21 vs Sheffield Utd U21 (ENGLAND: Professional Development League) — Over 2.5 · High 66.8%
+  ✅ Peterborough U21 vs Barnsley U21 (ENGLAND: Professional Development League) — Over 2.5 · High 81.8%
+  ✅ Millwall U21 vs Charlton U21 (ENGLAND: Professional Development League) — Over 2.5 · High 75.9%
+  ✅ Huddersfield U21 vs Bolton U21 (ENGLAND: Professional Development League) — Over 2.5 · High 75.9%
+  ✅ Wigan U21 vs Sheffield Wed U21 (ENGLAND: Professional Development League) — Over 2.5 · High 74.5%
+  ✅ P17 FC vs SDS (ENGLAND: Baller League - UK) — Over 2.5 · High 94.0%
+  ✅ Exeter U21 vs Bristol City U21 (ENGLAND: Premier League Cup) — Over 2.5 · High 80.4%
+  ✅ Gold Devils vs NDL (ENGLAND: Baller League - UK) — Over 2.5 · High 97.5%
+  ✅ Clutch vs Toma (ENGLAND: Baller League - UK) — Over 2.5 · High 97.9%
+  ✅ Fram vs Fjolnir (ICELAND: Reykjavik Cup) — Over 2.5 · High 87.9%
+  ✅ Nagaland United vs Sreenidi Deccan (INDIA: IFL) — Over 2.5 · High 68.3%
+  ✅ H. Migdal HaEmek vs Nahariya (ISRAEL: Liga Alef North) — Over 2.5 · High 66.6%
+  ✅ H. Marmorek vs SC Dimona (ISRAEL: Liga Alef South) — Over 2.5 · High 61.4%
+  ✅ Juventus vs Monza (ITALY: Serie A) — Over 2.5 · High 78.7%
+  ✅ Staphorst vs VV Scherpenzeel (NETHERLANDS: Derde Divisie) — Over 2.5 · High 70.4%
+  ✅ Chaves vs FC Porto B (PORTUGAL: Liga Portugal 2) — Over 2.5 · High 63.5%
+  ✅ Damac vs Al Raed (SAUDI ARABIA: Division 1) — Over 2.5 · High 67.2%
+  ✅ Gomora vs NWU Mafikeng (SOUTH AFRICA: Motsepe Foundation Championship) — Over 2.5 · High 77.5%
+  ✅ Eldense vs Andorra (SPAIN: LaLiga2) — Over 2.5 · High 67.2%
+  ✅ Chiangrai Utd vs Mahasarakham (THAILAND: Thai FA Cup) — Over 2.5 · High 60.7%
+  ✅ Express vs URA SC (UGANDA: Premier League) — Over 2.5 · High 72.3%
+  ✅ Simba vs Blessing (DR CONGO: Ligue 1) — Under 2.5 · High 77.6%
+  ✅ Chippa Utd. vs AmaZulu (SOUTH AFRICA: Betway Premiership) — Under 2.5 · High 73.1%
+  ✅ Kasserine vs Ksour Essef (TUNISIA: Ligue 2) — Under 2.5 · High 82.6%
+
+### BTTS  (12)
+  🔥 Wigan U21 vs Sheffield Wed U21 (ENGLAND: Professional Development League) — BTTS Yes · High 73.3%
+  🔥 Gold Devils vs NDL (ENGLAND: Baller League - UK) — BTTS Yes · High 94.8%
+  ✅ Chichester vs Gloucester (ENGLAND: Southern League Premier South) — BTTS Yes · High 58.8%
+  ✅ St. Albans vs Brentwood (ENGLAND: Isthmian League Premier Division) — BTTS Yes · Medium 57.0%
+  ✅ Huddersfield U21 vs Bolton U21 (ENGLAND: Professional Development League) — BTTS Yes · High 74.5%
+  ✅ Fleetwood U21 vs Sheffield Utd U21 (ENGLAND: Professional Development League) — BTTS Yes · High 65.1%
+  ✅ Fram vs Fjolnir (ICELAND: Reykjavik Cup) — BTTS Yes · High 82.3%
+  ✅ Nagaland United vs Sreenidi Deccan (INDIA: IFL) — BTTS Yes · High 68.4%
+  ✅ Chaves vs FC Porto B (PORTUGAL: Liga Portugal 2) — BTTS Yes · High 64.6%
+  ✅ Eldense vs Andorra (SPAIN: LaLiga2) — BTTS Yes · High 67.7%
+  ✅ Chiangrai Utd vs Mahasarakham (THAILAND: Thai FA Cup) — BTTS Yes · High 62.1%
+  ✅ USM Alger vs ASO Chlef (ALGERIA: Ligue 1) — BTTS No · High 72.3%
+
+### Home Win  (13)
+  ✅ USM Alger vs ASO Chlef (ALGERIA: Ligue 1) — Home Win · High 90.3%
+  ✅ Holon Yermiyahu vs Hapoel Herzliya (ISRAEL: Liga Alef South) — Home Win · High 93.9%
+  ✅ Juventus vs Monza (ITALY: Serie A) — Home Win · High 92.4%
+  ✅ Latina vs Livorno (ITALY: Serie C - Group B) — Home Win · High 88.7%
+  ✅ Ariana vs Bouchamma (TUNISIA: Ligue 2) — Home Win · High 87.3%
+  👀 Flamurtari vs Besa Kavaje (ALBANIA: Kategoria e Parë) — Home Win · High 82.9%
+  👀 U. Catolica vs Everton (CHILE: Liga de Primera - Copa Libertadores - Play Offs) — Home Win · High 75.9%
+  👀 Huddersfield U21 vs Bolton U21 (ENGLAND: Professional Development League) — Home Win · High 81.7%
+  👀 Genoa U20 vs Cagliari U20 (ITALY: Primavera 1) — Home Win · High 79.2%
+  👀 Club America W vs UNAM Pumas W (MEXICO: Liga MX Women - Apertura - Play Offs) — Home Win · High 82.6%
+  👀 Benfica vs Braga (PORTUGAL: Liga Portugal) — Home Win · High 87.2%
+  👀 Kaizer Chiefs vs TS Galaxy (SOUTH AFRICA: Betway Premiership) — Home Win · High 81.8%
+  👀 EGS Gafsa vs Kalaa (TUNISIA: Ligue 2) — Home Win · High 85.0%
+
+### Team Goals Over 0.5  (44)
+  ✅ Racing Club Aruba vs Bubali (ARUBA: Division di Honor) — Home to Score · High 88.1%
+  ✅ Greenbay Hoppers vs Potters (ANTIGUA & BARBUDA: ABFA Premier League) — Home to Score · Medium 77.7%
+  ✅ USM Alger vs ASO Chlef (ALGERIA: Ligue 1) — Home to Score · Medium 76.3%
+  ✅ RSC Anderlecht W vs Club Brugge W (BELGIUM: Super League Women) — Home to Score · High 89.9%
+  ✅ Al Qanah vs Al Ittihad (EGYPT: Premier League) — Home to Score · Low 62.1%
+  ✅ Guiseley vs Bamber Bridge (ENGLAND: NPL Premier Division) — Home to Score · High 89.0%
+  ✅ Alvechurch vs Leighton Town (ENGLAND: Southern League Premier Central) — Home to Score · High 84.4%
+  ✅ Cray Wanderers vs Leatherhead (ENGLAND: Isthmian League Premier Division) — Home to Score · High 83.8%
+  ✅ St. Albans vs Brentwood (ENGLAND: Isthmian League Premier Division) — Home to Score · Medium 76.3%
+  ✅ Fleetwood U21 vs Sheffield Utd U21 (ENGLAND: Professional Development League) — Home to Score · High 80.4%
+  ✅ Chichester vs Gloucester (ENGLAND: Southern League Premier South) — Home to Score · High 84.3%
+  ✅ Wigan U21 vs Sheffield Wed U21 (ENGLAND: Professional Development League) — Home to Score · High 89.5%
+  ✅ P17 FC vs SDS (ENGLAND: Baller League - UK) — Home to Score · High 95.7%
+  ✅ Gold Devils vs NDL (ENGLAND: Baller League - UK) — Home to Score · High 97.0%
+  ✅ Fram vs Fjolnir (ICELAND: Reykjavik Cup) — Home to Score · High 88.5%
+  ✅ Chanmari vs Gokulam (INDIA: IFL) — Home to Score · Medium 77.9%
+  ✅ Clutch vs Toma (ENGLAND: Baller League - UK) — Home to Score · High 97.0%
+  ✅ MS Tira vs Hapoel Karmiel (ISRAEL: Liga Alef North) — Home to Score · Medium 75.3%
+  ✅ Ironi Nesher vs Hapoel Umm al-Fahm (ISRAEL: Liga Alef North) — Home to Score · High 90.8%
+  ✅ Holon Yermiyahu vs Hapoel Herzliya (ISRAEL: Liga Alef South) — Home to Score · High 89.7%
+  ✅ Juventus vs Monza (ITALY: Serie A) — Home to Score · High 96.7%
+  ✅ Latina vs Livorno (ITALY: Serie C - Group B) — Home to Score · High 81.7%
+  ✅ Genoa U20 vs Cagliari U20 (ITALY: Primavera 1) — Home to Score · High 90.0%
+  ✅ Concordia vs Steaua Bucuresti (ROMANIA: Liga 2) — Home to Score · High 87.5%
+  ✅ Tre Fiori vs Domagnano (SAN MARINO: Coppa Titano) — Home to Score · High 86.7%
+  ✅ Al Ahli SC vs Al Ettifaq (SAUDI ARABIA: Saudi Professional League) — Home to Score · High 85.9%
+  ✅ Mamelodi Sundowns vs Sekhukhune (SOUTH AFRICA: Betway Premiership) — Home to Score · High 81.0%
+  ✅ Zamora vs Betis (SPAIN: Copa del Rey) — Home to Score · High 81.5%
+  ✅ Ariana vs Bouchamma (TUNISIA: Ligue 2) — Home to Score · High 84.9%
+  ✅ Obolon U21 vs Epitsentr U21 (UKRAINE: Premier League 2) — Home to Score · High 94.2%
+  ✅ Doncaster vs Oxford Utd (ENGLAND: League One) — Away to Score · High 75.8%
+  ✅ Stourbridge vs Anstey Nomads (ENGLAND: Southern League Premier Central) — Away to Score · High 92.3%
+  ✅ Manchester City vs Bradford City (ENGLAND: EFL Cup) — Away to Score · High 79.0%
+  ✅ Colchester U21 vs Coventry U21 (ENGLAND: Professional Development League) — Away to Score · High 92.3%
+  ✅ St. Albans vs Brentwood (ENGLAND: Isthmian League Premier Division) — Away to Score · High 77.2%
+  ✅ Fleetwood U21 vs Sheffield Utd U21 (ENGLAND: Professional Development League) — Away to Score · High 84.0%
+  ✅ Millwall U21 vs Charlton U21 (ENGLAND: Professional Development League) — Away to Score · High 90.0%
+  ✅ P17 FC vs SDS (ENGLAND: Baller League - UK) — Away to Score · High 96.5%
+  ✅ Gold Devils vs NDL (ENGLAND: Baller League - UK) — Away to Score · High 97.0%
+  ✅ Exeter U21 vs Bristol City U21 (ENGLAND: Premier League Cup) — Away to Score · High 88.8%
+  ✅ Clutch vs Toma (ENGLAND: Baller League - UK) — Away to Score · High 97.0%
+  ✅ Hapoel Ihud Bnei Jatt vs Nof Hagalil (ISRAEL: Liga Alef North) — Away to Score · High 85.8%
+  ✅ Al Hada vs Jerash (SAUDI ARABIA: Division 2) — Away to Score · Medium 71.1%
+  ✅ Express vs URA SC (UGANDA: Premier League) — Away to Score · High 86.3%
+
+
 <!-- report: weekly 2026-12-14 -->
 ## Weekly Report — 2026-12-14
 
