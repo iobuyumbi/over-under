@@ -37,9 +37,11 @@ from config import (
     BB_Q4_MAX_SCORE,
     BB_Q4_MIN_DATA_GAMES,
     BB_Q4_MIN_MODEL_PROB,
+    BB_Q4_LINE_MIN_MODEL_PROB,
     BB_Q4_TIER_PREMIUM_CUTOFF,
     BB_Q4_TIER_SOLID_CUTOFF,
     BB_Q4_EDGE_BUFFER,
+    BB_Q4_LINE_EDGE_BUFFER,
     BBALL_SHRINKAGE_WEIGHT,
 )
 
@@ -133,10 +135,15 @@ def process_match(conn, card, games=10):
     for line in BB_Q4_LINES:
         prob_under = _normal_cdf(line - 0.5, expected_total, Q4_TOTAL_STDDEV)
 
+        # Tighter lines (e.g. 40) carry a structurally lower under-probability,
+        # so they get a looser gate; unknown lines fall back to the globals.
+        min_prob = BB_Q4_LINE_MIN_MODEL_PROB.get(line, BB_Q4_MIN_MODEL_PROB)
+        edge_buffer = BB_Q4_LINE_EDGE_BUFFER.get(line, BB_Q4_EDGE_BUFFER)
+
         score = 0
         details = {}
         checks = [
-            ("edge_buffer", (line - expected_total) >= BB_Q4_EDGE_BUFFER,
+            ("edge_buffer", (line - expected_total) >= edge_buffer,
              f"expected {expected_total:.1f} is {line - expected_total:+.1f} under line {line}"),
             ("home_low_q4", home_q4_for <= (line / 2.0),
              f"home Q4 {home_q4_for:.1f} <= {line / 2.0:.1f}"),
@@ -146,8 +153,8 @@ def process_match(conn, card, games=10):
              f"home concedes Q4 {home_q4_against:.1f} <= {line / 2.0:.1f}"),
             ("away_defence_strong", away_q4_against <= (line / 2.0),
              f"away concedes Q4 {away_q4_against:.1f} <= {line / 2.0:.1f}"),
-            ("model_prob", prob_under >= BB_Q4_MIN_MODEL_PROB,
-             f"under prob {prob_under:.0%} >= {BB_Q4_MIN_MODEL_PROB:.0%}"),
+            ("model_prob", prob_under >= min_prob,
+             f"under prob {prob_under:.0%} >= {min_prob:.0%}"),
             ("not_high_pace", expected_total < line,
              f"expected {expected_total:.1f} < line {line}"),
         ]
@@ -156,7 +163,7 @@ def process_match(conn, card, games=10):
                 score += 1
             details[name] = ("OK " + note) if passed else ("FAIL " + note)
 
-        if prob_under < BB_Q4_MIN_MODEL_PROB:
+        if prob_under < min_prob:
             continue
 
         if prob_under >= BB_Q4_TIER_PREMIUM_CUTOFF:

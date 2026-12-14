@@ -308,3 +308,11 @@ BB_Q4_TIER_SOLID_CUTOFF = 0.62
 # How far under the line the combined expected Q4 total must sit for the edge
 # to count (points of buffer).
 BB_Q4_EDGE_BUFFER = 2.0
+
+# Per-line overrides for the two gates above.  The tight 40 line sits near the
+# league-average expected Q4 total, so its model under-probability is
+# structurally lower than the 51 line's; a single threshold tuned for 51 would
+# starve it.  These looser values let the tighter lines surface.  Any line not
+# listed here falls back to BB_Q4_MIN_MODEL_PROB / BB_Q4_EDGE_BUFFER.
+BB_Q4_LINE_MIN_MODEL_PROB = {40.0: 0.52}
+BB_Q4_LINE_EDGE_BUFFER = {40.0: 1.0}
