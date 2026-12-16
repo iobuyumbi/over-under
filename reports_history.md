@@ -4,6 +4,84 @@ Consolidated archive of generated reports (newest first): weekly/monthly
 performance reports plus a compact per-day digest of the market picks.
 Maintained automatically by `consolidate_reports.py` -- do not edit by hand.
 
+<!-- report: daily 2026-12-16 -->
+## Daily Picks — 2026-12-16
+
+### Over/Under 2.5  (6)
+  ✅ Crystal Palace W vs Wolverhampton W (ENGLAND: Women's League Cup) — Over 2.5 · High 71.1%
+  ✅ AS Roma W vs Real Madrid W (EUROPE: UEFA Champions League Women - League phase) — Over 2.5 · High 93.2%
+  ✅ Servette Geneve FC W vs Paris FC W (EUROPE: UEFA Champions League Women - League phase) — Over 2.5 · High 82.2%
+  ✅ Fiorentina U20 vs Bologna U20 (ITALY: Primavera 1) — Over 2.5 · High 88.9%
+  ✅ Reus FCR vs Real Sociedad (SPAIN: Copa del Rey) — Over 2.5 · High 71.8%
+  ✅ Song Lam Nghe An vs Da Nang (VIETNAM: V.League 1) — Under 2.5 · High 85.9%
+
+### BTTS  (4)
+  ✅ Al Fayha vs Al Nassr (SAUDI ARABIA: Saudi Professional League) — BTTS Yes · High 74.8%
+  ✅ Mutondo Stars vs Green Buffaloes (ZAMBIA: Super League) — BTTS Yes · Medium 56.6%
+  ✅ Novin Ahvaz vs Mes Kerman (IRAN: Azadegan League) — BTTS No · High 76.2%
+  ✅ Mes Rafsanjan vs Saipa (IRAN: Azadegan League) — BTTS No · High 71.4%
+
+### Home Win  (16)
+  🔥 Franciscain vs Espoir (MARTINIQUE: Trophee Gerard Janvion) — Home Win · High 94.2%
+  ✅ Al Masry vs Ghazl El Mahallah (EGYPT: Premier League) — Home Win · High 78.7%
+  ✅ Moneni Pirates vs Madlenya (ESWATINI: Swazi MTN Premier League) — Home Win · High 89.3%
+  ✅ Pars Janoobi Jam vs Niroye Zamini (IRAN: Azadegan League) — Home Win · High 81.9%
+  👀 Sabail vs Baku Sporting (AZERBAIJAN: I Liqa) — Home Win · High 78.3%
+  👀 Cotonsport vs Bamenda (CAMEROON: Elite One) — Home Win · High 81.7%
+  👀 Gancabasar vs Mingachevir (AZERBAIJAN: I Liqa) — Home Win · High 71.8%
+  👀 Arab Contractors vs Modern Sport (EGYPT: Premier League) — Home Win · High 87.3%
+  👀 Shturmi vs Gagra (GEORGIA: Crystalbet Erovnuli Liga - Relegation) — Home Win · High 91.2%
+  👀 Chennaiyin vs Inter Kashi (INDIA: ISL) — Home Win · High 86.2%
+  👀 Atalanta U20 vs Juventus U20 (ITALY: Primavera 1) — Home Win · High 80.3%
+  👀 Tusker vs Muranga (KENYA: Premier League) — Home Win · High 87.5%
+  👀 Naivas FC vs Nairobi City (KENYA: Super League) — Home Win · High 80.0%
+  👀 Fanja SC vs Al Nasr (OMAN: Sultan Cup) — Home Win · High 78.7%
+  👀 Al Shabab vs Neom SC (SAUDI ARABIA: Saudi Professional League) — Home Win · Medium 68.1%
+  👀 Nam Dinh vs Bac Ninh (VIETNAM: V.League 1) — Home Win · High 84.0%
+
+### Team Goals Over 0.5  (40)
+  ✅ Sabail vs Baku Sporting (AZERBAIJAN: I Liqa) — Home to Score · High 93.7%
+  ✅ Borneo vs Ratchaburi (ASIA: ASEAN Club Championship) — Home to Score · High 83.0%
+  ✅ Manila Digger vs Buriram (ASIA: ASEAN Club Championship) — Home to Score · High 97.0%
+  ✅ Mazembe vs Malole (DR CONGO: Ligue 1) — Home to Score · High 83.6%
+  ✅ Cotonsport vs Bamenda (CAMEROON: Elite One) — Home to Score · High 87.8%
+  ✅ Birmingham W vs Nottingham W (ENGLAND: Women's League Cup) — Home to Score · Medium 69.9%
+  ✅ Moneni Pirates vs Madlenya (ESWATINI: Swazi MTN Premier League) — Home to Score · High 84.1%
+  ✅ Nottingham U21 vs Real Sociedad B (EUROPE: Premier League International Cup) — Home to Score · High 83.5%
+  ✅ Manchester Utd U21 vs Genk U21 (EUROPE: Premier League International Cup) — Home to Score · High 91.4%
+  ✅ Inter W vs Arsenal W (EUROPE: UEFA Champions League Women - League phase) — Home to Score · High 82.3%
+  ✅ Tottenham U21 vs AC Milan U23 (EUROPE: Premier League International Cup) — Home to Score · High 89.1%
+  ✅ Dusseldorf II vs Baumberg (GERMANY: Oberliga Niederrhein) — Home to Score · High 81.5%
+  ✅ Shturmi vs Gagra (GEORGIA: Crystalbet Erovnuli Liga - Relegation) — Home to Score · High 88.5%
+  ✅ Persija Jakarta vs Madura United (INDONESIA: Super League) — Home to Score · High 91.9%
+  ✅ Bologna vs Palermo (ITALY: Coppa Italia) — Home to Score · Medium 72.7%
+  ✅ Lecce U20 vs Como U20 (ITALY: Primavera 1) — Home to Score · High 85.3%
+  ✅ Atalanta U20 vs Juventus U20 (ITALY: Primavera 1) — Home to Score · Medium 77.7%
+  ✅ Police FC vs 3K FC (KENYA: Premier League) — Home to Score · Medium 72.5%
+  ✅ Franciscain vs Espoir (MARTINIQUE: Trophee Gerard Janvion) — Home to Score · High 96.9%
+  ✅ GVVV vs Feyenoord (NETHERLANDS: KNVB Beker) — Home to Score · High 95.8%
+  ✅ Al Fayha vs Al Nassr (SAUDI ARABIA: Saudi Professional League) — Home to Score · High 85.2%
+  ✅ Al Wehda vs Al Ula (SAUDI ARABIA: Division 1) — Home to Score · High 79.2%
+  ✅ Zaragoza vs Barcelona (SPAIN: Copa del Rey) — Home to Score · High 80.8%
+  ✅ Reus FCR vs Real Sociedad (SPAIN: Copa del Rey) — Home to Score · High 87.3%
+  ✅ Manchester City vs Bradford City (ENGLAND: EFL Cup) — Away to Score · High 79.0%
+  ✅ Ipswich W vs Tottenham W (ENGLAND: Women's League Cup) — Away to Score · High 92.8%
+  ✅ Southampton W vs Brighton W (ENGLAND: Women's League Cup) — Away to Score · High 79.6%
+  ✅ Manchester Utd U21 vs Genk U21 (EUROPE: Premier League International Cup) — Away to Score · High 75.1%
+  ✅ Tottenham U21 vs AC Milan U23 (EUROPE: Premier League International Cup) — Away to Score · High 79.8%
+  ✅ Odisha FC vs SC Delhi (INDIA: ISL) — Away to Score · High 89.6%
+  ✅ Bologna vs Palermo (ITALY: Coppa Italia) — Away to Score · Medium 71.1%
+  ✅ Shabana vs Gor Mahia (KENYA: Premier League) — Away to Score · Medium 65.4%
+  ✅ Al Anwar vs Al Jabalain (SAUDI ARABIA: Division 1) — Away to Score · Medium 69.9%
+  ✅ Al Fayha vs Al Nassr (SAUDI ARABIA: Saudi Professional League) — Away to Score · High 88.8%
+  ✅ Al Wehda vs Al Ula (SAUDI ARABIA: Division 1) — Away to Score · High 81.9%
+  ✅ Richards Bay vs Orlando Pirates (SOUTH AFRICA: Betway Premiership) — Away to Score · High 91.8%
+  ✅ Hougang II vs Geylang II (SINGAPORE: Premier League 2) — Away to Score · High 84.0%
+  ✅ Reus FCR vs Real Sociedad (SPAIN: Copa del Rey) — Away to Score · High 79.4%
+  ✅ Antequera vs Villarreal (SPAIN: Copa del Rey) — Away to Score · High 77.9%
+  ✅ Alamal Atbara vs Al Hilal Omdurman II (SUDAN: Premier League) — Away to Score · High 84.4%
+
+
 <!-- report: daily 2026-12-15 -->
 ## Daily Picks — 2026-12-15
 

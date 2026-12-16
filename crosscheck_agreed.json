@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T09:13:48",
+  "updated": "2026-12-15T16:42:05",
   "picks": [
     {
       "date": "2026-12-05",
@@ -5808,6 +5808,42 @@
       "source": "TotalCorner",
       "confidence": 93.3,
       "site": "scored 12 in a row + opp conceded 10 in a row"
+    },
+    {
+      "date": "2026-12-15",
+      "home": "Cray W",
+      "away": "Leatherhead",
+      "league": "Ryman Premier",
+      "market": "oo05",
+      "side": "home",
+      "pick_text": "Home to Score",
+      "source": "TotalCorner",
+      "confidence": 84.1,
+      "site": "scored 8 in a row"
+    },
+    {
+      "date": "2026-12-15",
+      "home": "Doncaster",
+      "away": "Oxford",
+      "league": "Football League One",
+      "market": "oo05",
+      "side": "away",
+      "pick_text": "Away to Score",
+      "source": "TotalCorner",
+      "confidence": 72.7,
+      "site": "scored 8 in a row"
+    },
+    {
+      "date": "2026-12-15",
+      "home": "Guiseley",
+      "away": "Bamber Br.",
+      "league": "Unibond Premier",
+      "market": "oo05",
+      "side": "home",
+      "pick_text": "Home to Score",
+      "source": "TotalCorner",
+      "confidence": 89.0,
+      "site": "opp conceded 8 in a row"
     }
   ]
 }

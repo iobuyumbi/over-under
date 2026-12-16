@@ -102,6 +102,15 @@ OVER_SCORED_OR_CONCEDED_MIN_6 = 10
 #   A4 2 or 3 of the away side's last 3 away matches ended over 2.5
 O25TIPS_OVER_HARD_GATE = True
 
+# Over-2.5 venue requirement: at least one side must have EVERY one of its last
+# venue games (home side at home, away side away) end over 2.5. Judged over the
+# longest window on record (6/6, 5/5 or 4/4); fewer than 4 venue games cannot
+# satisfy it, and the requirement is skipped when no side has enough data.
+# Mirrors the BTTS venue rule (BTTS_YES_REQUIRE_HOT_BTTS_VENUE).
+OVER_REQUIRE_HOT_VENUE = True
+OVER_HOT_VENUE_WINDOW = 6
+OVER_HOT_VENUE_MIN_GAMES = 4
+
 # Lambda thresholds
 # Over gate raised 2.75 -> 3.10 (combined-lambda equivalent of a ~60% model
 # Over probability). Settled Over 2.5 picks at >=60% model probability have

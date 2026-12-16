@@ -1054,6 +1054,40 @@ class O25TipsOverHardGateTests(unittest.TestCase):
         self.assertFalse(conditions["A2"])
 
 
+class Over25HotVenueGateTests(unittest.TestCase):
+    """Over 2.5 needs at least one side with a perfect over-2.5 venue record."""
+
+    def _gate(self, home_6, away_6):
+        return over25_soccerbase._hot_venue_over_gate(home_6, away_6)
+
+    def test_home_six_of_six_over_25_passes(self):
+        passed, details = self._gate([(2, 1)] * 6, [(1, 0)] * 6)
+        self.assertTrue(passed)
+        self.assertTrue(details["hot_venue_home"])
+        self.assertFalse(details["hot_venue_away"])
+
+    def test_away_short_perfect_sample_passes(self):
+        passed, details = self._gate([(1, 0)] * 6, [(2, 1)] * 5)
+        self.assertTrue(passed)
+        self.assertTrue(details["hot_venue_away"])
+
+    def test_four_of_four_minimum_window_passes(self):
+        passed, _ = self._gate([(2, 1)] * 4, [(1, 0)] * 4)
+        self.assertTrue(passed)
+
+    def test_neither_side_hot_fails(self):
+        passed, details = self._gate([(1, 0)] * 6, [(1, 1)] * 6)
+        self.assertFalse(passed)
+        self.assertTrue(details["hot_venue_evaluated"])
+
+    def test_too_little_venue_data_does_not_block(self):
+        # Neither side has the minimum venue games to judge a perfect record,
+        # so the requirement is skipped rather than failing the pick.
+        passed, details = self._gate([(1, 1)] * 3, [(1, 1)] * 3)
+        self.assertTrue(passed)
+        self.assertFalse(details["hot_venue_evaluated"])
+
+
 class BTTSHotVenueGateTests(unittest.TestCase):
     """BTTS Yes needs at least one side with a perfect over-2.5 venue record."""
 

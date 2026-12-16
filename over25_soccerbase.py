@@ -45,6 +45,11 @@ from config import (
     # over25tips.com Over-2.5 six-condition hard gate
     O25TIPS_OVER_HARD_GATE,
 
+    # Over-2.5 venue requirement (one side perfect over 2.5 at its venue)
+    OVER_REQUIRE_HOT_VENUE,
+    OVER_HOT_VENUE_WINDOW,
+    OVER_HOT_VENUE_MIN_GAMES,
+
     # One-sided goal volume (scored OR opponent conceded, last 6)
     OVER_SCORED_OR_CONCEDED_MIN_6,
 
@@ -1100,6 +1105,37 @@ def _o25tips_over_conditions(home_3, away_3):
     return all(conditions.values()), conditions
 
 
+def _hot_venue_over(form):
+    """True if the side's VENUE games ALL ended over 2.5 (home at home, away away).
+
+    Judged over the longest window on record, capped at OVER_HOT_VENUE_WINDOW, so
+    a perfect 6/6, 5/5 or 4/4 counts. Fewer than OVER_HOT_VENUE_MIN_GAMES venue
+    games cannot satisfy it (returns False).
+    """
+    n = min(len(form or []), OVER_HOT_VENUE_WINDOW)
+    if n < OVER_HOT_VENUE_MIN_GAMES:
+        return False
+    return all(gf + ga > 2.5 for gf, ga in form[:n])
+
+
+def _hot_venue_over_gate(home_6, away_6):
+    """Over-2.5 venue requirement: at least one side has a perfect over-2.5 venue
+    record. Returns (passed, details)."""
+    home_hot = _hot_venue_over(home_6)
+    away_hot = _hot_venue_over(away_6)
+    enough = (
+        min(len(home_6 or []), OVER_HOT_VENUE_WINDOW) >= OVER_HOT_VENUE_MIN_GAMES
+        or min(len(away_6 or []), OVER_HOT_VENUE_WINDOW) >= OVER_HOT_VENUE_MIN_GAMES
+    )
+    # No side has enough venue data to judge a perfect record — don't block on it.
+    passed = (home_hot or away_hot) if enough else True
+    return passed, {
+        "hot_venue_home": home_hot,
+        "hot_venue_away": away_hot,
+        "hot_venue_evaluated": enough,
+    }
+
+
 def apply_over_algorithm(home_3, away_3, home_6, away_6, home_overall_6=None, away_overall_6=None):
     if len(home_3) < 2 or len(away_3) < 2:
         return None, None, {"error": "Insufficient data"}, False
@@ -1888,6 +1924,7 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
         btts_gate = _btts_gate_passes(home_6, away_6)
         non_btts_gate = _non_btts_gate_passes(home_6, away_6)
         venue_over_gate = _venue_over_gate_passes(home_6, away_6)
+        hot_venue_over_ok, hot_venue_over_details = _hot_venue_over_gate(home_6, away_6)
         high_scoring_under_block = _high_scoring_blocks_under(home_6, away_6)
         recent_cold_over_block = _recent_cold_blocks_over(home_3, away_3)
         h2h_over_blocked, h2h_over_meetings = _h2h_over_blocked(
@@ -2000,6 +2037,7 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
         over_qualifies = (
             bool(over_passed) and over_score >= over_min_score and over_gate
             and (o25tips_over_ok or not O25TIPS_OVER_HARD_GATE)
+            and (hot_venue_over_ok or not OVER_REQUIRE_HOT_VENUE)
             and btts_gate and venue_over_gate and not recent_cold_over_block
             and not h2h_over_blocked and not h2h_over_blocked_2
             and not scoring_drought_veto and not defensive_wall_veto
@@ -2169,6 +2207,8 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
                     "gate_passed": over_gate,
                     "btts_gate_passed": btts_gate,
                     "venue_over_gate_passed": venue_over_gate,
+                    "hot_over_venue_ok": hot_venue_over_ok,
+                    "hot_over_venue_details": hot_venue_over_details,
                     "recent_cold_blocked": recent_cold_over_block,
                     "h2h_blocked": h2h_over_blocked,
                     "h2h_blocked_2game": h2h_over_blocked_2,
