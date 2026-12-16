@@ -3017,7 +3017,7 @@ date,home_team,away_team,score
 2026-12-01,Chesterfield,Exeter,1-0
 2026-12-01,Coventry,Ipswich,2-0
 2026-12-01,Crawley,Port Vale,0-3
-2026-12-01,Dunav Ruse,CSKA Sofia,
+2026-12-01,Dunav Ruse,CSKA Sofia,NOT PLAYED
 2026-12-01,Dunfermline,Arbroath,1-0
 2026-12-01,Gillingham,Swindon,1-0
 2026-12-01,Hapoel Jerusalem,H. Haifa,1-2
@@ -3027,12 +3027,12 @@ date,home_team,away_team,score
 2026-12-01,Inter,Genoa,1-0
 2026-12-01,Ironi Kiryat S,M Tel Aviv,1-3
 2026-12-01,Ironi Tiberias,Hap Ramat Gan,1-0
-2026-12-01,Leatherhead,Eastbourne,
+2026-12-01,Leatherhead,Eastbourne,NOT PLAYED
 2026-12-01,Leyton Orient,Peterborough,2-1
 2026-12-01,M. Petah Tikva,H. Petah Tikva,1-1
 2026-12-01,Mansfield,Stockport,0-2
 2026-12-01,Marine,Bedford,2-1
-2026-12-01,Morton,Ayr,
+2026-12-01,Morton,Ayr,NOT PLAYED
 2026-12-01,Newport Co,Walsall,2-2
 2026-12-01,Northampton,Fleetwood,0-1
 2026-12-01,Notts Co,AFC W'bledon,1-1
@@ -3040,7 +3040,7 @@ date,home_team,away_team,score
 2026-12-01,Oxford,Sheff Wed,2-1
 2026-12-01,Plymouth,Bromley,2-2
 2026-12-01,Reading,Doncaster,1-2
-2026-12-01,Southport,Macclesfield,
+2026-12-01,Southport,Macclesfield,NOT PLAYED
 2026-12-01,Stuttgart,Dyn Dresden,2-1
 2026-12-01,Warrington,Bury,2-3
 2026-12-01,York,Shrewsbury,4-1
@@ -3979,11 +3979,64 @@ date,home_team,away_team,score
 2026-12-15,Weston S-M.,Billericay,0-0
 2026-12-15,Wigan U21,Sheffield Wed U21,5-4
 2026-12-15,Zamora,Betis,0-3
+2026-12-16,AS Roma W,Real Madrid W,
+2026-12-16,Al Anwar,Al Jabalain,3-2
+2026-12-16,Al Fayha,Al Nassr,
+2026-12-16,Al Masry,Ghazl El Mahallah,
+2026-12-16,Al Shabab,Neom SC,4-2
+2026-12-16,Al Wehda,Al Ula,0-3
+2026-12-16,Alamal Atbara,Al Hilal Omdurman II,
+2026-12-16,Antequera,Villarreal,2-1
+2026-12-16,Arab Contractors,Modern Sport,1-3
+2026-12-16,Atalanta U20,Juventus U20,1-1
 2026-12-16,Atromitos,AEK Athens,
+2026-12-16,Birmingham W,Nottingham W,
+2026-12-16,Bologna,Palermo,2-1
+2026-12-16,Borneo,Ratchaburi,1-2
+2026-12-16,Chennaiyin,Inter Kashi,2-0
+2026-12-16,Cotonsport,Bamenda,3-0
+2026-12-16,Crystal Palace W,Wolverhampton W,
+2026-12-16,Dusseldorf II,Baumberg,
+2026-12-16,Fanja SC,Al Nasr,1-1
+2026-12-16,Fiorentina U20,Bologna U20,
+2026-12-16,Franciscain,Espoir,6-0
+2026-12-16,GVVV,Feyenoord,
+2026-12-16,Gancabasar,Mingachevir,0-0
 2026-12-16,Girona,Alaves,
-2026-12-16,Kashima Antlers,Machida Zelvia,
+2026-12-16,Hougang II,Geylang II,1-2
+2026-12-16,Inter W,Arsenal W,
+2026-12-16,Ipswich W,Tottenham W,
+2026-12-16,Kashima Antlers,Machida Zelvia,1-0
+2026-12-16,Lecce U20,Como U20,1-1
 2026-12-16,Liverpool,Bournemouth,
+2026-12-16,Manchester City,Bradford City,5-0
+2026-12-16,Manchester Utd U21,Genk U21,
+2026-12-16,Manila Digger,Buriram,0-1
+2026-12-16,Mazembe,Malole,6-1
+2026-12-16,Mes Rafsanjan,Saipa,1-1
+2026-12-16,Moneni Pirates,Madlenya,
+2026-12-16,Mutondo Stars,Green Buffaloes,
+2026-12-16,Naivas FC,Nairobi City,
+2026-12-16,Nam Dinh,Bac Ninh,1-0
 2026-12-16,Napoli,Fiorentina,
+2026-12-16,Nottingham U21,Real Sociedad B,
+2026-12-16,Novin Ahvaz,Mes Kerman,1-2
+2026-12-16,Odisha FC,SC Delhi,0-1
+2026-12-16,Pars Janoobi Jam,Niroye Zamini,2-0
+2026-12-16,Persija Jakarta,Madura United,1-0
+2026-12-16,Police FC,3K FC,
+2026-12-16,Reddis,Sociedad,
+2026-12-16,Reus FCR,Real Sociedad,
+2026-12-16,Richards Bay,Orlando Pirates,0-0
+2026-12-16,Sabail,Baku Sporting,3-0
+2026-12-16,Servette Geneve FC W,Paris FC W,
+2026-12-16,Shabana,Gor Mahia,
+2026-12-16,Shturmi,Gagra,1-2
+2026-12-16,Song Lam Nghe An,Da Nang,3-1
+2026-12-16,Southampton W,Brighton W,
+2026-12-16,Tottenham U21,AC Milan U23,
+2026-12-16,Tusker,Muranga,
+2026-12-16,Zaragoza,Barcelona,0-3
 2026-12-17,Ajax,Getafe,
 2026-12-17,Atalanta,Mjallby,
 2026-12-17,Atletico Bucaramanga,Santa Fe,
@@ -4374,56 +4427,3 @@ date,home_team,away_team,score
 2026-12-27,Melbourne C,Auckland,
 2026-12-27,Santa Clara,Estrela,
 2026-12-27,Troon,Cumnock,
-2026-12-16,Reddis,Sociedad,
-2026-12-16,Crystal Palace W,Wolverhampton W,
-2026-12-16,AS Roma W,Real Madrid W,
-2026-12-16,Servette Geneve FC W,Paris FC W,
-2026-12-16,Fiorentina U20,Bologna U20,
-2026-12-16,Reus FCR,Real Sociedad,
-2026-12-16,Song Lam Nghe An,Da Nang,
-2026-12-16,Franciscain,Espoir,
-2026-12-16,Al Masry,Ghazl El Mahallah,
-2026-12-16,Moneni Pirates,Madlenya,
-2026-12-16,Pars Janoobi Jam,Niroye Zamini,
-2026-12-16,Sabail,Baku Sporting,
-2026-12-16,Cotonsport,Bamenda,
-2026-12-16,Gancabasar,Mingachevir,
-2026-12-16,Arab Contractors,Modern Sport,
-2026-12-16,Shturmi,Gagra,
-2026-12-16,Chennaiyin,Inter Kashi,
-2026-12-16,Atalanta U20,Juventus U20,
-2026-12-16,Tusker,Muranga,
-2026-12-16,Naivas FC,Nairobi City,
-2026-12-16,Fanja SC,Al Nasr,
-2026-12-16,Al Shabab,Neom SC,
-2026-12-16,Nam Dinh,Bac Ninh,
-2026-12-16,Al Fayha,Al Nassr,
-2026-12-16,Mutondo Stars,Green Buffaloes,
-2026-12-16,Novin Ahvaz,Mes Kerman,
-2026-12-16,Mes Rafsanjan,Saipa,
-2026-12-16,Borneo,Ratchaburi,
-2026-12-16,Manila Digger,Buriram,
-2026-12-16,Mazembe,Malole,
-2026-12-16,Birmingham W,Nottingham W,
-2026-12-16,Nottingham U21,Real Sociedad B,
-2026-12-16,Manchester Utd U21,Genk U21,
-2026-12-16,Inter W,Arsenal W,
-2026-12-16,Tottenham U21,AC Milan U23,
-2026-12-16,Dusseldorf II,Baumberg,
-2026-12-16,Persija Jakarta,Madura United,
-2026-12-16,Bologna,Palermo,
-2026-12-16,Lecce U20,Como U20,
-2026-12-16,Police FC,3K FC,
-2026-12-16,GVVV,Feyenoord,
-2026-12-16,Al Wehda,Al Ula,
-2026-12-16,Zaragoza,Barcelona,
-2026-12-16,Manchester City,Bradford City,
-2026-12-16,Ipswich W,Tottenham W,
-2026-12-16,Southampton W,Brighton W,
-2026-12-16,Odisha FC,SC Delhi,
-2026-12-16,Shabana,Gor Mahia,
-2026-12-16,Al Anwar,Al Jabalain,
-2026-12-16,Richards Bay,Orlando Pirates,
-2026-12-16,Hougang II,Geylang II,
-2026-12-16,Antequera,Villarreal,
-2026-12-16,Alamal Atbara,Al Hilal Omdurman II,

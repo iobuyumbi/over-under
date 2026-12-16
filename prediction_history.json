@@ -6198,7 +6198,7 @@
     {
       "date": "2026-12-15",
       "type": "home_win",
-      "league": "ALBANIA: Kategoria e Parë",
+      "league": "ALBANIA: Kategoria e Par\u00eb",
       "home_team": "Flamurtari",
       "away_team": "Besa Kavaje",
       "confidence": "close",
@@ -64139,9 +64139,12 @@
       "prediction": "home_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "push",
       "recorded_at": "2026-11-30T13:00:18.399730",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-16T17:48:01.815168",
+      "final_score": "NOT PLAYED",
+      "result_source": "manual"
     },
     {
       "date": "2026-12-01",
@@ -64232,9 +64235,12 @@
       "prediction": "home_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "push",
       "recorded_at": "2026-11-30T13:00:18.527299",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-16T17:48:01.815422",
+      "final_score": "NOT PLAYED",
+      "result_source": "manual"
     },
     {
       "date": "2026-12-01",
@@ -65305,9 +65311,12 @@
       "prediction": "away_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "push",
       "recorded_at": "2026-11-30T13:00:20.530591",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-16T17:48:01.815727",
+      "final_score": "NOT PLAYED",
+      "result_source": "manual"
     },
     {
       "date": "2026-12-01",
@@ -65318,9 +65327,12 @@
       "prediction": "away_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "push",
       "recorded_at": "2026-11-30T13:00:20.564391",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-16T17:48:01.815945",
+      "final_score": "NOT PLAYED",
+      "result_source": "manual"
     },
     {
       "date": "2026-12-01",
@@ -65379,9 +65391,12 @@
       "prediction": "away_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "push",
       "recorded_at": "2026-11-30T13:00:20.683413",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-16T17:48:01.816258",
+      "final_score": "NOT PLAYED",
+      "result_source": "manual"
     },
     {
       "date": "2026-12-01",
@@ -65456,9 +65471,12 @@
       "prediction": "away_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "push",
       "recorded_at": "2026-11-30T13:00:20.750478",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-16T17:48:01.816510",
+      "final_score": "NOT PLAYED",
+      "result_source": "manual"
     },
     {
       "date": "2026-12-01",
