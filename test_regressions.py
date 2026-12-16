@@ -788,7 +788,8 @@ class HomeWinTeamBlockTests(unittest.TestCase):
         for expected in ("real madrid", "atletico madrid", "real betis", "monaco",
                          "inter milan", "club brugge", "dynamo kyiv",
                          "rb salzburg", "maccabi tel aviv",
-                         "independiente del valle", "shakhtar donetsk"):
+                         "independiente del valle", "shakhtar donetsk",
+                         "juventus", "usm alger"):
             self.assertIn(expected, labels)
 
     def test_caution_predicate_flags_club_list_only(self):
@@ -827,6 +828,53 @@ class HomeWinTeamBlockTests(unittest.TestCase):
             [clean], [], [], ["2026-12-20"], 1000, {},
             include_yesterday=False, include_header=False, include_footer=False)
         self.assertNotIn("Caution", report2)
+
+
+class BasketballHomeWinBlockTests(unittest.TestCase):
+    """Basketball home-win blocks are their own list, kept apart from football."""
+
+    def setUp(self):
+        patcher = patch.object(
+            prediction_tracker, "BLOCKED_BASKETBALL_HOME_WIN_TEAMS",
+            [{"name": "real madrid", "aliases": ["real madrid baloncesto"]}])
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        self.blocked = prediction_tracker.is_blocked_basketball_home_win_team
+
+    def test_listed_club_is_blocked(self):
+        self.assertTrue(self.blocked("Real Madrid"))
+        self.assertTrue(self.blocked("Real Madrid Baloncesto"))
+
+    def test_other_clubs_are_not_blocked(self):
+        self.assertFalse(self.blocked("Barcelona"))
+        self.assertFalse(self.blocked("Panathinaikos"))
+
+    def test_blocked_home_win_pick_is_dropped(self):
+        import basketball_home_win
+
+        card = {"home_team": "Real Madrid", "away_team": "Barcelona",
+                "league": "Spain ACB", "home_team_id": "1", "away_team_id": "2",
+                "date": "2026-12-20"}
+        # process_match closes on the block before touching the database, so a
+        # None connection is safe here.
+        self.assertIsNone(basketball_home_win.process_match(None, card))
+
+    def test_shipped_basketball_blacklist_lists_real_madrid(self):
+        shipped = prediction_tracker._load_blocked_basketball_home_win_teams()
+        labels = set()
+        for entry in shipped:
+            labels.add(entry["name"])
+            labels.update(entry["aliases"])
+        self.assertIn("real madrid", labels)
+
+    def test_shipped_lists_do_not_leak_between_sports(self):
+        # Real Madrid is on both lists, but the football-only clubs (Monaco,
+        # Maccabi Tel Aviv) must not block basketball home wins.
+        with patch.object(prediction_tracker, "BLOCKED_BASKETBALL_HOME_WIN_TEAMS",
+                          prediction_tracker._load_blocked_basketball_home_win_teams()):
+            self.assertTrue(prediction_tracker.is_blocked_basketball_home_win_team("Real Madrid"))
+            self.assertFalse(prediction_tracker.is_blocked_basketball_home_win_team("Monaco"))
+            self.assertFalse(prediction_tracker.is_blocked_basketball_home_win_team("Maccabi Tel Aviv"))
 
 
 class Q4UnderEdgeGateTests(unittest.TestCase):

@@ -1,6 +1,7 @@
 {
   "_notice": "Hard blocks apply regardless of performance history. Add a region with name, league_keywords, and optional team_keywords to blacklist another competition.",
   "_home_win_teams_notice": "blocked_home_win_teams excludes specific clubs from HOME WIN picks only (they tend to draw as favourites); Over/Under, BTTS and team-to-score picks are unaffected. Each entry is a club name, or {name, aliases} when a club is known by more than one name. Matching is exact on the club name, so 'Inter' does not also catch 'Inter Miami'; add the exact name as shown in reports, or list aliases. Add clubs here as you find another safe favourite that keeps drawing.",
+  "_basketball_home_win_teams_notice": "blocked_basketball_home_win_teams excludes specific clubs from BASKETBALL HOME WIN picks. It is kept separate from the football list because a club name can be shared across sports (Real Madrid, Monaco, Maccabi Tel Aviv are all basketball clubs too); only the hoops side belongs here. There are no draws in basketball, so this is a straight exclusion rather than a 'keeps drawing' caution.",
   "blocked_regions": [
     {
       "name": "Ireland",
@@ -60,6 +61,10 @@
     {"name": "Atletico Madrid", "aliases": ["Atl Madrid"]},
     {"name": "Real Betis", "aliases": ["Betis"]},
     {"name": "Nordsjaelland", "aliases": ["Nordsjælland", "FC Nordsjaelland"]},
-    {"name": "Juventus", "aliases": ["Juventus Turin"]}
+    {"name": "Juventus", "aliases": ["Juventus Turin"]},
+    {"name": "USM Alger", "aliases": ["USM Algiers"]}
+  ],
+  "blocked_basketball_home_win_teams": [
+    {"name": "Real Madrid", "aliases": ["Real Madrid Baloncesto", "Real Madrid Bkt"]}
   ]
 }

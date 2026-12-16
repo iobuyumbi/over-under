@@ -246,13 +246,12 @@ def _load_blocked_regions():
 BLOCKED_REGIONS = _load_blocked_regions()
 
 
-def _load_blocked_home_win_teams():
-    """Clubs excluded from HOME WIN picks only, from blacklist.json.
+def _load_blocked_team_list(key, label):
+    """Load a normalised club blocklist from blacklist.json under ``key``.
 
-    These are strong favourites the user keeps backing that settle as draws, so
-    the block is deliberately market-scoped: the same side can still be a good
-    Over/Under, BTTS or team-to-score pick.  Each entry is a club name or an
-    object ``{"name": ..., "aliases": [...]}``.
+    Each entry is a club name or an object ``{"name": ..., "aliases": [...]}``.
+    Shared by the football and basketball home-win blocklists so the two match
+    names identically.  ``label`` is only used in log messages.
     """
     blacklist_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), BLACKLIST_FILE)
     if not os.path.exists(blacklist_path):
@@ -261,9 +260,9 @@ def _load_blocked_home_win_teams():
         with open(blacklist_path, "r", encoding="utf-8") as f:
             data = json.load(f)
     except (json.JSONDecodeError, OSError) as exc:
-        logger.warning("Failed to parse blacklist.json (%s); home-win team blocks disabled", exc)
+        logger.warning("Failed to parse blacklist.json (%s); %s team blocks disabled", exc, label)
         return []
-    entries = data.get("blocked_home_win_teams")
+    entries = data.get(key)
     if not isinstance(entries, list) or not entries:
         return []
     normalized = []
@@ -285,11 +284,29 @@ def _load_blocked_home_win_teams():
             "aliases": [str(a).strip().lower() for a in aliases if str(a).strip()],
         })
     if normalized:
-        logger.info("Loaded %d home-win team block(s) from blacklist.json", len(normalized))
+        logger.info("Loaded %d %s team block(s) from blacklist.json", len(normalized), label)
     return normalized
 
 
+def _load_blocked_home_win_teams():
+    """Clubs excluded from football HOME WIN picks only, from blacklist.json."""
+    return _load_blocked_team_list("blocked_home_win_teams", "home-win")
+
+
 BLOCKED_HOME_WIN_TEAMS = _load_blocked_home_win_teams()
+
+
+def _load_blocked_basketball_home_win_teams():
+    """Clubs excluded from BASKETBALL HOME WIN picks, from blacklist.json.
+
+    Kept separate from the football list because a club name can be shared across
+    sports (Real Madrid, Monaco, Maccabi Tel Aviv all play hoops too), and only
+    the hoops side should be blocked here.
+    """
+    return _load_blocked_team_list("blocked_basketball_home_win_teams", "basketball home-win")
+
+
+BLOCKED_BASKETBALL_HOME_WIN_TEAMS = _load_blocked_basketball_home_win_teams()
 
 
 def _team_name_matches(normalized, candidate):
@@ -311,16 +328,26 @@ def _team_name_matches(normalized, candidate):
     return False
 
 
-def is_blocked_home_win_team(team_name):
-    """True when a club is on the home-win team blocklist."""
+def _matches_block_list(team_name, entries):
+    """True when a club name matches any entry (name or alias) in ``entries``."""
     normalized = _normalize_label(team_name)
     if not normalized:
         return False
-    for entry in BLOCKED_HOME_WIN_TEAMS:
+    for entry in entries:
         for candidate in [entry["name"], *entry["aliases"]]:
             if _team_name_matches(normalized, candidate):
                 return True
     return False
+
+
+def is_blocked_home_win_team(team_name):
+    """True when a club is on the football home-win team blocklist."""
+    return _matches_block_list(team_name, BLOCKED_HOME_WIN_TEAMS)
+
+
+def is_blocked_basketball_home_win_team(team_name):
+    """True when a club is on the basketball home-win team blocklist."""
+    return _matches_block_list(team_name, BLOCKED_BASKETBALL_HOME_WIN_TEAMS)
 
 
 _AUTO_BLOCK_POOR_LEAGUES = str(os.getenv("AUTO_BLOCK_POOR_LEAGUES", "1")).strip().lower() not in {"0", "false", "no"}

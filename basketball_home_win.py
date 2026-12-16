@@ -48,6 +48,7 @@ from prediction_tracker import (
     write_telegram_section,
     format_compact_pick_line,
     filter_pick_items_by_dates,
+    is_blocked_basketball_home_win_team,
 )
 
 # A flat home-court edge (points) added to the home side's expected margin
@@ -110,6 +111,11 @@ def process_match(conn, card, games=10):
     away = card["away_team"]
     league = card.get("league", "")
     date_str = card.get("date") or datetime.now().strftime("%Y-%m-%d")
+
+    # Home-win club blocklist (e.g. Real Madrid): these sides are excluded from
+    # basketball home-win picks regardless of how strong the model looks.
+    if is_blocked_basketball_home_win_team(home) or is_blocked_basketball_home_win_team(away):
+        return None
 
     home_str, home_form = _team_strength(conn, card.get("home_team_id"),
                                          league, games,
