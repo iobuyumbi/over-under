@@ -3054,7 +3054,7 @@ date,home_team,away_team,score
 2026-12-02,Daegu,Hwaseong,1-1
 2026-12-02,Deportivo Recoleta,Sp Luqueno,1-3
 2026-12-02,Dundee,Celtic,1-3
-2026-12-02,Dynamo Kyiv,Livyi Bereh,
+2026-12-02,Dynamo Kyiv,Livyi Bereh,NOT PLAYED
 2026-12-02,E Frankfurt,B Dortmund,5-2
 2026-12-02,Eldense,Tenerife,1-2
 2026-12-02,Falkirk,Motherwell,1-1
@@ -4037,25 +4037,62 @@ date,home_team,away_team,score
 2026-12-16,Tottenham U21,AC Milan U23,
 2026-12-16,Tusker,Muranga,
 2026-12-16,Zaragoza,Barcelona,0-3
+2026-12-17,AS Roma U20,Albinoleffe U20,5-2
+2026-12-17,AS Roma W,Real Madrid W,1-6
 2026-12-17,Ajax,Getafe,
+2026-12-17,Al Hilal,Abha,
+2026-12-17,Al Nahda,Sohar,
+2026-12-17,Al Shamiya,Khaitan,
+2026-12-17,Alajuelense,Cartagines,
 2026-12-17,Atalanta,Mjallby,
 2026-12-17,Atletico Bucaramanga,Santa Fe,1-4
 2026-12-17,B. Banja Luka,Riga FC,
+2026-12-17,BUL,Maroons,
+2026-12-17,Benfica,Tondela,
+2026-12-17,Black Man Warrior,Watanga,
+2026-12-17,Borac Banja Luka,Riga FC,
 2026-12-17,Braga,Egnatia,
+2026-12-17,Bucaramanga,Santa Fe,1-4
 2026-12-17,CSKA Sofia,Thun,
 2026-12-17,Crewe,Salford,
+2026-12-17,Don Bosco,Sanga Balende,
 2026-12-17,FC Andorra,Tenerife,
 2026-12-17,FC Twente,Kairat Almaty,
 2026-12-17,Fleetwood,Everton,
 2026-12-17,Gent,Brann,
+2026-12-17,Gor Mahia,Ulinzi Stars,
+2026-12-17,Hong Linh Ha Tinh,Phu Dong Ninh Binh,0-1
 2026-12-17,Inter Club D'Escaldes,Aarhus,
+2026-12-17,Inter W,Arsenal W,1-6
+2026-12-17,Kahrabaa Ismailia,Dayrout,
+2026-12-17,Leiria,FC Porto,
 2026-12-17,Lugano,Sint-Truidense,
+2026-12-17,Lugano,St. Truiden,
 2026-12-17,Midtjylland,Hajduk Split,
+2026-12-17,Mineros Potosi,Academia del Balompie,1-4
 2026-12-17,Monaco,Lincoln R I,
+2026-12-17,Mutondo Stars,Green Buffaloes,
+2026-12-17,NPA Anchors,Discoveries,
+2026-12-17,Naivas FC,Nairobi City,5-0
+2026-12-17,Ngada,Persekabpas P.,3-9
 2026-12-17,Nordsjaelland,KPS Kuopio,
 2026-12-17,Pafos,Hearts,
+2026-12-17,Pekanbaru,Persitara,2-1
+2026-12-17,Persipa Pati,Persika Karanganyar,2-2
+2026-12-17,Pharco,Tanta,
+2026-12-17,Qamishli,Tishreen,
+2026-12-17,Qarabag,Kapaz,
+2026-12-17,Salavan United,Oudomxay Entremets,5-0
+2026-12-17,Sepahan,Aluminium Arak,
+2026-12-17,Servette Geneve FC W,Paris FC W,0-1
+2026-12-17,Shamal,Shabab Al Ahli Dubai,
+2026-12-17,Shan Utd,Port FC,1-3
+2026-12-17,Torino U20,Lazio U20,2-2
 2026-12-17,Uni Craiova,Copenhagen,
+2026-12-17,Univ. Craiova,FC Copenhagen,
+2026-12-17,Verona U20,Sassuolo U20,
 2026-12-17,Wisla Plock,Lech Poznan,
+2026-12-17,Wologizi,Paynesville,
 2026-12-18,Airbus UK,Llandudno,
 2026-12-18,Amedspor,Goztepe,
 2026-12-18,Ammanford,Barry Town,
@@ -4427,40 +4464,3 @@ date,home_team,away_team,score
 2026-12-27,Melbourne C,Auckland,
 2026-12-27,Santa Clara,Estrela,
 2026-12-27,Troon,Cumnock,
-2026-12-17,Lugano,St. Truiden,
-2026-12-17,AS Roma W,Real Madrid W,
-2026-12-17,Servette Geneve FC W,Paris FC W,
-2026-12-17,Pekanbaru,Persitara,
-2026-12-17,Salavan United,Oudomxay Entremets,
-2026-12-17,Al Hilal,Abha,
-2026-12-17,Pharco,Tanta,
-2026-12-17,Univ. Craiova,FC Copenhagen,
-2026-12-17,Benfica,Tondela,
-2026-12-17,BUL,Maroons,
-2026-12-17,Qarabag,Kapaz,
-2026-12-17,Bucaramanga,Santa Fe,
-2026-12-17,Alajuelense,Cartagines,
-2026-12-17,Sepahan,Aluminium Arak,
-2026-12-17,Torino U20,Lazio U20,
-2026-12-17,Naivas FC,Nairobi City,
-2026-12-17,Gor Mahia,Ulinzi Stars,
-2026-12-17,Al Nahda,Sohar,
-2026-12-17,AS Roma U20,Albinoleffe U20,
-2026-12-17,Mutondo Stars,Green Buffaloes,
-2026-12-17,Don Bosco,Sanga Balende,
-2026-12-17,Shamal,Shabab Al Ahli Dubai,
-2026-12-17,Shan Utd,Port FC,
-2026-12-17,Mineros Potosi,Academia del Balompie,
-2026-12-17,Kahrabaa Ismailia,Dayrout,
-2026-12-17,Borac Banja Luka,Riga FC,
-2026-12-17,Inter W,Arsenal W,
-2026-12-17,Wologizi,Paynesville,
-2026-12-17,Black Man Warrior,Watanga,
-2026-12-17,Qamishli,Tishreen,
-2026-12-17,Hong Linh Ha Tinh,Phu Dong Ninh Binh,
-2026-12-17,Ngada,Persekabpas P.,
-2026-12-17,Persipa Pati,Persika Karanganyar,
-2026-12-17,Verona U20,Sassuolo U20,
-2026-12-17,Al Shamiya,Khaitan,
-2026-12-17,NPA Anchors,Discoveries,
-2026-12-17,Leiria,FC Porto,
