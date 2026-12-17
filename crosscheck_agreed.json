@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15T16:42:05",
+  "updated": "2026-12-16T09:00:18",
   "picks": [
     {
       "date": "2026-12-05",
@@ -5844,6 +5844,18 @@
       "source": "TotalCorner",
       "confidence": 89.0,
       "site": "opp conceded 8 in a row"
+    },
+    {
+      "date": "2026-12-16",
+      "home": "Reddis",
+      "away": "Sociedad",
+      "league": "Copa del Rey",
+      "market": "oo05",
+      "side": "home",
+      "pick_text": "Home to Score",
+      "source": "TotalCorner",
+      "confidence": 87.4,
+      "site": "scored 12 in a row"
     }
   ]
 }

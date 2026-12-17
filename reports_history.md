@@ -4,6 +4,67 @@ Consolidated archive of generated reports (newest first): weekly/monthly
 performance reports plus a compact per-day digest of the market picks.
 Maintained automatically by `consolidate_reports.py` -- do not edit by hand.
 
+<!-- report: daily 2026-12-17 -->
+## Daily Picks — 2026-12-17
+
+### Over/Under 2.5  (3)
+  ✅ Lugano vs St. Truiden (EUROPE: Conference League - League phase) — Over 2.5 · High 60.5%
+  ✅ AS Roma W vs Real Madrid W (EUROPE: UEFA Champions League Women - League phase) — Over 2.5 · High 93.2%
+  ✅ Servette Geneve FC W vs Paris FC W (EUROPE: UEFA Champions League Women - League phase) — Over 2.5 · High 82.2%
+
+### BTTS  (3)
+  ✅ AS Roma U20 vs Albinoleffe U20 (ITALY: Primavera 1) — BTTS Yes · High 69.2%
+  ✅ Mutondo Stars vs Green Buffaloes (ZAMBIA: Super League) — BTTS Yes · Medium 56.6%
+  🔥 Don Bosco vs Sanga Balende (DR CONGO: Ligue 1) — BTTS No · High 73.0%
+
+### Home Win  (15)
+  🔥 Pekanbaru vs Persitara (INDONESIA: Liga Nusantara - First stage) — Home Win · High 94.2%
+  🔥 Salavan United vs Oudomxay Entremets (LAOS: Lao League) — Home Win · High 91.2%
+  🔥 Al Hilal vs Abha (SAUDI ARABIA: Saudi Professional League) — Home Win · High 94.2%
+  ✅ Pharco vs Tanta (EGYPT: Division 2 A) — Home Win · High 92.4%
+  ✅ Univ. Craiova vs FC Copenhagen (EUROPE: Conference League - League phase) — Home Win · High 90.7%
+  ✅ Benfica vs Tondela (PORTUGAL: Taça de Portugal) — Home Win · High 89.2%
+  ✅ BUL vs Maroons (UGANDA: Premier League) — Home Win · High 90.8%
+  👀 Qarabag vs Kapaz (AZERBAIJAN: Premier League) — Home Win · High 84.2%
+  👀 Bucaramanga vs Santa Fe (COLOMBIA: Primera A - Clausura - Play Offs) — Home Win · High 72.7%
+  👀 Alajuelense vs Cartagines (COSTA RICA: Primera Division - Apertura - Play Offs) — Home Win · High 86.9%
+  👀 Sepahan vs Aluminium Arak (IRAN: Persian Gulf Pro League) — Home Win · High 92.2%
+  👀 Torino U20 vs Lazio U20 (ITALY: Primavera 1) — Home Win · High 77.9%
+  👀 Naivas FC vs Nairobi City (KENYA: Super League) — Home Win · High 79.9%
+  👀 Gor Mahia vs Ulinzi Stars (KENYA: Premier League) — Home Win · High 87.8%
+  👀 Al Nahda vs Sohar (OMAN: Sultan Cup) — Home Win · High 81.8%
+
+### Team Goals Over 0.5  (28)
+  ✅ Shamal vs Shabab Al Ahli Dubai (ASIA: Super Cup UAE / Qatar) — Home to Score · High 87.3%
+  ✅ Shan Utd vs Port FC (ASIA: ASEAN Club Championship) — Home to Score · High 91.3%
+  ✅ Mineros Potosi vs Academia del Balompie (BOLIVIA: Division Profesional - Relegation) — Home to Score · High 93.9%
+  ✅ Alajuelense vs Cartagines (COSTA RICA: Primera Division - Apertura - Play Offs) — Home to Score · High 78.8%
+  ✅ Kahrabaa Ismailia vs Dayrout (EGYPT: Division 2 A) — Home to Score · High 78.6%
+  ✅ Borac Banja Luka vs Riga FC (EUROPE: Conference League - League phase) — Home to Score · High 83.0%
+  ✅ Lugano vs St. Truiden (EUROPE: Conference League - League phase) — Home to Score · High 84.9%
+  ✅ Univ. Craiova vs FC Copenhagen (EUROPE: Conference League - League phase) — Home to Score · High 92.2%
+  ✅ Inter W vs Arsenal W (EUROPE: UEFA Champions League Women - League phase) — Home to Score · High 82.3%
+  ✅ Gor Mahia vs Ulinzi Stars (KENYA: Premier League) — Home to Score · High 80.8%
+  ✅ AS Roma U20 vs Albinoleffe U20 (ITALY: Primavera 1) — Home to Score · High 92.7%
+  ✅ Salavan United vs Oudomxay Entremets (LAOS: Lao League) — Home to Score · High 97.0%
+  ✅ Wologizi vs Paynesville (LIBERIA: LFA First Division) — Home to Score · Medium 77.0%
+  ✅ Black Man Warrior vs Watanga (LIBERIA: LFA First Division) — Home to Score · High 86.5%
+  ✅ Al Nahda vs Sohar (OMAN: Sultan Cup) — Home to Score · High 95.0%
+  ✅ Benfica vs Tondela (PORTUGAL: Taça de Portugal) — Home to Score · High 95.3%
+  ✅ Al Hilal vs Abha (SAUDI ARABIA: Saudi Professional League) — Home to Score · High 84.4%
+  ✅ BUL vs Maroons (UGANDA: Premier League) — Home to Score · High 86.3%
+  ✅ Qamishli vs Tishreen (SYRIA: Premier League) — Home to Score · High 85.8%
+  ✅ Hong Linh Ha Tinh vs Phu Dong Ninh Binh (VIETNAM: V.League 1) — Home to Score · Medium 73.8%
+  ✅ Lugano vs St. Truiden (EUROPE: Conference League - League phase) — Away to Score · Medium 69.3%
+  ✅ Ngada vs Persekabpas P. (INDONESIA: Liga Nusantara - First stage) — Away to Score · High 80.4%
+  ✅ Persipa Pati vs Persika Karanganyar (INDONESIA: Liga Nusantara - First stage) — Away to Score · Medium 66.4%
+  ✅ Verona U20 vs Sassuolo U20 (ITALY: Primavera 1) — Away to Score · Medium 69.3%
+  ✅ AS Roma U20 vs Albinoleffe U20 (ITALY: Primavera 1) — Away to Score · Medium 70.5%
+  ✅ Al Shamiya vs Khaitan (KUWAIT: Division 1) — Away to Score · High 95.8%
+  ✅ NPA Anchors vs Discoveries (LIBERIA: LFA First Division) — Away to Score · High 89.8%
+  ✅ Leiria vs FC Porto (PORTUGAL: Taça de Portugal) — Away to Score · High 86.3%
+
+
 <!-- report: daily 2026-12-16 -->
 ## Daily Picks — 2026-12-16
 
