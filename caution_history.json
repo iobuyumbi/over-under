@@ -1704,8 +1704,11 @@
       "away_team": "Hacken W",
       "confidence": "HIGH",
       "prob": 84.2,
-      "result": "pending",
-      "recorded_at": "2026-12-17T07:41:19.169070"
+      "result": "win",
+      "recorded_at": "2026-12-17T07:41:19.169070",
+      "final_score": "2-0",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-18T00:44:54.307078"
     },
     {
       "date": "2026-12-17",
@@ -1772,6 +1775,182 @@
       "prob": 84.7,
       "result": "pending",
       "recorded_at": "2026-12-17T07:41:19.169070"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "home_win_banker",
+      "league": "ALGERIA: Ligue 2",
+      "home_team": "Beni Oulbane",
+      "away_team": "Paradou",
+      "confidence": "HIGH",
+      "prob": 82.1,
+      "result": "pending",
+      "recorded_at": "2026-12-18T01:32:26.165338"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "home_win_banker",
+      "league": "ASIA: Super Cup UAE / Qatar",
+      "home_team": "Al Ain",
+      "away_team": "Al Sadd",
+      "confidence": "HIGH",
+      "prob": 87.3,
+      "result": "pending",
+      "recorded_at": "2026-12-18T01:32:26.165338"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "home_win_banker",
+      "league": "EGYPT: Division 2 A",
+      "home_team": "Baladiyat El Mahalla",
+      "away_team": "Al Sekka",
+      "confidence": "HIGH",
+      "prob": 84.0,
+      "result": "pending",
+      "recorded_at": "2026-12-18T01:32:26.165338"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "home_win_banker",
+      "league": "ENGLAND: EFL Cup",
+      "home_team": "Fleetwood",
+      "away_team": "Everton",
+      "confidence": "HIGH",
+      "prob": 82.1,
+      "result": "pending",
+      "recorded_at": "2026-12-18T01:32:26.165338"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "home_win_banker",
+      "league": "EUROPE: Conference League - League phase",
+      "home_team": "Borac Banja Luka",
+      "away_team": "Riga FC",
+      "confidence": "HIGH",
+      "prob": 84.0,
+      "result": "pending",
+      "recorded_at": "2026-12-18T01:32:26.165338"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "home_win_banker",
+      "league": "EUROPE: Conference League - League phase",
+      "home_team": "Lugano",
+      "away_team": "St. Truiden",
+      "confidence": "HIGH",
+      "prob": 88.7,
+      "result": "pending",
+      "recorded_at": "2026-12-18T01:32:26.165338"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "home_win_banker",
+      "league": "EUROPE: Conference League - League phase",
+      "home_team": "Panathinaikos",
+      "away_team": "Brighton",
+      "confidence": "HIGH",
+      "prob": 89.0,
+      "result": "pending",
+      "recorded_at": "2026-12-18T01:32:26.165338"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "home_win_banker",
+      "league": "EUROPE: Conference League - League phase",
+      "home_team": "Twente",
+      "away_team": "Kairat Almaty",
+      "confidence": "HIGH",
+      "prob": 83.0,
+      "result": "pending",
+      "recorded_at": "2026-12-18T01:32:26.165338"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "home_win_banker",
+      "league": "GERMANY: 3. Liga",
+      "home_team": "Viktoria Koln",
+      "away_team": "Mannheim",
+      "confidence": "HIGH",
+      "prob": 87.1,
+      "result": "pending",
+      "recorded_at": "2026-12-18T01:32:26.165338"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "home_win_banker",
+      "league": "GUATEMALA: Liga Nacional - Apertura - Play Offs",
+      "home_team": "Xelaju",
+      "away_team": "Municipal",
+      "confidence": "HIGH",
+      "prob": 84.8,
+      "result": "pending",
+      "recorded_at": "2026-12-18T01:32:26.165338"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "home_win_banker",
+      "league": "ISRAEL: Liga Alef North",
+      "home_team": "Hapoel Karmiel",
+      "away_team": "M. Kiryat Ata-Bialik",
+      "confidence": "HIGH",
+      "prob": 84.6,
+      "result": "pending",
+      "recorded_at": "2026-12-18T01:32:26.165338"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "home_win_banker",
+      "league": "ITALY: Serie C - Group C",
+      "home_team": "Altamura",
+      "away_team": "Salernitana",
+      "confidence": "HIGH",
+      "prob": 84.6,
+      "result": "pending",
+      "recorded_at": "2026-12-18T01:32:26.165338"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "home_win_banker",
+      "league": "ITALY: Serie C - Group C",
+      "home_team": "Scafatese",
+      "away_team": "Savoia",
+      "confidence": "HIGH",
+      "prob": 82.1,
+      "result": "pending",
+      "recorded_at": "2026-12-18T01:32:26.165338"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "home_win_banker",
+      "league": "NIGERIA: NNL",
+      "home_team": "Kebbi",
+      "away_team": "Basira",
+      "confidence": "HIGH",
+      "prob": 89.0,
+      "result": "pending",
+      "recorded_at": "2026-12-18T01:32:26.165338"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "home_win_banker",
+      "league": "REPUBLIC OF THE CONGO: Ligue 1",
+      "home_team": "Otoho d'Oyo",
+      "away_team": "Etoile du Congo",
+      "confidence": "HIGH",
+      "prob": 84.9,
+      "result": "pending",
+      "recorded_at": "2026-12-18T01:32:26.165338"
+    },
+    {
+      "date": "2026-12-18",
+      "type": "home_win_banker",
+      "league": "SPAIN: Tercera RFEF - Group 3",
+      "home_team": "Velarde",
+      "away_team": "Atletico Albericia",
+      "confidence": "HIGH",
+      "prob": 82.3,
+      "result": "pending",
+      "recorded_at": "2026-12-18T01:32:26.165338"
     }
   ]
 }

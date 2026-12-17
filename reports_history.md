@@ -4,6 +4,118 @@ Consolidated archive of generated reports (newest first): weekly/monthly
 performance reports plus a compact per-day digest of the market picks.
 Maintained automatically by `consolidate_reports.py` -- do not edit by hand.
 
+<!-- report: daily 2026-12-18 -->
+## Daily Picks — 2026-12-18
+
+### Over/Under 2.5  (16)
+  ✅ Avro vs Warrington Rylands (ENGLAND: NPL Premier Division) — Over 2.5 · High 83.8%
+  ✅ Burnley U21 vs Middlesbrough U21 (ENGLAND: Premier League 2) — Over 2.5 · High 72.6%
+  ✅ Bristol City U21 vs Cardiff U21 (ENGLAND: Professional Development League) — Over 2.5 · High 84.3%
+  ✅ Arsenal U21 vs Manchester City U21 (ENGLAND: Premier League 2) — Over 2.5 · High 88.6%
+  ✅ West Ham U21 vs Leeds U21 (ENGLAND: Premier League 2) — Over 2.5 · High 84.1%
+  ✅ Midtjylland vs Hajduk Split (EUROPE: Conference League - League phase) — Over 2.5 · High 65.6%
+  ✅ Lugano vs St. Truiden (EUROPE: Conference League - League phase) — Over 2.5 · High 60.3%
+  ✅ Meerbusch vs Holzheim (GERMANY: Oberliga Niederrhein) — Over 2.5 · High 66.2%
+  ✅ FC Monheim vs Schonnebeck (GERMANY: Oberliga Niederrhein) — Over 2.5 · High 80.0%
+  ✅ Bel Air vs Foresters FC (SEYCHELLES: Premier League) — Over 2.5 · High 77.5%
+  ✅ Trethomas Bluebirds vs Treowen (WALES: Cymru South) — Over 2.5 · High 87.9%
+  ✅ Newport City vs Caerphilly (WALES: Cymru South) — Over 2.5 · High 79.6%
+  ✅ Djijel vs CA Batna (ALGERIA: Ligue 2) — Under 2.5 · High 88.2%
+  ✅ Al Hilal Omdurman vs Mukura Victory Sports (RWANDA: Premier League) — Under 2.5 · High 71.5%
+  ✅ Ports Authority vs Bai Bureh Warriors (SIERRA LEONE: Premier League) — Under 2.5 · High 88.4%
+  ✅ Moralo vs Azuaga (SPAIN: Tercera RFEF - Group 14) — Under 2.5 · High 75.2%
+
+### BTTS  (8)
+  ✅ Trethomas Bluebirds vs Treowen (WALES: Cymru South) — BTTS Yes · High 81.4%
+  🔥 MSP Batna vs Khroub (ALGERIA: Ligue 2) — BTTS No · High 80.6%
+  🔥 Beni Oulbane vs Paradou (ALGERIA: Ligue 2) — BTTS No · High 75.6%
+  🔥 Don Bosco vs Sanga Balende (DR CONGO: Ligue 1) — BTTS No · High 73.0%
+  ✅ Constantine vs Oran (ALGERIA: Ligue 1) — BTTS No · High 65.3%
+  ✅ Ports Authority vs Bai Bureh Warriors (SIERRA LEONE: Premier League) — BTTS No · High 80.8%
+  ✅ Tishreen vs Al Nawaeir (SYRIA: Premier League) — BTTS No · High 69.4%
+  ✅ URA SC vs Mbarara City (UGANDA: Premier League) — BTTS No · High 71.8%
+
+### Home Win  (16)
+  🔥 Penybont vs Holywell (WALES: Cymru Premier) — Home Win · High 92.1%
+  ✅ Ajax vs Getafe (EUROPE: Conference League - League phase) — Home Win · High 92.5%
+  ✅ Univ. Craiova vs FC Copenhagen (EUROPE: Conference League - League phase) — Home Win · High 90.2%
+  ✅ Nsuopun Fidelity vs Elmina Sharks (GHANA: Division One League) — Home Win · High 85.7%
+  ✅ Al Kuwait vs Kazma SC (KUWAIT: Premier League) — Home Win · High 82.3%
+  ✅ Johor DT vs Sabah (MALAYSIA: Super League) — Home Win · High 93.9%
+  ✅ Benfica vs Tondela (PORTUGAL: Taça de Portugal) — Home Win · High 88.7%
+  ✅ Al Ittihad Aleppo vs Damascus Al Ahli (SYRIA: Premier League) — Home Win · High 87.8%
+  👀 Fleetwood vs Everton (ENGLAND: EFL Cup) — Home Win · High 82.1%
+  👀 Panathinaikos vs Brighton (EUROPE: Conference League - League phase) — Home Win · High 89.0%
+  👀 Viktoria Koln vs Mannheim (GERMANY: 3. Liga) — Home Win · High 87.1%
+  👀 Hapoel Karmiel vs M. Kiryat Ata-Bialik (ISRAEL: Liga Alef North) — Home Win · High 84.6%
+  👀 Altamura vs Salernitana (ITALY: Serie C - Group C) — Home Win · High 84.6%
+  👀 Al Batnan vs Al Jadida (LIBYA: Premier League) — Home Win · Low 57.0%
+  👀 Kebbi vs Basira (NIGERIA: NNL) — Home Win · High 89.0%
+  👀 Otoho d'Oyo vs Etoile du Congo (REPUBLIC OF THE CONGO: Ligue 1) — Home Win · High 84.9%
+
+### Team Goals Over 0.5  (60)
+  ✅ Al Ain vs Al Sadd (ASIA: Super Cup UAE / Qatar) — Home to Score · High 84.3%
+  ✅ Fortis vs PWD Sports Club (BANGLADESH: BFL) — Home to Score · High 88.2%
+  ✅ Patro Eisden vs Virton (BELGIUM: Challenger Pro League) — Home to Score · High 92.9%
+  ✅ West Brom vs Sheffield Utd (ENGLAND: Championship) — Home to Score · High 80.2%
+  ✅ Crewe vs Salford (ENGLAND: League Two) — Home to Score · High 80.8%
+  ✅ Southampton U21 vs Manchester Utd U21 (ENGLAND: Premier League 2) — Home to Score · High 94.5%
+  ✅ Fleetwood vs Everton (ENGLAND: EFL Cup) — Home to Score · High 84.0%
+  ✅ West Ham U21 vs Leeds U21 (ENGLAND: Premier League 2) — Home to Score · High 93.1%
+  ✅ Ajax vs Getafe (EUROPE: Conference League - League phase) — Home to Score · High 88.7%
+  ✅ Bristol City U21 vs Cardiff U21 (ENGLAND: Professional Development League) — Home to Score · High 89.7%
+  ✅ Braga vs Egnatia (EUROPE: Conference League - League phase) — Home to Score · High 86.1%
+  ✅ Borac Banja Luka vs Riga FC (EUROPE: Conference League - League phase) — Home to Score · High 83.0%
+  ✅ Gent vs Brann (EUROPE: Conference League - League phase) — Home to Score · High 86.3%
+  ✅ Lugano vs St. Truiden (EUROPE: Conference League - League phase) — Home to Score · High 84.9%
+  ✅ Twente vs Kairat Almaty (EUROPE: Conference League - League phase) — Home to Score · High 80.2%
+  ✅ Univ. Craiova vs FC Copenhagen (EUROPE: Conference League - League phase) — Home to Score · High 92.3%
+  ✅ Leicester U21 vs Dortmund II (EUROPE: Premier League International Cup) — Home to Score · Medium 73.6%
+  ✅ Viktoria Koln vs Mannheim (GERMANY: 3. Liga) — Home to Score · High 93.7%
+  ✅ Solingen-Wald vs Dingden (GERMANY: Oberliga Niederrhein) — Home to Score · High 79.4%
+  ✅ Bayern Munich vs Werder Bremen (GERMANY: Bundesliga) — Home to Score · High 94.1%
+  ✅ Juchen-Garzweiler vs Buderich (GERMANY: Oberliga Niederrhein) — Home to Score · High 93.8%
+  ✅ Throttur vs Vikingur Reykjavik (ICELAND: Reykjavik Cup) — Home to Score · High 93.3%
+  ✅ Persik Kediri vs Java United (INDONESIA: Super League) — Home to Score · High 82.3%
+  ✅ Nsuopun Fidelity vs Elmina Sharks (GHANA: Division One League) — Home to Score · Medium 77.7%
+  ✅ Bali United vs PSIM Yogyakarta (INDONESIA: Super League) — Home to Score · High 81.2%
+  ✅ Esteghlal F.C. vs Fajr Sepasi (IRAN: Persian Gulf Pro League) — Home to Score · High 79.6%
+  ✅ Maccabi Bnei Raina vs Kiryat Yam (ISRAEL: Leumit League) — Home to Score · High 86.6%
+  ✅ Altamura vs Salernitana (ITALY: Serie C - Group C) — Home to Score · High 79.8%
+  ✅ Al Kuwait vs Kazma SC (KUWAIT: Premier League) — Home to Score · High 94.3%
+  ✅ Johor DT vs Sabah (MALAYSIA: Super League) — Home to Score · High 94.4%
+  ✅ Star City vs DPMM (MALAYSIA: Super League) — Home to Score · High 81.0%
+  ✅ De Graafschap vs Heracles (NETHERLANDS: Eerste Divisie) — Home to Score · High 85.2%
+  ✅ Waalwijk vs Jong Ajax (NETHERLANDS: Eerste Divisie) — Home to Score · High 89.9%
+  ✅ FC Volendam vs FC Emmen (NETHERLANDS: Eerste Divisie) — Home to Score · High 95.2%
+  ✅ Benfica vs Tondela (PORTUGAL: Taça de Portugal) — Home to Score · High 95.4%
+  ✅ Lightstars vs Cote d'Or (SEYCHELLES: Premier League) — Home to Score · High 87.1%
+  ✅ Atl. Madrid B vs Algeciras (SPAIN: Primera RFEF - Group 2) — Home to Score · High 84.9%
+  ✅ Airbus vs Llandudno (WALES: Cymru Premier) — Home to Score · High 87.5%
+  ✅ Briton Ferry vs Caernarfon (WALES: Cymru Premier) — Home to Score · High 85.2%
+  ✅ Penybont vs Holywell (WALES: Cymru Premier) — Home to Score · High 97.0%
+  ✅ Trethomas Bluebirds vs Treowen (WALES: Cymru South) — Home to Score · High 87.8%
+  ✅ Brothers U. vs Bashundara Kings (BANGLADESH: BFL) — Away to Score · High 96.0%
+  ✅ Fortis vs PWD Sports Club (BANGLADESH: BFL) — Away to Score · Medium 70.8%
+  ✅ Burnley U21 vs Middlesbrough U21 (ENGLAND: Premier League 2) — Away to Score · High 81.4%
+  ✅ Pafos vs Hearts (EUROPE: Conference League - League phase) — Away to Score · High 92.9%
+  ✅ Lugano vs St. Truiden (EUROPE: Conference League - League phase) — Away to Score · Medium 69.3%
+  ✅ Solingen-Wald vs Dingden (GERMANY: Oberliga Niederrhein) — Away to Score · High 84.9%
+  ✅ FC Monheim vs Schonnebeck (GERMANY: Oberliga Niederrhein) — Away to Score · High 91.5%
+  ✅ Hound Dogs vs Magpies (GIBRALTAR: National League) — Away to Score · High 96.1%
+  ✅ Scherpenberg vs SSVg Velbert (GERMANY: Oberliga Niederrhein) — Away to Score · High 82.3%
+  ✅ Throttur vs Vikingur Reykjavik (ICELAND: Reykjavik Cup) — Away to Score · Medium 74.6%
+  ✅ District 17 vs BEA Mountain (LIBERIA: LFA First Division) — Away to Score · High 97.0%
+  ✅ Star City vs DPMM (MALAYSIA: Super League) — Away to Score · High 85.8%
+  ✅ Stade Nyonnais vs Yverdon (SWITZERLAND: Challenge League) — Away to Score · High 91.5%
+  ✅ Al Wahda vs Horriya (SYRIA: Premier League) — Away to Score · High 88.9%
+  ✅ Ammanford vs Barry (WALES: Cymru Premier) — Away to Score · High 79.2%
+  ✅ Trethomas Bluebirds vs Treowen (WALES: Cymru South) — Away to Score · High 93.4%
+  ✅ Newport City vs Caerphilly (WALES: Cymru South) — Away to Score · High 87.3%
+  ✅ Llanelli vs Llantwit Major (WALES: Cymru South) — Away to Score · High 89.6%
+  ✅ Buckley vs Caersws FC (WALES: Cymru North) — Away to Score · High 93.0%
+
+
 <!-- report: daily 2026-12-17 -->
 ## Daily Picks — 2026-12-17
 

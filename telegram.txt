@@ -1,284 +1,451 @@
-📅 Daily Soccer Picks · 2026-12-17
+📅 Daily Soccer Picks · 2026-12-18
 Every fixture, split by market and side, grouped by confidence.
 
-📊 Over/Under 2.5 4 · BTTS 3 · Home Win 19 · Over 0.5 Team Goal 39
-   Total: 65 picks
+📊 Over/Under 2.5 17 · BTTS 8 · Home Win 19 · Over 0.5 Team Goal 72
+   Total: 116 picks
 
 Tier: 🔥 Premium · ✅ Solid · 👀 Watchlist    ⚠ weak-ROI caution
 
 ═══════════════════════════
-📊 YESTERDAY · 2026-12-16
+📊 YESTERDAY · 2026-12-17
 ═══════════════════════════
-Market / Side  Tier       Tot  W   L   P  Pend  Win%
-----------------------------------------------------
-Over 2.5       Solid      7    5   2   0  0     71.4%
-Under 2.5      Solid      1    0   1   0  0     0.0%
-BTTS Yes       Solid      3    2   0   0  1     100.0%
-BTTS No        Solid      2    0   2   0  0     0.0%
-Home Win       Premium    1    1   0   0  0     100.0%
-Home Win       Solid      3    2   1   0  0     66.7%
-Home Win       Watchlist  12   5   5   0  2     50.0%
-Home Win       ALL        16   8   6   0  2     57.1%
-Home to Score  Solid      29   20  6   0  3     76.9%
-Away to Score  Solid      19   13  3   0  3     81.2%
-TOTAL                     77   48  20  0  9     70.6%
+Market / Side  Tier       Tot  W  L  P  Pend  Win%
+--------------------------------------------------
+Over 2.5       Solid      6    1  1  0  4     50.0%
+BTTS Yes       Solid      3    0  0  0  3     -
+BTTS No        Premium    1    0  0  0  1     -
+Home Win       Premium    3    0  0  0  3     -
+Home Win       Solid      5    0  0  0  5     -
+Home Win       Watchlist  11   0  2  0  9     0.0%
+Home Win       ALL        19   0  2  0  17    0.0%
+Home to Score  Solid      36   2  0  0  34    100.0%
+Away to Score  Solid      15   0  0  0  15    -
+TOTAL                     80   3  3  0  74    50.0%
 
 Tot = picks · W-L-P = win-loss-push (void) · Pend awaits settlement · Win% = W/(W+L)
 
 ═══════════════════════════
-📋 YESTERDAY PICKS · 2026-12-16
+📋 YESTERDAY PICKS · 2026-12-17
 ═══════════════════════════
 Market / Side  Match                       League            Result   Score  Flag
 ---------------------------------------------------------------------------------
-Over 2.5       Girona vs Alaves            Copa del Rey      Win      0-3
-Over 2.5       Reddis vs Sociedad          Copa del Rey      Win      1-2
-Over 2.5       Crystal Palace W vs Wolve…  ENGLAND: Women'…  Win      3-1
+Over 2.5       Lugano vs Sint-Truidense    Europa Conferen…  Pending  -
+Over 2.5       Gent vs Brann               Europa Conferen…  Pending  -
+Over 2.5       Crewe vs Salford            Football League…  Pending  -
+Over 2.5       Lugano vs St. Truiden       EUROPE: Confere…  Pending  -
 Over 2.5       AS Roma W vs Real Madrid W  EUROPE: UEFA Ch…  Win      1-6
 Over 2.5       Servette Geneve FC W vs P…  EUROPE: UEFA Ch…  Loss     0-1
-Over 2.5       Fiorentina U20 vs Bologna…  ITALY: Primaver…  Loss     1-1
-Over 2.5       Reus FCR vs Real Sociedad   SPAIN: Copa del…  Win      1-2
-Under 2.5      Song Lam Nghe An vs Da Na…  VIETNAM: V.Leag…  Loss     3-1
-BTTS Yes       Reddis vs Sociedad          Copa del Rey      Win      1-2
-BTTS Yes       Al Fayha vs Al Nassr        SAUDI ARABIA: S…  Win      2-4
+BTTS Yes       Lugano vs Sint-Truidense    Europa Conferen…  Pending  -
+BTTS Yes       AS Roma U20 vs Albinoleff…  ITALY: Primaver…  Pending  -
 BTTS Yes       Mutondo Stars vs Green Bu…  ZAMBIA: Super L…  Pending  -
-BTTS No        Novin Ahvaz vs Mes Kerman   IRAN: Azadegan …  Loss     1-2
-BTTS No        Mes Rafsanjan vs Saipa      IRAN: Azadegan …  Loss     1-1
-Home Win       Franciscain vs Espoir       MARTINIQUE: Tro…  Win      6-0
-Home Win       Al Masry vs Ghazl El Maha…  EGYPT: Premier …  Loss     2-2
-Home Win       Moneni Pirates vs Madlenya  ESWATINI: Swazi…  Win      2-0
-Home Win       Pars Janoobi Jam vs Niroy…  IRAN: Azadegan …  Win      2-0
-Home Win       Sabail vs Baku Sporting     AZERBAIJAN: I L…  Win      3-0
-Home Win       Cotonsport vs Bamenda       CAMEROON: Elite…  Win      3-0
-Home Win       Gancabasar vs Mingachevir   AZERBAIJAN: I L…  Loss     0-0
-Home Win       Arab Contractors vs Moder…  EGYPT: Premier …  Loss     1-3
-Home Win       Shturmi vs Gagra            GEORGIA: Crysta…  Loss     1-2
-Home Win       Chennaiyin vs Inter Kashi   INDIA: ISL        Win      2-0
-Home Win       Atalanta U20 vs Juventus …  ITALY: Primaver…  Loss     1-1
-Home Win       Tusker vs Muranga           KENYA: Premier …  Pending  -
+BTTS No        Don Bosco vs Sanga Balende  DR CONGO: Ligue…  Pending  -
+Home Win       Ajax vs Getafe              Europa Conferen…  Pending  -
+Home Win       Uni Craiova vs Copenhagen   Europa Conferen…  Pending  -
+Home Win       Fleetwood vs Everton        English League …  Pending  -
+Home Win       Atletico Bucaramanga vs S…  Colombia Prim A…  Loss     1-4
+Home Win       Pekanbaru vs Persitara      INDONESIA: Liga…  Pending  -
+Home Win       Salavan United vs Oudomxa…  LAOS: Lao League  Pending  -
+Home Win       Al Hilal vs Abha            SAUDI ARABIA: S…  Pending  -
+Home Win       Pharco vs Tanta             EGYPT: Division…  Pending  -
+Home Win       Univ. Craiova vs FC Copen…  EUROPE: Confere…  Pending  -
+Home Win       Benfica vs Tondela          PORTUGAL: Taça …  Pending  -
+Home Win       BUL vs Maroons              UGANDA: Premier…  Pending  -
+Home Win       Qarabag vs Kapaz            AZERBAIJAN: Pre…  Pending  -
+Home Win       Bucaramanga vs Santa Fe     COLOMBIA: Prime…  Loss     1-4
+Home Win       Alajuelense vs Cartagines   COSTA RICA: Pri…  Pending  -
+Home Win       Sepahan vs Aluminium Arak   IRAN: Persian G…  Pending  -
+Home Win       Torino U20 vs Lazio U20     ITALY: Primaver…  Pending  -
 Home Win       Naivas FC vs Nairobi City   KENYA: Super Le…  Pending  -
-Home Win       Fanja SC vs Al Nasr         OMAN: Sultan Cup  Loss     1-1
-Home Win       Al Shabab vs Neom SC        SAUDI ARABIA: S…  Win      4-2
-Home Win       Nam Dinh vs Bac Ninh        VIETNAM: V.Leag…  Win      1-0
-Home to Score  Atromitos vs AEK Athens     Greek Super Lea…  Loss     0-3
-Home to Score  Liverpool vs Bournemouth    English League …  Win      4-2
-Home to Score  Girona vs Alaves            Copa del Rey      Loss     0-3
-Home to Score  Napoli vs Fiorentina        Coppa Italia      Win      1-2
-Home to Score  Reddis vs Sociedad          Copa del Rey      Win      1-2
-Home to Score  Sabail vs Baku Sporting     AZERBAIJAN: I L…  Win      3-0
-Home to Score  Borneo vs Ratchaburi        ASIA: ASEAN Clu…  Win      1-2
-Home to Score  Manila Digger vs Buriram    ASIA: ASEAN Clu…  Loss     0-1
-Home to Score  Mazembe vs Malole           DR CONGO: Ligue…  Win      6-1
-Home to Score  Cotonsport vs Bamenda       CAMEROON: Elite…  Win      3-0
-Home to Score  Birmingham W vs Nottingha…  ENGLAND: Women'…  Win      3-0
-Home to Score  Moneni Pirates vs Madlenya  ESWATINI: Swazi…  Win      2-0
-Home to Score  Nottingham U21 vs Real So…  EUROPE: Premier…  Win      2-1
-Home to Score  Manchester Utd U21 vs Gen…  EUROPE: Premier…  Pending  -
+Home Win       Gor Mahia vs Ulinzi Stars   KENYA: Premier …  Pending  -
+Home Win       Al Nahda vs Sohar           OMAN: Sultan Cup  Pending  -
+Home to Score  CSKA Sofia vs Thun          Europa Conferen…  Pending  -
+Home to Score  Atalanta vs Mjallby         Europa Conferen…  Pending  -
+Home to Score  Inter Club D'Escaldes vs …  Europa Conferen…  Pending  -
+Home to Score  FC Twente vs Kairat Almaty  Europa Conferen…  Pending  -
+Home to Score  Lugano vs Sint-Truidense    Europa Conferen…  Pending  -
+Home to Score  Ajax vs Getafe              Europa Conferen…  Pending  -
+Home to Score  Gent vs Brann               Europa Conferen…  Pending  -
+Home to Score  Braga vs Egnatia            Europa Conferen…  Pending  -
+Home to Score  Monaco vs Lincoln R I       Europa Conferen…  Pending  -
+Home to Score  B. Banja Luka vs Riga FC    Europa Conferen…  Pending  -
+Home to Score  Nordsjaelland vs KPS Kuop…  Europa Conferen…  Pending  -
+Home to Score  Crewe vs Salford            Football League…  Pending  -
+Home to Score  Fleetwood vs Everton        English League …  Pending  -
+Home to Score  Wisla Plock vs Lech Poznan  Polish Ekstrakl…  Pending  -
+Home to Score  FC Andorra vs Tenerife      Copa del Rey      Pending  -
+Home to Score  Uni Craiova vs Copenhagen   Europa Conferen…  Pending  -
+Home to Score  Shamal vs Shabab Al Ahli …  ASIA: Super Cup…  Pending  -
+Home to Score  Shan Utd vs Port FC         ASIA: ASEAN Clu…  Pending  -
+Home to Score  Mineros Potosi vs Academi…  BOLIVIA: Divisi…  Win      1-4
+Home to Score  Alajuelense vs Cartagines   COSTA RICA: Pri…  Pending  -
+Home to Score  Kahrabaa Ismailia vs Dayr…  EGYPT: Division…  Pending  -
+Home to Score  Borac Banja Luka vs Riga …  EUROPE: Confere…  Pending  -
+Home to Score  Lugano vs St. Truiden       EUROPE: Confere…  Pending  -
+Home to Score  Univ. Craiova vs FC Copen…  EUROPE: Confere…  Pending  -
 Home to Score  Inter W vs Arsenal W        EUROPE: UEFA Ch…  Win      1-6
-Home to Score  Tottenham U21 vs AC Milan…  EUROPE: Premier…  Pending  -
-Home to Score  Dusseldorf II vs Baumberg   GERMANY: Oberli…  Win      3-2
-Home to Score  Shturmi vs Gagra            GEORGIA: Crysta…  Win      1-2
-Home to Score  Persija Jakarta vs Madura…  INDONESIA: Supe…  Win      1-0
-Home to Score  Bologna vs Palermo          ITALY: Coppa It…  Win      2-1
-Home to Score  Lecce U20 vs Como U20       ITALY: Primaver…  Win      1-1
-Home to Score  Atalanta U20 vs Juventus …  ITALY: Primaver…  Win      1-1
-Home to Score  Police FC vs 3K FC          KENYA: Premier …  Pending  -
-Home to Score  Franciscain vs Espoir       MARTINIQUE: Tro…  Win      6-0
-Home to Score  GVVV vs Feyenoord           NETHERLANDS: KN…  Loss     0-3
-Home to Score  Al Fayha vs Al Nassr        SAUDI ARABIA: S…  Win      2-4
-Home to Score  Al Wehda vs Al Ula          SAUDI ARABIA: D…  Loss     0-3
-Home to Score  Zaragoza vs Barcelona       SPAIN: Copa del…  Loss     0-3
-Home to Score  Reus FCR vs Real Sociedad   SPAIN: Copa del…  Win      1-2
-Away to Score  Atromitos vs AEK Athens     Greek Super Lea…  Win      0-3
-Away to Score  Kashima Antlers vs Machid…  Japanese J1 Lea…  Loss     1-0
-Away to Score  Reddis vs Sociedad          Copa del Rey      Win      1-2
-Away to Score  Manchester City vs Bradfo…  ENGLAND: EFL Cup  Loss     5-0
-Away to Score  Ipswich W vs Tottenham W    ENGLAND: Women'…  Win      0-5
-Away to Score  Southampton W vs Brighton…  ENGLAND: Women'…  Win      0-3
-Away to Score  Manchester Utd U21 vs Gen…  EUROPE: Premier…  Pending  -
-Away to Score  Tottenham U21 vs AC Milan…  EUROPE: Premier…  Pending  -
-Away to Score  Odisha FC vs SC Delhi       INDIA: ISL        Win      0-1    ⚠
-Away to Score  Bologna vs Palermo          ITALY: Coppa It…  Win      2-1
-Away to Score  Shabana vs Gor Mahia        KENYA: Premier …  Pending  -
-Away to Score  Al Anwar vs Al Jabalain     SAUDI ARABIA: D…  Win      3-2
-Away to Score  Al Fayha vs Al Nassr        SAUDI ARABIA: S…  Win      2-4
-Away to Score  Al Wehda vs Al Ula          SAUDI ARABIA: D…  Win      0-3
-Away to Score  Richards Bay vs Orlando P…  SOUTH AFRICA: B…  Loss     0-0
-Away to Score  Hougang II vs Geylang II    SINGAPORE: Prem…  Win      1-2
-Away to Score  Reus FCR vs Real Sociedad   SPAIN: Copa del…  Win      1-2
-Away to Score  Antequera vs Villarreal     SPAIN: Copa del…  Win      2-1
-Away to Score  Alamal Atbara vs Al Hilal…  SUDAN: Premier …  Win      0-2
+Home to Score  Gor Mahia vs Ulinzi Stars   KENYA: Premier …  Pending  -
+Home to Score  AS Roma U20 vs Albinoleff…  ITALY: Primaver…  Pending  -
+Home to Score  Salavan United vs Oudomxa…  LAOS: Lao League  Pending  -
+Home to Score  Wologizi vs Paynesville     LIBERIA: LFA Fi…  Pending  -
+Home to Score  Black Man Warrior vs Wata…  LIBERIA: LFA Fi…  Pending  -
+Home to Score  Al Nahda vs Sohar           OMAN: Sultan Cup  Pending  -
+Home to Score  Benfica vs Tondela          PORTUGAL: Taça …  Pending  -
+Home to Score  Al Hilal vs Abha            SAUDI ARABIA: S…  Pending  -
+Home to Score  BUL vs Maroons              UGANDA: Premier…  Pending  -
+Home to Score  Qamishli vs Tishreen        SYRIA: Premier …  Pending  -
+Home to Score  Hong Linh Ha Tinh vs Phu …  VIETNAM: V.Leag…  Pending  -
+Away to Score  Inter Club D'Escaldes vs …  Europa Conferen…  Pending  -
+Away to Score  FC Twente vs Kairat Almaty  Europa Conferen…  Pending  -
+Away to Score  Lugano vs Sint-Truidense    Europa Conferen…  Pending  -
+Away to Score  Pafos vs Hearts             Europa Conferen…  Pending  -
+Away to Score  Monaco vs Lincoln R I       Europa Conferen…  Pending  -
+Away to Score  Midtjylland vs Hajduk Spl…  Europa Conferen…  Pending  -
+Away to Score  Crewe vs Salford            Football League…  Pending  -
+Away to Score  Lugano vs St. Truiden       EUROPE: Confere…  Pending  -
+Away to Score  Ngada vs Persekabpas P.     INDONESIA: Liga…  Pending  -
+Away to Score  Persipa Pati vs Persika K…  INDONESIA: Liga…  Pending  -
+Away to Score  Verona U20 vs Sassuolo U20  ITALY: Primaver…  Pending  -
+Away to Score  AS Roma U20 vs Albinoleff…  ITALY: Primaver…  Pending  -
+Away to Score  Al Shamiya vs Khaitan       KUWAIT: Divisio…  Pending  -
+Away to Score  NPA Anchors vs Discoveries  LIBERIA: LFA Fi…  Pending  -
+Away to Score  Leiria vs FC Porto          PORTUGAL: Taça …  Pending  -
 
 ⚠ = league keeps failing (auto-blocked on that market)
 
 ═══════════════════════════
-⚽️ OVER / UNDER 2.5  (4)
+⚽️ OVER / UNDER 2.5  (17)
 ═══════════════════════════
-── ⬆️ OVER 2.5  (4) ──
+── ⬆️ OVER 2.5  (13) ──
+━━━ 🟢 HIGH CONFIDENCE  (13) ━━━
+#   Match                             League                Conf   Tier
+-----------------------------------------------------------------------
+1   Arsenal U21 vs Manchester City …  ENGLAND: Premier Le…  88.6%  ✅
+2   Trethomas Bluebirds vs Treowen    WALES: Cymru South    87.9%  ✅
+3   Bristol City U21 vs Cardiff U21   ENGLAND: Profession…  84.3%  ✅
+4   West Ham U21 vs Leeds U21         ENGLAND: Premier Le…  84.1%  ✅
+5   Avro vs Warrington Rylands        ENGLAND: NPL Premie…  83.8%  ✅
+6   Avro vs Rylands                   Unibond Premier       83.0%  ✅
+7   FC Monheim vs Schonnebeck         GERMANY: Oberliga N…  80.0%  ✅
+8   Newport City vs Caerphilly        WALES: Cymru South    79.6%  ✅
+9   Bel Air vs Foresters FC           SEYCHELLES: Premier…  77.5%  ✅
+10  Burnley U21 vs Middlesbrough U21  ENGLAND: Premier Le…  72.6%  ✅
+11  Meerbusch vs Holzheim             GERMANY: Oberliga N…  66.2%  ✅
+12  Midtjylland vs Hajduk Split       EUROPE: Conference …  65.6%  ✅
+13  Lugano vs St. Truiden             EUROPE: Conference …  60.3%  ✅
+
+── ⬇️ UNDER 2.5  (4) ──
 ━━━ 🟢 HIGH CONFIDENCE  (4) ━━━
 #  Match                             League                Conf   Tier
 ----------------------------------------------------------------------
-1  AS Roma W vs Real Madrid W        EUROPE: UEFA Champi…  93.2%  ✅
-2  Servette Geneve FC W vs Paris F…  EUROPE: UEFA Champi…  82.2%  ✅
-3  Lugano vs Sint-Truidense          Europa Conference L…  63.7%  ✅
-4  Lugano vs St. Truiden             EUROPE: Conference …  60.5%  ✅
+1  Ports Authority vs Bai Bureh Wa…  SIERRA LEONE: Premi…  88.4%  ✅
+2  Djijel vs CA Batna                ALGERIA: Ligue 2      88.2%  ✅
+3  Moralo vs Azuaga                  SPAIN: Tercera RFEF…  75.2%  ✅
+4  Al Hilal Omdurman vs Mukura Vic…  RWANDA: Premier Lea…  71.5%  ✅
 
 ═══════════════════════════
-🎯 BTTS (YES / NO)  (3)
+🎯 BTTS (YES / NO)  (8)
 ═══════════════════════════
-── ✅ BTTS YES  (2) ──
+── ✅ BTTS YES  (1) ──
 ━━━ 🟢 HIGH CONFIDENCE  (1) ━━━
 #  Match                           League              Conf   Tier
 ------------------------------------------------------------------
-1  AS Roma U20 vs Albinoleffe U20  ITALY: Primavera 1  69.2%  ✅
+1  Trethomas Bluebirds vs Treowen  WALES: Cymru South  81.4%  ✅
 
-━━━ 🟡 MEDIUM CONFIDENCE  (1) ━━━
+── 🚫 BTTS NO  (7) ──
+━━━ 🟢 HIGH CONFIDENCE  (7) ━━━
 #  Match                             League                Conf   Tier
 ----------------------------------------------------------------------
-1  Mutondo Stars vs Green Buffaloes  ZAMBIA: Super League  56.6%  ✅
-
-── 🚫 BTTS NO  (1) ──
-━━━ 🟢 HIGH CONFIDENCE  (1) ━━━
-#  Match                       League             Conf   Tier
--------------------------------------------------------------
-1  Don Bosco vs Sanga Balende  DR CONGO: Ligue 1  73.0%  🔥
+1  Ports Authority vs Bai Bureh Wa…  SIERRA LEONE: Premi…  80.8%  ✅
+2  MSP Batna vs Khroub               ALGERIA: Ligue 2      80.6%  🔥
+3  Beni Oulbane vs Paradou           ALGERIA: Ligue 2      75.6%  🔥
+4  Don Bosco vs Sanga Balende        DR CONGO: Ligue 1     73.0%  🔥
+5  URA SC vs Mbarara City            UGANDA: Premier Lea…  71.8%  ✅
+6  Tishreen vs Al Nawaeir            SYRIA: Premier Leag…  69.4%  ✅
+7  Constantine vs Oran               ALGERIA: Ligue 1      65.3%  ✅
 
 ═══════════════════════════
 🏠 HOME WIN  (19)
 ═══════════════════════════
-━━━ 🟢 HIGH CONFIDENCE  (19) ━━━
+━━━ 🟢 HIGH CONFIDENCE  (18) ━━━
 #   Match                             League                Conf   Tier
 -----------------------------------------------------------------------
-1   Al Hilal vs Abha                  SAUDI ARABIA: Saudi…  94.2%  🔥
-2   Pekanbaru vs Persitara            INDONESIA: Liga Nus…  94.2%  🔥
-3   Ajax vs Getafe                    Europa Conference L…  92.6%  ✅
-4   Pharco vs Tanta                   EGYPT: Division 2 A   92.4%  ✅
-5   Sepahan vs Aluminium Arak         IRAN: Persian Gulf …  92.2%  👀
-6   Salavan United vs Oudomxay Entr…  LAOS: Lao League      91.2%  🔥
-7   BUL vs Maroons                    UGANDA: Premier Lea…  90.8%  ✅
-8   Univ. Craiova vs FC Copenhagen    EUROPE: Conference …  90.7%  ✅
-9   Benfica vs Tondela                PORTUGAL: Taça de P…  89.2%  ✅
-10  Uni Craiova vs Copenhagen         Europa Conference L…  88.3%  ✅
-11  Gor Mahia vs Ulinzi Stars         KENYA: Premier Leag…  87.8%  👀
-12  Alajuelense vs Cartagines         COSTA RICA: Primera…  86.9%  👀
-13  Qarabag vs Kapaz                  AZERBAIJAN: Premier…  84.2%  👀
-14  Fleetwood vs Everton              English League Cup    82.9%  👀
-15  Al Nahda vs Sohar                 OMAN: Sultan Cup      81.8%  👀
-16  Naivas FC vs Nairobi City         KENYA: Super League   79.9%  👀
-17  Torino U20 vs Lazio U20           ITALY: Primavera 1    77.9%  👀
-18  Atletico Bucaramanga vs Santa Fe  Colombia Prim A Fin…  72.7%  👀⚠
-19  Bucaramanga vs Santa Fe           COLOMBIA: Primera A…  72.7%  👀⚠
+1   Penybont vs Holywell Town         Welsh Premier         95.3%  🔥
+2   Johor DT vs Sabah                 MALAYSIA: Super Lea…  93.9%  ✅
+3   Ajax vs Getafe                    EUROPE: Conference …  92.5%  ✅
+4   Penybont vs Holywell              WALES: Cymru Premier  92.1%  🔥
+5   Univ. Craiova vs FC Copenhagen    EUROPE: Conference …  90.2%  ✅
+6   Kebbi vs Basira                   NIGERIA: NNL          89.0%  👀
+7   Panathinaikos vs Brighton         EUROPE: Conference …  89.0%  👀
+8   Benfica vs Tondela                PORTUGAL: Taça de P…  88.7%  ✅
+9   Al Ittihad Aleppo vs Damascus A…  SYRIA: Premier Leag…  87.8%  ✅
+10  Viktoria Koln vs Mannheim         GERMANY: 3. Liga      87.1%  👀
+11  Nsuopun Fidelity vs Elmina Shar…  GHANA: Division One…  85.7%  ✅
+12  Otoho d'Oyo vs Etoile du Congo    REPUBLIC OF THE CON…  84.9%  👀
+13  Altamura vs Salernitana           ITALY: Serie C - Gr…  84.6%  👀
+14  Hapoel Karmiel vs M. Kiryat Ata…  ISRAEL: Liga Alef N…  84.6%  👀
+15  Al Kuwait vs Kazma SC             KUWAIT: Premier Lea…  82.3%  ✅
+16  Fleetwood vs Everton              ENGLAND: EFL Cup      82.1%  👀
+17  Welling vs Brentwood T            Ryman Premier         81.7%  👀
+18  NK Istra vs Osijek                Croatian HNL          77.8%  ✅
+
+━━━ 🔵 LOW CONFIDENCE  (1) ━━━
+#  Match                   League                Conf   Tier
+------------------------------------------------------------
+1  Al Batnan vs Al Jadida  LIBYA: Premier Leag…  57.0%  👀
 
 ═══════════════════════════
-🎯 OVER 0.5 TEAM GOAL  (39)
+🎯 OVER 0.5 TEAM GOAL  (72)
 ═══════════════════════════
-── 🏠 HOME TO SCORE  (30) ──
-━━━ 🟢 HIGH CONFIDENCE  (26) ━━━
+── 🏠 HOME TO SCORE  (47) ──
+━━━ 🟢 HIGH CONFIDENCE  (45) ━━━
 #   Match                             League                Conf   Tier
 -----------------------------------------------------------------------
-1   Salavan United vs Oudomxay Entr…  LAOS: Lao League      97.0%  ✅
-2   Benfica vs Tondela                PORTUGAL: Taça de P…  95.3%  ✅
-3   Al Nahda vs Sohar                 OMAN: Sultan Cup      95.0%  ✅
-4   Mineros Potosi vs Academia del …  BOLIVIA: Division P…  93.9%  ✅
-5   AS Roma U20 vs Albinoleffe U20    ITALY: Primavera 1    92.7%  ✅
-6   Univ. Craiova vs FC Copenhagen    EUROPE: Conference …  92.2%  ✅
-7   Uni Craiova vs Copenhagen         Europa Conference L…  91.9%  ✅
-8   Shan Utd vs Port FC               ASIA: ASEAN Club Ch…  91.3%  ✅
-9   Shamal vs Shabab Al Ahli Dubai    ASIA: Super Cup UAE…  87.3%  ✅
-10  Gent vs Brann                     Europa Conference L…  87.1%  ✅
-11  Lugano vs Sint-Truidense          Europa Conference L…  87.1%  ✅
-12  Ajax vs Getafe                    Europa Conference L…  86.7%  ✅
-13  Black Man Warrior vs Watanga      LIBERIA: LFA First …  86.5%  ✅
-14  Braga vs Egnatia                  Europa Conference L…  86.5%  ✅
-15  BUL vs Maroons                    UGANDA: Premier Lea…  86.3%  ✅
-16  Qamishli vs Tishreen              SYRIA: Premier Leag…  85.8%  ✅
-17  Lugano vs St. Truiden             EUROPE: Conference …  84.9%  ✅
-18  Al Hilal vs Abha                  SAUDI ARABIA: Saudi…  84.4%  ✅
-19  Fleetwood vs Everton              English League Cup    84.0%  ✅
-20  B. Banja Luka vs Riga FC          Europa Conference L…  83.1%  ✅
-21  Borac Banja Luka vs Riga FC       EUROPE: Conference …  83.0%  ✅
-22  Inter W vs Arsenal W              EUROPE: UEFA Champi…  82.3%  ✅
-23  Crewe vs Salford                  Football League Two   81.7%  ✅
-24  Gor Mahia vs Ulinzi Stars         KENYA: Premier Leag…  80.8%  ✅
-25  Alajuelense vs Cartagines         COSTA RICA: Primera…  78.8%  ✅
-26  Kahrabaa Ismailia vs Dayrout      EGYPT: Division 2 A   78.6%  ✅
+1   Penybont vs Holywell              WALES: Cymru Premier  97.0%  ✅
+2   Benfica vs Tondela                PORTUGAL: Taça de P…  95.4%  ✅
+3   FC Volendam vs FC Emmen           NETHERLANDS: Eerste…  95.2%  ✅
+4   Southampton U21 vs Manchester U…  ENGLAND: Premier Le…  94.5%  ✅
+5   Johor DT vs Sabah                 MALAYSIA: Super Lea…  94.4%  ✅
+6   Al Kuwait vs Kazma SC             KUWAIT: Premier Lea…  94.3%  ✅
+7   Bayern Munich vs Werder Bremen    GERMANY: Bundesliga   94.1%  ✅
+8   Juchen-Garzweiler vs Buderich     GERMANY: Oberliga N…  93.8%  ✅
+9   Viktoria Koln vs Mannheim         GERMANY: 3. Liga      93.7%  ✅
+10  Throttur vs Vikingur Reykjavik    ICELAND: Reykjavik …  93.3%  ✅
+11  West Ham U21 vs Leeds U21         ENGLAND: Premier Le…  93.1%  ✅
+12  Patro Eisden vs Virton            BELGIUM: Challenger…  92.9%  ✅
+13  Telstar vs Willem II              Netherlands League    92.4%  ✅
+14  Univ. Craiova vs FC Copenhagen    EUROPE: Conference …  92.3%  ✅
+15  B Munich vs W Bremen              German Bundesliga     90.8%  ✅
+16  Penybont vs Holywell Town         Welsh Premier         90.1%  ✅
+17  Waalwijk vs Jong Ajax             NETHERLANDS: Eerste…  89.9%  ✅
+18  Bristol City U21 vs Cardiff U21   ENGLAND: Profession…  89.7%  ✅
+19  Ajax vs Getafe                    EUROPE: Conference …  88.7%  ✅
+20  Fortis vs PWD Sports Club         BANGLADESH: BFL       88.2%  ✅
+21  Trethomas Bluebirds vs Treowen    WALES: Cymru South    87.8%  ✅
+22  Airbus vs Llandudno               WALES: Cymru Premier  87.5%  ✅
+23  Lightstars vs Cote d'Or           SEYCHELLES: Premier…  87.1%  ✅
+24  Maccabi Bnei Raina vs Kiryat Yam  ISRAEL: Leumit Leag…  86.6%  ✅
+25  Gent vs Brann                     EUROPE: Conference …  86.3%  ✅
+26  Braga vs Egnatia                  EUROPE: Conference …  86.1%  ✅
+27  Frosinone vs Lazio                Italian Serie A       85.9%  ✅
+28  Briton Ferry vs Caernarfon        WALES: Cymru Premier  85.2%  ✅
+29  De Graafschap vs Heracles         NETHERLANDS: Eerste…  85.2%  ✅
+30  Atl. Madrid B vs Algeciras        SPAIN: Primera RFEF…  84.9%  ✅
+31  Lugano vs St. Truiden             EUROPE: Conference …  84.9%  ✅
+32  Al Ain vs Al Sadd                 ASIA: Super Cup UAE…  84.3%  ✅
+33  Fleetwood vs Everton              ENGLAND: EFL Cup      84.0%  ✅
+34  Nice vs Toulouse                  French Cup            84.0%  ✅
+35  Borac Banja Luka vs Riga FC       EUROPE: Conference …  83.0%  ✅
+36  Persik Kediri vs Java United      INDONESIA: Super Le…  82.3%  ✅
+37  Bali United vs PSIM Yogyakarta    INDONESIA: Super Le…  81.2%  ✅
+38  Star City vs DPMM                 MALAYSIA: Super Lea…  81.0%  ✅
+39  Briton Ferry Ath vs Caernarfon    Welsh Premier         80.8%  ✅
+40  Crewe vs Salford                  ENGLAND: League Two   80.8%  ✅
+41  Twente vs Kairat Almaty           EUROPE: Conference …  80.2%  ✅
+42  West Brom vs Sheffield Utd        ENGLAND: Championsh…  80.2%  ✅
+43  Altamura vs Salernitana           ITALY: Serie C - Gr…  79.8%  ✅
+44  Esteghlal F.C. vs Fajr Sepasi     IRAN: Persian Gulf …  79.6%  ✅
+45  Solingen-Wald vs Dingden          GERMANY: Oberliga N…  79.4%  ✅
 
-━━━ 🟡 MEDIUM CONFIDENCE  (4) ━━━
+━━━ 🟡 MEDIUM CONFIDENCE  (2) ━━━
 #  Match                             League                Conf   Tier
 ----------------------------------------------------------------------
-1  Wologizi vs Paynesville           LIBERIA: LFA First …  77.0%  ✅
-2  FC Twente vs Kairat Almaty        Europa Conference L…  76.8%  ✅
-3  FC Andorra vs Tenerife            Copa del Rey          73.8%  ✅
-4  Hong Linh Ha Tinh vs Phu Dong N…  VIETNAM: V.League 1   73.8%  ✅
+1  Nsuopun Fidelity vs Elmina Shar…  GHANA: Division One…  77.7%  ✅
+2  Leicester U21 vs Dortmund II      EUROPE: Premier Lea…  73.6%  ✅
 
-── ✈️ AWAY TO SCORE  (9) ──
-━━━ 🟢 HIGH CONFIDENCE  (4) ━━━
-#  Match                       League                Conf   Tier
-----------------------------------------------------------------
-1  Al Shamiya vs Khaitan       KUWAIT: Division 1    95.8%  ✅
-2  NPA Anchors vs Discoveries  LIBERIA: LFA First …  89.8%  ✅
-3  Leiria vs FC Porto          PORTUGAL: Taça de P…  86.3%  ✅
-4  Ngada vs Persekabpas P.     INDONESIA: Liga Nus…  80.4%  ✅
+── ✈️ AWAY TO SCORE  (25) ──
+━━━ 🟢 HIGH CONFIDENCE  (22) ━━━
+#   Match                             League                Conf   Tier
+-----------------------------------------------------------------------
+1   District 17 vs BEA Mountain       LIBERIA: LFA First …  97.0%  ✅
+2   Hound Dogs vs Magpies             GIBRALTAR: National…  96.1%  ✅
+3   Brothers U. vs Bashundara Kings   BANGLADESH: BFL       96.0%  ✅
+4   Trethomas Bluebirds vs Treowen    WALES: Cymru South    93.4%  ✅
+5   Buckley vs Caersws FC             WALES: Cymru North    93.0%  ✅
+6   Lecce vs Inter                    Italian Serie A       93.0%  ✅
+7   Fylde vs Southend                 National League       92.9%  ✅
+8   Pafos vs Hearts                   EUROPE: Conference …  92.9%  ✅
+9   FC Monheim vs Schonnebeck         GERMANY: Oberliga N…  91.5%  ✅
+10  Stade Nyonnais vs Yverdon         SWITZERLAND: Challe…  91.5%  ✅
+11  Frosinone vs Lazio                Italian Serie A       91.2%  ✅
+12  Llanelli vs Llantwit Major        WALES: Cymru South    89.6%  ✅
+13  Al Wahda vs Horriya               SYRIA: Premier Leag…  88.9%  ✅
+14  Newport City vs Caerphilly        WALES: Cymru South    87.3%  ✅
+15  Queen's Park vs Raith             Scottish Championsh…  86.9%  ✅
+16  Star City vs DPMM                 MALAYSIA: Super Lea…  85.8%  ✅
+17  Solingen-Wald vs Dingden          GERMANY: Oberliga N…  84.9%  ✅
+18  Scherpenberg vs SSVg Velbert      GERMANY: Oberliga N…  82.3%  ✅
+19  Burnley U21 vs Middlesbrough U21  ENGLAND: Premier Le…  81.4%  ✅
+20  Kasimpasa vs Fenerbahce           Turkish Super Lig     81.4%  ✅
+21  Ammanford vs Barry                WALES: Cymru Premier  79.2%  ✅
+22  Amedspor vs Goztepe               Turkish Super Lig     76.5%  ✅
 
-━━━ 🟡 MEDIUM CONFIDENCE  (5) ━━━
-#  Match                             League                Conf   Tier
-----------------------------------------------------------------------
-1  Lugano vs Sint-Truidense          Europa Conference L…  70.8%  ✅
-2  AS Roma U20 vs Albinoleffe U20    ITALY: Primavera 1    70.5%  ✅
-3  Lugano vs St. Truiden             EUROPE: Conference …  69.3%  ✅
-4  Verona U20 vs Sassuolo U20        ITALY: Primavera 1    69.3%  ✅
-5  Persipa Pati vs Persika Karanga…  INDONESIA: Liga Nus…  66.4%  ✅
+━━━ 🟡 MEDIUM CONFIDENCE  (3) ━━━
+#  Match                           League                Conf   Tier
+--------------------------------------------------------------------
+1  Throttur vs Vikingur Reykjavik  ICELAND: Reykjavik …  74.6%  ✅
+2  Fortis vs PWD Sports Club       BANGLADESH: BFL       70.8%  ✅
+3  Lugano vs St. Truiden           EUROPE: Conference …  69.3%  ✅
 
 ═══════════════════════════
 🏀 BASKETBALL
 ═══════════════════════════
 ── 🏠 HOME WIN ──
-✅ Solid (1)
-Njardvik vs IR Reykjavik · BB-HW · 64.5% · 2026-12-17
+🔥 Premium (5)
+Indiana Pacers vs Portland Trail Blazers · BB-HW · 72.6% · 2026-12-18
+Nebraska vs Mount St. Mary's · BB-HW · 74.2% · 2026-12-18
+Oklahoma vs Jackson State · BB-HW · 81.6% · 2026-12-18
+Oklahoma Sooners W vs Southern Jaguars W · BB-HW · 84.9% · 2026-12-18
+Louisville W vs Northern Kentucky Norse W · BB-HW · 73.1% · 2026-12-18
 
-👀 Watchlist (2)
-Fenerbahce vs Maccabi Tel Aviv · BB-HW · 60.6% · 2026-12-17
-Nanterre vs Le Mans · BB-HW · 61.6% · 2026-12-17
-
-── 🎯 4TH QUARTER UNDER ──
-🔥 Premium (23)
-Armann vs Hottur · Q4U 51.0 · 81.6%
-DePaul W vs Eastern Illinois W · Q4U 43.0 · 75.2%
-DePaul W vs Eastern Illinois W · Q4U 51.0 · 94.8%
-Fenerbahce vs Maccabi Tel Aviv · Q4U 51.0 · 88.7%
-Fujian vs Beijing Royal Fighters · Q4U 51.0 · 78.1%
-Fujian W vs Beijing W · Q4U 43.0 · 81.5%
-Fujian W vs Beijing W · Q4U 51.0 · 96.7%
-Guangdong vs Zhejiang Chouzhou · Q4U 51.0 · 77.8%
-Hapoel Rishon LeZion W vs Elitzur Ramla W · Q4U 40.0 · 76.5%
-Hapoel Rishon LeZion W vs Elitzur Ramla W · Q4U 43.0 · 85.9%
-Hapoel Rishon LeZion W vs Elitzur Ramla W · Q4U 51.0 · 97.8%
-Hapoel Tel Aviv vs Zalgiris Kaunas · Q4U 51.0 · 89.6%
-Levice vs Slovan Bratislava · Q4U 51.0 · 87.6%
-Lyon-Villeurbanne vs Dubai · Q4U 51.0 · 86.1%
-Mobis Phoebus vs Wonju DB · Q4U 51.0 · 93.3%
-Njardvik vs IR Reykjavik · Q4U 51.0 · 82.3%
-Olomoucko vs Usti n. Labem · Q4U 43.0 · 78.7%
-Olomoucko vs Usti n. Labem · Q4U 51.0 · 95.9%
-Real Madrid vs Valencia · Q4U 51.0 · 76.1%
-Shaanxi Tianze W vs Zhejiang Golden Bulls W · Q4U 43.0 · 79.0%
-Shaanxi Tianze W vs Zhejiang Golden Bulls W · Q4U 51.0 · 96.0%
-Stjarnan vs KR Basket · Q4U 51.0 · 78.7%
-Sydney vs Cairns Taipans · Q4U 51.0 · 86.5%
-
-✅ Solid (8)
-DePaul W vs Eastern Illinois W · Q4U 40.0 · 62.9%
-Fujian W vs Beijing W · Q4U 40.0 · 70.7%
-Hapoel Tel Aviv vs Zalgiris Kaunas · Q4U 43.0 · 62.5%
-Mobis Phoebus vs Wonju DB · Q4U 43.0 · 71.1%
-Nanterre vs Le Mans · Q4U 51.0 · 69.9%
-Olomoucko vs Usti n. Labem · Q4U 40.0 · 67.1%
-Shaanxi Tianze W vs Zhejiang Golden Bulls W · Q4U 40.0 · 67.5%
-Sindri vs Alftanes · Q4U 51.0 · 71.1%
+✅ Solid (9)
+Valdivia vs Leones Quilpue · BB-HW · 70.1% · 2026-12-18
+Xiamen W vs Guangxi W · BB-HW · 64.2% · 2026-12-18
+Brno vs Plzen · BB-HW · 71.2% · 2026-12-18
+Crvena Zvezda Meridianbet vs Besiktas · BB-HW · 64.0% · 2026-12-18
+Chiba vs Yokohama · BB-HW · 66.9% · 2026-12-18
+Osaka vs Utsunomiya Brex · BB-HW · 62.1% · 2026-12-18
+Al Markazia vs Antranik Beirut · BB-HW · 62.8% · 2026-12-18
+Norrkoping vs Boras · BB-HW · 65.6% · 2026-12-18
+SE Louisiana W vs Northwestern St. W · BB-HW · 63.1% · 2026-12-18
 
 👀 Watchlist (3)
-Fenerbahce vs Maccabi Tel Aviv · Q4U 43.0 · 60.6%
-Levice vs Slovan Bratislava · Q4U 43.0 · 58.5%
-Mobis Phoebus vs Wonju DB · Q4U 40.0 · 58.0%
+Shandong vs Guangzhou · BB-HW · 60.9% · 2026-12-18
+Xinjiang vs Ningbo Rockets · BB-HW · 60.9% · 2026-12-18
+Denver Nuggets vs Atlanta Hawks · BB-HW · 60.8% · 2026-12-18
+
+── 🎯 4TH QUARTER UNDER ──
+🔥 Premium (96)
+Al Markazia vs Antranik Beirut · Q4U 51.0 · 79.8%
+Anadolu Efes vs Olimpia Milano · Q4U 51.0 · 91.6%
+BK Ogre vs Rigas Zelli · Q4U 51.0 · 85.6%
+Barcelona vs Virtus Bologna · Q4U 51.0 · 80.3%
+Baskonia vs Paris · Q4U 51.0 · 82.1%
+Bayern vs Panathinaikos · Q4U 51.0 · 86.7%
+Bendigo W vs Sydney W · Q4U 51.0 · 80.1%
+Botafogo vs Corinthians Paulista · Q4U 51.0 · 92.9%
+Brno vs Plzen · Q4U 43.0 · 74.6%
+Brno vs Plzen · Q4U 51.0 · 94.5%
+California Baptist W vs Howard W · Q4U 40.0 · 74.5%
+California Baptist W vs Howard W · Q4U 43.0 · 84.4%
+California Baptist W vs Howard W · Q4U 51.0 · 97.5%
+Central Arkansas W vs Lyon W · Q4U 40.0 · 75.0%
+Central Arkansas W vs Lyon W · Q4U 43.0 · 84.8%
+Central Arkansas W vs Lyon W · Q4U 51.0 · 97.6%
+Chiba vs Yokohama · Q4U 51.0 · 87.9%
+Chicago State W vs East. Washington W · Q4U 40.0 · 76.1%
+Chicago State W vs East. Washington W · Q4U 43.0 · 85.6%
+Chicago State W vs East. Washington W · Q4U 51.0 · 97.7%
+Crvena Zvezda Meridianbet vs Besiktas · Q4U 51.0 · 74.1%
+Georgetown W vs Davidson W · Q4U 43.0 · 81.6%
+Georgetown W vs Davidson W · Q4U 51.0 · 96.7%
+HBA-Marsky Helsinki W vs Espoo Team W · Q4U 40.0 · 77.1%
+HBA-Marsky Helsinki W vs Espoo Team W · Q4U 43.0 · 86.3%
+HBA-Marsky Helsinki W vs Espoo Team W · Q4U 51.0 · 97.9%
+Hapoel Holon vs Maccabi Ashdod · Q4U 51.0 · 92.2%
+Hogsbo vs Sodertalje · Q4U 51.0 · 72.5%
+Honka vs Salon Vilpas · Q4U 51.0 · 75.7%
+Hoops vs Al-Riyadi · Q4U 51.0 · 89.8%
+Hradec Kralove W vs USK Prague W · Q4U 43.0 · 76.6%
+Hradec Kralove W vs USK Prague W · Q4U 51.0 · 95.2%
+Jiangsu Dragons vs Liaoning · Q4U 51.0 · 75.6%
+Limburg vs Oostende · Q4U 51.0 · 88.2%
+Liverpool vs Leicester Riders · Q4U 51.0 · 87.6%
+London Lions vs Manchester Basketball · Q4U 51.0 · 78.4%
+Louisville W vs Northern Kentucky Norse W · Q4U 40.0 · 76.7%
+Louisville W vs Northern Kentucky Norse W · Q4U 43.0 · 86.0%
+Louisville W vs Northern Kentucky Norse W · Q4U 51.0 · 97.8%
+Malvin vs Goes · Q4U 51.0 · 79.4%
+Maryland W vs UMBC Retrievers W · Q4U 40.0 · 73.9%
+Maryland W vs UMBC Retrievers W · Q4U 43.0 · 84.0%
+Maryland W vs UMBC Retrievers W · Q4U 51.0 · 97.3%
+Missouri Tigers W vs Jacksonville St. W · Q4U 51.0 · 93.6%
+Nanjing Tongxi vs Shanghai · Q4U 51.0 · 78.5%
+Nassjo vs Jamtland · Q4U 51.0 · 81.3%
+NeoPhoenix vs Diamond Dolphins · Q4U 51.0 · 91.7%
+Norrkoping vs Boras · Q4U 51.0 · 78.5%
+Northwestern W vs George Washington W · Q4U 40.0 · 81.8%
+Northwestern W vs George Washington W · Q4U 43.0 · 89.6%
+Northwestern W vs George Washington W · Q4U 51.0 · 98.6%
+Oklahoma Sooners W vs Southern Jaguars W · Q4U 40.0 · 72.3%
+Oklahoma Sooners W vs Southern Jaguars W · Q4U 43.0 · 82.7%
+Oklahoma Sooners W vs Southern Jaguars W · Q4U 51.0 · 97.0%
+Olympiacos vs Partizan Mozzart Bet · Q4U 51.0 · 91.5%
+Osaka vs Utsunomiya Brex · Q4U 51.0 · 89.9%
+Qingdao vs Shenzhen · Q4U 51.0 · 85.5%
+SE Louisiana W vs Northwestern St. W · Q4U 40.0 · 76.1%
+SE Louisiana W vs Northwestern St. W · Q4U 43.0 · 85.6%
+SE Louisiana W vs Northwestern St. W · Q4U 51.0 · 97.7%
+Samsung Blue Minx W vs Hana Bank W · Q4U 40.0 · 89.5%
+Samsung Blue Minx W vs Hana Bank W · Q4U 43.0 · 94.6%
+Samsung Blue Minx W vs Hana Bank W · Q4U 51.0 · 99.5%
+SeaHorses Mikawa vs Shimane · Q4U 51.0 · 80.9%
+Seoul Thunders vs Goyang Sono · Q4U 43.0 · 72.1%
+Seoul Thunders vs Goyang Sono · Q4U 51.0 · 93.7%
+Shandong vs Guangzhou · Q4U 51.0 · 80.1%
+Shanghai W vs Sichuan W · Q4U 43.0 · 72.2%
+Shanghai W vs Sichuan W · Q4U 51.0 · 93.7%
+Shanxi Zhongyu vs Jilin · Q4U 51.0 · 75.4%
+Toyama vs Nagasaki · Q4U 51.0 · 83.2%
+Trutnov W vs Zabiny Brno W · Q4U 51.0 · 89.9%
+UMKC W vs Denver W · Q4U 40.0 · 75.9%
+UMKC W vs Denver W · Q4U 43.0 · 85.4%
+UMKC W vs Denver W · Q4U 51.0 · 97.7%
+UTRGV W vs Lamar W · Q4U 40.0 · 86.0%
+UTRGV W vs Lamar W · Q4U 43.0 · 92.4%
+UTRGV W vs Lamar W · Q4U 51.0 · 99.1%
+Uniao Corinthians vs Sao Jose · Q4U 43.0 · 76.3%
+Uniao Corinthians vs Sao Jose · Q4U 51.0 · 95.1%
+Utah Valley Wolverines W vs UC Davis W · Q4U 40.0 · 81.5%
+Utah Valley Wolverines W vs UC Davis W · Q4U 43.0 · 89.4%
+Utah Valley Wolverines W vs UC Davis W · Q4U 51.0 · 98.6%
+Valdivia vs Leones Quilpue · Q4U 43.0 · 72.9%
+Valdivia vs Leones Quilpue · Q4U 51.0 · 94.0%
+Valur vs Tindastoll · Q4U 51.0 · 77.1%
+Vasas Csata W vs NKA Pecs W · Q4U 40.0 · 78.8%
+Vasas Csata W vs NKA Pecs W · Q4U 43.0 · 87.5%
+Vasas Csata W vs NKA Pecs W · Q4U 51.0 · 98.2%
+Washington W vs Santa Clara W · Q4U 43.0 · 81.4%
+Washington W vs Santa Clara W · Q4U 51.0 · 96.7%
+Wuhan W vs Shandong W · Q4U 43.0 · 72.5%
+Wuhan W vs Shandong W · Q4U 51.0 · 93.8%
+Xiamen W vs Guangxi W · Q4U 43.0 · 78.0%
+Xiamen W vs Guangxi W · Q4U 51.0 · 95.7%
+Xinjiang vs Ningbo Rockets · Q4U 51.0 · 85.6%
+
+✅ Solid (18)
+Anadolu Efes vs Olimpia Milano · Q4U 43.0 · 66.8%
+Botafogo vs Corinthians Paulista · Q4U 43.0 · 70.2%
+Brno vs Plzen · Q4U 40.0 · 62.1%
+Georgetown W vs Davidson W · Q4U 40.0 · 70.8%
+Hapoel Holon vs Maccabi Ashdod · Q4U 43.0 · 68.4%
+Hoops vs Al-Riyadi · Q4U 43.0 · 62.9%
+Hradec Kralove W vs USK Prague W · Q4U 40.0 · 64.5%
+Missouri Tigers W vs Jacksonville St. W · Q4U 43.0 · 72.0%
+NeoPhoenix vs Diamond Dolphins · Q4U 43.0 · 67.1%
+Olympiacos vs Partizan Mozzart Bet · Q4U 43.0 · 66.6%
+Osaka vs Utsunomiya Brex · Q4U 43.0 · 63.1%
+Tianjin vs Beijing · Q4U 51.0 · 71.2%
+Trabzonspor vs Galatasaray · Q4U 51.0 · 71.5%
+Trutnov W vs Zabiny Brno W · Q4U 43.0 · 63.0%
+Umea vs Koping Stars · Q4U 51.0 · 67.3%
+Uniao Corinthians vs Sao Jose · Q4U 40.0 · 64.1%
+Washington W vs Santa Clara W · Q4U 40.0 · 70.5%
+Xiamen W vs Guangxi W · Q4U 40.0 · 66.3%
+
+👀 Watchlist (13)
+Anadolu Efes vs Olimpia Milano · Q4U 40.0 · 53.2%
+Botafogo vs Corinthians Paulista · Q4U 40.0 · 57.0%
+Chiba vs Yokohama · Q4U 43.0 · 59.0%
+Hapoel Holon vs Maccabi Ashdod · Q4U 40.0 · 55.0%
+Limburg vs Oostende · Q4U 43.0 · 59.6%
+Liverpool vs Leicester Riders · Q4U 43.0 · 58.5%
+Missouri Tigers W vs Jacksonville St. W · Q4U 40.0 · 59.1%
+NeoPhoenix vs Diamond Dolphins · Q4U 40.0 · 53.6%
+Olympiacos vs Partizan Mozzart Bet · Q4U 40.0 · 53.1%
+Seoul Thunders vs Goyang Sono · Q4U 40.0 · 59.2%
+Shanghai W vs Sichuan W · Q4U 40.0 · 59.3%
+Valdivia vs Leones Quilpue · Q4U 40.0 · 60.1%
+Wuhan W vs Shandong W · Q4U 40.0 · 59.6%
 
 ───────────
 Info only · gamble responsibly

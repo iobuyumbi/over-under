@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T09:00:18",
+  "updated": "2026-12-17T09:00:09",
   "picks": [
     {
       "date": "2026-12-05",
@@ -5856,6 +5856,78 @@
       "source": "TotalCorner",
       "confidence": 87.4,
       "site": "scored 12 in a row"
+    },
+    {
+      "date": "2026-12-17",
+      "home": "Ajax",
+      "away": "Getafe",
+      "league": "Europa Conference League",
+      "market": "home_win",
+      "side": "",
+      "pick_text": "Home Win",
+      "source": "Forebet/Statarea",
+      "confidence": 92.6,
+      "site": "FB 47%🟠  SA 61%✅"
+    },
+    {
+      "date": "2026-12-17",
+      "home": "Crewe",
+      "away": "Salford",
+      "league": "Football League Two",
+      "market": "oo05",
+      "side": "home",
+      "pick_text": "Home to Score",
+      "source": "TotalCorner",
+      "confidence": 81.7,
+      "site": "scored 10 in a row"
+    },
+    {
+      "date": "2026-12-17",
+      "home": "FC Andorra",
+      "away": "Tenerife",
+      "league": "Copa del Rey",
+      "market": "oo05",
+      "side": "home",
+      "pick_text": "Home to Score",
+      "source": "TotalCorner",
+      "confidence": 73.8,
+      "site": "scored 9 in a row"
+    },
+    {
+      "date": "2026-12-17",
+      "home": "Fleetwood",
+      "away": "Everton",
+      "league": "English League Cup",
+      "market": "oo05",
+      "side": "home",
+      "pick_text": "Home to Score",
+      "source": "TotalCorner",
+      "confidence": 84.0,
+      "site": "scored 12 in a row + opp conceded 6 in a row"
+    },
+    {
+      "date": "2026-12-17",
+      "home": "Lugano",
+      "away": "Sint-Truidense",
+      "league": "Europa Conference League",
+      "market": "oo05",
+      "side": "away",
+      "pick_text": "Away to Score",
+      "source": "TotalCorner",
+      "confidence": 70.8,
+      "site": "scored 12 in a row + opp conceded 8 in a row"
+    },
+    {
+      "date": "2026-12-17",
+      "home": "Lugano",
+      "away": "Sint-Truidense",
+      "league": "Europa Conference League",
+      "market": "oo05",
+      "side": "home",
+      "pick_text": "Home to Score",
+      "source": "TotalCorner",
+      "confidence": 87.1,
+      "site": "scored 5 in a row"
     }
   ]
 }
