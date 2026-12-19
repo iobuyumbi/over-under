@@ -925,7 +925,8 @@ class HomeWinTeamBlockTests(unittest.TestCase):
                          "inter milan", "club brugge", "dynamo kyiv",
                          "rb salzburg", "maccabi tel aviv",
                          "independiente del valle", "shakhtar donetsk",
-                         "juventus", "usm alger", "sepahan", "qarabag"):
+                         "juventus", "usm alger", "sepahan", "qarabag",
+                         "thep can tho"):
             self.assertIn(expected, labels)
 
     def test_caution_predicate_flags_club_list_only(self):
