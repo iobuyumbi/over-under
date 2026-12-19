@@ -378,9 +378,11 @@ BB_HW_AWAY_WIN_PCT_MAX = 0.50
 # Fixed Q4 under lines (combined Q4 points, both teams).  Every qualifying
 # fixture is scored against each of these lines and gets one pick per line that
 # clears the edge/probability gates, so a subscriber can take whichever line
-# their bookmaker offers.  40 is the tight (most selective) line, 51 the loose
-# one.  Each line is tracked separately (see prediction_tracker.bb_q4_under_key).
-BB_Q4_LINES = (40.0, 43.0, 51.0)
+# their bookmaker offers.  40 is the tight (most selective) line, 43 the next
+# one out.  Each line is tracked separately (see prediction_tracker.bb_q4_under_key).
+# The 51 line was dropped 2026-12-19: it is so loose that almost every fixture
+# cleared it, flooding the report with low-value 51 rows.
+BB_Q4_LINES = (40.0, 43.0)
 BB_Q4_MAX_SCORE = 10
 BB_Q4_MIN_DATA_GAMES = 2
 # Model probability that the combined Q4 total lands under the line.
@@ -394,9 +396,10 @@ BB_Q4_EDGE_BUFFER = 2.0
 
 # Per-line overrides for the two gates above.  The tight 40 line sits near the
 # league-average expected Q4 total, so its model under-probability is
-# structurally lower than the 51 line's; a single threshold tuned for 51 would
-# starve it.  These looser values let the tighter lines surface.  Any line not
-# listed here falls back to BB_Q4_MIN_MODEL_PROB / BB_Q4_EDGE_BUFFER.
+# structurally lower than the looser lines'; a single threshold tuned for a
+# loose line would starve it.  These looser values let the tighter lines
+# surface.  Any line not listed here falls back to BB_Q4_MIN_MODEL_PROB /
+# BB_Q4_EDGE_BUFFER.
 # The 43 edge buffer was raised 1.5 -> 2.0 after Slavia Prague ERA NBK vs NH
 # Ostrava (2026-12-14) cleared 43 by only +1.7 on a 2-game cross-competition
 # sample and lost; 43 picks now need a real margin, not a coin-flip.

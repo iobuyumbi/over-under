@@ -1161,8 +1161,28 @@ class Q4UnderEdgeGateTests(unittest.TestCase):
                 picks = basketball_q4_under.process_match(conn, card)
             finally:
                 conn.close()
-        self.assertNotIn(43.0, {p["line"] for p in picks})
-        self.assertIn(51.0, {p["line"] for p in picks})
+        lines = {p["line"] for p in picks}
+        self.assertNotIn(43.0, lines)
+        # 40 also fails the buffer here (expected ~41.6 sits barely under it).
+        self.assertNotIn(40.0, lines)
+        # 51 is no longer offered at all.
+        self.assertNotIn(51.0, lines)
+
+    def test_51_line_is_no_longer_offered(self):
+        self.assertNotIn(51.0, basketball_q4_under.BB_Q4_LINES)
+        with tempfile.TemporaryDirectory() as directory:
+            # Expected Q4 total ~31: both 40 and 43 clear with a wide margin.
+            conn = self._conn_with_games(directory, "TEST: EdgeLow", 16, 15)
+            card = {"home_team": "Home FC", "away_team": "Away FC",
+                    "league": "TEST: EdgeLow", "date": "2026-12-14"}
+            try:
+                picks = basketball_q4_under.process_match(conn, card)
+            finally:
+                conn.close()
+        lines = {p["line"] for p in picks}
+        self.assertIn(40.0, lines)
+        self.assertIn(43.0, lines)
+        self.assertNotIn(51.0, lines)
 
     def test_43_line_with_a_real_margin_survives(self):
         with tempfile.TemporaryDirectory() as directory:
