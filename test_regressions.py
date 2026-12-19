@@ -621,6 +621,56 @@ class OverLambdaGateTests(unittest.TestCase):
         self.assertFalse(over25_soccerbase.lambda_gate_passes(1.05, 1.05, "over"))
 
 
+class OverUnderDataHardeningTests(unittest.TestCase):
+    """Structural hardening (2026-12-19): both Over and Under 2.5 now require a
+    minimum data volume per side (both windows) and cap how far thin data may
+    relax the min rule-score bar. These are volume/quality floors, not momentum
+    or streak filters (which caused the earlier Over regression).
+    """
+
+    FULL = [(1, 1)] * 6
+
+    def test_volume_gate_blocks_shallow_venue_window(self):
+        # Home side has only 3 venue games despite a full overall window.
+        self.assertFalse(over25_soccerbase.ou_data_volume_ok(
+            [(1, 1)] * 3, self.FULL, self.FULL, self.FULL
+        ))
+
+    def test_volume_gate_blocks_shallow_overall_window(self):
+        # Home overall window is shallow even though venue form is full.
+        self.assertFalse(over25_soccerbase.ou_data_volume_ok(
+            self.FULL, self.FULL, [(1, 1)] * 3, self.FULL
+        ))
+
+    def test_volume_gate_passes_at_the_floor(self):
+        four = [(1, 1)] * over25_soccerbase.OU_MIN_DATA_GAMES
+        self.assertTrue(over25_soccerbase.ou_data_volume_ok(
+            four, four, four, four
+        ))
+
+    def test_thin_data_gap_is_capped(self):
+        # Previously the gap could reach 4 (dq=2); it is now capped.
+        self.assertEqual(
+            over25_soccerbase.ou_thin_data_gap(2),
+            over25_soccerbase.OU_THIN_DATA_SCORE_GAP_CAP,
+        )
+        self.assertEqual(
+            over25_soccerbase.ou_thin_data_gap(0),
+            over25_soccerbase.OU_THIN_DATA_SCORE_GAP_CAP,
+        )
+
+    def test_thin_data_gap_zero_when_full(self):
+        self.assertEqual(over25_soccerbase.ou_thin_data_gap(6), 0)
+
+    def test_min_score_cannot_fall_below_base_minus_cap(self):
+        # Strong-league Over base bar is MAX_OVER_SCORE - 4 (= 11 of 15). With the
+        # gap capped at 2, a fully thin sample can only fall to 9, not the old 6.
+        base_over_min = over25_soccerbase.MAX_OVER_SCORE - 4
+        floor = max(6, base_over_min - over25_soccerbase.ou_thin_data_gap(0))
+        self.assertEqual(floor, base_over_min - over25_soccerbase.OU_THIN_DATA_SCORE_GAP_CAP)
+        self.assertGreater(floor, 6)
+
+
 class ConflictResolverTests(unittest.TestCase):
     """resolve_git_conflicts.py must union-merge the append-only data files.
 

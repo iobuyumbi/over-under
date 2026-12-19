@@ -137,6 +137,17 @@ OU_H2H_MIN_MEETINGS = 3
 OU_H2H_OVER_BLOCK_RATE = 0.33
 OU_H2H_UNDER_BLOCK_RATE = 0.67
 
+# Structural hardening (2026-12-19) — applied to BOTH Over and Under 2.5.
+# These are data-volume/quality floors, NOT momentum or streak filters (those
+# caused the earlier Over 70%->48% regression). Rationale: thin-data leniency
+# let low-sample picks qualify (min bar fell as far as 6/15 Over, 5/12 Under),
+# and the recent Under losers clustered in low-data leagues.
+#   * Each side must have at least this many games in BOTH the venue window and
+#     the overall window before an OU pick may qualify.
+OU_MIN_DATA_GAMES = 4
+#   * Thin data may lower the min rule-score bar by at most this much.
+OU_THIN_DATA_SCORE_GAP_CAP = 2
+
 # =============================================================================
 # Home Win
 # =============================================================================

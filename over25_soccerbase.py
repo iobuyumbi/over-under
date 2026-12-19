@@ -72,6 +72,10 @@ from config import (
     OU_H2H_MIN_MEETINGS,
     OU_H2H_OVER_BLOCK_RATE,
     OU_H2H_UNDER_BLOCK_RATE,
+
+    # Structural hardening (data-volume floor + thin-data score cap) — Over & Under
+    OU_MIN_DATA_GAMES,
+    OU_THIN_DATA_SCORE_GAP_CAP,
 )
 
 # ─── Shared infrastructure helpers ────────────────────────────────────────
@@ -1856,6 +1860,25 @@ def lambda_gate_passes(home_lambda, away_lambda, side):
     return True
 
 
+def ou_data_volume_ok(home_6, away_6, home_overall_6, away_overall_6):
+    """Structural hardening (2026-12-19): both sides must have at least
+    OU_MIN_DATA_GAMES in BOTH the venue window and the overall window before an
+    Over/Under pick may qualify. Picks built on 1-3 games are the noisiest; this
+    is a volume floor, not a momentum/streak filter.
+    """
+    return (
+        min(len(home_6 or []), len(home_overall_6 or [])) >= OU_MIN_DATA_GAMES
+        and min(len(away_6 or []), len(away_overall_6 or [])) >= OU_MIN_DATA_GAMES
+    )
+
+
+def ou_thin_data_gap(data_quality_min):
+    """How far thin data may relax the min rule-score bar, capped so a thin
+    sample can only ever shave OU_THIN_DATA_SCORE_GAP_CAP points off the base bar.
+    """
+    return min(OU_THIN_DATA_SCORE_GAP_CAP, max(0, 6 - data_quality_min))
+
+
 def compute_confidence_score(rule_score, max_score, model_prob_pct, decimal_odds, data_mult=1.0):
     """Weighted 0..1 confidence score combining rules, Poisson probability and value edge."""
     rule_component = max(0.0, min(1.0, (rule_score / max(max_score, 1))))
@@ -2021,7 +2044,12 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
             len(home_6), len(away_6),
             len(home_overall_6), len(away_overall_6)
         )
-        thin_data_gap = max(0, 6 - data_quality_min)
+        # Structural hardening (2026-12-19): cap how far thin data may lower the
+        # min rule-score bar (previously unbounded — an 11/15 Over bar could fall
+        # to 6/15 and a 9/12 Under bar to 5/12), and require a minimum data volume
+        # per side in BOTH windows. Volume floor only — NOT momentum/streak.
+        thin_data_gap = ou_thin_data_gap(data_quality_min)
+        data_volume_ok = ou_data_volume_ok(home_6, away_6, home_overall_6, away_overall_6)
         base_over_min = MAX_OVER_SCORE - 3 if is_weak_roi_league(league_name, WEAK_ROI_LEAGUE_KEYWORDS) else MAX_OVER_SCORE - 4
         base_under_min = MAX_UNDER_SCORE - 2 if is_weak_roi_league(league_name, WEAK_ROI_LEAGUE_KEYWORDS) else MAX_UNDER_SCORE - 3
         over_min_score = max(6, base_over_min - thin_data_gap)
@@ -2035,7 +2063,8 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
             under_min_score += 1
 
         over_qualifies = (
-            bool(over_passed) and over_score >= over_min_score and over_gate
+            data_volume_ok
+            and bool(over_passed) and over_score >= over_min_score and over_gate
             and (o25tips_over_ok or not O25TIPS_OVER_HARD_GATE)
             and (hot_venue_over_ok or not OVER_REQUIRE_HOT_VENUE)
             and btts_gate and venue_over_gate and not recent_cold_over_block
@@ -2053,7 +2082,8 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
             and not opponent_elite_defense_veto
         )
         under_qualifies = (
-            bool(under_passed) and under_score >= under_min_score and under_gate
+            data_volume_ok
+            and bool(under_passed) and under_score >= under_min_score and under_gate
             and non_btts_gate and not high_scoring_under_block
             and not h2h_under_blocked
             and not under_leak_veto
@@ -2187,6 +2217,12 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
             regressions.append(f"0-or-1-goal cluster ({borderline_one_reason})")
         if one_sided_blank_veto:
             regressions.append(f"home blank + away mid-range ({one_sided_blank_reason})")
+        if not data_volume_ok:
+            regressions.append(
+                f"insufficient data volume "
+                f"(home {min(len(home_6), len(home_overall_6))}, "
+                f"away {min(len(away_6), len(away_overall_6))} < {OU_MIN_DATA_GAMES})"
+            )
         if early_mult < 1.0:
             regressions.append(f"early-season penalty (x{early_mult})")
 
@@ -2257,6 +2293,7 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
                     "o25tips_over_ok": o25tips_over_ok,
                     "o25tips_over_conditions": o25tips_over_checks,
                     "min_score_threshold": over_min_score,
+                    "data_volume_ok": data_volume_ok,
                 },
                 "under": {
                     "score": under_score,
@@ -2288,6 +2325,7 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
                     "weak_league_mult": round(league_mult, 2),
                     "regression_mult": round(under_regression_penalty, 2),
                     "min_score_threshold": under_min_score,
+                    "data_volume_ok": data_volume_ok,
                 },
                 "poisson": {
                     "home_lambda": home_lambda,
