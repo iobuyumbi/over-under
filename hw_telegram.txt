@@ -21,7 +21,7 @@
   3. H Tel Aviv vs H. Haifa
      Date: 2026-12-19
      League: Israeli League
-     Pick: Home Win · High confidence (88.8%)
+     Pick: Home Win · High confidence (86.8%)
      Category:
        • Tier: ✅ Solid
 
@@ -112,15 +112,15 @@
      League: Turkish Super Lig
      Model: Home Win 83.6% · banker (not a value pick)
 
-  💷 Charleroi vs Genk
-     Date: 2026-12-19
-     League: Belgium League
-     Model: Home Win 83.7% · banker (not a value pick)
-
   💷 W Beveren vs Mechelen
      Date: 2026-12-19
      League: Belgium League
      Model: Home Win 83.5% · banker (not a value pick)
+
+  💷 Charleroi vs Genk
+     Date: 2026-12-19
+     League: Belgium League
+     Model: Home Win 83.7% · banker (not a value pick)
 
   💷 AFC Whyteleafe vs Three Bridges
      Date: 2026-12-19
