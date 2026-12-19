@@ -66,7 +66,12 @@
     {"name": "Sepahan", "aliases": ["Sepahan Isfahan", "Sepahan SC", "Foolad Mobarakeh Sepahan"]},
     {"name": "Qarabag", "aliases": ["Qarabağ", "Qarabag FK", "Qarabağ FK", "Qarabag Agdam", "Qarabağ Agdam"]},
     {"name": "AC Taipei W", "aliases": ["AC Taipei"]},
-    {"name": "Thep Can Tho"}
+    {"name": "Thep Can Tho"},
+    {"name": "Pogradeci", "aliases": ["KF Pogradeci", "KS Pogradeci"]},
+    {"name": "Palm City"},
+    {"name": "Hapoel Tel Aviv", "aliases": ["Hapoel Tel-Aviv", "Hapoel Tel Aviv FC"]},
+    {"name": "Istanbul Basaksehir", "aliases": ["Basaksehir", "Medipol Basaksehir", "Istanbul Basaksehir FK"]},
+    {"name": "Gokulam Kerala", "aliases": ["Gokulam Kerala FC", "Gokulam FC"]}
   ],
   "blocked_basketball_home_win_teams": [
     {"name": "Real Madrid", "aliases": ["Real Madrid Baloncesto", "Real Madrid Bkt"]}

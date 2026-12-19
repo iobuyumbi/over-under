@@ -926,7 +926,9 @@ class HomeWinTeamBlockTests(unittest.TestCase):
                          "rb salzburg", "maccabi tel aviv",
                          "independiente del valle", "shakhtar donetsk",
                          "juventus", "usm alger", "sepahan", "qarabag",
-                         "thep can tho"):
+                         "thep can tho", "pogradeci", "palm city",
+                         "hapoel tel aviv", "istanbul basaksehir",
+                         "gokulam kerala"):
             self.assertIn(expected, labels)
 
     def test_caution_predicate_flags_club_list_only(self):
