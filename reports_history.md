@@ -4,6 +4,297 @@ Consolidated archive of generated reports (newest first): weekly/monthly
 performance reports plus a compact per-day digest of the market picks.
 Maintained automatically by `consolidate_reports.py` -- do not edit by hand.
 
+<!-- report: daily 2026-12-20 -->
+## Daily Picks — 2026-12-20
+
+### Over/Under 2.5  (53)
+  ✅ Pigotts Bullets vs Greenbay Hoppers (ANTIGUA & BARBUDA: ABFA Premier League) — Over 2.5 · High 63.0%
+  ✅ Royale Union SG vs Club Brugge KV (BELGIUM: Jupiler Pro League) — Over 2.5 · High 81.2%
+  ✅ St. Truiden vs Kortrijk (BELGIUM: Jupiler Pro League) — Over 2.5 · High 63.7%
+  ✅ Aywaille vs Ostiches (BELGIUM: Second Amateur Division Group ACFF) — Over 2.5 · High 62.4%
+  ✅ K. Lierse S.K. vs Genk U23 (BELGIUM: Challenger Pro League) — Over 2.5 · High 66.4%
+  ✅ Stade Mouscronnois vs SG-Tertre Hautrage (BELGIUM: Second Amateur Division Group ACFF) — Over 2.5 · High 89.6%
+  ✅ Entite Manageoise vs Jette (BELGIUM: Second Amateur Division Group ACFF) — Over 2.5 · High 68.6%
+  ✅ Panthere vs APEJES Academy (CAMEROON: Elite One) — Over 2.5 · High 92.0%
+  ✅ Din. Zagreb vs Hajduk Split (CROATIA: HNL) — Over 2.5 · High 67.4%
+  ✅ Arsenal vs Manchester Utd (ENGLAND: Premier League) — Over 2.5 · High 71.1%
+  ✅ Southampton W vs Wolverhampton W (ENGLAND: WSL 2) — Over 2.5 · High 73.3%
+  ✅ Marseille Endoume vs Bourg en Bresse (FRANCE: Coupe de France) — Over 2.5 · High 68.6%
+  ✅ SW Essen vs Baumberg (GERMANY: Oberliga Niederrhein) — Over 2.5 · High 60.5%
+  ✅ Hoffenheim II W vs Meppen W (GERMANY: 2. Bundesliga Women) — Over 2.5 · High 61.4%
+  ✅ Olimpia vs Marathon (HONDURAS: Liga Nacional - Apertura - Play Offs) — Over 2.5 · High 73.4%
+  ✅ Hong Kong FC vs Kitchee (HONG KONG: Premier League) — Over 2.5 · High 80.4%
+  ✅ Real Kashmir vs Rajasthan United (INDIA: IFL) — Over 2.5 · High 65.1%
+  ✅ Pro Vercelli vs AlbinoLeffe (ITALY: Serie C - Group A) — Over 2.5 · High 75.3%
+  ✅ Nibbiano & Valtidone vs Real Calepina (ITALY: Serie D - Group B) — Over 2.5 · High 61.0%
+  ✅ FC Obermais vs Bassano (ITALY: Serie D - Group C) — Over 2.5 · High 64.1%
+  ✅ Conegliano vs Calvi Noale (ITALY: Serie D - Group C) — Over 2.5 · High 67.5%
+  ✅ Latte Dolce vs Gelbison (ITALY: Serie D - Group G) — Over 2.5 · High 68.5%
+  ✅ Parma U20 vs Atalanta U20 (ITALY: Primavera 1) — Over 2.5 · High 72.1%
+  ✅ Xaghra vs Vittoriosa (MALTA: FA Trophy) — Over 2.5 · High 72.6%
+  ✅ Heerenveen W vs De Graafschap W (NETHERLANDS: Eredivisie Women) — Over 2.5 · High 61.8%
+  ✅ Pacos Ferreira vs SC Vianense (PORTUGAL: Liga 3) — Over 2.5 · High 66.4%
+  ✅ SB Castelo Branco vs Fazendense (PORTUGAL: Campeonato de Portugal - Group C) — Over 2.5 · High 64.5%
+  ✅ Al Ahli Doha vs Al Waab (QATAR: QSL Cup) — Over 2.5 · High 68.6%
+  ✅ Al Shoalah vs Al Qous (SAUDI ARABIA: Division 2) — Over 2.5 · High 64.3%
+  ✅ Pennarossa vs Cailungo (SAN MARINO: Campionato Sammarinese) — Over 2.5 · High 88.3%
+  ✅ Al Entesar vs Al Kawkab (SAUDI ARABIA: Division 2) — Over 2.5 · High 68.8%
+  ✅ Dep. A Coruna vs Real Madrid (SPAIN: LaLiga) — Over 2.5 · High 76.9%
+  ✅ Barcelona vs Real Sociedad (SPAIN: LaLiga) — Over 2.5 · High 79.2%
+  ✅ Valencia B vs CF Intercity (SPAIN: Segunda RFEF - Group 3) — Over 2.5 · High 65.6%
+  ✅ CD Badajoz vs CD Estepona (SPAIN: Segunda RFEF - Group 4) — Over 2.5 · High 76.3%
+  ✅ Recreativo Huelva vs Don Benito (SPAIN: Segunda RFEF - Group 4) — Over 2.5 · High 72.1%
+  ✅ Navalcarnero vs Albacete B (SPAIN: Segunda RFEF - Group 5) — Over 2.5 · High 66.6%
+  ✅ Atl. Paso vs Getafe B (SPAIN: Segunda RFEF - Group 5) — Over 2.5 · High 74.1%
+  ✅ R. Union B vs Aurrera de Vitoria (SPAIN: Tercera RFEF - Group 4) — Over 2.5 · High 67.5%
+  ✅ Pozoblanco vs Dos Hermanas (SPAIN: Tercera RFEF - Group 10) — Over 2.5 · High 66.0%
+  ✅ Las Palmas C vs CD Marino (SPAIN: Tercera RFEF - Group 12) — Over 2.5 · High 60.3%
+  ✅ FC Cartagena SAD B vs Bala Azul (SPAIN: Tercera RFEF - Group 13) — Over 2.5 · High 63.0%
+  ✅ River Ebro vs Vianes (SPAIN: Tercera RFEF - Group 16) — Over 2.5 · High 65.6%
+  ✅ Ejea vs Cuarte (SPAIN: Tercera RFEF - Group 17) — Over 2.5 · High 70.8%
+  ✅ Quintanar del Rey vs Almansa (SPAIN: Tercera RFEF - Group 18) — Over 2.5 · High 61.2%
+  ✅ Tenerife B W vs Barcelona B W (SPAIN: Primera Federacion Women) — Over 2.5 · High 79.2%
+  ✅ Logrono W vs Barcelona W (SPAIN: Copa de la Reina Women) — Over 2.5 · High 79.9%
+  ✅ Chonburi vs Ayutthaya Utd (THAILAND: Thai League 1) — Over 2.5 · High 78.7%
+  ✅ Adana Demirspor vs Arnavutkoy Bl. (TURKEY: 2. Lig White Group) — Over 2.5 · High 78.8%
+  ✅ 52 Orduspor vs Ankaragucu (TURKEY: 2. Lig Red Group) — Over 2.5 · High 67.5%
+  ✅ Gamo Chencha vs Ethiopia Bunna (ETHIOPIA: Premier League) — Under 2.5 · High 75.7%
+  ✅ Rayon Sport vs Police (RWANDA: Premier League) — Under 2.5 · High 87.9%
+  ✅ Waterloo vs Western United (SIERRA LEONE: Premier League) — Under 2.5 · High 66.9%
+
+### BTTS  (39)
+  🔥 Valencia B vs CF Intercity (SPAIN: Segunda RFEF - Group 3) — BTTS Yes · High 66.0%
+  ✅ Pigotts Bullets vs Greenbay Hoppers (ANTIGUA & BARBUDA: ABFA Premier League) — BTTS Yes · High 62.8%
+  ✅ Stade Mouscronnois vs SG-Tertre Hautrage (BELGIUM: Second Amateur Division Group ACFF) — BTTS Yes · High 86.0%
+  ✅ Atletico Ascoli vs Montecchio Gallo (ITALY: Serie D - Group F) — BTTS Yes · Medium 57.8%
+  ✅ Gimnastica Segoviana vs Numancia (SPAIN: Segunda RFEF - Group 5) — BTTS Yes · Medium 56.7%
+  ✅ Pozoblanco vs Dos Hermanas (SPAIN: Tercera RFEF - Group 10) — BTTS Yes · High 61.1%
+  ✅ River Ebro vs Vianes (SPAIN: Tercera RFEF - Group 16) — BTTS Yes · High 61.7%
+  🔥 Gamo Chencha vs Ethiopia Bunna (ETHIOPIA: Premier League) — BTTS No · High 69.1%
+  🔥 Young Apostles vs Hearts of Oak (GHANA: Premier League) — BTTS No · High 79.9%
+  🔥 Skyy vs Nations FC (GHANA: Division One League) — BTTS No · High 82.5%
+  🔥 Polykastrou vs Agiou Nikolaou (GREECE: Gamma Ethniki - Group 2) — BTTS No · High 76.8%
+  🔥 Afantou vs Diagoras (GREECE: Gamma Ethniki - Group 8) — BTTS No · High 76.0%
+  🔥 Leopards vs Mathare Utd. (KENYA: Premier League) — BTTS No · High 77.4%
+  🔥 Sporting Lagos vs Shooting (NIGERIA: NPFL) — BTTS No · High 78.2%
+  🔥 Casa vs Jaraaf (SENEGAL: Ligue 1) — BTTS No · High 76.7%
+  🔥 Poblense vs Orihuela (SPAIN: Segunda RFEF - Group 3) — BTTS No · High 72.9%
+  🔥 Viveiro vs Lalin (SPAIN: Tercera RFEF - Group 1) — BTTS No · High 72.7%
+  🔥 Gbohloe-Su vs Tambo (TOGO: Championnat National) — BTTS No · High 74.1%
+  🔥 Etoile Filante vs Entente II (TOGO: Championnat National) — BTTS No · High 80.6%
+  🔥 PS Sakiet Eddaier vs Ben Guerdane (TUNISIA: Ligue Professionnelle 1) — BTTS No · High 70.6%
+  🔥 Villa vs Kampala City (UGANDA: Premier League) — BTTS No · High 79.8%
+  ✅ Maya vs Vitesse (BURKINA FASO: Premier League) — BTTS No · High 70.8%
+  ✅ Once Caldas vs America De Cali (COLOMBIA: Copa Colombia - Second stage) — BTTS No · High 63.9%
+  ✅ Mbabane Highlanders vs Mbabane Swallows (ESWATINI: Swazi MTN Premier League) — BTTS No · High 77.1%
+  ✅ Medina United vs Greater Tomorrow (GAMBIA: GFA League) — BTTS No · High 60.3%
+  ✅ Medeama vs Bibiani Gold Stars (GHANA: Premier League) — BTTS No · High 75.5%
+  ✅ Eordaikos vs Anagennisi Arta (GREECE: Gamma Ethniki - Group 3) — BTTS No · High 69.6%
+  ✅ Kastoria vs Doxa Mascholouriou (GREECE: Gamma Ethniki - Group 3) — BTTS No · High 66.7%
+  ✅ Apollon Smyrnis vs Apollon Kalythion (GREECE: Gamma Ethniki - Group 8) — BTTS No · High 67.7%
+  ✅ Ionikos vs Proodeftiki (GREECE: Gamma Ethniki - Group 8) — BTTS No · High 61.4%
+  ✅ Imperia vs Sestri Levante (ITALY: Serie D - Group A) — BTTS No · High 68.7%
+  ✅ Bandari vs Mombasa United (KENYA: Premier League) — BTTS No · High 76.3%
+  ✅ Al Malaab El Libby vs Asswehly (LIBYA: Premier League) — BTTS No · High 71.7%
+  ✅ Rangers Int'l vs Kano Pillars (NIGERIA: NPFL) — BTTS No · High 72.9%
+  ✅ Mortagua vs Os Marialvas (PORTUGAL: Campeonato de Portugal - Group C) — BTTS No · High 72.7%
+  ✅ JS Talangai vs CARA Brazzaville (REPUBLIC OF THE CONGO: Ligue 1) — BTTS No · High 62.3%
+  ✅ Mighty Blackpool vs Bo Rangers (SIERRA LEONE: Premier League) — BTTS No · High 76.5%
+  ✅ Kara vs Binah (TOGO: Championnat National) — BTTS No · High 66.5%
+  ✅ Hammam-Lif vs Monastir (TUNISIA: Ligue Professionnelle 1) — BTTS No · High 69.5%
+
+### Home Win  (26)
+  🔥 Apollon Smyrnis vs Apollon Kalythion (GREECE: Gamma Ethniki - Group 8) — Home Win · High 93.2%
+  🔥 Vibonese vs Enna (ITALY: Serie D - Group I) — Home Win · High 90.2%
+  🔥 Ittihad Khemisset vs Chabab Benguerir (MOROCCO: Botola 2) — Home Win · High 93.2%
+  ✅ Egnatia vs Dinamo City (ALBANIA: Abissnet Superiore) — Home Win · High 88.6%
+  ✅ Cavaliers vs Pantheres (BENIN: Ligue 1) — Home Win · High 87.8%
+  ✅ Moneni Pirates vs Rangers FC (ESWATINI: Swazi MTN Premier League) — Home Win · High 88.0%
+  ✅ Ezulwini vs PPK Professionals (ESWATINI: Swazi MTN Premier League) — Home Win · High 84.0%
+  ✅ SGS Essen W vs Jena W (GERMANY: 2. Bundesliga Women) — Home Win · Medium 64.7%
+  ✅ Real Tamale vs Tamale City (GHANA: Division One League) — Home Win · High 88.0%
+  ✅ Olympiacos Piraeus vs Panetolikos (GREECE: Super League) — Home Win · High 84.4%
+  ✅ Veria vs Alexandros Florinas (GREECE: Gamma Ethniki - Group 3) — Home Win · High 88.0%
+  ✅ Ethnikos Neou vs Iraklis Larissa (GREECE: Gamma Ethniki - Group 4) — Home Win · High 89.3%
+  ✅ Nof Hagalil vs Hapoel Bnei Musmus (ISRAEL: Liga Alef North) — Home Win · High 88.4%
+  ✅ Teramo vs Recanatese (ITALY: Serie D - Group F) — Home Win · High 86.6%
+  ✅ Kariobangi Sharks vs Nairobi City (KENYA: Super League) — Home Win · High 88.4%
+  ✅ La Cure Waves vs Bolton City (MAURITIUS: Super League) — Home Win · High 78.5%
+  ✅ Rivers United vs Enyimba (NIGERIA: NPFL) — Home Win · High 84.9%
+  ✅ Bendel vs Plateau United (NIGERIA: NPFL) — Home Win · High 88.0%
+  ✅ Ekiti United vs Abakaliki (NIGERIA: NNL) — Home Win · High 89.8%
+  ✅ Paredes vs Varzim (PORTUGAL: Liga 3) — Home Win · High 90.9%
+  ✅ Santa Clara B vs Lajense (PORTUGAL: Campeonato de Portugal - Group D) — Home Win · High 81.2%
+  ✅ Folgore vs Domagnano (SAN MARINO: Campionato Sammarinese) — Home Win · Medium 68.7%
+  ✅ Barcelona vs Real Sociedad (SPAIN: LaLiga) — Home Win · High 90.9%
+  ✅ UD Samano vs Escobedo (SPAIN: Tercera RFEF - Group 3) — Home Win · High 72.6%
+  ✅ San Fernando vs Los Llanos (SPAIN: Tercera RFEF - Group 12) — Home Win · High 88.6%
+  ✅ Volcanoes vs Buwambo (UGANDA: Big League) — Home Win · High 88.6%
+
+### Team Goals Over 0.5  (161)
+  ✅ Iliria Fushe-Kruje vs Besa Kavaje (ALBANIA: Kategoria e Parë) — Home to Score · High 83.1%
+  ✅ Grenades vs All Saints Utd. (ANTIGUA & BARBUDA: ABFA Premier League) — Home to Score · High 94.6%
+  ✅ Pigotts Bullets vs Greenbay Hoppers (ANTIGUA & BARBUDA: ABFA Premier League) — Home to Score · High 78.6%
+  ✅ River Plate vs Belgrano (ARGENTINA: Trofeo de Campeones) — Home to Score · High 89.2%
+  ✅ Arsenal Sarandi vs Deportivo Camioneros (ARGENTINA: Primera B - Promotion - Play Offs) — Home to Score · High 79.6%
+  ✅ St. Truiden vs Kortrijk (BELGIUM: Jupiler Pro League) — Home to Score · High 89.6%
+  ✅ Royale Union SG vs Club Brugge KV (BELGIUM: Jupiler Pro League) — Home to Score · High 91.2%
+  ✅ Entite Manageoise vs Jette (BELGIUM: Second Amateur Division Group ACFF) — Home to Score · High 84.7%
+  ✅ Eendracht Aalst vs Diksmuide Oostende (BELGIUM: Second Amateur Division Group VFV A) — Home to Score · High 87.3%
+  ✅ Salitas vs US Comoe (BURKINA FASO: Premier League) — Home to Score · High 84.4%
+  ✅ Panthere vs APEJES Academy (CAMEROON: Elite One) — Home to Score · High 97.0%
+  ✅ Svay Rieng vs Kirivong Sok Sen Chey (CAMBODIA: CPL) — Home to Score · High 89.6%
+  ✅ Kumba vs AS Fap (CAMEROON: Elite Two) — Home to Score · Medium 74.8%
+  ✅ AEK Larnaca vs Nea Salamis (CYPRUS: Cyprus League) — Home to Score · High 84.0%
+  ✅ Arsenal vs Manchester Utd (ENGLAND: Premier League) — Home to Score · High 91.5%
+  ✅ Manchester City W vs Everton W (ENGLAND: WSL) — Home to Score · High 86.7%
+  ✅ Manchester Utd W vs Tottenham W (ENGLAND: WSL) — Home to Score · Medium 76.8%
+  ✅ Moneni Pirates vs Rangers FC (ESWATINI: Swazi MTN Premier League) — Home to Score · Medium 77.0%
+  ✅ FC Halifax vs Solihull Moors (ENGLAND: National League) — Home to Score · High 90.5%
+  ✅ Madlenya vs Royal Leopards (ESWATINI: Swazi MTN Premier League) — Home to Score · Medium 73.8%
+  ✅ Klosterfelde vs Hansa Rostock II (GERMANY: Oberliga NOFV-Nord) — Home to Score · High 85.9%
+  ✅ RB Leipzig W vs Hoffenheim W (GERMANY: Bundesliga Women) — Home to Score · High 87.9%
+  ✅ Berliner AK 07 vs Rathenow (GERMANY: Oberliga NOFV-Nord) — Home to Score · High 83.3%
+  ✅ Hoffenheim II W vs Meppen W (GERMANY: 2. Bundesliga Women) — Home to Score · High 89.4%
+  ✅ SGS Essen W vs Jena W (GERMANY: 2. Bundesliga Women) — Home to Score · High 83.8%
+  ✅ Bectero Sasana vs Yapei (GHANA: Division One League) — Home to Score · High 87.9%
+  ✅ Ebusua vs Future Stars (GHANA: Division One League) — Home to Score · High 83.8%
+  ✅ Techiman Liberty vs Eleven Wonders (GHANA: Division One League) — Home to Score · High 90.6%
+  ✅ Panathinaikos vs Iraklis 1908 (GREECE: Super League) — Home to Score · High 88.8%
+  ✅ Olympiacos Piraeus vs Panetolikos (GREECE: Super League) — Home to Score · High 96.2%
+  ✅ Ethnikos Neou vs Iraklis Larissa (GREECE: Gamma Ethniki - Group 4) — Home to Score · High 92.2%
+  ✅ Ermis Exochis vs Feraios (GREECE: Gamma Ethniki - Group 4) — Home to Score · High 90.2%
+  ✅ Apollon Smyrnis vs Apollon Kalythion (GREECE: Gamma Ethniki - Group 8) — Home to Score · High 85.3%
+  ✅ AO Ilisiakos vs E. Asteras (GREECE: Gamma Ethniki - Group 9) — Home to Score · Medium 73.8%
+  ✅ Olimpia vs Marathon (HONDURAS: Liga Nacional - Apertura - Play Offs) — Home to Score · High 93.3%
+  ✅ Puskas Academy vs Zalaegerszegi (HUNGARY: NB I.) — Home to Score · High 80.6%
+  ✅ PSPS Riau vs Sumsel United (INDONESIA: Championship) — Home to Score · High 87.1%
+  ✅ Palermo vs Entella (ITALY: Serie B) — Home to Score · High 91.4%
+  ✅ Nof Hagalil vs Hapoel Bnei Musmus (ISRAEL: Liga Alef North) — Home to Score · High 93.1%
+  ✅ Catanzaro vs Arezzo (ITALY: Serie B) — Home to Score · High 84.3%
+  ✅ Brescia vs Lumezzane (ITALY: Serie C - Group A) — Home to Score · High 81.2%
+  ✅ Alessandria vs Bra (ITALY: Serie D - Group A) — Home to Score · High 89.1%
+  ✅ Nibbiano & Valtidone vs Real Calepina (ITALY: Serie D - Group B) — Home to Score · High 86.3%
+  ✅ Piacenza vs Chievo (ITALY: Serie D - Group B) — Home to Score · High 88.2%
+  ✅ Lentigione vs Pavia (ITALY: Serie D - Group D) — Home to Score · High 89.9%
+  ✅ Lucchese vs Scandicci (ITALY: Serie D - Group E) — Home to Score · High 84.6%
+  ✅ Grassina vs San Donato (ITALY: Serie D - Group E) — Home to Score · Medium 73.0%
+  ✅ Siena vs Follonica Gavorrano (ITALY: Serie D - Group E) — Home to Score · High 80.2%
+  ✅ Ternana vs Terranuova Traiana (ITALY: Serie D - Group E) — Home to Score · High 83.1%
+  ✅ Seravezza Pozzi vs Tau (ITALY: Serie D - Group E) — Home to Score · Medium 69.3%
+  ✅ Fossombrone vs Maceratese (ITALY: Serie D - Group F) — Home to Score · High 86.3%
+  ✅ Certosa V. Campagnano vs Venafro (ITALY: Serie D - Group G) — Home to Score · High 78.6%
+  ✅ Budoni vs Sarrabus Ogliastra (ITALY: Serie D - Group G) — Home to Score · High 84.0%
+  ✅ Martina Calcio vs Gladiator (ITALY: Serie D - Group H) — Home to Score · Medium 73.8%
+  ✅ Milazzo vs Nissa (ITALY: Serie D - Group I) — Home to Score · Medium 71.6%
+  ✅ Vibonese vs Enna (ITALY: Serie D - Group I) — Home to Score · High 91.7%
+  ✅ Athletic Palermo vs Castrumfavara (ITALY: Serie D - Group I) — Home to Score · High 87.1%
+  ✅ Parma U20 vs Atalanta U20 (ITALY: Primavera 1) — Home to Score · High 90.6%
+  ✅ Frosinone W vs Juventus W (ITALY: Coppa Italia Women) — Home to Score · High 83.1%
+  ✅ Parma W vs AC Milan W (ITALY: Coppa Italia Women) — Home to Score · High 85.5%
+  ✅ KCB vs Tusker (KENYA: Premier League) — Home to Score · High 81.4%
+  ✅ Gor Mahia vs Migori (KENYA: Premier League) — Home to Score · Medium 76.1%
+  ✅ Kuching City FC vs Selangor (MALAYSIA: Super League) — Home to Score · High 90.0%
+  ✅ Nouakchott King's vs Kedia (MAURITANIA: Ligue 1) — Home to Score · Low 66.0%
+  ✅ Ittihad Khemisset vs Chabab Benguerir (MOROCCO: Botola 2) — Home to Score · High 85.8%
+  ✅ Utrecht vs Heerenveen (NETHERLANDS: Eredivisie) — Home to Score · Medium 72.7%
+  ✅ Heerenveen W vs De Graafschap W (NETHERLANDS: Eredivisie Women) — Home to Score · High 83.5%
+  ✅ PSV vs Zwolle (NETHERLANDS: Eredivisie) — Home to Score · High 84.4%
+  ✅ Tahoua vs Urana (NIGER: Super Ligue) — Home to Score · High 91.7%
+  ✅ Ajax W vs Utrecht W (NETHERLANDS: Eredivisie Women) — Home to Score · High 89.7%
+  ✅ Ekiti United vs Abakaliki (NIGERIA: NNL) — Home to Score · High 84.4%
+  ✅ Torreense vs Feirense (PORTUGAL: Liga Portugal 2) — Home to Score · Medium 76.5%
+  ✅ Oliveirense vs Atletico CP (PORTUGAL: Liga 3) — Home to Score · High 90.2%
+  ✅ AD Limianos vs Maria de Fonte (PORTUGAL: Campeonato de Portugal - Group A) — Home to Score · High 85.5%
+  ✅ Paredes vs Varzim (PORTUGAL: Liga 3) — Home to Score · High 87.0%
+  ✅ Sanjoanense vs Sousense (PORTUGAL: Campeonato de Portugal - Group B) — Home to Score · Medium 74.8%
+  ✅ GD Alcochetense vs Lagoa (PORTUGAL: Campeonato de Portugal - Group D) — Home to Score · High 84.4%
+  ✅ Serpa vs Amora (PORTUGAL: Campeonato de Portugal - Group D) — Home to Score · Medium 74.1%
+  ✅ Santa Clara B vs Lajense (PORTUGAL: Campeonato de Portugal - Group D) — Home to Score · High 86.7%
+  ✅ Inter Club vs RCB (REPUBLIC OF THE CONGO: Ligue 1) — Home to Score · High 85.0%
+  ✅ Libertas vs San Giovanni (SAN MARINO: Campionato Sammarinese) — Home to Score · Low 62.5%
+  ✅ Al Shoalah vs Al Qous (SAUDI ARABIA: Division 2) — Home to Score · High 87.9%
+  ✅ Qilwah vs Al Jubail (SAUDI ARABIA: Division 2) — Home to Score · High 86.9%
+  ✅ Al Entesar vs Al Kawkab (SAUDI ARABIA: Division 2) — Home to Score · High 90.4%
+  ✅ Al Loa vs Al Najoom (SAUDI ARABIA: Division 2) — Home to Score · Medium 75.6%
+  ✅ Glasgow City W vs Hearts W (SCOTLAND: SWPL 1 Women) — Home to Score · High 91.2%
+  ✅ Barcelona vs Real Sociedad (SPAIN: LaLiga) — Home to Score · High 93.8%
+  ✅ Valencia B vs CF Intercity (SPAIN: Segunda RFEF - Group 3) — Home to Score · High 84.1%
+  ✅ CD Badajoz vs CD Estepona (SPAIN: Segunda RFEF - Group 4) — Home to Score · High 84.0%
+  ✅ Recreativo Huelva vs Don Benito (SPAIN: Segunda RFEF - Group 4) — Home to Score · High 94.3%
+  ✅ Atl. Paso vs Getafe B (SPAIN: Segunda RFEF - Group 5) — Home to Score · High 85.5%
+  ✅ Boiro vs Sarriana (SPAIN: Tercera RFEF - Group 1) — Home to Score · High 83.6%
+  ✅ Navalcarnero vs Albacete B (SPAIN: Segunda RFEF - Group 5) — Home to Score · High 88.6%
+  ✅ UE Tona vs Cornella (SPAIN: Tercera RFEF - Group 5) — Home to Score · Medium 77.0%
+  ✅ Martinenc vs Pobla Mafumet (SPAIN: Tercera RFEF - Group 5) — Home to Score · High 78.3%
+  ✅ Pozoblanco vs Dos Hermanas (SPAIN: Tercera RFEF - Group 10) — Home to Score · Medium 74.6%
+  ✅ Portuense vs Betis C (SPAIN: Tercera RFEF - Group 10) — Home to Score · High 80.8%
+  ✅ Mensajero vs Lanzarote (SPAIN: Tercera RFEF - Group 12) — Home to Score · High 88.4%
+  ✅ Las Palmas C vs CD Marino (SPAIN: Tercera RFEF - Group 12) — Home to Score · High 81.5%
+  ✅ AD San Juan vs Bidezarra (SPAIN: Tercera RFEF - Group 15) — Home to Score · High 94.6%
+  ✅ River Ebro vs Vianes (SPAIN: Tercera RFEF - Group 16) — Home to Score · Medium 75.1%
+  ✅ La Almunia vs Fraga (SPAIN: Tercera RFEF - Group 17) — Home to Score · High 84.1%
+  ✅ Internacional Huesca vs Zaragoza B (SPAIN: Tercera RFEF - Group 17) — Home to Score · Medium 76.1%
+  ✅ Villarrubia vs Ciudad Real (SPAIN: Tercera RFEF - Group 18) — Home to Score · Medium 75.8%
+  ✅ Tenerife B W vs Barcelona B W (SPAIN: Primera Federacion Women) — Home to Score · High 81.9%
+  ✅ Socuellamos vs San Clemente (SPAIN: Tercera RFEF - Group 18) — Home to Score · Low 66.7%
+  ✅ Igdir FK vs Vanspor FK (TURKEY: 1. Lig) — Home to Score · High 80.6%
+  ✅ Nigde Bld. vs Osmaniyespor (TURKEY: 3. Lig Group 3) — Home to Score · High 88.5%
+  ✅ Pakwach Young Stars vs Catda (UGANDA: Big League) — Home to Score · High 80.6%
+  ✅ Al Urooba vs Gulf United (UNITED ARAB EMIRATES: Division 1) — Home to Score · High 79.2%
+  ✅ Forte Virtus vs Al Jazira Hamra (UNITED ARAB EMIRATES: Division 1) — Home to Score · High 86.6%
+  ✅ Old Road vs Green City (ANTIGUA & BARBUDA: ABFA Premier League) — Away to Score · High 91.9%
+  ✅ Racing Club W vs Boca Juniors W (ARGENTINA: Primera A Women - Promotion - Play Offs) — Away to Score · High 77.2%
+  ✅ Caiquetio vs Britannia (ARUBA: Division di Honor) — Away to Score · High 92.3%
+  ✅ Royale Union SG vs Club Brugge KV (BELGIUM: Jupiler Pro League) — Away to Score · High 84.1%
+  ✅ Stade Mouscronnois vs SG-Tertre Hautrage (BELGIUM: Second Amateur Division Group ACFF) — Away to Score · High 90.3%
+  ✅ Boeung Ket vs Dangkor (CAMBODIA: CPL) — Away to Score · High 87.0%
+  ✅ Sheffield Utd W vs Sunderland W (ENGLAND: WSL 2) — Away to Score · High 81.9%
+  ✅ Madlenya vs Royal Leopards (ESWATINI: Swazi MTN Premier League) — Away to Score · Medium 74.6%
+  ✅ BST Galaxy vs Bombada (GAMBIA: GFA League) — Away to Score · Medium 66.4%
+  ✅ Schalke vs B. Monchengladbach (GERMANY: Bundesliga) — Away to Score · Medium 73.3%
+  ✅ Hamburger SV W vs Bayern Munich W (GERMANY: Bundesliga Women) — Away to Score · High 96.7%
+  ✅ AE Neapolis vs PAE Chania (GREECE: Gamma Ethniki - Group 10) — Away to Score · High 78.3%
+  ✅ Honved vs Gyor (HUNGARY: NB I.) — Away to Score · High 83.5%
+  ✅ Folgore Caratese vs Ospitaletto (ITALY: Serie C - Group A) — Away to Score · High 75.3%
+  ✅ Guidonia vs Ravenna (ITALY: Serie C - Group B) — Away to Score · High 83.0%
+  ✅ Derthona FbC vs Valenzana (ITALY: Serie D - Group A) — Away to Score · High 82.6%
+  ✅ Asti vs Chisola (ITALY: Serie D - Group A) — Away to Score · High 91.9%
+  ✅ Nibbiano & Valtidone vs Real Calepina (ITALY: Serie D - Group B) — Away to Score · Medium 69.9%
+  ✅ Conegliano vs Calvi Noale (ITALY: Serie D - Group C) — Away to Score · High 83.6%
+  ✅ Oltrepo vs USD Casatese (ITALY: Serie D - Group D) — Away to Score · High 77.5%
+  ✅ Atletico Ascoli vs Montecchio Gallo (ITALY: Serie D - Group F) — Away to Score · Medium 71.3%
+  ✅ Fossombrone vs Maceratese (ITALY: Serie D - Group F) — Away to Score · High 78.1%
+  ✅ Certosa V. Campagnano vs Venafro (ITALY: Serie D - Group G) — Away to Score · Medium 66.7%
+  ✅ Ebolitana vs Real Normanna (ITALY: Serie D - Group H) — Away to Score · Medium 69.3%
+  ✅ Bisceglie vs Virtus Francavilla (ITALY: Serie D - Group H) — Away to Score · High 75.6%
+  ✅ Cagliari U20 vs Lecce U20 (ITALY: Primavera 1) — Away to Score · High 81.9%
+  ✅ Humble Lions vs Tivoli (JAMAICA: Premier League) — Away to Score · High 89.6%
+  ✅ Mount Pleasant vs Tru-Juice (JAMAICA: Premier League) — Away to Score · High 81.5%
+  ✅ Tagour Provincial Club vs Wombeye (NIGER: Super Ligue) — Away to Score · Medium 71.6%
+  ✅ Vizela vs Penafiel (PORTUGAL: Liga Portugal 2) — Away to Score · High 83.8%
+  ✅ Pacos Ferreira vs SC Vianense (PORTUGAL: Liga 3) — Away to Score · High 85.8%
+  ✅ Vinhais vs GD Braganca (PORTUGAL: Campeonato de Portugal - Group A) — Away to Score · High 86.1%
+  ✅ Guarda FC vs Beira Mar (PORTUGAL: Campeonato de Portugal - Group B) — Away to Score · Medium 74.6%
+  ✅ Aljustrelense vs Real SC (PORTUGAL: Campeonato de Portugal - Group D) — Away to Score · High 80.2%
+  ✅ Pennarossa vs Cailungo (SAN MARINO: Campionato Sammarinese) — Away to Score · High 96.3%
+  ✅ Barcelona vs Real Sociedad (SPAIN: LaLiga) — Away to Score · Medium 74.8%
+  ✅ Dep. A Coruna vs Real Madrid (SPAIN: LaLiga) — Away to Score · High 94.7%
+  ✅ Villarreal B vs Sant Andreu (SPAIN: Primera RFEF - Group 2) — Away to Score · Medium 74.3%
+  ✅ Valencia B vs CF Intercity (SPAIN: Segunda RFEF - Group 3) — Away to Score · High 76.8%
+  ✅ Atl. Madrid C vs Salamanca (SPAIN: Segunda RFEF - Group 5) — Away to Score · High 79.8%
+  ✅ Gimnastica Segoviana vs Numancia (SPAIN: Segunda RFEF - Group 5) — Away to Score · High 78.8%
+  ✅ Llanes vs EI San Martin (SPAIN: Tercera RFEF - Group 2) — Away to Score · Medium 74.6%
+  ✅ Martinenc vs Pobla Mafumet (SPAIN: Tercera RFEF - Group 5) — Away to Score · Medium 71.6%
+  ✅ FC Cartagena SAD B vs Bala Azul (SPAIN: Tercera RFEF - Group 13) — Away to Score · High 79.0%
+  ✅ Aoiz vs Mutilvera (SPAIN: Tercera RFEF - Group 15) — Away to Score · High 83.6%
+  ✅ Guadalajara B vs Villarrobledo (SPAIN: Tercera RFEF - Group 18) — Away to Score · High 79.2%
+  ✅ Chonburi vs Ayutthaya Utd (THAILAND: Thai League 1) — Away to Score · High 91.2%
+  ✅ Uttaradit vs Kanchanaburi (THAILAND: Thai League 2) — Away to Score · High 85.2%
+  ✅ 52 Orduspor vs Ankaragucu (TURKEY: 2. Lig Red Group) — Away to Score · High 86.7%
+  ✅ Bucaspor 1928 vs Eskisehirspor (TURKEY: 3. Lig Group 2) — Away to Score · High 89.5%
+
+
 <!-- report: daily 2026-12-19 -->
 ## Daily Picks — 2026-12-19
 

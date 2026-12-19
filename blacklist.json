@@ -49,31 +49,167 @@
     }
   ],
   "blocked_home_win_teams": [
-    {"name": "Inter Milan", "aliases": ["Inter", "Internazionale"]},
-    {"name": "Monaco"},
-    {"name": "Shakhtar Donetsk", "aliases": ["Shakhtar"]},
-    {"name": "Club Brugge", "aliases": ["Brugge"]},
-    {"name": "Independiente del Valle", "aliases": ["Independiente d V", "Independiente Valle", "Independiente DV"]},
-    {"name": "Red Bull Salzburg", "aliases": ["RB Salzburg", "Salzburg"]},
-    {"name": "Dinamo Kyiv", "aliases": ["Dynamo Kyiv", "Dynamo Kiev", "Dinamo Kiev"]},
-    {"name": "Maccabi Tel Aviv"},
-    {"name": "Real Madrid"},
-    {"name": "Atletico Madrid", "aliases": ["Atl Madrid"]},
-    {"name": "Real Betis", "aliases": ["Betis"]},
-    {"name": "Nordsjaelland", "aliases": ["Nordsjælland", "FC Nordsjaelland"]},
-    {"name": "Juventus", "aliases": ["Juventus Turin"]},
-    {"name": "USM Alger", "aliases": ["USM Algiers"]},
-    {"name": "Sepahan", "aliases": ["Sepahan Isfahan", "Sepahan SC", "Foolad Mobarakeh Sepahan"]},
-    {"name": "Qarabag", "aliases": ["Qarabağ", "Qarabag FK", "Qarabağ FK", "Qarabag Agdam", "Qarabağ Agdam"]},
-    {"name": "AC Taipei W", "aliases": ["AC Taipei"]},
-    {"name": "Thep Can Tho"},
-    {"name": "Pogradeci", "aliases": ["KF Pogradeci", "KS Pogradeci"]},
-    {"name": "Palm City"},
-    {"name": "Hapoel Tel Aviv", "aliases": ["Hapoel Tel-Aviv", "Hapoel Tel Aviv FC"]},
-    {"name": "Istanbul Basaksehir", "aliases": ["Basaksehir", "Medipol Basaksehir", "Istanbul Basaksehir FK"]},
-    {"name": "Gokulam Kerala", "aliases": ["Gokulam Kerala FC", "Gokulam FC"]}
+    {
+      "name": "Inter Milan",
+      "aliases": [
+        "Inter",
+        "Internazionale"
+      ]
+    },
+    {
+      "name": "Monaco"
+    },
+    {
+      "name": "Shakhtar Donetsk",
+      "aliases": [
+        "Shakhtar"
+      ]
+    },
+    {
+      "name": "Club Brugge",
+      "aliases": [
+        "Brugge"
+      ]
+    },
+    {
+      "name": "Independiente del Valle",
+      "aliases": [
+        "Independiente d V",
+        "Independiente Valle",
+        "Independiente DV"
+      ]
+    },
+    {
+      "name": "Red Bull Salzburg",
+      "aliases": [
+        "RB Salzburg",
+        "Salzburg"
+      ]
+    },
+    {
+      "name": "Dinamo Kyiv",
+      "aliases": [
+        "Dynamo Kyiv",
+        "Dynamo Kiev",
+        "Dinamo Kiev"
+      ]
+    },
+    {
+      "name": "Maccabi Tel Aviv"
+    },
+    {
+      "name": "Real Madrid"
+    },
+    {
+      "name": "Atletico Madrid",
+      "aliases": [
+        "Atl Madrid"
+      ]
+    },
+    {
+      "name": "Real Betis",
+      "aliases": [
+        "Betis"
+      ]
+    },
+    {
+      "name": "Nordsjaelland",
+      "aliases": [
+        "Nordsjælland",
+        "FC Nordsjaelland"
+      ]
+    },
+    {
+      "name": "Juventus",
+      "aliases": [
+        "Juventus Turin"
+      ]
+    },
+    {
+      "name": "USM Alger",
+      "aliases": [
+        "USM Algiers"
+      ]
+    },
+    {
+      "name": "Sepahan",
+      "aliases": [
+        "Sepahan Isfahan",
+        "Sepahan SC",
+        "Foolad Mobarakeh Sepahan"
+      ]
+    },
+    {
+      "name": "Qarabag",
+      "aliases": [
+        "Qarabağ",
+        "Qarabag FK",
+        "Qarabağ FK",
+        "Qarabag Agdam",
+        "Qarabağ Agdam"
+      ]
+    },
+    {
+      "name": "AC Taipei W",
+      "aliases": [
+        "AC Taipei"
+      ]
+    },
+    {
+      "name": "Thep Can Tho"
+    },
+    {
+      "name": "Pogradeci",
+      "aliases": [
+        "KF Pogradeci",
+        "KS Pogradeci"
+      ]
+    },
+    {
+      "name": "Palm City"
+    },
+    {
+      "name": "Hapoel Tel Aviv",
+      "aliases": [
+        "Hapoel Tel-Aviv",
+        "Hapoel Tel Aviv FC"
+      ]
+    },
+    {
+      "name": "Istanbul Basaksehir",
+      "aliases": [
+        "Basaksehir",
+        "Medipol Basaksehir",
+        "Istanbul Basaksehir FK"
+      ]
+    },
+    {
+      "name": "Gokulam Kerala",
+      "aliases": [
+        "Gokulam Kerala FC",
+        "Gokulam FC"
+      ]
+    }
   ],
   "blocked_basketball_home_win_teams": [
-    {"name": "Real Madrid", "aliases": ["Real Madrid Baloncesto", "Real Madrid Bkt"]}
+    {
+      "name": "Real Madrid",
+      "aliases": [
+        "Real Madrid Baloncesto",
+        "Real Madrid Bkt"
+      ]
+    },
+    {
+      "name": "Gargzdai",
+      "auto": true,
+      "blocked_on": "2026-12-19",
+      "reason": "lost 88-101 vs Rytas"
+    },
+    {
+      "name": "Sloga Uppsala",
+      "auto": true,
+      "blocked_on": "2026-12-19",
+      "reason": "lost 78-83 vs BC Lulea"
+    }
   ]
 }
