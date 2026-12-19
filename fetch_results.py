@@ -28,6 +28,7 @@ from prediction_tracker import (
     pick_is_overdue,
     pick_is_stale_pending,
     format_pick_result_lines,
+    block_home_win_team,
 )
 
 # =============================================================================
@@ -709,6 +710,16 @@ def update_history_with_results(date_str, dry_run=False):
                     "source": match.get("source"),
                 })
                 logger.info(f"[WIN] HW: {pick_home} vs {pick_away} = {match['score']} = {result}")
+                # A published home-win pick that fails means a club we judged
+                # should win did not: block it, and let the daily review release
+                # it again once it re-proves itself (>=55% over >=3 settled).
+                if (result == "loss" and not dry_run and pick.get("published")
+                        and str(pick.get("confidence", "")).lower() in ("perfect", "qualified")):
+                    if block_home_win_team(
+                            pick_home,
+                            reason=f"lost {match['score']} vs {pick_away}",
+                            blocked_on=date_str):
+                        logger.info(f"[BLOCK] home-win loss -> auto-blocked {pick_home}")
             else:
                 pick_home = pick.get("home_team", pick.get("home"))
                 pick_away = pick.get("away_team", pick.get("away"))

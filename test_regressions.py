@@ -1137,6 +1137,135 @@ class BlockedTeamsReviewTests(unittest.TestCase):
         self.assertEqual(rows["Juventus"]["pending"], 1)
         self.assertFalse(rows["Juventus"]["release_candidate"])
 
+    def test_fixtures_before_the_block_date_do_not_count(self):
+        import review_blocked_teams as rbt
+
+        picks = [
+            self._pick("Foo", "win", "2-0", date="2026-01-01"),
+            self._pick("Foo", "win", "1-0", date="2026-01-02"),
+            self._pick("Foo", "loss", "0-1", date="2026-12-20"),
+        ]
+        rows = {r["name"]: r for r in rbt.summarize_blocked_teams(
+            {"caution": picks}, block_dates={"foo": "2026-12-20"}
+        )}
+        self.assertEqual(rows["Foo"]["settled"], 1)
+        self.assertEqual(rows["Foo"]["wins"], 0)
+        self.assertEqual(rows["Foo"]["losses"], 1)
+
+
+class HomeWinAutoBlockTests(unittest.TestCase):
+    """A failed published home-win pick writes an auto-block into blacklist.json."""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.path = os.path.join(self._tmp.name, "blacklist.json")
+        with open(self.path, "w", encoding="utf-8") as f:
+            json.dump({
+                "blocked_regions": ["Singapore"],
+                "blocked_home_win_teams": ["Inter Milan"],
+            }, f)
+        self._patcher = patch.object(
+            prediction_tracker, "_blacklist_path", return_value=self.path
+        )
+        self._patcher.start()
+
+    def tearDown(self):
+        self._patcher.stop()
+        self._tmp.cleanup()
+
+    def _names(self):
+        with open(self.path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return [e if isinstance(e, str) else e["name"]
+                for e in data["blocked_home_win_teams"]], data
+
+    def test_new_club_is_blocked_with_a_date_and_reason(self):
+        self.assertTrue(prediction_tracker.block_home_win_team(
+            "Pogradeci", reason="lost 0-1 vs X", blocked_on="2026-12-20"
+        ))
+        names, data = self._names()
+        entry = next(e for e in data["blocked_home_win_teams"]
+                     if isinstance(e, dict) and e["name"] == "Pogradeci")
+        self.assertTrue(entry["auto"])
+        self.assertEqual(entry["blocked_on"], "2026-12-20")
+        self.assertIn("Inter Milan", names)
+        self.assertIn("blocked_regions", data)
+
+    def test_blocking_the_same_club_twice_is_a_no_op(self):
+        self.assertTrue(prediction_tracker.block_home_win_team("Pogradeci"))
+        self.assertFalse(prediction_tracker.block_home_win_team("Pogradeci"))
+        names, _ = self._names()
+        self.assertEqual(names.count("Pogradeci"), 1)
+
+    def test_a_club_already_listed_by_name_is_not_clobbered(self):
+        self.assertFalse(prediction_tracker.block_home_win_team("inter milan"))
+        names, _ = self._names()
+        self.assertEqual(names.count("Inter Milan"), 1)
+        self.assertNotIn("inter milan", names)
+
+    def test_unblock_removes_a_club_and_is_idempotent(self):
+        prediction_tracker.block_home_win_team("Pogradeci")
+        self.assertTrue(prediction_tracker.unblock_home_win_team("Pogradeci"))
+        self.assertFalse(prediction_tracker.unblock_home_win_team("Pogradeci"))
+        names, _ = self._names()
+        self.assertNotIn("Pogradeci", names)
+
+    def test_block_dates_only_date_the_auto_blocks(self):
+        prediction_tracker.block_home_win_team("Pogradeci", blocked_on="2026-12-20")
+        dates = prediction_tracker.home_win_block_dates()
+        self.assertEqual(dates["pogradeci"], "2026-12-20")
+        self.assertIsNone(dates["inter milan"])
+
+
+class HomeWinAutoReleaseFlowTests(unittest.TestCase):
+    """Running the review frees a club that has crossed the bar (and only then)."""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.path = os.path.join(self._tmp.name, "blacklist.json")
+        with open(self.path, "w", encoding="utf-8") as f:
+            json.dump({"blocked_home_win_teams": [
+                {"name": "Foo", "auto": True, "blocked_on": "2026-12-01"},
+            ]}, f)
+        self._patcher = patch.object(
+            prediction_tracker, "_blacklist_path", return_value=self.path
+        )
+        self._patcher.start()
+
+    def tearDown(self):
+        self._patcher.stop()
+        self._tmp.cleanup()
+
+    def _run(self, argv):
+        import review_blocked_teams as rbt
+
+        history = {"caution": [
+            {"date": "2026-12-02", "home_team": "Foo", "away_team": "A",
+             "result": "win", "final_score": "2-0"},
+            {"date": "2026-12-03", "home_team": "Foo", "away_team": "B",
+             "result": "win", "final_score": "1-0"},
+            {"date": "2026-12-04", "home_team": "Foo", "away_team": "C",
+             "result": "win", "final_score": "3-1"},
+        ]}
+        with patch.object(rbt, "load_caution_history", return_value=history), \
+                patch.object(rbt, "home_win_block_dates",
+                             return_value={"foo": "2026-12-01"}):
+            return rbt.main(argv)
+
+    def _names(self):
+        with open(self.path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return [e if isinstance(e, str) else e["name"]
+                for e in data["blocked_home_win_teams"]]
+
+    def test_club_at_the_bar_is_released(self):
+        self.assertEqual(self._run([]), 0)
+        self.assertNotIn("Foo", self._names())
+
+    def test_dry_run_keeps_the_block(self):
+        self.assertEqual(self._run(["--dry-run"]), 0)
+        self.assertIn("Foo", self._names())
+
 
 class TeamScoreCupDropTests(unittest.TestCase):
     """Cup/European fixtures are hard-dropped from team-to-score (oo05)."""

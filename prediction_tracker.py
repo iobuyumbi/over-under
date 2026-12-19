@@ -309,6 +309,122 @@ def _load_blocked_basketball_home_win_teams():
 BLOCKED_BASKETBALL_HOME_WIN_TEAMS = _load_blocked_basketball_home_win_teams()
 
 
+# ─── Blocklist editing (auto-block on a failed pick, auto-release on review) ──
+
+def _blacklist_path():
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), BLACKLIST_FILE)
+
+
+def _load_raw_blacklist():
+    """Raw blacklist.json dict (NOT normalised) — for read-modify-write edits."""
+    if not os.path.exists(_blacklist_path()):
+        return {}
+    try:
+        with open(_blacklist_path(), "r", encoding="utf-8") as f:
+            data = json.load(f)
+    except (json.JSONDecodeError, OSError) as exc:
+        logger.warning("Failed to parse blacklist.json (%s); edit skipped", exc)
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _save_raw_blacklist(data):
+    """Atomically rewrite blacklist.json, keeping it hand-editable (UTF-8,
+    no \\u escapes). A crash cannot leave a truncated, unparseable file."""
+    path = _blacklist_path()
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=2, ensure_ascii=False)
+            f.write("\n")
+        os.replace(tmp, path)
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+
+def _block_entry_keys(entry):
+    """Lowercased name+alias set for one blocklist entry (str or dict)."""
+    if isinstance(entry, str):
+        names = [entry]
+    elif isinstance(entry, dict):
+        names = [entry.get("name", "")] + list(entry.get("aliases") or [])
+    else:
+        names = []
+    return {str(n).strip().lower() for n in names if str(n).strip()}
+
+
+def block_home_win_team(club, reason=None, blocked_on=None, dry_run=False):
+    """Auto-block a club from HOME WIN picks. Idempotent.
+
+    Auto-blocks carry ``"auto": true`` plus the block date and reason so the
+    review can tell them apart from hand-curated blocks. Returns True only when
+    a NEW block was written (a club already listed by name or alias is left
+    untouched).
+    """
+    club = (club or "").strip()
+    if not club:
+        return False
+    data = _load_raw_blacklist()
+    entries = data.setdefault("blocked_home_win_teams", [])
+    if not isinstance(entries, list):
+        return False
+    key = club.lower()
+    if any(key in _block_entry_keys(e) for e in entries):
+        return False
+    entries.append({
+        "name": club,
+        "auto": True,
+        "blocked_on": blocked_on or datetime.now().strftime("%Y-%m-%d"),
+        "reason": reason or "lost as a published home-win pick",
+    })
+    if not dry_run:
+        _save_raw_blacklist(data)
+    return True
+
+
+def unblock_home_win_team(club, dry_run=False):
+    """Remove a club (matched by name or alias) from blocked_home_win_teams."""
+    club = (club or "").strip()
+    if not club:
+        return False
+    data = _load_raw_blacklist()
+    entries = data.get("blocked_home_win_teams")
+    if not isinstance(entries, list):
+        return False
+    key = club.lower()
+    kept = [e for e in entries if key not in _block_entry_keys(e)]
+    if len(kept) == len(entries):
+        return False
+    data["blocked_home_win_teams"] = kept
+    if not dry_run:
+        _save_raw_blacklist(data)
+    return True
+
+
+def home_win_block_dates():
+    """Map each blocked club name/alias (lowercased) to its block date.
+
+    Value is ``"YYYY-MM-DD"`` for auto-blocks or None for hand-curated entries
+    (which carry no date, so their whole history counts). A dated club only
+    counts fixtures from its block date onward — a re-blocked club must prove
+    itself again rather than riding old wins.
+    """
+    data = _load_raw_blacklist()
+    entries = data.get("blocked_home_win_teams")
+    if not isinstance(entries, list):
+        return {}
+    out = {}
+    for entry in entries:
+        blocked_on = entry.get("blocked_on") if isinstance(entry, dict) else None
+        for key in _block_entry_keys(entry):
+            out[key] = blocked_on
+    return out
+
+
 def _team_name_matches(normalized, candidate):
     """Exact club-name match, plus a whole-word form for multi-word entries.
 
