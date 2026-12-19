@@ -100,14 +100,20 @@ OVER_SCORED_OR_CONCEDED_MIN_6 = 10
 #   A2 the away side's previous match had 2+ goals in total
 #   A3 the away side scored in 2 or 3 of its last 3 matches
 #   A4 2 or 3 of the away side's last 3 away matches ended over 2.5
-O25TIPS_OVER_HARD_GATE = True
+# DISABLED 2026-12-19: enabling this on 2026-12-15 coincided with Over-2.5 hit-rate
+# falling from ~70% to ~48% (settled) while volume dropped ~60%. The six
+# conditions are momentum/streak filters that appear to select against Over
+# (regression). Re-enable only after a controlled backtest.
+O25TIPS_OVER_HARD_GATE = False
 
 # Over-2.5 venue requirement: at least one side must have EVERY one of its last
 # venue games (home side at home, away side away) end over 2.5. Judged over the
 # longest window on record (6/6, 5/5 or 4/4); fewer than 4 venue games cannot
 # satisfy it, and the requirement is skipped when no side has enough data.
 # Mirrors the BTTS venue rule (BTTS_YES_REQUIRE_HOT_BTTS_VENUE).
-OVER_REQUIRE_HOT_VENUE = True
+# HELD OFF 2026-12-19: same momentum/regression concern as O25TIPS_OVER_HARD_GATE
+# above; kept implemented (helpers + tests) but disabled until backtested.
+OVER_REQUIRE_HOT_VENUE = False
 OVER_HOT_VENUE_WINDOW = 6
 OVER_HOT_VENUE_MIN_GAMES = 4
 

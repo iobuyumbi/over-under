@@ -90,6 +90,92 @@ class ResultTrackingTests(unittest.TestCase):
         self.assertEqual([line for line in block if line in results], results)
 
 
+class FixtureDedupTests(unittest.TestCase):
+    """A fixture published on nearby dates (or under two spellings) is one bet."""
+
+    def _record(self, date_str, picks, key):
+        with tempfile.TemporaryDirectory() as directory:
+            old_cwd = os.getcwd()
+            try:
+                os.chdir(directory)
+                with patch.object(prediction_tracker, "HISTORY_FILE", "history.json"), \
+                     patch.object(prediction_tracker, "BLOCKED_REGIONS", []), \
+                     patch.object(prediction_tracker, "is_statistical_block_only", return_value=False):
+                    first = prediction_tracker.record_predictions(date_str[0], **{key: [picks[0]]})
+                    second = prediction_tracker.record_predictions(date_str[1], **{key: [picks[1]]})
+                    history = prediction_tracker.load_history()
+            finally:
+                os.chdir(old_cwd)
+        return first, second, history
+
+    def test_consecutive_day_duplicate_is_recorded_once(self):
+        base = {"home": "Ajax", "away": "Getafe", "league": "Test League",
+                "confidence": "qualified"}
+        first, second, history = self._record(
+            ("2026-12-17", "2026-12-18"),
+            [{**base, "date": "2026-12-17"}, {**base, "date": "2026-12-18"}],
+            "home_win_picks",
+        )
+        self.assertEqual(first["added"], 1)
+        self.assertEqual(second["added"], 0)
+        self.assertEqual(second["skipped"], 1)
+        self.assertEqual(len(history["home_win"]), 1)
+
+    def test_rematch_outside_window_is_kept(self):
+        base = {"home": "Ajax", "away": "Getafe", "league": "Test League",
+                "confidence": "qualified"}
+        first, second, history = self._record(
+            ("2026-12-12", "2026-12-20"),
+            [{**base, "date": "2026-12-12"}, {**base, "date": "2026-12-20"}],
+            "home_win_picks",
+        )
+        self.assertEqual(first["added"], 1)
+        self.assertEqual(second["added"], 1)
+        self.assertEqual(len(history["home_win"]), 2)
+
+    def test_same_day_spelling_variant_is_deduplicated(self):
+        first, second, history = self._record(
+            ("2026-12-17", "2026-12-17"),
+            [{"home": "St. Truiden", "away": "Genk", "league": "Test League",
+              "confidence": "qualified", "date": "2026-12-17"},
+             {"home": "St Truiden", "away": "Genk", "league": "Test League",
+              "confidence": "qualified", "date": "2026-12-17"}],
+            "home_win_picks",
+        )
+        self.assertEqual(second["added"], 0)
+        self.assertEqual(len(history["home_win"]), 1)
+
+    def test_opposite_over_under_sides_are_both_kept(self):
+        first, second, history = self._record(
+            ("2026-12-17", "2026-12-18"),
+            [{"home": "Home", "away": "Away", "league": "Test League",
+              "confidence": "qualified", "prediction": "over", "date": "2026-12-17"},
+             {"home": "Home", "away": "Away", "league": "Test League",
+              "confidence": "qualified", "prediction": "under", "date": "2026-12-18"}],
+            "over_under_picks",
+        )
+        self.assertEqual(first["added"], 1)
+        self.assertEqual(second["added"], 1)
+        self.assertEqual(len(history["over_under"]), 2)
+
+    def test_dedupe_history_collapses_cross_day_duplicates_keeping_settled(self):
+        history = {
+            "home_win": [
+                {"date": "2026-12-17", "type": "home_win", "home_team": "Ajax",
+                 "away_team": "Getafe", "result": "pending",
+                 "recorded_at": "2026-12-17T01:00:00"},
+                {"date": "2026-12-18", "type": "home_win", "home_team": "Ajax",
+                 "away_team": "Getafe", "result": "loss",
+                 "recorded_at": "2026-12-18T01:00:00"},
+            ],
+            "over_under": [], "btts": [], "oo05": [],
+        }
+        cleaned, stats = prediction_tracker.dedupe_history(history=history, save=False)
+        self.assertEqual(len(cleaned["home_win"]), 1)
+        self.assertEqual(cleaned["home_win"][0]["result"], "loss")
+        self.assertEqual(stats["home_win_removed"], 1)
+
+
 class H2HDeduplicationTests(unittest.TestCase):
     def test_mirrored_team_pages_produce_one_h2h_meeting(self):
         home_page = [{

@@ -917,6 +917,68 @@ def bb_q4_under_key(pick):
     )
 
 
+# Sources can date a late kickoff under the day the fixture was scraped rather
+# than the day it is played, so the same bet was published on consecutive days
+# (and sometimes under two spellings of the same club) — one loss shown twice.
+# Two picks are the same fixture when the clubs and side match and their dates
+# are within this many days; a club never faces the same opponent twice inside
+# the window, so genuine rematches weeks apart are left untouched.
+FIXTURE_DEDUP_WINDOW_DAYS = 2
+
+
+def _canonical_team(value):
+    """Club identity for duplicate detection; shares the settlement normalizer."""
+    from fetch_results import normalize_team_name
+    return normalize_team_name(value)
+
+
+def _pick_day(pick):
+    return str(pick.get("date", ""))[:10]
+
+
+def _day_gap(day_a, day_b):
+    """Absolute day difference, or None when either date is unusable."""
+    try:
+        first = datetime.strptime(str(day_a)[:10], "%Y-%m-%d")
+        second = datetime.strptime(str(day_b)[:10], "%Y-%m-%d")
+    except (ValueError, TypeError):
+        return None
+    return abs((first - second).days)
+
+
+def fixture_identity(pick, section):
+    """Identify a bet as (home, away, side[, line]) — clubs normalised, no date."""
+    home = _canonical_team(pick.get("home_team", pick.get("home")))
+    away = _canonical_team(pick.get("away_team", pick.get("away")))
+    if section in ("home_win", "bb_home_win"):
+        return (home, away, section)
+    if section == "bb_q4_under":
+        return (home, away, "under", str(pick.get("line", "")))
+    return (home, away, str(pick.get("prediction", "")).strip().lower())
+
+
+def build_fixture_index(picks, section):
+    """Map fixture identity -> the dates already recorded for it."""
+    index = {}
+    for pick in picks:
+        index.setdefault(fixture_identity(pick, section), []).append(_pick_day(pick))
+    return index
+
+
+def index_has_near_duplicate(index, entry, section, window_days=FIXTURE_DEDUP_WINDOW_DAYS):
+    """True when ``entry`` repeats a recorded fixture within the dedup window."""
+    identity = fixture_identity(entry, section)
+    for day in index.get(identity, ()):
+        gap = _day_gap(_pick_day(entry), day)
+        if gap is not None and gap <= window_days:
+            return True
+    return False
+
+
+def index_add(index, entry, section):
+    index.setdefault(fixture_identity(entry, section), []).append(_pick_day(entry))
+
+
 def _pick_better(existing, new):
     """Prefer settled results; otherwise keep the most recent entry."""
     existing_settled = existing.get("result") in SETTLED_RESULTS
@@ -938,6 +1000,33 @@ def dedupe_predictions(picks, key_fn):
     return list(best.values())
 
 
+def dedupe_predictions_by_fixture(picks, section, window_days=FIXTURE_DEDUP_WINDOW_DAYS):
+    """Collapse the same fixture+side recorded on nearby dates into one row.
+
+    Clubs are compared with the settlement normalizer and dates may differ by up
+    to ``window_days``, so a bet published under two calendar days (or two
+    spellings of a club) survives once.  ``_pick_better`` decides the survivor —
+    a settled result is never dropped for a lingering pending duplicate — and
+    rematches outside the window are preserved.
+    """
+    kept = []
+    positions = {}
+    for pick in picks:
+        identity = fixture_identity(pick, section)
+        place = None
+        for pos in positions.get(identity, ()):
+            gap = _day_gap(_pick_day(pick), _pick_day(kept[pos]))
+            if gap is not None and gap <= window_days:
+                place = pos
+                break
+        if place is None:
+            positions.setdefault(identity, []).append(len(kept))
+            kept.append(pick)
+        else:
+            kept[place] = _pick_better(kept[place], pick)
+    return kept
+
+
 def dedupe_history(history=None, save=True):
     """Remove duplicate prediction rows from history."""
     history = history or load_history()
@@ -946,10 +1035,10 @@ def dedupe_history(history=None, save=True):
     before_btts = len(history.get("btts", []))
     before_oo05 = len(history.get("oo05", []))
 
-    history["home_win"] = dedupe_predictions(history["home_win"], home_win_key)
-    history["over_under"] = dedupe_predictions(history["over_under"], over_under_key)
-    history["btts"] = dedupe_predictions(history.get("btts", []), btts_key)
-    history["oo05"] = dedupe_predictions(history.get("oo05", []), oo05_key)
+    history["home_win"] = dedupe_predictions_by_fixture(history["home_win"], "home_win")
+    history["over_under"] = dedupe_predictions_by_fixture(history["over_under"], "over_under")
+    history["btts"] = dedupe_predictions_by_fixture(history.get("btts", []), "btts")
+    history["oo05"] = dedupe_predictions_by_fixture(history.get("oo05", []), "oo05")
 
     stats = {
         "home_win_removed": before_hw - len(history["home_win"]),
@@ -1098,10 +1187,10 @@ def record_predictions(date_str, home_win_picks=None, over_under_picks=None, btt
     - Everything else is recorded with published=True (visible reports).
     """
     history = load_history()
-    existing_hw = {home_win_key(p) for p in history["home_win"]}
-    existing_ou = {over_under_key(p) for p in history["over_under"]}
-    existing_btts = {btts_key(p) for p in history.get("btts", [])}
-    existing_oo05 = {oo05_key(p) for p in history.get("oo05", [])}
+    index_hw = build_fixture_index(history["home_win"], "home_win")
+    index_ou = build_fixture_index(history["over_under"], "over_under")
+    index_btts = build_fixture_index(history.get("btts", []), "btts")
+    index_oo05 = build_fixture_index(history.get("oo05", []), "oo05")
     added = 0
     skipped = 0
 
@@ -1125,12 +1214,11 @@ def record_predictions(date_str, home_win_picks=None, over_under_picks=None, btt
                 "recorded_at": datetime.now().isoformat(),
                 "published": published,
             }
-            key = home_win_key(entry)
-            if key in existing_hw:
+            if index_has_near_duplicate(index_hw, entry, "home_win"):
                 skipped += 1
                 continue
             history["home_win"].append(entry)
-            existing_hw.add(key)
+            index_add(index_hw, entry, "home_win")
             added += 1
             add_to_manual_results_csv(entry["date"], entry["home_team"], entry["away_team"])
 
@@ -1158,12 +1246,11 @@ def record_predictions(date_str, home_win_picks=None, over_under_picks=None, btt
                 "recorded_at": datetime.now().isoformat(),
                 "published": published,
             }
-            key = over_under_key(entry)
-            if key in existing_ou:
+            if index_has_near_duplicate(index_ou, entry, "over_under"):
                 skipped += 1
                 continue
             history["over_under"].append(entry)
-            existing_ou.add(key)
+            index_add(index_ou, entry, "over_under")
             added += 1
             add_to_manual_results_csv(entry["date"], entry["home_team"], entry["away_team"])
 
@@ -1191,12 +1278,11 @@ def record_predictions(date_str, home_win_picks=None, over_under_picks=None, btt
                 "recorded_at": datetime.now().isoformat(),
                 "published": published,
             }
-            key = btts_key(entry)
-            if key in existing_btts:
+            if index_has_near_duplicate(index_btts, entry, "btts"):
                 skipped += 1
                 continue
             history["btts"].append(entry)
-            existing_btts.add(key)
+            index_add(index_btts, entry, "btts")
             added += 1
             add_to_manual_results_csv(entry["date"], entry["home_team"], entry["away_team"])
 
@@ -1224,12 +1310,11 @@ def record_predictions(date_str, home_win_picks=None, over_under_picks=None, btt
                 "recorded_at": datetime.now().isoformat(),
                 "published": published,
             }
-            key = oo05_key(entry)
-            if key in existing_oo05:
+            if index_has_near_duplicate(index_oo05, entry, "oo05"):
                 skipped += 1
                 continue
             history.setdefault("oo05", []).append(entry)
-            existing_oo05.add(key)
+            index_add(index_oo05, entry, "oo05")
             added += 1
             add_to_manual_results_csv(entry["date"], entry["home_team"], entry["away_team"])
 
@@ -1249,8 +1334,8 @@ def record_basketball_predictions(date_str, bb_home_win_picks=None, bb_q4_under_
     blocklists are sport-specific); basketball picks are always published.
     """
     history = load_history()
-    existing_bb_hw = {bb_home_win_key(p) for p in history.get("bb_home_win", [])}
-    existing_bb_q4 = {bb_q4_under_key(p) for p in history.get("bb_q4_under", [])}
+    index_bb_hw = build_fixture_index(history.get("bb_home_win", []), "bb_home_win")
+    index_bb_q4 = build_fixture_index(history.get("bb_q4_under", []), "bb_q4_under")
     added = 0
     skipped = 0
 
@@ -1271,12 +1356,11 @@ def record_basketball_predictions(date_str, bb_home_win_picks=None, bb_q4_under_
                 "recorded_at": datetime.now().isoformat(),
                 "published": True,
             }
-            key = bb_home_win_key(entry)
-            if key in existing_bb_hw:
+            if index_has_near_duplicate(index_bb_hw, entry, "bb_home_win"):
                 skipped += 1
                 continue
             history.setdefault("bb_home_win", []).append(entry)
-            existing_bb_hw.add(key)
+            index_add(index_bb_hw, entry, "bb_home_win")
             added += 1
 
     if bb_q4_under_picks:
@@ -1299,12 +1383,11 @@ def record_basketball_predictions(date_str, bb_home_win_picks=None, bb_q4_under_
                 "recorded_at": datetime.now().isoformat(),
                 "published": True,
             }
-            key = bb_q4_under_key(entry)
-            if key in existing_bb_q4:
+            if index_has_near_duplicate(index_bb_q4, entry, "bb_q4_under"):
                 skipped += 1
                 continue
             history.setdefault("bb_q4_under", []).append(entry)
-            existing_bb_q4.add(key)
+            index_add(index_bb_q4, entry, "bb_q4_under")
             added += 1
 
     if added > 0:
