@@ -1090,7 +1090,7 @@ class BlockedTeamsReviewTests(unittest.TestCase):
         return {"date": date, "home_team": club, "away_team": "X",
                 "result": result, "final_score": score}
 
-    def test_club_won_half_of_three_is_releasable(self):
+    def test_club_above_the_bar_is_releasable(self):
         rows = self._rows([
             self._pick("Inter", "win", "2-0"),
             self._pick("Inter", "win", "1-0"),
@@ -1098,6 +1098,19 @@ class BlockedTeamsReviewTests(unittest.TestCase):
         ])
         self.assertEqual(rows["Inter"]["settled"], 3)
         self.assertTrue(rows["Inter"]["release_candidate"])
+
+    def test_fifty_percent_is_not_enough(self):
+        rows = self._rows([
+            self._pick("Betis", "win", "2-0"),
+            self._pick("Betis", "win", "1-0"),
+            self._pick("Betis", "win", "3-1"),
+            self._pick("Betis", "loss", "0-2"),
+            self._pick("Betis", "loss", "1-2"),
+            self._pick("Betis", "loss", "0-1"),
+        ])
+        self.assertEqual(rows["Betis"]["settled"], 6)
+        self.assertEqual(rows["Betis"]["win_rate"], 0.5)
+        self.assertFalse(rows["Betis"]["release_candidate"])
 
     def test_club_below_the_settled_floor_is_held(self):
         rows = self._rows([

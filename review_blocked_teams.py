@@ -3,7 +3,7 @@
 
 Reads the recorded caution history — blocked clubs that WOULD have been picks,
 settled against real results — and, per club, reports W-D-L and the home-win
-rate. A club is flagged as a RELEASE CANDIDATE once it has won at least half of
+rate. A club is flagged as a RELEASE CANDIDATE once it has won at least 55% of
 its settled blocked fixtures (minimum 3 settled): that is the "behaving
 prisoner" whose block is now costing us wins.
 
@@ -23,9 +23,10 @@ from prediction_tracker import load_caution_history, BLOCKED_HOME_WIN_TEAMS
 
 # A blocked club is releasable once it wins this share of its settled blocked
 # fixtures, over at least this many settled fixtures (so one lucky win does not
-# release anyone).
+# release anyone). 55% is deliberately above the 50% coin-flip average: we only
+# free a club once it is genuinely winning as a favourite, not merely breaking even.
 RELEASE_MIN_SETTLED = 3
-RELEASE_MIN_WIN_RATE = 0.50
+RELEASE_MIN_WIN_RATE = 0.55
 
 
 def _parse_score(score):
