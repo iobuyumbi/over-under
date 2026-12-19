@@ -105612,9 +105612,13 @@
       "line": 43.0,
       "confidence": "qualified",
       "prob": 64.5,
-      "result": "pending",
+      "result": "loss",
       "recorded_at": "2026-12-19T11:02:33.642041",
-      "published": true
+      "published": true,
+      "q4_total": 44,
+      "final_score": "86-93",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-19T12:35:53.610679"
     },
     {
       "date": "2026-12-19",
@@ -105627,9 +105631,13 @@
       "line": 51.0,
       "confidence": "perfect",
       "prob": 90.5,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-19T11:02:33.642041",
-      "published": true
+      "published": true,
+      "q4_total": 44,
+      "final_score": "86-93",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-19T12:35:53.620821"
     },
     {
       "date": "2026-12-19",

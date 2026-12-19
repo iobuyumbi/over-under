@@ -27,6 +27,17 @@
       "final_score": "2-2",
       "result_source": "manual",
       "updated_at": "2026-12-15T00:05:23.164750"
+    },
+    {
+      "date": "2026-12-19",
+      "type": "home_win_caution",
+      "league": "TAIWAN: Mulan Football League Women",
+      "home_team": "AC Taipei W",
+      "away_team": "Hualien W",
+      "confidence": "qualified",
+      "prob": 90.4,
+      "result": "pending",
+      "recorded_at": "2026-12-19T13:24:16.681733"
     }
   ],
   "banker": [

@@ -37,9 +37,9 @@
     ]
   },
   "counts": {
-    "parsed": 421,
+    "parsed": 416,
     "accepted": 63,
-    "rejected": 358,
+    "rejected": 353,
     "accepted_by_market": {
       "Over/Under": 41,
       "BTTS": 13,
@@ -147,6 +147,25 @@
       "reject_reason": null
     },
     {
+      "fixture": "Elversberg vs Hamburger SV",
+      "date": "2026-12-19",
+      "league": "GERMANY: Bundesliga",
+      "market": "Over/Under",
+      "pick": "Over 2.5",
+      "confidence_pct": 76.0,
+      "confidence_label": "High",
+      "tier": "Solid",
+      "xg_home": 2.39,
+      "xg_away": 1.6,
+      "stake_pct": "0.1% @ 2.0",
+      "ev_per_dollar": "+52.0c/$  ·  Edge +52.0%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 18/15 checks passed",
+      "notes": [],
+      "reject_reason": null
+    },
+    {
       "fixture": "Mainz vs FC Koln",
       "date": "2026-12-19",
       "league": "GERMANY: Bundesliga",
@@ -165,25 +184,6 @@
       "notes": [
         "Missed: Away over 2.5 (last 3) (1/3); Away over 2.5 (last 6) (2/6)"
       ],
-      "reject_reason": null
-    },
-    {
-      "fixture": "Elversberg vs Hamburger SV",
-      "date": "2026-12-19",
-      "league": "GERMANY: Bundesliga",
-      "market": "Over/Under",
-      "pick": "Over 2.5",
-      "confidence_pct": 76.0,
-      "confidence_label": "High",
-      "tier": "Solid",
-      "xg_home": 2.39,
-      "xg_away": 1.6,
-      "stake_pct": "0.1% @ 2.0",
-      "ev_per_dollar": "+52.0c/$  ·  Edge +52.0%",
-      "has_weak_flag": false,
-      "has_thin_data": false,
-      "profile_checks": "Profile: 18/15 checks passed",
-      "notes": [],
       "reject_reason": null
     },
     {
@@ -208,25 +208,6 @@
       "reject_reason": null
     },
     {
-      "fixture": "Eilenburg vs Bautzen",
-      "date": "2026-12-19",
-      "league": "GERMANY: Oberliga NOFV- Sud",
-      "market": "Over/Under",
-      "pick": "Over 2.5",
-      "confidence_pct": 76.9,
-      "confidence_label": "High",
-      "tier": "Solid",
-      "xg_home": 2.33,
-      "xg_away": 1.72,
-      "stake_pct": "0.1% @ 2.0",
-      "ev_per_dollar": "+53.8c/$  ·  Edge +53.8%",
-      "has_weak_flag": false,
-      "has_thin_data": false,
-      "profile_checks": "Profile: 17/15 checks passed",
-      "notes": [],
-      "reject_reason": null
-    },
-    {
       "fixture": "Auerbach vs Halle",
       "date": "2026-12-19",
       "league": "GERMANY: Oberliga NOFV- Sud",
@@ -239,6 +220,25 @@
       "xg_away": 1.93,
       "stake_pct": "0.1% @ 2.0",
       "ev_per_dollar": "+62.8c/$  ·  Edge +62.8%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 17/15 checks passed",
+      "notes": [],
+      "reject_reason": null
+    },
+    {
+      "fixture": "Eilenburg vs Bautzen",
+      "date": "2026-12-19",
+      "league": "GERMANY: Oberliga NOFV- Sud",
+      "market": "Over/Under",
+      "pick": "Over 2.5",
+      "confidence_pct": 76.9,
+      "confidence_label": "High",
+      "tier": "Solid",
+      "xg_home": 2.33,
+      "xg_away": 1.72,
+      "stake_pct": "0.1% @ 2.0",
+      "ev_per_dollar": "+53.8c/$  ·  Edge +53.8%",
       "has_weak_flag": false,
       "has_thin_data": false,
       "profile_checks": "Profile: 17/15 checks passed",
@@ -328,27 +328,6 @@
       "reject_reason": null
     },
     {
-      "fixture": "Almere City vs Vitesse",
-      "date": "2026-12-19",
-      "league": "NETHERLANDS: Eerste Divisie",
-      "market": "Over/Under",
-      "pick": "Over 2.5",
-      "confidence_pct": 71.3,
-      "confidence_label": "High",
-      "tier": "Solid",
-      "xg_home": 2.16,
-      "xg_away": 1.53,
-      "stake_pct": "0.1% @ 2.0",
-      "ev_per_dollar": "+42.6c/$  ·  Edge +42.6%",
-      "has_weak_flag": false,
-      "has_thin_data": false,
-      "profile_checks": "Profile: 14/15 checks passed",
-      "notes": [
-        "Missed: Away over 2.5 (last 6) (2/6); Away total goals (last 6) (13) (+1 more)"
-      ],
-      "reject_reason": null
-    },
-    {
       "fixture": "Venlo vs Jong Utrecht",
       "date": "2026-12-19",
       "league": "NETHERLANDS: Eerste Divisie",
@@ -366,6 +345,27 @@
       "profile_checks": "Profile: 17/15 checks passed",
       "notes": [
         "Missed: Home over 2.5 (last 6) (3/6)"
+      ],
+      "reject_reason": null
+    },
+    {
+      "fixture": "Almere City vs Vitesse",
+      "date": "2026-12-19",
+      "league": "NETHERLANDS: Eerste Divisie",
+      "market": "Over/Under",
+      "pick": "Over 2.5",
+      "confidence_pct": 71.3,
+      "confidence_label": "High",
+      "tier": "Solid",
+      "xg_home": 2.16,
+      "xg_away": 1.53,
+      "stake_pct": "0.1% @ 2.0",
+      "ev_per_dollar": "+42.6c/$  ·  Edge +42.6%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 14/15 checks passed",
+      "notes": [
+        "Missed: Away over 2.5 (last 6) (2/6); Away total goals (last 6) (13) (+1 more)"
       ],
       "reject_reason": null
     },
@@ -410,25 +410,6 @@
       "reject_reason": null
     },
     {
-      "fixture": "Forres Mechanics vs Nairn County",
-      "date": "2026-12-19",
-      "league": "SCOTLAND: Highland League",
-      "market": "Over/Under",
-      "pick": "Over 2.5",
-      "confidence_pct": 83.9,
-      "confidence_label": "High",
-      "tier": "Solid",
-      "xg_home": 2.25,
-      "xg_away": 2.37,
-      "stake_pct": "0.1% @ 2.0",
-      "ev_per_dollar": "+67.8c/$  ·  Edge +67.8%",
-      "has_weak_flag": false,
-      "has_thin_data": false,
-      "profile_checks": "Profile: 18/15 checks passed",
-      "notes": [],
-      "reject_reason": null
-    },
-    {
       "fixture": "Buckie Thistle vs Strathspey Thistle",
       "date": "2026-12-19",
       "league": "SCOTLAND: Highland League",
@@ -466,6 +447,25 @@
       "notes": [
         "Missed: Home goal volume (last 6) (scored 9, opp conceded 6); Home over 2.5 (last 6) (3/6)"
       ],
+      "reject_reason": null
+    },
+    {
+      "fixture": "Forres Mechanics vs Nairn County",
+      "date": "2026-12-19",
+      "league": "SCOTLAND: Highland League",
+      "market": "Over/Under",
+      "pick": "Over 2.5",
+      "confidence_pct": 83.9,
+      "confidence_label": "High",
+      "tier": "Solid",
+      "xg_home": 2.25,
+      "xg_away": 2.37,
+      "stake_pct": "0.1% @ 2.0",
+      "ev_per_dollar": "+67.8c/$  ·  Edge +67.8%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 18/15 checks passed",
+      "notes": [],
       "reject_reason": null
     },
     {
@@ -732,25 +732,6 @@
       "reject_reason": null
     },
     {
-      "fixture": "Pontardawe vs Aberystwyth",
-      "date": "2026-12-19",
-      "league": "WALES: Cymru South",
-      "market": "Over/Under",
-      "pick": "Over 2.5",
-      "confidence_pct": 81.4,
-      "confidence_label": "High",
-      "tier": "Solid",
-      "xg_home": 1.76,
-      "xg_away": 2.63,
-      "stake_pct": "0.1% @ 2.0",
-      "ev_per_dollar": "+62.8c/$  ·  Edge +62.8%",
-      "has_weak_flag": false,
-      "has_thin_data": false,
-      "profile_checks": "Profile: 18/15 checks passed",
-      "notes": [],
-      "reject_reason": null
-    },
-    {
       "fixture": "Thep Can Tho vs Hue",
       "date": "2026-12-19",
       "league": "VIETNAM: V.League 2",
@@ -769,6 +750,25 @@
       "notes": [
         "Missed: Away goal volume (last 6) (scored 5, opp conceded 6)"
       ],
+      "reject_reason": null
+    },
+    {
+      "fixture": "Pontardawe vs Aberystwyth",
+      "date": "2026-12-19",
+      "league": "WALES: Cymru South",
+      "market": "Over/Under",
+      "pick": "Over 2.5",
+      "confidence_pct": 81.4,
+      "confidence_label": "High",
+      "tier": "Solid",
+      "xg_home": 1.76,
+      "xg_away": 2.63,
+      "stake_pct": "0.1% @ 2.0",
+      "ev_per_dollar": "+62.8c/$  ·  Edge +62.8%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 18/15 checks passed",
+      "notes": [],
       "reject_reason": null
     },
     {
@@ -1789,27 +1789,6 @@
       "reject_reason": "tier Watchlist"
     },
     {
-      "fixture": "AC Taipei W vs Hualien W",
-      "date": "2026-12-19",
-      "league": "TAIWAN: Mulan Football League Women",
-      "market": "Home Win",
-      "pick": "Home Win",
-      "confidence_pct": 90.4,
-      "confidence_label": "High",
-      "tier": "Watchlist",
-      "xg_home": null,
-      "xg_away": null,
-      "stake_pct": "0.0% @ 2.8",
-      "ev_per_dollar": "+153.1c/$  ·  Edge +153.1%",
-      "has_weak_flag": false,
-      "has_thin_data": false,
-      "profile_checks": "Profile: 11/11 checks passed",
-      "notes": [
-        "H2H note: Away defence gate: venue_4/4 (PASS)"
-      ],
-      "reject_reason": "tier Watchlist"
-    },
-    {
       "fixture": "Vibonese vs Enna",
       "date": "2026-12-20",
       "league": "ITALY: Serie D - Group I",
@@ -2368,6 +2347,28 @@
         "Missed: Away goals conceded (6 < 8)"
       ],
       "reject_reason": "tier Watchlist"
+    },
+    {
+      "fixture": "Svay Rieng vs Kirivong Sok Sen Chey",
+      "date": "2026-12-20",
+      "league": "CAMBODIA: CPL",
+      "market": "Home Win",
+      "pick": "Home Win",
+      "confidence_pct": 86.8,
+      "confidence_label": "High",
+      "tier": "Watchlist",
+      "xg_home": null,
+      "xg_away": null,
+      "stake_pct": "0.0% @ 2.8",
+      "ev_per_dollar": "+143.0c/$  ·  Edge +143.0%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 10/11 checks passed",
+      "notes": [
+        "H2H note: Away defence gate: venue_5/5 (PASS)",
+        "Missed: Home recent form (1/2 < 2)"
+      ],
+      "reject_reason": "outside publish window (2026-12-20)"
     }
   ]
 }
