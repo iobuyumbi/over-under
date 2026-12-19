@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T09:00:09",
+  "updated": "2026-12-19T05:13:06",
   "picks": [
     {
       "date": "2026-12-05",
@@ -5928,6 +5928,30 @@
       "source": "TotalCorner",
       "confidence": 87.1,
       "site": "scored 5 in a row"
+    },
+    {
+      "date": "2026-12-19",
+      "home": "B Munich",
+      "away": "W Bremen",
+      "league": "German Bundesliga",
+      "market": "oo05",
+      "side": "home",
+      "pick_text": "Home to Score",
+      "source": "TotalCorner",
+      "confidence": 90.8,
+      "site": "scored 5 in a row + opp conceded 5 in a row"
+    },
+    {
+      "date": "2026-12-19",
+      "home": "Penybont",
+      "away": "Holywell Town",
+      "league": "Welsh Premier",
+      "market": "home_win",
+      "side": "",
+      "pick_text": "Home Win",
+      "source": "Forebet/Statarea",
+      "confidence": 95.3,
+      "site": "FB 90%✅  SA ❔"
     }
   ]
 }
