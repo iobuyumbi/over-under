@@ -972,6 +972,54 @@ class HomeWinCupDropTests(unittest.TestCase):
         self.assertEqual(data["tier"], "qualified")
 
 
+class TeamScoreCupDropTests(unittest.TestCase):
+    """Cup/European fixtures are hard-dropped from team-to-score (oo05)."""
+
+    def _run(self, league):
+        import oo05_soccerbase as oo05
+
+        form = [(1, 0)] * 8
+        overall = [(1, 0)] * 12
+        with patch.multiple(
+            oo05,
+            get_team_form=Mock(return_value=form),
+            get_team_overall_form=Mock(return_value=overall),
+            apply_algorithm=Mock(return_value=(["a"] * 8, [], {}, True)),
+            check_streak_gate=Mock(return_value=(True, "streak ok", None, None)),
+            check_defence_gate=Mock(return_value=(True, "def ok", False)),
+            get_team_xg=Mock(return_value=1.6),
+            calculate_poisson_team_over05=Mock(return_value=80.0),
+            data_volume_penalty=Mock(return_value=1.0),
+            _early_season_penalty=Mock(return_value=1.0),
+            compute_confidence_score=Mock(return_value=0.9),
+            tier_from_confidence=Mock(return_value="qualified"),
+            calculate_kelly=Mock(return_value=0.0),
+            _h2h_shutout_bogey_veto=Mock(return_value=(False, None, "")),
+            _combined_mutual_cold_start_veto=Mock(return_value=(False, "")),
+            _scoring_drought_veto=Mock(return_value=(False, "")),
+            _opponent_defensive_wall_veto=Mock(return_value=(False, "")),
+            _derby_veto=Mock(return_value=(False, "")),
+        ):
+            match = {"league": league, "home": "H", "away": "A",
+                     "home_team_id": 1, "away_team_id": 2}
+            return oo05.process_single_match(match, "2026-12-19")["data"]
+
+    def test_cup_tie_is_dropped(self):
+        import oo05_soccerbase
+
+        self.assertTrue(oo05_soccerbase.OO05_DROP_CUP_COMPETITIONS)
+        data = self._run("FA Cup")
+        self.assertTrue(data["cup_dropped"])
+        self.assertIsNone(data["home_team_goals"]["tier"])
+        self.assertIsNone(data["away_team_goals"]["tier"])
+
+    def test_domestic_tie_is_kept(self):
+        data = self._run("Premier League")
+        self.assertFalse(data["cup_dropped"])
+        self.assertEqual(data["home_team_goals"]["tier"], "qualified")
+        self.assertEqual(data["away_team_goals"]["tier"], "qualified")
+
+
 class BasketballHomeWinBlockTests(unittest.TestCase):
     """Basketball home-win blocks are their own list, kept apart from football."""
 

@@ -316,6 +316,17 @@ OO05_WEAK_ROI_KEYWORDS = (
 )
 OO05_WEAK_ROI_MULTIPLIER = 0.85
 
+# Cup / European ties are also weaker for team-to-score: often two-legged,
+# rotated or a quality mismatch, which blunts the "team scores" edge. Settled
+# cup picks over 2026-12-08..19 hit ~71% vs ~81% domestically (12/15-19: 63%
+# vs 84%). Hard-drop them like Home Win; set False to restore the old
+# behaviour (cups were not specially treated before, only generic weak-ROI).
+OO05_CUP_COMPETITION_KEYWORDS = (
+    "cup", "copa", "coupe", "trophy", "pokal",
+    "europa", "conference league", "champions league",
+)
+OO05_DROP_CUP_COMPETITIONS = True
+
 OO05_WEIGHT_RULES = 0.45
 OO05_WEIGHT_MODEL = 0.35
 OO05_WEIGHT_EDGE = 0.20

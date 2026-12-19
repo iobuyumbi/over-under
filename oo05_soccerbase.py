@@ -65,6 +65,8 @@ from config import (
     # OO.5 weak ROI
     OO05_WEAK_ROI_KEYWORDS,
     OO05_WEAK_ROI_MULTIPLIER,
+    OO05_CUP_COMPETITION_KEYWORDS,
+    OO05_DROP_CUP_COMPETITIONS,
 
     # OO.5 tiers / weights
     OO05_WEIGHT_RULES,
@@ -138,6 +140,9 @@ def get_h2h_meetings(home_team_id, away_team_id, target_date_str=None, limit=8):
 
 def _is_weak_roi_league(league_name):
     return _shared_is_weak_roi_league(league_name, OO05_WEAK_ROI_KEYWORDS)
+
+def _is_cup_competition(league_name):
+    return _shared_is_weak_roi_league(league_name, OO05_CUP_COMPETITION_KEYWORDS)
 
 
 # =============================================================================
@@ -555,6 +560,7 @@ def _derby_veto(match):
 def process_single_match(match, target_date, default_odds_home=OO05_DEFAULT_ODDS_HOME, default_odds_away=OO05_DEFAULT_ODDS_AWAY):
     try:
         league_name = match.get("league", "")
+        cup_drop = OO05_DROP_CUP_COMPETITIONS and _is_cup_competition(league_name)
         home_form_20 = get_team_form(match["home_team_id"], True, 20, target_date)
         away_form_20 = get_team_form(match["away_team_id"], False, 20, target_date)
         home_overall_20 = get_team_overall_form(match["home_team_id"], 20, target_date)
@@ -596,6 +602,7 @@ def process_single_match(match, target_date, default_odds_home=OO05_DEFAULT_ODDS
             and home_streak_pass and home_def_pass  # BOTH gates required
             and not home_h2h_veto and not home_cold_veto
             and not home_drought_veto and not home_opp_wall_veto and not derby_veto
+            and not cup_drop
         )
         home_tier = tier_from_confidence(home_conf_score, home_is_perfect, home_streak_label, home_combined_gpg, home_def_elite) if home_qualifies else None
         home_kelly = calculate_kelly(home_prob_pct / 100, default_odds_home, use_half=True) if home_qualifies else 0.0
@@ -629,6 +636,7 @@ def process_single_match(match, target_date, default_odds_home=OO05_DEFAULT_ODDS
             and away_streak_pass and away_def_pass  # BOTH gates required
             and not away_h2h_veto and not away_cold_veto
             and not away_drought_veto and not away_opp_wall_veto and not derby_veto
+            and not cup_drop
         )
         away_tier = tier_from_confidence(away_conf_score, away_is_perfect, away_streak_label, away_combined_gpg, away_def_elite) if away_qualifies else None
         away_kelly = calculate_kelly(away_prob_pct / 100, default_odds_away, use_half=True) if away_qualifies else 0.0
@@ -642,6 +650,7 @@ def process_single_match(match, target_date, default_odds_home=OO05_DEFAULT_ODDS
         if home_drought_veto: home_regressions.append(f"drought ({home_drought_reason})")
         if home_opp_wall_veto: home_regressions.append(f"opp wall ({home_opp_wall_reason})")
         if derby_veto: home_regressions.append(f"derby ({derby_reason})")
+        if cup_drop: home_regressions.append("cup/European competition dropped")
         if home_early_mult < 1.0: home_regressions.append(f"early-season (x{home_early_mult})")
 
         away_regressions = []
@@ -652,12 +661,14 @@ def process_single_match(match, target_date, default_odds_home=OO05_DEFAULT_ODDS
         if away_drought_veto: away_regressions.append(f"drought ({away_drought_reason})")
         if away_opp_wall_veto: away_regressions.append(f"opp wall ({away_opp_wall_reason})")
         if derby_veto: away_regressions.append(f"derby ({derby_reason})")
+        if cup_drop: away_regressions.append("cup/European competition dropped")
         if home_early_mult < 1.0: away_regressions.append(f"early-season (x{home_early_mult})")
 
         return {
             "status": "success",
             "data": {
                 "match": match,
+                "cup_dropped": cup_drop,
                 "home_team_goals": {
                     "score": home_score, "passed": home_passed, "failed": home_failed,
                     "details": home_details, "is_perfect": home_is_perfect,
@@ -885,6 +896,10 @@ def main():
                 if res["status"] == "insufficient": continue
                 if res["status"] == "success":
                     data = res["data"]
+                    # Hard-drop cup/European ties: they must not enter any lane,
+                    # including the weak (watchlist) lane below.
+                    if data.get("cup_dropped"):
+                        continue
                     ht = data["home_team_goals"]["tier"]
                     if ht == "perfect": home_perfect.append(data)
                     elif ht == "qualified": home_qualified.append(data)
