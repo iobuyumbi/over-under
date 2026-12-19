@@ -1078,6 +1078,51 @@ class HomeWinWatchlistGuardTests(unittest.TestCase):
         self.assertEqual(hw.hw_lane_for_pick(self._pick(tier="perfect")), "perfect")
 
 
+class BlockedTeamsReviewTests(unittest.TestCase):
+    """The blocked-teams review releases a club only once it behaves."""
+
+    def _rows(self, picks):
+        import review_blocked_teams as rbt
+
+        return {r["name"]: r for r in rbt.summarize_blocked_teams({"caution": picks})}
+
+    def _pick(self, club, result, score=None, date="2026-12-01"):
+        return {"date": date, "home_team": club, "away_team": "X",
+                "result": result, "final_score": score}
+
+    def test_club_won_half_of_three_is_releasable(self):
+        rows = self._rows([
+            self._pick("Inter", "win", "2-0"),
+            self._pick("Inter", "win", "1-0"),
+            self._pick("Inter", "loss", "0-2"),
+        ])
+        self.assertEqual(rows["Inter"]["settled"], 3)
+        self.assertTrue(rows["Inter"]["release_candidate"])
+
+    def test_club_below_the_settled_floor_is_held(self):
+        rows = self._rows([
+            self._pick("Monaco", "win", "2-0"),
+            self._pick("Monaco", "win", "3-1"),
+        ])
+        self.assertFalse(rows["Monaco"]["release_candidate"])
+
+    def test_club_still_drawing_is_not_released(self):
+        rows = self._rows([
+            self._pick("Real Madrid", "win", "1-0"),
+            self._pick("Real Madrid", "loss", "1-1"),
+            self._pick("Real Madrid", "loss", "2-2"),
+        ])
+        self.assertEqual(rows["Real Madrid"]["draws"], 2)
+        self.assertEqual(rows["Real Madrid"]["losses"], 0)
+        self.assertFalse(rows["Real Madrid"]["release_candidate"])
+
+    def test_pending_results_are_not_settled(self):
+        rows = self._rows([self._pick("Juventus", "pending")])
+        self.assertEqual(rows["Juventus"]["settled"], 0)
+        self.assertEqual(rows["Juventus"]["pending"], 1)
+        self.assertFalse(rows["Juventus"]["release_candidate"])
+
+
 class TeamScoreCupDropTests(unittest.TestCase):
     """Cup/European fixtures are hard-dropped from team-to-score (oo05)."""
 
