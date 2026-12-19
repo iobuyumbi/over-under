@@ -197,12 +197,17 @@ HW_WEAK_ROI_MULTIPLIER = 0.82
 # Cup / European competitions: Home Win is chronically weaker here. All-time
 # settled HW picks split LEAGUE 69.8% (n=225) vs CUP/EURO 56.8% (n=81) — a 13pp
 # gap driven by two-legged ties, rotation and quality mismatches that blunt home
-# advantage (draws inflate ~1.5x). Rather than drop these picks, tax the
-# confidence score so they settle into the Watchlist tier instead of Solid.
+# advantage (draws inflate ~1.5x).
 HW_CUP_COMPETITION_KEYWORDS = (
     "cup", "copa", "coupe", "trophy", "pokal",
     "europa", "conference league", "champions league",
 )
+# 2026-12-19: hard-drop cup/European Home Win picks instead of only taxing them.
+# The 12/01-19 dip was almost entirely cup/European ties (1 win in 11 = 9.1%
+# during 12/15-19) versus ~60% domestically, so these are excluded from every
+# lane (value, watchlist and banker) rather than softened into Watchlist. When
+# False the old behaviour returns: tax the confidence score via HW_CUP_MULTIPLIER.
+HW_DROP_CUP_COMPETITIONS = True
 HW_CUP_MULTIPLIER = 0.85
 HW_REGRESSION_WIN_STREAK = 5
 HW_REGRESSION_PENALTY = 0.08

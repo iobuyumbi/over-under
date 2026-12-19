@@ -46,6 +46,7 @@ from config import (
     HW_WEAK_ROI_LEAGUE_KEYWORDS,
     HW_WEAK_ROI_MULTIPLIER,
     HW_CUP_COMPETITION_KEYWORDS,
+    HW_DROP_CUP_COMPETITIONS,
     HW_CUP_MULTIPLIER,
     HW_REGRESSION_WIN_STREAK,
     HW_REGRESSION_PENALTY,
@@ -887,6 +888,8 @@ def process_single_match(match, target_date, default_odds=2.8):
         away_def_pass, away_def_label = _opponent_concession_gate(away_form, away_overall_10)
 
         weak_league = is_weak_roi_league(league_name, HW_WEAK_ROI_LEAGUE_KEYWORDS)
+        cup_competition = is_weak_roi_league(league_name, HW_CUP_COMPETITION_KEYWORDS)
+        cup_drop = HW_DROP_CUP_COMPETITIONS and cup_competition
         min_score = MAX_HOME_WIN_SCORE - 1 if weak_league else MAX_HOME_WIN_SCORE - 2
 
         # Strong-favourite override: a genuinely dominant home side may skip the
@@ -909,10 +912,10 @@ def process_single_match(match, target_date, default_odds=2.8):
             and not cold_attack_veto
             and not (leaky_hot_veto and not strong_favourite)
             and not road_wins_veto and not non_league_veto and away_def_pass
+            and not cup_drop
         )
 
         league_mult = HW_WEAK_ROI_MULTIPLIER if weak_league else 1.0
-        cup_competition = is_weak_roi_league(league_name, HW_CUP_COMPETITION_KEYWORDS)
         cup_mult = HW_CUP_MULTIPLIER if cup_competition else 1.0
         reg_mult = _hw_regression_penalty(home_form, away_form)
         final_mult = data_mult * league_mult * cup_mult * reg_mult
@@ -930,7 +933,9 @@ def process_single_match(match, target_date, default_odds=2.8):
             kelly_half = 0.0
 
         regressions = []
-        if cup_competition:
+        if cup_drop:
+            regressions.append("cup/European competition dropped")
+        elif cup_competition:
             regressions.append("cup/European home edge tax")
         if reg_mult < 1.0:
             regressions.append("home win streak")
@@ -1004,6 +1009,7 @@ def process_single_match(match, target_date, default_odds=2.8):
                 "weak_league_mult": round(league_mult, 2),
                 "cup_competition": cup_competition,
                 "cup_competition_mult": round(cup_mult, 2),
+                "cup_dropped": cup_drop,
                 "regression_mult": round(reg_mult, 2),
                 "min_score_threshold": min_score,
                 "effective_min_score": effective_min_score,
@@ -1388,6 +1394,10 @@ def main():
                     pass
                 elif res["status"] == "success":
                     data = res["data"]
+                    # Hard-drop cup/European ties: they must not enter any lane,
+                    # including the separate banker lane below.
+                    if data.get("cup_dropped"):
+                        continue
                     tier = data.get("tier")
                     prob = (data.get("model") or {}).get("home_win_prob") or 0
                     if tier == "perfect":

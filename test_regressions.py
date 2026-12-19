@@ -5,7 +5,7 @@ import os
 import tempfile
 import unittest
 from datetime import datetime, timedelta
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import backtest_shot_luck
 import basketball_data
@@ -914,6 +914,62 @@ class HomeWinTeamBlockTests(unittest.TestCase):
             [clean], [], [], ["2026-12-20"], 1000, {},
             include_yesterday=False, include_header=False, include_footer=False)
         self.assertNotIn("Caution", report2)
+
+
+class HomeWinCupDropTests(unittest.TestCase):
+    """Cup/European Home Win fixtures are hard-dropped from every lane."""
+
+    def _run(self, league):
+        import home_win_soccerbase as hw
+
+        forms = [{"result": "W"}] * 6
+        with patch.multiple(
+            hw,
+            get_team_form=Mock(return_value=forms),
+            get_team_overall_form=Mock(return_value=forms),
+            hw_data_volume_penalty=Mock(return_value=1.0),
+            apply_home_win_algorithm=Mock(return_value=(["a"] * 10, [], {}, False)),
+            get_team_strength=Mock(return_value=5.0),
+            calculate_home_win_prob=Mock(return_value=70),
+            get_confidence=Mock(return_value="HIGH"),
+            hw_model_gate_passes=Mock(return_value=True),
+            _h2h_home_win_blocked=Mock(return_value=(False, [], "")),
+            _away_strength_veto=Mock(return_value=(False, "")),
+            _draw_risk_veto=Mock(return_value=(False, "")),
+            _home_draw_streak_veto=Mock(return_value=(False, "")),
+            _away_clean_sheet_streak_veto=Mock(return_value=(False, "")),
+            _last_home_match_veto=Mock(return_value=(False, "")),
+            _overall_form_symmetry_veto=Mock(return_value=(False, "")),
+            _cold_home_attack_away_pocket_veto=Mock(return_value=(False, "")),
+            _leaky_home_hot_away_shootout_veto=Mock(return_value=(False, "")),
+            _away_recent_road_wins_veto=Mock(return_value=(False, "")),
+            non_league_reliability_veto=Mock(return_value=(False, "")),
+            _opponent_concession_gate=Mock(return_value=(True, "ok")),
+            hw_compute_confidence_score=Mock(return_value=0.9),
+            hw_tier_from_confidence=Mock(return_value="qualified"),
+            calculate_kelly=Mock(return_value=0.0),
+            is_weak_roi_league=Mock(
+                side_effect=lambda name, kws: (
+                    kws is hw.HW_CUP_COMPETITION_KEYWORDS
+                    and any(k in name.lower() for k in kws)
+                )),
+        ):
+            match = {"league": league, "home_team": "H", "away_team": "A",
+                     "home_team_id": 1, "away_team_id": 2}
+            return hw.process_single_match(match, "2026-12-19")["data"]
+
+    def test_cup_tie_is_dropped(self):
+        import home_win_soccerbase
+
+        self.assertTrue(home_win_soccerbase.HW_DROP_CUP_COMPETITIONS)
+        data = self._run("FA Cup")
+        self.assertTrue(data["cup_dropped"])
+        self.assertIsNone(data["tier"])
+
+    def test_domestic_tie_is_kept(self):
+        data = self._run("Premier League")
+        self.assertFalse(data["cup_dropped"])
+        self.assertEqual(data["tier"], "qualified")
 
 
 class BasketballHomeWinBlockTests(unittest.TestCase):
