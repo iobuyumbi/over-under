@@ -37,13 +37,13 @@
     ]
   },
   "counts": {
-    "parsed": 416,
-    "accepted": 63,
-    "rejected": 353,
+    "parsed": 302,
+    "accepted": 62,
+    "rejected": 240,
     "accepted_by_market": {
       "Over/Under": 41,
       "BTTS": 13,
-      "Home Win": 9
+      "Home Win": 8
     }
   },
   "accepted": [
@@ -147,25 +147,6 @@
       "reject_reason": null
     },
     {
-      "fixture": "Elversberg vs Hamburger SV",
-      "date": "2026-12-19",
-      "league": "GERMANY: Bundesliga",
-      "market": "Over/Under",
-      "pick": "Over 2.5",
-      "confidence_pct": 76.0,
-      "confidence_label": "High",
-      "tier": "Solid",
-      "xg_home": 2.39,
-      "xg_away": 1.6,
-      "stake_pct": "0.1% @ 2.0",
-      "ev_per_dollar": "+52.0c/$  ·  Edge +52.0%",
-      "has_weak_flag": false,
-      "has_thin_data": false,
-      "profile_checks": "Profile: 18/15 checks passed",
-      "notes": [],
-      "reject_reason": null
-    },
-    {
       "fixture": "Mainz vs FC Koln",
       "date": "2026-12-19",
       "league": "GERMANY: Bundesliga",
@@ -184,6 +165,25 @@
       "notes": [
         "Missed: Away over 2.5 (last 3) (1/3); Away over 2.5 (last 6) (2/6)"
       ],
+      "reject_reason": null
+    },
+    {
+      "fixture": "Elversberg vs Hamburger SV",
+      "date": "2026-12-19",
+      "league": "GERMANY: Bundesliga",
+      "market": "Over/Under",
+      "pick": "Over 2.5",
+      "confidence_pct": 76.0,
+      "confidence_label": "High",
+      "tier": "Solid",
+      "xg_home": 2.39,
+      "xg_away": 1.6,
+      "stake_pct": "0.1% @ 2.0",
+      "ev_per_dollar": "+52.0c/$  ·  Edge +52.0%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 18/15 checks passed",
+      "notes": [],
       "reject_reason": null
     },
     {
@@ -732,6 +732,25 @@
       "reject_reason": null
     },
     {
+      "fixture": "Pontardawe vs Aberystwyth",
+      "date": "2026-12-19",
+      "league": "WALES: Cymru South",
+      "market": "Over/Under",
+      "pick": "Over 2.5",
+      "confidence_pct": 81.4,
+      "confidence_label": "High",
+      "tier": "Solid",
+      "xg_home": 1.76,
+      "xg_away": 2.63,
+      "stake_pct": "0.1% @ 2.0",
+      "ev_per_dollar": "+62.8c/$  ·  Edge +62.8%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 18/15 checks passed",
+      "notes": [],
+      "reject_reason": null
+    },
+    {
       "fixture": "Thep Can Tho vs Hue",
       "date": "2026-12-19",
       "league": "VIETNAM: V.League 2",
@@ -750,25 +769,6 @@
       "notes": [
         "Missed: Away goal volume (last 6) (scored 5, opp conceded 6)"
       ],
-      "reject_reason": null
-    },
-    {
-      "fixture": "Pontardawe vs Aberystwyth",
-      "date": "2026-12-19",
-      "league": "WALES: Cymru South",
-      "market": "Over/Under",
-      "pick": "Over 2.5",
-      "confidence_pct": 81.4,
-      "confidence_label": "High",
-      "tier": "Solid",
-      "xg_home": 1.76,
-      "xg_away": 2.63,
-      "stake_pct": "0.1% @ 2.0",
-      "ev_per_dollar": "+62.8c/$  ·  Edge +62.8%",
-      "has_weak_flag": false,
-      "has_thin_data": false,
-      "profile_checks": "Profile: 18/15 checks passed",
-      "notes": [],
       "reject_reason": null
     },
     {
@@ -1184,28 +1184,6 @@
       "reject_reason": null
     },
     {
-      "fixture": "Hapoel Tel Aviv vs Hapoel Haifa",
-      "date": "2026-12-19",
-      "league": "ISRAEL: Ligat ha'Al",
-      "market": "Home Win",
-      "pick": "Home Win",
-      "confidence_pct": 86.0,
-      "confidence_label": "High",
-      "tier": "Solid",
-      "xg_home": null,
-      "xg_away": null,
-      "stake_pct": "0.5% @ 2.8",
-      "ev_per_dollar": "+140.8c/$  ·  Edge +140.8%",
-      "has_weak_flag": false,
-      "has_thin_data": false,
-      "profile_checks": "Profile: 9/11 checks passed",
-      "notes": [
-        "H2H note: Away defence gate: venue_5/5 (PASS)",
-        "Missed: Away goals scored (6 > 4); Home overall form (5) (2W-2L in 5)"
-      ],
-      "reject_reason": null
-    },
-    {
       "fixture": "Hapoel Mahane Yehuda vs Nordia Jerusalem",
       "date": "2026-12-19",
       "league": "ISRAEL: Liga Alef South",
@@ -1557,72 +1535,6 @@
       "reject_reason": "outside publish window (2026-12-22)"
     },
     {
-      "fixture": "VC Warriors vs KAC Soccer",
-      "date": "2026-12-19",
-      "league": "GHANA: Division One League",
-      "market": "Home Win",
-      "pick": "Home Win",
-      "confidence_pct": 93.1,
-      "confidence_label": "High",
-      "tier": "Watchlist",
-      "xg_home": null,
-      "xg_away": null,
-      "stake_pct": "0.0% @ 2.8",
-      "ev_per_dollar": "+160.7c/$  ·  Edge +160.7%",
-      "has_weak_flag": false,
-      "has_thin_data": false,
-      "profile_checks": "Profile: 10/11 checks passed",
-      "notes": [
-        "H2H note: Away defence gate: venue_5/5 (PASS)",
-        "Missed: Home overall form (5) (2W-3L in 5)"
-      ],
-      "reject_reason": "tier Watchlist"
-    },
-    {
-      "fixture": "San Miguel vs UD Playas de Sotavento",
-      "date": "2026-12-19",
-      "league": "SPAIN: Tercera RFEF - Group 12",
-      "market": "Home Win",
-      "pick": "Home Win",
-      "confidence_pct": 93.1,
-      "confidence_label": "High",
-      "tier": "Watchlist",
-      "xg_home": null,
-      "xg_away": null,
-      "stake_pct": "0.0% @ 2.8",
-      "ev_per_dollar": "+160.7c/$  ·  Edge +160.7%",
-      "has_weak_flag": false,
-      "has_thin_data": false,
-      "profile_checks": "Profile: 9/11 checks passed",
-      "notes": [
-        "H2H note: Away defence gate: venue_5/5 (PASS)",
-        "Missed: Away goals scored (6 > 5); Away overall form (5) (3W-1L in 5)"
-      ],
-      "reject_reason": "tier Watchlist"
-    },
-    {
-      "fixture": "Al Hilal Omdurman II vs Al Rabita Alsaleem",
-      "date": "2026-12-21",
-      "league": "SUDAN: Premier League",
-      "market": "Home Win",
-      "pick": "Home Win",
-      "confidence_pct": 93.1,
-      "confidence_label": "High",
-      "tier": "Watchlist",
-      "xg_home": null,
-      "xg_away": null,
-      "stake_pct": "0.0% @ 2.8",
-      "ev_per_dollar": "+160.7c/$  ·  Edge +160.7%",
-      "has_weak_flag": false,
-      "has_thin_data": false,
-      "profile_checks": "Profile: 10/11 checks passed",
-      "notes": [
-        "H2H note: Away defence gate: best_v2/3_o3/5 (FAIL)",
-        "Missed: Away goals scored (3 > 2)"
-      ],
-      "reject_reason": "outside publish window (2026-12-21)"
-    },
-    {
       "fixture": "SDS vs Deportrio",
       "date": "2026-12-21",
       "league": "ENGLAND: Baller League - UK",
@@ -1678,28 +1590,6 @@
       "profile_checks": "Profile: 17/15 checks passed",
       "notes": [
         "Missed: Overall goal activity (6) (neither team had activity in all available: 6/6)"
-      ],
-      "reject_reason": "outside publish window (2026-12-20)"
-    },
-    {
-      "fixture": "Panathinaikos vs Iraklis 1908",
-      "date": "2026-12-20",
-      "league": "GREECE: Super League",
-      "market": "Home Win",
-      "pick": "Home Win",
-      "confidence_pct": 91.5,
-      "confidence_label": "High",
-      "tier": "Watchlist",
-      "xg_home": null,
-      "xg_away": null,
-      "stake_pct": "0.0% @ 2.8",
-      "ev_per_dollar": "+156.2c/$  ·  Edge +156.2%",
-      "has_weak_flag": false,
-      "has_thin_data": false,
-      "profile_checks": "Profile: 10/11 checks passed",
-      "notes": [
-        "H2H note: Away defence gate: venue_4/5 (PASS)",
-        "Missed: Away goals scored (6 > 5)"
       ],
       "reject_reason": "outside publish window (2026-12-20)"
     },
@@ -1767,28 +1657,6 @@
       "reject_reason": "outside publish window (2026-12-20)"
     },
     {
-      "fixture": "Eibar C vs Amurrio Club",
-      "date": "2026-12-19",
-      "league": "SPAIN: Tercera RFEF - Group 4",
-      "market": "Home Win",
-      "pick": "Home Win",
-      "confidence_pct": 90.8,
-      "confidence_label": "High",
-      "tier": "Watchlist",
-      "xg_home": null,
-      "xg_away": null,
-      "stake_pct": "0.0% @ 2.8",
-      "ev_per_dollar": "+154.2c/$  ·  Edge +154.2%",
-      "has_weak_flag": false,
-      "has_thin_data": false,
-      "profile_checks": "Profile: 10/11 checks passed",
-      "notes": [
-        "H2H note: Away defence gate: venue_5/5 (PASS)",
-        "Missed: Home goals conceded (6 > 4)"
-      ],
-      "reject_reason": "tier Watchlist"
-    },
-    {
       "fixture": "Vibonese vs Enna",
       "date": "2026-12-20",
       "league": "ITALY: Serie D - Group I",
@@ -1854,28 +1722,6 @@
       "reject_reason": "outside publish window (2026-12-20)"
     },
     {
-      "fixture": "Adamawa Utd vs Gombe",
-      "date": "2026-12-19",
-      "league": "NIGERIA: NNL",
-      "market": "Home Win",
-      "pick": "Home Win",
-      "confidence_pct": 89.8,
-      "confidence_label": "High",
-      "tier": "Watchlist",
-      "xg_home": null,
-      "xg_away": null,
-      "stake_pct": "0.0% @ 2.8",
-      "ev_per_dollar": "+151.4c/$  ·  Edge +151.4%",
-      "has_weak_flag": false,
-      "has_thin_data": false,
-      "profile_checks": "Profile: 9/11 checks passed",
-      "notes": [
-        "H2H note: Away defence gate: venue_4/5 (PASS)",
-        "Missed: Away goals conceded (6 < 8); Home overall form (5) (2W-3L in 5)"
-      ],
-      "reject_reason": "tier Watchlist"
-    },
-    {
       "fixture": "Ethnikos Neou vs Iraklis Larissa",
       "date": "2026-12-20",
       "league": "GREECE: Gamma Ethniki - Group 4",
@@ -1895,28 +1741,6 @@
         "H2H note: Away defence gate: venue_5/5 (PASS)"
       ],
       "reject_reason": "outside publish window (2026-12-20)"
-    },
-    {
-      "fixture": "Derio vs Erandio",
-      "date": "2026-12-19",
-      "league": "SPAIN: Tercera RFEF - Group 4",
-      "market": "Home Win",
-      "pick": "Home Win",
-      "confidence_pct": 89.1,
-      "confidence_label": "High",
-      "tier": "Watchlist",
-      "xg_home": null,
-      "xg_away": null,
-      "stake_pct": "0.0% @ 2.8",
-      "ev_per_dollar": "+149.5c/$  ·  Edge +149.5%",
-      "has_weak_flag": false,
-      "has_thin_data": false,
-      "profile_checks": "Profile: 9/11 checks passed",
-      "notes": [
-        "H2H note: Away defence gate: venue_5/5 (PASS)",
-        "Missed: Away goals scored (6 > 4); Home overall form (5) (2W-2L in 5)"
-      ],
-      "reject_reason": "tier Watchlist"
     },
     {
       "fixture": "Kara Gostar vs Novin Ahvaz",
@@ -1958,28 +1782,6 @@
         "Missed: Home overall form (5) (2W-2L in 5)"
       ],
       "reject_reason": "outside publish window (2026-12-20)"
-    },
-    {
-      "fixture": "Aliaga vs Hatayspor",
-      "date": "2026-12-19",
-      "league": "TURKEY: 2. Lig White Group",
-      "market": "Home Win",
-      "pick": "Home Win",
-      "confidence_pct": 88.5,
-      "confidence_label": "High",
-      "tier": "Watchlist",
-      "xg_home": null,
-      "xg_away": null,
-      "stake_pct": "0.0% @ 2.8",
-      "ev_per_dollar": "+147.8c/$  ·  Edge +147.8%",
-      "has_weak_flag": false,
-      "has_thin_data": false,
-      "profile_checks": "Profile: 10/11 checks passed",
-      "notes": [
-        "H2H note: Away defence gate: venue_5/5 (PASS)",
-        "Missed: Home overall form (5) (2W-3L in 5)"
-      ],
-      "reject_reason": "tier Watchlist"
     },
     {
       "fixture": "Egnatia vs Dinamo City",
@@ -2195,50 +1997,6 @@
       "reject_reason": "outside publish window (2026-12-20)"
     },
     {
-      "fixture": "Arsenal Sarandi vs Deportivo Camioneros",
-      "date": "2026-12-20",
-      "league": "ARGENTINA: Primera B - Promotion - Play Offs",
-      "market": "Home Win",
-      "pick": "Home Win",
-      "confidence_pct": 87.8,
-      "confidence_label": "High",
-      "tier": "Watchlist",
-      "xg_home": null,
-      "xg_away": null,
-      "stake_pct": "0.0% @ 2.8",
-      "ev_per_dollar": "+145.8c/$  ·  Edge +145.8%",
-      "has_weak_flag": false,
-      "has_thin_data": false,
-      "profile_checks": "Profile: 9/11 checks passed",
-      "notes": [
-        "H2H note: Away defence gate: venue_4/5 (PASS)",
-        "Missed: Away goals conceded (7 < 8); Away overall form (5) (3W-1L in 5)"
-      ],
-      "reject_reason": "outside publish window (2026-12-20)"
-    },
-    {
-      "fixture": "Arsenal Sarandi vs Deportivo Camioneros",
-      "date": "2026-12-21",
-      "league": "ARGENTINA: Primera B - Promotion - Play Offs",
-      "market": "Home Win",
-      "pick": "Home Win",
-      "confidence_pct": 87.8,
-      "confidence_label": "High",
-      "tier": "Watchlist",
-      "xg_home": null,
-      "xg_away": null,
-      "stake_pct": "0.0% @ 2.8",
-      "ev_per_dollar": "+145.8c/$  ·  Edge +145.8%",
-      "has_weak_flag": false,
-      "has_thin_data": false,
-      "profile_checks": "Profile: 9/11 checks passed",
-      "notes": [
-        "H2H note: Away defence gate: venue_4/5 (PASS)",
-        "Missed: Away goals conceded (7 < 8); Away overall form (5) (3W-1L in 5)"
-      ],
-      "reject_reason": "outside publish window (2026-12-21)"
-    },
-    {
       "fixture": "Cavaliers vs Pantheres",
       "date": "2026-12-20",
       "league": "BENIN: Ligue 1",
@@ -2261,114 +2019,317 @@
       "reject_reason": "outside publish window (2026-12-20)"
     },
     {
-      "fixture": "AS Biellese vs Sanremese",
+      "fixture": "Teramo vs Recanatese",
       "date": "2026-12-20",
-      "league": "ITALY: Serie D - Group A",
+      "league": "ITALY: Serie D - Group F",
       "market": "Home Win",
       "pick": "Home Win",
-      "confidence_pct": 87.6,
+      "confidence_pct": 86.4,
       "confidence_label": "High",
-      "tier": "Watchlist",
+      "tier": "Solid",
       "xg_home": null,
       "xg_away": null,
-      "stake_pct": "0.0% @ 2.8",
-      "ev_per_dollar": "+145.3c/$  ·  Edge +145.3%",
+      "stake_pct": "0.5% @ 2.8",
+      "ev_per_dollar": "+141.9c/$  ·  Edge +141.9%",
       "has_weak_flag": false,
       "has_thin_data": false,
-      "profile_checks": "Profile: 9/11 checks passed",
+      "profile_checks": "Profile: 10/11 checks passed",
       "notes": [
-        "H2H note: Away defence gate: best_v3/5_o5/10 (FAIL)",
-        "Missed: Away goals conceded (8 < 10); Away goals scored (8 > 5)"
+        "H2H note: Away defence gate: venue_4/5 (PASS)",
+        "Missed: Home goals scored (6 < 8)"
       ],
       "reject_reason": "outside publish window (2026-12-20)"
     },
     {
-      "fixture": "Audace Cerignola vs Bari",
-      "date": "2026-12-19",
-      "league": "ITALY: Serie C - Group C",
+      "fixture": "Msaken vs Sfax Railways",
+      "date": "2026-12-21",
+      "league": "TUNISIA: Ligue 2",
+      "market": "Over/Under",
+      "pick": "Under 2.5",
+      "confidence_pct": 86.2,
+      "confidence_label": "High",
+      "tier": "Solid",
+      "xg_home": 0.68,
+      "xg_away": 0.6,
+      "stake_pct": "1.4% @ 1.85",
+      "ev_per_dollar": "+59.5c/$  ·  Edge +59.5%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 13/12 checks passed",
+      "notes": [],
+      "reject_reason": "outside publish window (2026-12-21)"
+    },
+    {
+      "fixture": "Fakirerpool YMC vs Chattogram",
+      "date": "2026-12-22",
+      "league": "BANGLADESH: Federation Cup",
+      "market": "Over/Under",
+      "pick": "Over 2.5",
+      "confidence_pct": 86.0,
+      "confidence_label": "High",
+      "tier": "Solid",
+      "xg_home": 1.49,
+      "xg_away": 3.34,
+      "stake_pct": "0.1% @ 2.0",
+      "ev_per_dollar": "+72.0c/$  ·  Edge +72.0%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 18/15 checks passed",
+      "notes": [],
+      "reject_reason": "outside publish window (2026-12-22)"
+    },
+    {
+      "fixture": "Basaksehir vs Bursaspor",
+      "date": "2026-12-22",
+      "league": "TURKEY: Turkish Cup - Qualification",
+      "market": "Over/Under",
+      "pick": "Over 2.5",
+      "confidence_pct": 85.1,
+      "confidence_label": "High",
+      "tier": "Solid",
+      "xg_home": 1.59,
+      "xg_away": 3.14,
+      "stake_pct": "0.1% @ 2.0",
+      "ev_per_dollar": "+70.2c/$  ·  Edge +70.2%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 15/15 checks passed",
+      "notes": [
+        "Missed: Away over 2.5 (last 3) (1/3); Away over 2.5 (last 6) (3/6)"
+      ],
+      "reject_reason": "outside publish window (2026-12-22)"
+    },
+    {
+      "fixture": "Al Kuwait vs Al Fahaheel",
+      "date": "2026-12-24",
+      "league": "KUWAIT: Emir Cup",
+      "market": "Over/Under",
+      "pick": "Over 2.5",
+      "confidence_pct": 85.0,
+      "confidence_label": "High",
+      "tier": "Solid",
+      "xg_home": 3.15,
+      "xg_away": 1.57,
+      "stake_pct": "0.1% @ 2.0",
+      "ev_per_dollar": "+70.0c/$  ·  Edge +70.0%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 17/15 checks passed",
+      "notes": [
+        "Missed: Away goal volume (last 6) (scored 9, opp conceded 8)"
+      ],
+      "reject_reason": "outside publish window (2026-12-24)"
+    },
+    {
+      "fixture": "Rivers United vs Enyimba",
+      "date": "2026-12-20",
+      "league": "NIGERIA: NPFL",
       "market": "Home Win",
       "pick": "Home Win",
-      "confidence_pct": 87.3,
+      "confidence_pct": 84.8,
       "confidence_label": "High",
-      "tier": "Watchlist",
+      "tier": "Solid",
       "xg_home": null,
       "xg_away": null,
-      "stake_pct": "0.0% @ 2.8",
-      "ev_per_dollar": "+144.4c/$  ·  Edge +144.4%",
+      "stake_pct": "0.5% @ 2.8",
+      "ev_per_dollar": "+137.4c/$  ·  Edge +137.4%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 10/11 checks passed",
+      "notes": [
+        "H2H note: Away defence gate: venue_4/5 (PASS)",
+        "Missed: Away goals conceded (7 < 8)"
+      ],
+      "reject_reason": "outside publish window (2026-12-20)"
+    },
+    {
+      "fixture": "Al Jabalain vs Al Adalah",
+      "date": "2026-12-19",
+      "league": "UNITED ARAB EMIRATES: Division 1",
+      "market": "Home Win",
+      "pick": "Home Win",
+      "confidence_pct": 84.5,
+      "confidence_label": "High",
+      "tier": "Solid",
+      "xg_home": null,
+      "xg_away": null,
+      "stake_pct": "0.5% @ 2.8",
+      "ev_per_dollar": "+136.6c/$  ·  Edge +136.6%",
       "has_weak_flag": false,
       "has_thin_data": false,
       "profile_checks": "Profile: 9/11 checks passed",
       "notes": [
-        "H2H note: Away defence gate: venue_4/5 (PASS)",
-        "Missed: Away goals scored (8 > 5); Away overall form (5) (2W-0L in 5)"
+        "H2H note: Away defence gate: venue_5/5 (PASS)",
+        "Missed: Away goals scored (9 > 4); Home goals scored (8 < 10)"
       ],
-      "reject_reason": "tier Watchlist"
+      "reject_reason": "confidence 84.5% < 85.0%"
     },
     {
-      "fixture": "Bectero Sasana vs Yapei",
-      "date": "2026-12-19",
+      "fixture": "Olympiacos Piraeus vs Panetolikos",
+      "date": "2026-12-20",
+      "league": "GREECE: Super League",
+      "market": "Home Win",
+      "pick": "Home Win",
+      "confidence_pct": 84.2,
+      "confidence_label": "High",
+      "tier": "Solid",
+      "xg_home": null,
+      "xg_away": null,
+      "stake_pct": "0.5% @ 2.8",
+      "ev_per_dollar": "+135.8c/$  ·  Edge +135.8%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 9/11 checks passed",
+      "notes": [
+        "H2H note: Away defence gate: venue_5/5 (PASS)",
+        "Missed: Home goals conceded (7 > 5); Home recent form (1/2 < 2)"
+      ],
+      "reject_reason": "outside publish window (2026-12-20)"
+    },
+    {
+      "fixture": "Ezulwini vs PPK Professionals",
+      "date": "2026-12-20",
+      "league": "ESWATINI: Swazi MTN Premier League",
+      "market": "Home Win",
+      "pick": "Home Win",
+      "confidence_pct": 83.8,
+      "confidence_label": "High",
+      "tier": "Solid",
+      "xg_home": null,
+      "xg_away": null,
+      "stake_pct": "0.5% @ 2.8",
+      "ev_per_dollar": "+134.6c/$  ·  Edge +134.6%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 10/11 checks passed",
+      "notes": [
+        "H2H note: Away defence gate: venue_4/4 (PASS)",
+        "Missed: Home goals scored (8 < 10)"
+      ],
+      "reject_reason": "outside publish window (2026-12-20)"
+    },
+    {
+      "fixture": "Sporting CP vs Estoril",
+      "date": "2026-12-23",
+      "league": "PORTUGAL: Liga Portugal",
+      "market": "Over/Under",
+      "pick": "Over 2.5",
+      "confidence_pct": 83.4,
+      "confidence_label": "High",
+      "tier": "Solid",
+      "xg_home": 3.46,
+      "xg_away": 1.11,
+      "stake_pct": "0.1% @ 2.0",
+      "ev_per_dollar": "+66.8c/$  ·  Edge +66.8%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 15/15 checks passed",
+      "notes": [
+        "Missed: Away goal volume (last 6) (scored 5, opp conceded 6); Overall goal activity (6) (neither team had activity in all available: 6/6)"
+      ],
+      "reject_reason": "outside publish window (2026-12-23)"
+    },
+    {
+      "fixture": "Maccabi Jaffa vs SC Ashdod",
+      "date": "2026-12-21",
+      "league": "ISRAEL: Leumit League",
+      "market": "Over/Under",
+      "pick": "Over 2.5",
+      "confidence_pct": 82.6,
+      "confidence_label": "High",
+      "tier": "Solid",
+      "xg_home": 1.32,
+      "xg_away": 3.18,
+      "stake_pct": "0.1% @ 2.0",
+      "ev_per_dollar": "+65.2c/$  ·  Edge +65.2%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 16/15 checks passed",
+      "notes": [
+        "Missed: Home BTTS (last 6 home) (2/6); Home over 2.5 (last 6) (3/6)"
+      ],
+      "reject_reason": "outside publish window (2026-12-21)"
+    },
+    {
+      "fixture": "Skyy vs Nations FC",
+      "date": "2026-12-20",
       "league": "GHANA: Division One League",
-      "market": "Home Win",
-      "pick": "Home Win",
-      "confidence_pct": 86.9,
+      "market": "BTTS",
+      "pick": "BTTS No",
+      "confidence_pct": 82.5,
       "confidence_label": "High",
-      "tier": "Watchlist",
-      "xg_home": null,
-      "xg_away": null,
-      "stake_pct": "0.0% @ 2.8",
-      "ev_per_dollar": "+143.3c/$  ·  Edge +143.3%",
+      "tier": "Premium",
+      "xg_home": 0.5,
+      "xg_away": 0.59,
+      "stake_pct": "0.3% @ 1.85",
+      "ev_per_dollar": "",
       "has_weak_flag": false,
       "has_thin_data": false,
-      "profile_checks": "Profile: 10/11 checks passed",
-      "notes": [
-        "H2H note: Away defence gate: venue_5/5 (PASS)",
-        "Missed: Away overall form (5) (4W-1L in 5)"
-      ],
-      "reject_reason": "tier Watchlist"
+      "profile_checks": "",
+      "notes": [],
+      "reject_reason": "outside publish window (2026-12-20)"
     },
     {
-      "fixture": "Olympique Khouribga vs Yacoub El Mansour",
-      "date": "2026-12-19",
-      "league": "MOROCCO: Botola 2",
+      "fixture": "Newcastle Utd U21 vs Bournemouth U21",
+      "date": "2026-12-21",
+      "league": "ENGLAND: Premier League 2",
+      "market": "Over/Under",
+      "pick": "Over 2.5",
+      "confidence_pct": 82.4,
+      "confidence_label": "High",
+      "tier": "Solid",
+      "xg_home": 3.37,
+      "xg_away": 1.11,
+      "stake_pct": "0.1% @ 2.0",
+      "ev_per_dollar": "+64.8c/$  ·  Edge +64.8%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 18/15 checks passed",
+      "notes": [],
+      "reject_reason": "outside publish window (2026-12-21)"
+    },
+    {
+      "fixture": "Al Ittihad Aleppo vs Tishreen",
+      "date": "2026-12-22",
+      "league": "SYRIA: Premier League",
       "market": "Home Win",
       "pick": "Home Win",
-      "confidence_pct": 86.9,
+      "confidence_pct": 82.1,
       "confidence_label": "High",
-      "tier": "Watchlist",
+      "tier": "Premium",
       "xg_home": null,
       "xg_away": null,
-      "stake_pct": "0.0% @ 2.8",
-      "ev_per_dollar": "+143.3c/$  ·  Edge +143.3%",
+      "stake_pct": "0.4% @ 2.8",
+      "ev_per_dollar": "+129.9c/$  ·  Edge +129.9%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 11/11 checks passed",
+      "notes": [
+        "H2H note: Away defence gate: venue_5/5 (PASS)"
+      ],
+      "reject_reason": "outside publish window (2026-12-22)"
+    },
+    {
+      "fixture": "Celtic B vs Gretna 2008",
+      "date": "2026-12-22",
+      "league": "SCOTLAND: Lowland League",
+      "market": "Home Win",
+      "pick": "Home Win",
+      "confidence_pct": 81.9,
+      "confidence_label": "High",
+      "tier": "Solid",
+      "xg_home": null,
+      "xg_away": null,
+      "stake_pct": "0.4% @ 2.8",
+      "ev_per_dollar": "+129.3c/$  ·  Edge +129.3%",
       "has_weak_flag": false,
       "has_thin_data": false,
       "profile_checks": "Profile: 10/11 checks passed",
       "notes": [
         "H2H note: Away defence gate: venue_4/5 (PASS)",
-        "Missed: Away goals conceded (6 < 8)"
+        "Missed: Away goals scored (13 > 5)"
       ],
-      "reject_reason": "tier Watchlist"
-    },
-    {
-      "fixture": "Svay Rieng vs Kirivong Sok Sen Chey",
-      "date": "2026-12-20",
-      "league": "CAMBODIA: CPL",
-      "market": "Home Win",
-      "pick": "Home Win",
-      "confidence_pct": 86.8,
-      "confidence_label": "High",
-      "tier": "Watchlist",
-      "xg_home": null,
-      "xg_away": null,
-      "stake_pct": "0.0% @ 2.8",
-      "ev_per_dollar": "+143.0c/$  ·  Edge +143.0%",
-      "has_weak_flag": false,
-      "has_thin_data": false,
-      "profile_checks": "Profile: 10/11 checks passed",
-      "notes": [
-        "H2H note: Away defence gate: venue_5/5 (PASS)",
-        "Missed: Home recent form (1/2 < 2)"
-      ],
-      "reject_reason": "outside publish window (2026-12-20)"
+      "reject_reason": "outside publish window (2026-12-22)"
     }
   ]
 }

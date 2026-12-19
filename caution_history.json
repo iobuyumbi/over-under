@@ -36,8 +36,44 @@
       "away_team": "Hualien W",
       "confidence": "qualified",
       "prob": 90.4,
+      "result": "loss",
+      "recorded_at": "2026-12-19T13:24:16.681733",
+      "final_score": "0-1",
+      "result_source": "manual",
+      "updated_at": "2026-12-19T20:17:50.153138"
+    },
+    {
+      "date": "2026-12-19",
+      "type": "home_win_caution",
+      "league": "ALBANIA: Kategoria e Par\u00eb",
+      "home_team": "Pogradeci",
+      "away_team": "Korabi Peshkopi",
+      "confidence": "perfect",
+      "prob": 83.7,
       "result": "pending",
-      "recorded_at": "2026-12-19T13:24:16.681733"
+      "recorded_at": "2026-12-19T21:02:42.517151"
+    },
+    {
+      "date": "2026-12-19",
+      "type": "home_win_caution",
+      "league": "ISRAEL: Ligat ha'Al",
+      "home_team": "Hapoel Tel Aviv",
+      "away_team": "Hapoel Haifa",
+      "confidence": "qualified",
+      "prob": 86.0,
+      "result": "pending",
+      "recorded_at": "2026-12-19T21:02:42.517151"
+    },
+    {
+      "date": "2026-12-19",
+      "type": "home_win_caution",
+      "league": "UNITED ARAB EMIRATES: Division 1",
+      "home_team": "Palm City",
+      "away_team": "Al Ittifaq",
+      "confidence": "qualified",
+      "prob": 83.1,
+      "result": "pending",
+      "recorded_at": "2026-12-19T21:02:42.517151"
     }
   ],
   "banker": [
@@ -319,8 +355,11 @@
       "away_team": "Alanyaspor",
       "confidence": "HIGH",
       "prob": 92.5,
-      "result": "pending",
-      "recorded_at": "2026-12-14T11:39:08.126008"
+      "result": "win",
+      "recorded_at": "2026-12-14T11:39:08.126008",
+      "final_score": "2-0",
+      "result_source": "manual",
+      "updated_at": "2026-12-19T20:17:50.173700"
     },
     {
       "date": "2026-12-19",
@@ -2134,8 +2173,11 @@
       "away_team": "Melbourne Victory",
       "confidence": "HIGH",
       "prob": 85.6,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "loss",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "0-0",
+      "result_source": "manual",
+      "updated_at": "2026-12-19T20:17:50.220997"
     },
     {
       "date": "2026-12-19",
@@ -2750,8 +2792,11 @@
       "away_team": "Hualien W",
       "confidence": "HIGH",
       "prob": 91.9,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "loss",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "0-1",
+      "result_source": "manual",
+      "updated_at": "2026-12-19T20:17:50.388135"
     },
     {
       "date": "2026-12-19",
@@ -2816,8 +2861,11 @@
       "away_team": "New England Revolution",
       "confidence": "HIGH",
       "prob": 85.6,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "1-0",
+      "result_source": "manual",
+      "updated_at": "2026-12-19T20:17:50.406323"
     },
     {
       "date": "2026-12-19",
@@ -2827,8 +2875,11 @@
       "away_team": "Hue",
       "confidence": "HIGH",
       "prob": 86.3,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.406344"
+      "result": "loss",
+      "recorded_at": "2026-12-19T06:17:58.406344",
+      "final_score": "2-2",
+      "result_source": "manual",
+      "updated_at": "2026-12-19T20:17:50.408336"
     },
     {
       "date": "2026-12-19",
@@ -2874,5 +2925,6 @@
       "result": "pending",
       "recorded_at": "2026-12-19T10:58:44.423296"
     }
-  ]
+  ],
+  "bb_caution": []
 }
