@@ -357,8 +357,8 @@ def _block_entry_keys(entry):
     return {str(n).strip().lower() for n in names if str(n).strip()}
 
 
-def block_home_win_team(club, reason=None, blocked_on=None, dry_run=False):
-    """Auto-block a club from HOME WIN picks. Idempotent.
+def _block_team_in(list_key, club, reason=None, blocked_on=None, dry_run=False):
+    """Auto-block a club from one market's home-win list. Idempotent.
 
     Auto-blocks carry ``"auto": true`` plus the block date and reason so the
     review can tell them apart from hand-curated blocks. Returns True only when
@@ -369,7 +369,7 @@ def block_home_win_team(club, reason=None, blocked_on=None, dry_run=False):
     if not club:
         return False
     data = _load_raw_blacklist()
-    entries = data.setdefault("blocked_home_win_teams", [])
+    entries = data.setdefault(list_key, [])
     if not isinstance(entries, list):
         return False
     key = club.lower()
@@ -386,26 +386,26 @@ def block_home_win_team(club, reason=None, blocked_on=None, dry_run=False):
     return True
 
 
-def unblock_home_win_team(club, dry_run=False):
-    """Remove a club (matched by name or alias) from blocked_home_win_teams."""
+def _unblock_team_in(list_key, club, dry_run=False):
+    """Remove a club (matched by name or alias) from one market's home-win list."""
     club = (club or "").strip()
     if not club:
         return False
     data = _load_raw_blacklist()
-    entries = data.get("blocked_home_win_teams")
+    entries = data.get(list_key)
     if not isinstance(entries, list):
         return False
     key = club.lower()
     kept = [e for e in entries if key not in _block_entry_keys(e)]
     if len(kept) == len(entries):
         return False
-    data["blocked_home_win_teams"] = kept
+    data[list_key] = kept
     if not dry_run:
         _save_raw_blacklist(data)
     return True
 
 
-def home_win_block_dates():
+def _block_dates_in(list_key):
     """Map each blocked club name/alias (lowercased) to its block date.
 
     Value is ``"YYYY-MM-DD"`` for auto-blocks or None for hand-curated entries
@@ -414,7 +414,7 @@ def home_win_block_dates():
     itself again rather than riding old wins.
     """
     data = _load_raw_blacklist()
-    entries = data.get("blocked_home_win_teams")
+    entries = data.get(list_key)
     if not isinstance(entries, list):
         return {}
     out = {}
@@ -423,6 +423,36 @@ def home_win_block_dates():
         for key in _block_entry_keys(entry):
             out[key] = blocked_on
     return out
+
+
+def block_home_win_team(club, reason=None, blocked_on=None, dry_run=False):
+    """Auto-block a football club from HOME WIN picks. See ``_block_team_in``."""
+    return _block_team_in("blocked_home_win_teams", club, reason, blocked_on, dry_run)
+
+
+def unblock_home_win_team(club, dry_run=False):
+    """Remove a football club (name or alias) from the HOME WIN blocklist."""
+    return _unblock_team_in("blocked_home_win_teams", club, dry_run)
+
+
+def home_win_block_dates():
+    """Block-date map for the football HOME WIN blocklist."""
+    return _block_dates_in("blocked_home_win_teams")
+
+
+def block_basketball_home_win_team(club, reason=None, blocked_on=None, dry_run=False):
+    """Auto-block a basketball club from HOME WIN picks. See ``_block_team_in``."""
+    return _block_team_in("blocked_basketball_home_win_teams", club, reason, blocked_on, dry_run)
+
+
+def unblock_basketball_home_win_team(club, dry_run=False):
+    """Remove a basketball club (name or alias) from the HOME WIN blocklist."""
+    return _unblock_team_in("blocked_basketball_home_win_teams", club, dry_run)
+
+
+def basketball_home_win_block_dates():
+    """Block-date map for the basketball HOME WIN blocklist."""
+    return _block_dates_in("blocked_basketball_home_win_teams")
 
 
 def _team_name_matches(normalized, candidate):
@@ -1268,12 +1298,14 @@ def load_caution_history():
     """Separate store for the home-win side lanes (caution + banker).
 
     Kept entirely apart from prediction_history.json so these never appear in
-    the picks, the win/loss stats, or the results reports. Two lists:
-      - "caution": blocked clubs (blacklist) — logged to review the block.
-      - "banker" : high-probability home favourites the value rules didn't
-                   qualify — logged so the banker lane can be measured alone.
+    the picks, the win/loss stats, or the results reports. Three lists:
+      - "caution"    : football blocked clubs (blacklist) — logged to review the block.
+      - "banker"     : football high-probability home favourites the value rules
+                       didn't qualify — logged so the banker lane can be measured alone.
+      - "bb_caution" : basketball blocked clubs — logged so the basketball block
+                       can be reviewed and auto-released the same way.
     """
-    default = {"caution": [], "banker": []}
+    default = {"caution": [], "banker": [], "bb_caution": []}
     if not os.path.exists(CAUTION_HISTORY_FILE):
         return default
     try:
@@ -1284,7 +1316,7 @@ def load_caution_history():
             f"{CAUTION_HISTORY_FILE} is not valid JSON ({exc}); refusing to load "
             "so the corrupt file cannot be silently overwritten."
         ) from exc
-    for key in ("caution", "banker"):
+    for key in default:
         if not isinstance(data.get(key), list):
             data[key] = []
     return data
@@ -1555,6 +1587,16 @@ def settle_basketball_predictions(dry_run=False):
                 pick["final_score"] = f"{hs}-{as_}"
                 pick["result_source"] = "basketball_results.db"
                 pick["updated_at"] = datetime.now().isoformat()
+            # A published basketball home-win pick that fails means a club we
+            # judged should win at home did not: block it, and let the review
+            # release it again once it re-proves itself (>=55% over >=3 settled).
+            if (result == "loss" and not dry_run and pick.get("published")
+                    and str(pick.get("confidence", "")).lower() in ("perfect", "qualified")):
+                if block_basketball_home_win_team(
+                        pick.get("home_team"),
+                        reason=f"lost {hs}-{as_} vs {pick.get('away_team')}",
+                        blocked_on=date_str):
+                    print(f"[BLOCK] bb home-win loss -> auto-blocked {pick.get('home_team')}")
             settled += 1
 
         for pick in pending_q4:
@@ -1597,13 +1639,58 @@ def settle_basketball_predictions(dry_run=False):
             "skipped_q4": skipped_q4}
 
 
+def settle_basketball_caution_predictions(dry_run=False):
+    """Settle pending basketball blocked-club picks (bb_caution) from the local store.
+
+    Mirrors settle_basketball_predictions but for the blocked-club lane so the
+    basketball block can be reviewed like the football one. Results land only in
+    caution_history.json (never in prediction_history.json).
+    """
+    history = load_caution_history()
+    pending = [p for p in history.get("bb_caution", [])
+               if p.get("result") == "pending"]
+    if not pending:
+        return {"settled": 0, "pending": 0}
+
+    import basketball_data as bbdata
+
+    today = datetime.now().strftime("%Y-%m-%d")
+    settled = 0
+    conn = bbdata.open_results_db()
+    try:
+        for pick in pending:
+            date_str = str(pick.get("date", ""))[:10]
+            if not date_str or date_str > today:
+                continue
+            game = bbdata.find_result(conn, date_str, pick.get("home_team"),
+                                      pick.get("away_team"))
+            if not game or game["home_score"] is None or game["away_score"] is None:
+                continue
+            hs, as_ = game["home_score"], game["away_score"]
+            result = "win" if hs > as_ else ("loss" if hs < as_ else "push")
+            if not dry_run:
+                pick["result"] = result
+                pick["final_score"] = f"{hs}-{as_}"
+                pick["result_source"] = "basketball_results.db"
+                pick["updated_at"] = datetime.now().isoformat()
+            settled += 1
+    finally:
+        conn.close()
+
+    if settled and not dry_run:
+        save_caution_history(history)
+    print(f"[OK] BB caution picks settled: {settled} (pending checked: {len(pending)})")
+    return {"settled": settled, "pending": len(pending)}
+
+
 def record_caution_predictions(date_str, picks, kind="caution"):
     """Record a home-win side lane (caution/banker) in a SEPARATE file.
 
     These fixtures are never published as normal value picks, so they must not
     touch prediction_history.json or the stats. ``kind`` selects the list:
-    "caution" (blocked clubs) or "banker" (high-probability home favourites the
-    rules didn't qualify). Deduped on (date, home, away).
+    "caution" (football blocked clubs), "banker" (football high-probability
+    home favourites the rules didn't qualify) or "bb_caution" (basketball
+    blocked clubs). Deduped on (date, home, away).
     """
     picks = list(picks or [])
     if not picks:
@@ -1611,6 +1698,11 @@ def record_caution_predictions(date_str, picks, kind="caution"):
 
     history = load_caution_history()
     bucket = history.setdefault(kind, [])
+    type_label = {
+        "caution": "home_win_caution",
+        "banker": "home_win_banker",
+        "bb_caution": "basketball_home_win_caution",
+    }.get(kind, kind)
     existing = {
         (p.get("date"), p.get("home_team"), p.get("away_team"))
         for p in bucket
@@ -1621,7 +1713,7 @@ def record_caution_predictions(date_str, picks, kind="caution"):
         away = pick.get("away", pick.get("away_team", ""))
         entry = {
             "date": pick.get("date", date_str),
-            "type": "home_win_caution" if kind == "caution" else "home_win_banker",
+            "type": type_label,
             "league": pick.get("league"),
             "home_team": home,
             "away_team": away,

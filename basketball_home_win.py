@@ -45,6 +45,7 @@ from config import (
 import basketball_data as bbdata
 from prediction_tracker import (
     record_basketball_predictions,
+    record_caution_predictions,
     write_telegram_section,
     format_compact_pick_line,
     filter_pick_items_by_dates,
@@ -100,12 +101,18 @@ def _home_win_prob(home_strength, away_strength):
     return 1.0 / (1.0 + math.exp(-margin * MARGIN_TO_PROB_SCALE))
 
 
-def process_match(conn, card, games=10):
+def process_match(conn, card, games=10, evaluate_blocked=False):
     """Evaluate one fixture; return a pick dict or None.
 
     The pick dict carries everything the report/record layer needs:
     home, away, league, date, prob, confidence tier, rule score, model,
     strength numbers, and the per-team form (for the VIP report).
+
+    A blocked club is normally dropped at once (return None) without touching
+    the database.  With ``evaluate_blocked=True`` the fixture is scored anyway
+    and the returned pick carries ``"blocked": True`` so the caller can log it
+    to the blocked-club (bb_caution) lane for later review, instead of
+    publishing it.
     """
     home = card["home_team"]
     away = card["away_team"]
@@ -114,7 +121,9 @@ def process_match(conn, card, games=10):
 
     # Home-win club blocklist (e.g. Real Madrid): these sides are excluded from
     # basketball home-win picks regardless of how strong the model looks.
-    if is_blocked_basketball_home_win_team(home) or is_blocked_basketball_home_win_team(away):
+    blocked = (is_blocked_basketball_home_win_team(home)
+               or is_blocked_basketball_home_win_team(away))
+    if blocked and not evaluate_blocked:
         return None
 
     home_str, home_form = _team_strength(conn, card.get("home_team_id"),
@@ -198,6 +207,7 @@ def process_match(conn, card, games=10):
         "score": score,
         "max_score": len(checks),
         "is_banker": is_banker,
+        "blocked": blocked,
         "model": {"home_win_prob": round(prob, 4),
                   "home_strength": round(home_str, 2),
                   "away_strength": round(away_str, 2)},
@@ -336,16 +346,25 @@ def main():
     print(f"[bball-hw] {len(fixtures)} major-league fixtures to evaluate")
 
     picks = []
+    caution_picks = []
     conn = bbdata.open_results_db()
     try:
         for card in fixtures:
-            pick = process_match(conn, card, games=args.games)
-            if pick:
+            is_blocked = (is_blocked_basketball_home_win_team(card["home_team"])
+                          or is_blocked_basketball_home_win_team(card["away_team"]))
+            pick = process_match(conn, card, games=args.games,
+                                 evaluate_blocked=is_blocked)
+            if not pick:
+                continue
+            if pick.get("blocked"):
+                caution_picks.append(pick)
+            else:
                 picks.append(pick)
     finally:
         conn.close()
 
-    print(f"[bball-hw] {len(picks)} picks")
+    print(f"[bball-hw] {len(picks)} picks "
+          f"({len(caution_picks)} blocked-club fixtures tracked)")
 
     free_report, tg_report, detailed_report = build_report(picks, scan_dates, publish_dates)
 
@@ -366,6 +385,16 @@ def main():
     pub_picks = filter_pick_items_by_dates(picks, publish_dates)
     record_basketball_predictions(base_date, bb_home_win_picks=pub_picks)
     print(f"[bball-hw] recorded {len(pub_picks)} publish-window picks")
+
+    # Blocked clubs are tracked in the SEPARATE caution store (never published),
+    # so the block can be reviewed and auto-released once the club re-proves itself.
+    pub_caution = filter_pick_items_by_dates(caution_picks, publish_dates)
+    if pub_caution:
+        record_caution_predictions(base_date, [{
+            "league": p["league"], "home": p["home"], "away": p["away"],
+            "date": p["date"], "confidence": p["confidence"], "prob": p["prob"],
+        } for p in pub_caution], kind="bb_caution")
+        print(f"[bball-hw] tracked {len(pub_caution)} blocked-club fixtures")
 
 
 if __name__ == "__main__":

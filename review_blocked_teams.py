@@ -8,6 +8,10 @@ blocked fixtures (minimum 3 settled): that is the "behaving prisoner" whose
 block is now costing us wins. Such a club is released from blacklist.json
 automatically, so the block corrects itself without a hand edit.
 
+Covers both markets, each from its own blocklist and tracking lane:
+  - football home win   -> blocked_home_win_teams          (caution_history "caution")
+  - basketball home win -> blocked_basketball_home_win_teams (caution_history "bb_caution")
+
 Auto-release on purpose: this DOES edit blacklist.json. Pass --dry-run to only
 report (nothing is released), which is handy before trusting a new threshold.
 
@@ -24,8 +28,11 @@ from datetime import datetime
 from prediction_tracker import (
     load_caution_history,
     BLOCKED_HOME_WIN_TEAMS,
+    BLOCKED_BASKETBALL_HOME_WIN_TEAMS,
     unblock_home_win_team,
     home_win_block_dates,
+    unblock_basketball_home_win_team,
+    basketball_home_win_block_dates,
 )
 
 # A blocked club is releasable once it wins this share of its settled blocked
@@ -50,13 +57,16 @@ def _parse_score(score):
 
 
 def summarize_blocked_teams(history=None, min_settled=RELEASE_MIN_SETTLED,
-                            min_win_rate=RELEASE_MIN_WIN_RATE, block_dates=None):
-    """Aggregate the caution (blocked-club) history per club.
+                            min_win_rate=RELEASE_MIN_WIN_RATE, block_dates=None,
+                            bucket="caution"):
+    """Aggregate one market's blocked-club history per club.
 
-    ``block_dates`` maps a lowercased club name/alias to the date it was blocked
-    (None for a hand-curated block). When a club carries a block date, only its
-    fixtures from that date on are counted, so a club that was released and then
-    re-blocked has to prove itself again rather than riding old wins.
+    ``bucket`` selects the caution_history lane ("caution" for football,
+    "bb_caution" for basketball). ``block_dates`` maps a lowercased club
+    name/alias to the date it was blocked (None for a hand-curated block). When
+    a club carries a block date, only its fixtures from that date on are
+    counted, so a club that was released and then re-blocked has to prove
+    itself again rather than riding old wins.
 
     Returns a list of dicts, releasable clubs first, each with:
     name, settled, wins, draws, losses, pending, win_rate, release_candidate.
@@ -69,7 +79,7 @@ def summarize_blocked_teams(history=None, min_settled=RELEASE_MIN_SETTLED,
         lambda: {"settled": 0, "wins": 0, "draws": 0, "losses": 0, "pending": 0}
     )
 
-    for pick in history.get("caution", []):
+    for pick in history.get(bucket, []):
         club = (pick.get("home_team") or "").strip()
         if not club:
             continue
@@ -122,10 +132,10 @@ def summarize_blocked_teams(history=None, min_settled=RELEASE_MIN_SETTLED,
     return out
 
 
-def _blocked_entries():
-    """(name, aliases) pairs from the home-win blocklist (names are lowercased)."""
+def _blocked_entries(blocklist):
+    """(name, aliases) pairs from a blocklist (plain strings or name/alias dicts)."""
     entries = []
-    for entry in BLOCKED_HOME_WIN_TEAMS:
+    for entry in blocklist:
         name = (entry.get("name") or "").strip()
         aliases = [a.strip() for a in (entry.get("aliases") or []) if a.strip()]
         if name:
@@ -134,14 +144,15 @@ def _blocked_entries():
 
 
 def build_review(rows, min_settled=RELEASE_MIN_SETTLED,
-                 min_win_rate=RELEASE_MIN_WIN_RATE, today=None, dry_run=False):
-    """Render the plain-text review from summarised rows."""
+                 min_win_rate=RELEASE_MIN_WIN_RATE, today=None, dry_run=False,
+                 title="home win", blocklist=None, bucket="caution"):
+    """Render the plain-text review for one market from summarised rows."""
     today = today or datetime.now().strftime("%Y-%m-%d")
     lines = []
     lines.append("=" * 68)
-    lines.append(f" BLOCKED TEAMS REVIEW  ·  home win  ·  {today}")
+    lines.append(f" BLOCKED TEAMS REVIEW  ·  {title}  ·  {today}")
     lines.append("=" * 68)
-    lines.append(" Source: caution_history.json (blocked clubs that would have been picks)")
+    lines.append(f" Source: caution_history.json [{bucket}] (blocked clubs that would have been picks)")
     lines.append("")
 
     if not rows:
@@ -191,7 +202,7 @@ def build_review(rows, min_settled=RELEASE_MIN_SETTLED,
 
     with_data = {r["name"].lower() for r in rows}
     waiting = []
-    for name, aliases in _blocked_entries():
+    for name, aliases in _blocked_entries(blocklist or []):
         keys = {name.lower()} | {a.lower() for a in aliases}
         if not (keys & with_data):
             waiting.append(name.title())
@@ -206,6 +217,15 @@ def build_review(rows, min_settled=RELEASE_MIN_SETTLED,
     else:
         lines.append(" Auto-release is on: any club at the bar above was freed from blocklist.json.")
     return "\n".join(lines)
+
+
+# (report title, caution bucket, blocklist, block-date map, unblock fn)
+_SECTIONS = (
+    ("football home win", "caution", BLOCKED_HOME_WIN_TEAMS,
+     home_win_block_dates, unblock_home_win_team),
+    ("basketball home win", "bb_caution", BLOCKED_BASKETBALL_HOME_WIN_TEAMS,
+     basketball_home_win_block_dates, unblock_basketball_home_win_team),
+)
 
 
 def main(argv=None):
@@ -224,26 +244,23 @@ def main(argv=None):
         print(f"Cannot review blocked teams: {exc}")
         return 1
 
-    rows = summarize_blocked_teams(
-        history,
-        min_settled=args.min_settled,
-        min_win_rate=args.min_win_rate,
-        block_dates=home_win_block_dates(),
-    )
-
     released = []
-    if not args.dry_run:
-        for row in rows:
-            if row["release_candidate"] and unblock_home_win_team(row["name"]):
-                row["released"] = True
-                released.append(row["name"])
-
-    print(build_review(
-        rows, min_settled=args.min_settled, min_win_rate=args.min_win_rate,
-        dry_run=args.dry_run,
-    ))
-    for name in released:
-        print(f"[RELEASE] home-win block lifted for {name}")
+    for title, bucket, blocklist, block_dates, unblock in _SECTIONS:
+        rows = summarize_blocked_teams(
+            history, min_settled=args.min_settled, min_win_rate=args.min_win_rate,
+            block_dates=block_dates(), bucket=bucket,
+        )
+        if not args.dry_run:
+            for row in rows:
+                if row["release_candidate"] and unblock(row["name"]):
+                    row["released"] = True
+                    released.append((title, row["name"]))
+        print(build_review(
+            rows, min_settled=args.min_settled, min_win_rate=args.min_win_rate,
+            dry_run=args.dry_run, title=title, blocklist=blocklist, bucket=bucket,
+        ))
+    for title, name in released:
+        print(f"[RELEASE] {title} block lifted for {name}")
     return 0
 
 

@@ -1204,8 +1204,12 @@ def main():
     # Basketball picks are settled from the local results store (no football
     # results source covers hoops), so run that pass alongside the football one.
     try:
-        from prediction_tracker import settle_basketball_predictions
+        from prediction_tracker import (
+            settle_basketball_predictions,
+            settle_basketball_caution_predictions,
+        )
         total_updated += settle_basketball_predictions(dry_run=args.dry_run).get("settled", 0)
+        settle_basketball_caution_predictions(dry_run=args.dry_run)
     except Exception as exc:
         logger.warning("Basketball settlement skipped: %s", exc)
 

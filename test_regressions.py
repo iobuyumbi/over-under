@@ -1267,6 +1267,151 @@ class HomeWinAutoReleaseFlowTests(unittest.TestCase):
         self.assertIn("Foo", self._names())
 
 
+class BasketballHomeWinAutoBlockTests(unittest.TestCase):
+    """A failed published basketball home-win pick writes a bb auto-block."""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.path = os.path.join(self._tmp.name, "blacklist.json")
+        with open(self.path, "w", encoding="utf-8") as f:
+            json.dump({"blocked_basketball_home_win_teams": [
+                {"name": "Real Madrid", "aliases": ["Real Madrid Baloncesto"]},
+            ]}, f)
+        self._patcher = patch.object(
+            prediction_tracker, "_blacklist_path", return_value=self.path
+        )
+        self._patcher.start()
+        self.addCleanup(self._patcher.stop)
+        self.addCleanup(self._tmp.cleanup)
+
+    def _data(self):
+        with open(self.path, "r", encoding="utf-8") as f:
+            return json.load(f)
+
+    def _names(self):
+        return [e if isinstance(e, str) else e["name"]
+                for e in self._data()["blocked_basketball_home_win_teams"]]
+
+    def test_new_club_is_blocked_with_a_date(self):
+        self.assertTrue(prediction_tracker.block_basketball_home_win_team(
+            "Panathinaikos", reason="lost 80-91 vs X", blocked_on="2026-12-20"
+        ))
+        entry = next(e for e in self._data()["blocked_basketball_home_win_teams"]
+                     if isinstance(e, dict) and e["name"] == "Panathinaikos")
+        self.assertTrue(entry["auto"])
+        self.assertEqual(entry["blocked_on"], "2026-12-20")
+
+    def test_club_already_listed_by_alias_is_not_clobbered(self):
+        self.assertFalse(prediction_tracker.block_basketball_home_win_team("Real Madrid Baloncesto"))
+        self.assertEqual(self._names().count("Real Madrid"), 1)
+
+    def test_unblock_and_block_dates(self):
+        prediction_tracker.block_basketball_home_win_team("Panathinaikos", blocked_on="2026-12-20")
+        dates = prediction_tracker.basketball_home_win_block_dates()
+        self.assertEqual(dates["panathinaikos"], "2026-12-20")
+        self.assertIsNone(dates["real madrid"])
+        self.assertTrue(prediction_tracker.unblock_basketball_home_win_team("Panathinaikos"))
+        self.assertFalse(prediction_tracker.unblock_basketball_home_win_team("Panathinaikos"))
+
+    def test_basketball_block_leaves_the_football_list_alone(self):
+        prediction_tracker.block_basketball_home_win_team("Panathinaikos")
+        self.assertNotIn("blocked_home_win_teams", self._data())
+
+
+class BasketballAutoBlockOnSettleTests(unittest.TestCase):
+    """Settlement auto-blocks the losing home club of a published bb pick."""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.path = os.path.join(self._tmp.name, "blacklist.json")
+        self.hist = os.path.join(self._tmp.name, "history.json")
+        with open(self.path, "w", encoding="utf-8") as f:
+            json.dump({"blocked_basketball_home_win_teams": []}, f)
+        with open(self.hist, "w", encoding="utf-8") as f:
+            json.dump({"bb_home_win": [{
+                "date": "2026-12-01", "home_team": "Panathinaikos", "away_team": "X",
+                "confidence": "qualified", "result": "pending", "published": True,
+            }], "bb_q4_under": []}, f)
+        for target, attr, value in (
+                (prediction_tracker, "_blacklist_path", lambda: self.path),
+                (prediction_tracker, "HISTORY_FILE", self.hist)):
+            p = patch.object(target, attr, value)
+            p.start()
+            self.addCleanup(p.stop)
+        self.addCleanup(self._tmp.cleanup)
+
+    def _names(self):
+        with open(self.path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return [e if isinstance(e, str) else e["name"]
+                for e in data["blocked_basketball_home_win_teams"]]
+
+    def _settle(self, home_score, away_score):
+        import basketball_data
+        with patch.object(basketball_data, "open_results_db", return_value=Mock()), \
+                patch.object(basketball_data, "find_result",
+                             return_value={"home_score": home_score,
+                                           "away_score": away_score}):
+            return prediction_tracker.settle_basketball_predictions()
+
+    def test_a_loss_blocks_the_home_club(self):
+        self.assertEqual(self._settle(80, 91)["settled"], 1)
+        self.assertIn("Panathinaikos", self._names())
+
+    def test_a_win_does_not_block(self):
+        self.assertEqual(self._settle(95, 80)["settled"], 1)
+        self.assertEqual(self._names(), [])
+
+
+class BasketballAutoReleaseFlowTests(unittest.TestCase):
+    """Running the review frees a behaving basketball club (and only then)."""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.path = os.path.join(self._tmp.name, "blacklist.json")
+        with open(self.path, "w", encoding="utf-8") as f:
+            json.dump({"blocked_basketball_home_win_teams": [
+                {"name": "Panathinaikos", "auto": True, "blocked_on": "2026-12-01"},
+            ]}, f)
+        self._patcher = patch.object(
+            prediction_tracker, "_blacklist_path", return_value=self.path
+        )
+        self._patcher.start()
+        self.addCleanup(self._patcher.stop)
+        self.addCleanup(self._tmp.cleanup)
+
+    def _names(self):
+        with open(self.path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return [e if isinstance(e, str) else e["name"]
+                for e in data["blocked_basketball_home_win_teams"]]
+
+    def _run(self, argv):
+        import review_blocked_teams as rbt
+
+        history = {"caution": [], "banker": [], "bb_caution": [
+            {"date": "2026-12-02", "home_team": "Panathinaikos", "away_team": "A",
+             "result": "win", "final_score": "90-80"},
+            {"date": "2026-12-03", "home_team": "Panathinaikos", "away_team": "B",
+             "result": "win", "final_score": "88-70"},
+            {"date": "2026-12-04", "home_team": "Panathinaikos", "away_team": "C",
+             "result": "win", "final_score": "101-99"},
+        ]}
+        with patch.object(rbt, "load_caution_history", return_value=history), \
+                patch.object(rbt, "home_win_block_dates", return_value={}), \
+                patch.object(rbt, "basketball_home_win_block_dates",
+                             return_value={"panathinaikos": "2026-12-01"}):
+            return rbt.main(argv)
+
+    def test_club_at_the_bar_is_released(self):
+        self.assertEqual(self._run([]), 0)
+        self.assertNotIn("Panathinaikos", self._names())
+
+    def test_dry_run_keeps_the_block(self):
+        self.assertEqual(self._run(["--dry-run"]), 0)
+        self.assertIn("Panathinaikos", self._names())
+
+
 class TeamScoreCupDropTests(unittest.TestCase):
     """Cup/European fixtures are hard-dropped from team-to-score (oo05)."""
 
