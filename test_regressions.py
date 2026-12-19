@@ -1022,6 +1022,61 @@ class HomeWinCupDropTests(unittest.TestCase):
         self.assertEqual(data["tier"], "qualified")
 
 
+class HomeWinWatchlistGuardTests(unittest.TestCase):
+    """Vetoed Home Win picks must never resurface in the 👀 Watchlist lane."""
+
+    def _pick(self, **overrides):
+        import home_win_soccerbase as hw
+
+        data = {
+            "tier": None,
+            "score": hw.MAX_HOME_WIN_SCORE - 2,
+            "strong_favourite_override": False,
+            "away_defence_gate": {"passed": True, "label": "ok"},
+        }
+        data.update(overrides)
+        return data
+
+    def test_vetoed_high_score_pick_is_not_surfaced(self):
+        import home_win_soccerbase as hw
+
+        # Thep Can Tho shape: high rule score, but overall-form symmetry veto.
+        data = self._pick(symmetry_veto=True, draw_risk_veto=True)
+        self.assertTrue(hw._hw_pick_is_vetoed(data))
+        self.assertIsNone(hw.hw_lane_for_pick(data))
+
+    def test_unvetoed_near_miss_still_reaches_the_watchlist(self):
+        import home_win_soccerbase as hw
+
+        data = self._pick()  # score at the bar, no veto fired
+        self.assertFalse(hw._hw_pick_is_vetoed(data))
+        self.assertEqual(hw.hw_lane_for_pick(data), "watchlist")
+
+    def test_low_score_unvetoed_pick_is_not_surfaced(self):
+        import home_win_soccerbase as hw
+
+        data = self._pick(score=hw.MAX_HOME_WIN_SCORE - 4)
+        self.assertIsNone(hw.hw_lane_for_pick(data))
+
+    def test_strong_favourite_override_waves_draw_risk_through(self):
+        import home_win_soccerbase as hw
+
+        data = self._pick(draw_risk_veto=True, strong_favourite_override=True)
+        self.assertFalse(hw._hw_pick_is_vetoed(data))
+        self.assertEqual(hw.hw_lane_for_pick(data), "watchlist")
+
+    def test_qualified_pick_with_last_home_veto_is_demoted(self):
+        import home_win_soccerbase as hw
+
+        data = self._pick(tier="qualified", last_home_veto=True)
+        self.assertEqual(hw.hw_lane_for_pick(data), "close")
+
+    def test_perfect_tier_is_its_own_lane(self):
+        import home_win_soccerbase as hw
+
+        self.assertEqual(hw.hw_lane_for_pick(self._pick(tier="perfect")), "perfect")
+
+
 class TeamScoreCupDropTests(unittest.TestCase):
     """Cup/European fixtures are hard-dropped from team-to-score (oo05)."""
 

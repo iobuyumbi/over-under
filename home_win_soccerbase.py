@@ -1274,6 +1274,59 @@ def build_report(perfect, qualified, close_calls, scanned_dates, bankroll, odds,
     return report, base_date, included_perfect, included_qualified, included_close
 
 
+def _hw_pick_is_vetoed(data):
+    """True when a hard veto (or the away-defence gate) blocked this pick.
+
+    The Watchlist (close-calls) lane is for genuinely marginal near-misses —
+    picks that scored near the bar but fell short on the score threshold or
+    the model gate. A pick that a guard *vetoed* (tier None because
+    `qualifies` was False) is a decision, not a marginal miss, and must not
+    resurface there. The strong-favourite override already waves draw-risk
+    and leaky-home/hot-away through, so those two are ignored when it applies.
+    """
+    override = bool(data.get("strong_favourite_override"))
+    return any([
+        data.get("h2h_blocked"),
+        data.get("away_strength_veto"),
+        data.get("draw_risk_veto") and not override,
+        data.get("draw_streak_veto"),
+        data.get("away_cs_streak_veto"),
+        data.get("last_home_veto"),
+        data.get("symmetry_veto"),
+        data.get("cold_attack_veto"),
+        data.get("leaky_hot_veto") and not override,
+        data.get("road_wins_veto"),
+        data.get("non_league_veto"),
+        not (data.get("away_defence_gate") or {}).get("passed", True),
+    ])
+
+
+def hw_lane_for_pick(data):
+    """Return the lane a processed Home Win pick belongs to.
+
+    One of: 'perfect', 'qualified', 'close' (both 'close' and 'watchlist'
+    feed the 👀 Watchlist lane), or None (not surfaced). A vetoed pick never
+    lands in the Watchlist: the near-miss branch requires no fired veto.
+    """
+    tier = data.get("tier")
+    if tier == "perfect":
+        return "perfect"
+    if tier == "qualified":
+        last_home_ok = not data.get("last_home_veto", False)
+        # The strong-favourite override already waved the draw-risk veto
+        # through in process_single_match, so don't re-demote those picks.
+        draw_risk_ok = (
+            not data.get("draw_risk_veto", False)
+            or data.get("strong_favourite_override", False)
+        )
+        return "qualified" if (last_home_ok and draw_risk_ok) else "close"
+    if tier == "close":
+        return "close"
+    if data.get("score", 0) >= MAX_HOME_WIN_SCORE - 2 and not _hw_pick_is_vetoed(data):
+        return "watchlist"
+    return None
+
+
 # =============================================================================
 # MAIN
 # =============================================================================
@@ -1400,24 +1453,12 @@ def main():
                         continue
                     tier = data.get("tier")
                     prob = (data.get("model") or {}).get("home_win_prob") or 0
-                    if tier == "perfect":
+                    lane = hw_lane_for_pick(data)
+                    if lane == "perfect":
                         perfect.append(data)
-                    elif tier == "qualified":
-                        q_last_home_ok = not data.get("last_home_veto", False)
-                        # The strong-favourite override already waved the draw-risk
-                        # veto through in process_single_match, so don't re-demote
-                        # those picks to the watchlist here.
-                        q_draw_risk_ok = (
-                            not data.get("draw_risk_veto", False)
-                            or data.get("strong_favourite_override", False)
-                        )
-                        if q_last_home_ok and q_draw_risk_ok:
-                            qualified.append(data)
-                        else:
-                            close_calls.append(data)
-                    elif tier == "close":
-                        close_calls.append(data)
-                    elif data["score"] >= MAX_HOME_WIN_SCORE - 2:
+                    elif lane == "qualified":
+                        qualified.append(data)
+                    elif lane in ("close", "watchlist"):
                         close_calls.append(data)
                     # Separate "banker" lane: the model rates this a very strong
                     # home favourite, but the value rules did not qualify it
