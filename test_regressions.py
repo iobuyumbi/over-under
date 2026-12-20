@@ -1054,6 +1054,7 @@ class HomeWinWatchlistGuardTests(unittest.TestCase):
         data = {
             "tier": None,
             "score": hw.MAX_HOME_WIN_SCORE - 2,
+            "is_perfect": True,
             "strong_favourite_override": False,
             "away_defence_gate": {"passed": True, "label": "ok"},
         }
@@ -1098,6 +1099,20 @@ class HomeWinWatchlistGuardTests(unittest.TestCase):
         import home_win_soccerbase as hw
 
         self.assertEqual(hw.hw_lane_for_pick(self._pick(tier="perfect")), "perfect")
+
+    def test_non_perfect_solid_pick_is_dropped(self):
+        import home_win_soccerbase as hw
+
+        # A qualified pick that did NOT clear the full perfect rulebook is not
+        # Premium-like, so it must not surface at all.
+        data = self._pick(tier="qualified", is_perfect=False)
+        self.assertIsNone(hw.hw_lane_for_pick(data))
+
+    def test_non_perfect_near_miss_is_dropped(self):
+        import home_win_soccerbase as hw
+
+        data = self._pick(is_perfect=False)  # high score, no veto, not perfect
+        self.assertIsNone(hw.hw_lane_for_pick(data))
 
 
 class BlockedTeamsReviewTests(unittest.TestCase):

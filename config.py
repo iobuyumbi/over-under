@@ -180,7 +180,15 @@ HW_WEIGHT_EDGE = 0.20
 # genuinely selective (rarer + stronger). This only relabels picks — every
 # qualifying pick still publishes, just under a more honest header.
 HW_TIER_PREMIUM_CUTOFF = 0.66
-HW_TIER_SOLID_CUTOFF = 0.53
+# Solid raised 0.53 -> 0.60 (2026-12-20): the middle tiers must now be
+# Premium-like in quality or not surface at all.
+HW_TIER_SOLID_CUTOFF = 0.60
+# Solid / Watchlist tightening (2026-12-20): a pick in the Solid or Watchlist
+# lane must also clear the FULL "perfect rulebook" (is_perfect) — i.e. it is a
+# Premium-grade fixture that just scored a little lower. Anything less is not
+# surfaced at all. Set a flag to False to restore the old looser lane.
+HW_REQUIRE_PERFECT_FOR_SOLID = True
+HW_REQUIRE_PERFECT_FOR_WATCHLIST = True
 HW_MIN_MODEL_PROB = 0.55
 HW_MIN_STRENGTH_GAP = 0.12
 HW_HALFLIFE = 3.0
