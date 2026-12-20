@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T03:41:26",
+  "updated": "2026-12-20T05:57:20",
   "picks": [
     {
       "date": "2026-12-05",
@@ -6486,12 +6486,60 @@
       "home": "Arsenal",
       "away": "Man Utd",
       "league": "Premier League",
+      "market": "oo05",
+      "side": "home",
+      "pick_text": "Home to Score",
+      "source": "TotalCorner",
+      "confidence": 92.7,
+      "site": "scored 12 in a row + opp conceded 12 in a row"
+    },
+    {
+      "date": "2026-12-20",
+      "home": "Arsenal",
+      "away": "Man Utd",
+      "league": "Premier League",
       "market": "over",
       "side": "",
       "pick_text": "Over 2.5",
       "source": "Statarea",
       "confidence": 75.3,
       "site": "70%"
+    },
+    {
+      "date": "2026-12-20",
+      "home": "Cambuur",
+      "away": "FC Groningen",
+      "league": "Netherlands League",
+      "market": "oo05",
+      "side": "home",
+      "pick_text": "Home to Score",
+      "source": "TotalCorner",
+      "confidence": 90.0,
+      "site": "scored 12 in a row + opp conceded 10 in a row"
+    },
+    {
+      "date": "2026-12-20",
+      "home": "Carlisle",
+      "away": "Aldershot",
+      "league": "National League",
+      "market": "oo05",
+      "side": "home",
+      "pick_text": "Home to Score",
+      "source": "TotalCorner",
+      "confidence": 89.7,
+      "site": "scored 12 in a row"
+    },
+    {
+      "date": "2026-12-20",
+      "home": "Deportivo",
+      "away": "Real Madrid",
+      "league": "Spanish La Liga",
+      "market": "oo05",
+      "side": "away",
+      "pick_text": "Away to Score",
+      "source": "TotalCorner",
+      "confidence": 91.7,
+      "site": "scored 12 in a row"
     },
     {
       "date": "2026-12-20",
@@ -6507,6 +6555,30 @@
     },
     {
       "date": "2026-12-20",
+      "home": "FC Andorra",
+      "away": "Cadiz",
+      "league": "Spanish Segunda",
+      "market": "oo05",
+      "side": "home",
+      "pick_text": "Home to Score",
+      "source": "TotalCorner",
+      "confidence": 75.6,
+      "site": "scored 10 in a row"
+    },
+    {
+      "date": "2026-12-20",
+      "home": "Freiburg",
+      "away": "Stuttgart",
+      "league": "German Bundesliga",
+      "market": "oo05",
+      "side": "home",
+      "pick_text": "Home to Score",
+      "source": "TotalCorner",
+      "confidence": 87.4,
+      "site": "scored 12 in a row"
+    },
+    {
+      "date": "2026-12-20",
       "home": "Olympiakos",
       "away": "Panetolikos",
       "league": "Greek Super League",
@@ -6516,6 +6588,30 @@
       "source": "Forebet/Statarea",
       "confidence": 88.7,
       "site": "FB 71%✅  SA 76%✅"
+    },
+    {
+      "date": "2026-12-20",
+      "home": "PSV Eindhoven",
+      "away": "PEC Zwolle",
+      "league": "Netherlands League",
+      "market": "oo05",
+      "side": "home",
+      "pick_text": "Home to Score",
+      "source": "TotalCorner",
+      "confidence": 84.6,
+      "site": "scored 12 in a row"
+    },
+    {
+      "date": "2026-12-20",
+      "home": "Union St Gilloise",
+      "away": "Club Brugge",
+      "league": "Belgium League",
+      "market": "oo05",
+      "side": "home",
+      "pick_text": "Home to Score",
+      "source": "TotalCorner",
+      "confidence": 91.8,
+      "site": "scored 12 in a row + opp conceded 10 in a row"
     }
   ]
 }

@@ -189,6 +189,48 @@
         "Gokulam Kerala FC",
         "Gokulam FC"
       ]
+    },
+    {
+      "name": "Buffles du Borgou",
+      "auto": true,
+      "blocked_on": "2026-12-19",
+      "reason": "lost 0-0 vs Dragons"
+    },
+    {
+      "name": "Beveren",
+      "auto": true,
+      "blocked_on": "2026-12-19",
+      "reason": "lost 1-1 vs KV Mechelen"
+    },
+    {
+      "name": "Racing CFF",
+      "auto": true,
+      "blocked_on": "2026-12-19",
+      "reason": "lost 1-2 vs Le Havre"
+    },
+    {
+      "name": "Hapoel Mahane Yehuda",
+      "auto": true,
+      "blocked_on": "2026-12-19",
+      "reason": "lost 1-1 vs Nordia Jerusalem"
+    },
+    {
+      "name": "Al Akhdar",
+      "auto": true,
+      "blocked_on": "2026-12-19",
+      "reason": "lost 0-0 vs Al Sharara"
+    },
+    {
+      "name": "Sunshine Stars",
+      "auto": true,
+      "blocked_on": "2026-12-19",
+      "reason": "lost 1-1 vs Crown FC"
+    },
+    {
+      "name": "Colonia M.",
+      "auto": true,
+      "blocked_on": "2026-12-19",
+      "reason": "lost 2-2 vs Mexico FC"
     }
   ],
   "blocked_basketball_home_win_teams": [

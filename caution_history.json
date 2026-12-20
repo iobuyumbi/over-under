@@ -50,8 +50,11 @@
       "away_team": "Korabi Peshkopi",
       "confidence": "perfect",
       "prob": 83.7,
-      "result": "pending",
-      "recorded_at": "2026-12-19T21:02:42.517151"
+      "result": "loss",
+      "recorded_at": "2026-12-19T21:02:42.517151",
+      "final_score": "1-1",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:06.372526"
     },
     {
       "date": "2026-12-19",
@@ -61,8 +64,11 @@
       "away_team": "Hapoel Haifa",
       "confidence": "qualified",
       "prob": 86.0,
-      "result": "pending",
-      "recorded_at": "2026-12-19T21:02:42.517151"
+      "result": "loss",
+      "recorded_at": "2026-12-19T21:02:42.517151",
+      "final_score": "1-1",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:06.378564"
     },
     {
       "date": "2026-12-19",
@@ -72,8 +78,11 @@
       "away_team": "Al Ittifaq",
       "confidence": "qualified",
       "prob": 83.1,
-      "result": "pending",
-      "recorded_at": "2026-12-19T21:02:42.517151"
+      "result": "loss",
+      "recorded_at": "2026-12-19T21:02:42.517151",
+      "final_score": "1-2",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:06.397736"
     }
   ],
   "banker": [
@@ -267,8 +276,11 @@
       "away_team": "Fulham",
       "confidence": "HIGH",
       "prob": 88.3,
-      "result": "pending",
-      "recorded_at": "2026-12-14T11:39:08.125008"
+      "result": "win",
+      "recorded_at": "2026-12-14T11:39:08.125008",
+      "final_score": "3-0",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:06.407805"
     },
     {
       "date": "2026-12-19",
@@ -278,8 +290,11 @@
       "away_team": "QPR",
       "confidence": "HIGH",
       "prob": 84.5,
-      "result": "pending",
-      "recorded_at": "2026-12-14T11:39:08.125008"
+      "result": "win",
+      "recorded_at": "2026-12-14T11:39:08.125008",
+      "final_score": "2-1",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:06.419275"
     },
     {
       "date": "2026-12-19",
@@ -289,8 +304,11 @@
       "away_team": "Gateshead",
       "confidence": "HIGH",
       "prob": 85.9,
-      "result": "pending",
-      "recorded_at": "2026-12-14T11:39:08.125008"
+      "result": "win",
+      "recorded_at": "2026-12-14T11:39:08.125008",
+      "final_score": "1-0",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:06.435333"
     },
     {
       "date": "2026-12-19",
@@ -300,8 +318,11 @@
       "away_team": "Como",
       "confidence": "HIGH",
       "prob": 82.8,
-      "result": "pending",
-      "recorded_at": "2026-12-14T11:39:08.125008"
+      "result": "loss",
+      "recorded_at": "2026-12-14T11:39:08.125008",
+      "final_score": "1-1",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:06.442364"
     },
     {
       "date": "2026-12-19",
@@ -322,8 +343,11 @@
       "away_team": "Eyupspor",
       "confidence": "HIGH",
       "prob": 84.8,
-      "result": "pending",
-      "recorded_at": "2026-12-14T11:39:08.125008"
+      "result": "win",
+      "recorded_at": "2026-12-14T11:39:08.125008",
+      "final_score": "1-0",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-20T06:02:06.528358"
     },
     {
       "date": "2026-12-19",
@@ -333,8 +357,11 @@
       "away_team": "Sociedad",
       "confidence": "HIGH",
       "prob": 92.3,
-      "result": "pending",
-      "recorded_at": "2026-12-14T11:39:08.125008"
+      "result": "win",
+      "recorded_at": "2026-12-14T11:39:08.125008",
+      "final_score": "3-0",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:06.530362"
     },
     {
       "date": "2026-12-19",
@@ -369,8 +396,11 @@
       "away_team": "Mechelen",
       "confidence": "HIGH",
       "prob": 85.3,
-      "result": "pending",
-      "recorded_at": "2026-12-14T11:39:08.137566"
+      "result": "loss",
+      "recorded_at": "2026-12-14T11:39:08.137566",
+      "final_score": "1-1",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:06.586021"
     },
     {
       "date": "2026-12-19",
@@ -380,8 +410,11 @@
       "away_team": "Genk",
       "confidence": "HIGH",
       "prob": 85.6,
-      "result": "pending",
-      "recorded_at": "2026-12-14T11:39:08.137566"
+      "result": "loss",
+      "recorded_at": "2026-12-14T11:39:08.137566",
+      "final_score": "2-3",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:06.588566"
     },
     {
       "date": "2026-12-19",
@@ -391,8 +424,11 @@
       "away_team": "Harborough T",
       "confidence": "HIGH",
       "prob": 84.2,
-      "result": "pending",
-      "recorded_at": "2026-12-14T11:39:08.137566"
+      "result": "win",
+      "recorded_at": "2026-12-14T11:39:08.137566",
+      "final_score": "4-2",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:06.594070"
     },
     {
       "date": "2026-12-19",
@@ -402,8 +438,11 @@
       "away_team": "Braintree",
       "confidence": "HIGH",
       "prob": 84.1,
-      "result": "pending",
-      "recorded_at": "2026-12-14T11:39:08.137566"
+      "result": "win",
+      "recorded_at": "2026-12-14T11:39:08.137566",
+      "final_score": "1-0",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:06.596070"
     },
     {
       "date": "2026-12-19",
@@ -413,8 +452,11 @@
       "away_team": "Maidenhead",
       "confidence": "HIGH",
       "prob": 89.4,
-      "result": "pending",
-      "recorded_at": "2026-12-14T11:39:08.137566"
+      "result": "loss",
+      "recorded_at": "2026-12-14T11:39:08.137566",
+      "final_score": "1-4",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:06.602123"
     },
     {
       "date": "2026-12-19",
@@ -424,8 +466,11 @@
       "away_team": "AFC Totton",
       "confidence": "HIGH",
       "prob": 88.7,
-      "result": "pending",
-      "recorded_at": "2026-12-14T11:39:08.137566"
+      "result": "loss",
+      "recorded_at": "2026-12-14T11:39:08.137566",
+      "final_score": "2-2",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:06.606129"
     },
     {
       "date": "2026-12-19",
@@ -435,8 +480,11 @@
       "away_team": "Three Bridges",
       "confidence": "HIGH",
       "prob": 87.5,
-      "result": "pending",
-      "recorded_at": "2026-12-14T11:39:08.137566"
+      "result": "loss",
+      "recorded_at": "2026-12-14T11:39:08.137566",
+      "final_score": "0-4",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:06.607646"
     },
     {
       "date": "2026-12-19",
@@ -457,8 +505,11 @@
       "away_team": "Uxbridge",
       "confidence": "HIGH",
       "prob": 85.3,
-      "result": "pending",
-      "recorded_at": "2026-12-14T11:39:08.137566"
+      "result": "loss",
+      "recorded_at": "2026-12-14T11:39:08.137566",
+      "final_score": "1-2",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:06.651255"
     },
     {
       "date": "2026-12-19",
@@ -468,8 +519,11 @@
       "away_team": "Gainsborough",
       "confidence": "HIGH",
       "prob": 84.6,
-      "result": "pending",
-      "recorded_at": "2026-12-14T11:39:08.137566"
+      "result": "loss",
+      "recorded_at": "2026-12-14T11:39:08.137566",
+      "final_score": "3-3",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:06.659808"
     },
     {
       "date": "2026-12-19",
@@ -479,8 +533,11 @@
       "away_team": "Hyde",
       "confidence": "HIGH",
       "prob": 85.1,
-      "result": "pending",
-      "recorded_at": "2026-12-14T11:39:08.137566"
+      "result": "win",
+      "recorded_at": "2026-12-14T11:39:08.137566",
+      "final_score": "2-1",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:06.666805"
     },
     {
       "date": "2026-12-20",
@@ -2118,8 +2175,11 @@
       "away_team": "Kastrioti",
       "confidence": "HIGH",
       "prob": 87.2,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "loss",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "0-0",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-20T06:02:06.678380"
     },
     {
       "date": "2026-12-19",
@@ -2129,8 +2189,11 @@
       "away_team": "Biskra",
       "confidence": "HIGH",
       "prob": 85.2,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "loss",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "0-1",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-20T06:02:06.692410"
     },
     {
       "date": "2026-12-19",
@@ -2140,8 +2203,11 @@
       "away_team": "Magra",
       "confidence": "HIGH",
       "prob": 88.2,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "2-0",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-20T06:02:06.712623"
     },
     {
       "date": "2026-12-19",
@@ -2151,8 +2217,11 @@
       "away_team": "Skikda",
       "confidence": "HIGH",
       "prob": 89.2,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "loss",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "1-1",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-20T06:02:06.738962"
     },
     {
       "date": "2026-12-19",
@@ -2162,8 +2231,11 @@
       "away_team": "Tlemcen",
       "confidence": "HIGH",
       "prob": 82.3,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "2-0",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-20T06:02:06.755981"
     },
     {
       "date": "2026-12-19",
@@ -2187,8 +2259,11 @@
       "away_team": "Dhaka Wanderers",
       "confidence": "HIGH",
       "prob": 82.1,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "3-1",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-20T06:02:06.775621"
     },
     {
       "date": "2026-12-19",
@@ -2198,8 +2273,11 @@
       "away_team": "Diksmuide Oostende",
       "confidence": "HIGH",
       "prob": 83.9,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "loss",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "0-2",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:06.780629"
     },
     {
       "date": "2026-12-19",
@@ -2209,8 +2287,11 @@
       "away_team": "Tonota",
       "confidence": "HIGH",
       "prob": 85.8,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "2-0",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:06.792155"
     },
     {
       "date": "2026-12-19",
@@ -2220,8 +2301,11 @@
       "away_team": "Fauve Azur Elite",
       "confidence": "HIGH",
       "prob": 87.0,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "loss",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "0-2",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:06.803188"
     },
     {
       "date": "2026-12-19",
@@ -2231,8 +2315,11 @@
       "away_team": "Oxford Utd",
       "confidence": "HIGH",
       "prob": 83.0,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "loss",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "0-1",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-20T06:02:06.814715"
     },
     {
       "date": "2026-12-19",
@@ -2242,8 +2329,11 @@
       "away_team": "Kidderminster",
       "confidence": "HIGH",
       "prob": 84.7,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "loss",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "1-2",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-20T06:02:06.826555"
     },
     {
       "date": "2026-12-19",
@@ -2253,8 +2343,11 @@
       "away_team": "Harborough",
       "confidence": "HIGH",
       "prob": 86.5,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "4-2",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:06.833223"
     },
     {
       "date": "2026-12-19",
@@ -2264,8 +2357,11 @@
       "away_team": "Aston Villa U21",
       "confidence": "HIGH",
       "prob": 87.2,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "loss",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "0-1",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:06.840762"
     },
     {
       "date": "2026-12-19",
@@ -2275,8 +2371,11 @@
       "away_team": "Auxerre",
       "confidence": "HIGH",
       "prob": 84.8,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "loss",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "0-1",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-20T06:02:06.862399"
     },
     {
       "date": "2026-12-19",
@@ -2286,8 +2385,11 @@
       "away_team": "Gambia Ports",
       "confidence": "HIGH",
       "prob": 86.2,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "1-0",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:06.869956"
     },
     {
       "date": "2026-12-19",
@@ -2297,8 +2399,11 @@
       "away_team": "Fortuna Koln",
       "confidence": "HIGH",
       "prob": 82.6,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "loss",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "1-3",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:06.878015"
     },
     {
       "date": "2026-12-19",
@@ -2308,8 +2413,11 @@
       "away_team": "Siedenbollentin",
       "confidence": "HIGH",
       "prob": 87.3,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "3-1",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-20T06:02:06.899044"
     },
     {
       "date": "2026-12-19",
@@ -2330,8 +2438,11 @@
       "away_team": "Kalibi SC",
       "confidence": "HIGH",
       "prob": 87.3,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "2-1",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:06.950043"
     },
     {
       "date": "2026-12-19",
@@ -2341,8 +2452,11 @@
       "away_team": "KAC Soccer",
       "confidence": "HIGH",
       "prob": 94.2,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "4-0",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:06.963100"
     },
     {
       "date": "2026-12-19",
@@ -2352,8 +2466,11 @@
       "away_team": "Aetos Ofryniou",
       "confidence": "HIGH",
       "prob": 88.1,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "4-0",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:06.976351"
     },
     {
       "date": "2026-12-19",
@@ -2363,8 +2480,11 @@
       "away_team": "Panargiakos",
       "confidence": "HIGH",
       "prob": 94.2,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "4-1",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:06.985956"
     },
     {
       "date": "2026-12-19",
@@ -2374,8 +2494,11 @@
       "away_team": "Avellino",
       "confidence": "HIGH",
       "prob": 87.8,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "loss",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "1-1",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:06.989486"
     },
     {
       "date": "2026-12-19",
@@ -2385,8 +2508,11 @@
       "away_team": "Bari",
       "confidence": "HIGH",
       "prob": 89.2,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "1-0",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:06.990489"
     },
     {
       "date": "2026-12-19",
@@ -2396,8 +2522,11 @@
       "away_team": "Cesena U20",
       "confidence": "HIGH",
       "prob": 86.3,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "4-2",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-20T06:02:07.017649"
     },
     {
       "date": "2026-12-19",
@@ -2407,8 +2536,11 @@
       "away_team": "Reggiana U19",
       "confidence": "HIGH",
       "prob": 86.4,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "3-2",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:07.020164"
     },
     {
       "date": "2026-12-19",
@@ -2418,8 +2550,11 @@
       "away_team": "Equity Bank",
       "confidence": "HIGH",
       "prob": 85.9,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "2-1",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-20T06:02:07.044365"
     },
     {
       "date": "2026-12-19",
@@ -2429,8 +2564,11 @@
       "away_team": "LU FC",
       "confidence": "HIGH",
       "prob": 87.0,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "loss",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "1-1",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:07.051419"
     },
     {
       "date": "2026-12-19",
@@ -2440,8 +2578,11 @@
       "away_team": "Assabah",
       "confidence": "HIGH",
       "prob": 85.4,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "loss",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "0-0",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-20T06:02:07.075777"
     },
     {
       "date": "2026-12-19",
@@ -2451,8 +2592,11 @@
       "away_team": "Mitundu Baptist",
       "confidence": "HIGH",
       "prob": 84.7,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "loss",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "0-0",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-20T06:02:07.098307"
     },
     {
       "date": "2026-12-19",
@@ -2473,8 +2617,11 @@
       "away_team": "RC Riviere-Pilote",
       "confidence": "HIGH",
       "prob": 84.1,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "2-1",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-20T06:02:07.172785"
     },
     {
       "date": "2026-12-19",
@@ -2484,8 +2631,11 @@
       "away_team": "Katwijk",
       "confidence": "HIGH",
       "prob": 86.2,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "loss",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "2-3",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:07.177839"
     },
     {
       "date": "2026-12-19",
@@ -2495,8 +2645,11 @@
       "away_team": "Akubudike",
       "confidence": "HIGH",
       "prob": 86.4,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "1-0",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-20T06:02:07.205957"
     },
     {
       "date": "2026-12-19",
@@ -2506,8 +2659,11 @@
       "away_team": "El Kanemi",
       "confidence": "HIGH",
       "prob": 94.2,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "1-0",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:07.216186"
     },
     {
       "date": "2026-12-19",
@@ -2517,8 +2673,11 @@
       "away_team": "Gombe",
       "confidence": "HIGH",
       "prob": 94.2,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "3-0",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:07.217713"
     },
     {
       "date": "2026-12-19",
@@ -2528,8 +2687,11 @@
       "away_team": "Yobe Stars",
       "confidence": "HIGH",
       "prob": 86.1,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "2-1",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-20T06:02:07.253967"
     },
     {
       "date": "2026-12-19",
@@ -2539,8 +2701,11 @@
       "away_team": "Wikki Tourist",
       "confidence": "HIGH",
       "prob": 86.2,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "4-0",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:07.255966"
     },
     {
       "date": "2026-12-19",
@@ -2561,8 +2726,11 @@
       "away_team": "Tre Fiori",
       "confidence": "HIGH",
       "prob": 86.1,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "loss",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "1-1",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-20T06:02:07.322732"
     },
     {
       "date": "2026-12-19",
@@ -2572,8 +2740,11 @@
       "away_team": "Juvenes/Dogana",
       "confidence": "HIGH",
       "prob": 85.4,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "2-1",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-20T06:02:07.351244"
     },
     {
       "date": "2026-12-19",
@@ -2583,8 +2754,11 @@
       "away_team": "Al Ahli SC",
       "confidence": "HIGH",
       "prob": 86.2,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "loss",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "0-2",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:07.351244"
     },
     {
       "date": "2026-12-19",
@@ -2605,8 +2779,11 @@
       "away_team": "Eibar B",
       "confidence": "HIGH",
       "prob": 87.2,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "loss",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "1-1",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-20T06:02:07.418837"
     },
     {
       "date": "2026-12-19",
@@ -2616,8 +2793,11 @@
       "away_team": "Sevilla FC B",
       "confidence": "HIGH",
       "prob": 87.0,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "3-0",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:07.421348"
     },
     {
       "date": "2026-12-19",
@@ -2627,8 +2807,11 @@
       "away_team": "Atl. Tordesillas",
       "confidence": "HIGH",
       "prob": 84.4,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "1-0",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-20T06:02:07.449451"
     },
     {
       "date": "2026-12-19",
@@ -2638,8 +2821,11 @@
       "away_team": "Sodupe",
       "confidence": "HIGH",
       "prob": 83.1,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "loss",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "2-2",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:07.455977"
     },
     {
       "date": "2026-12-19",
@@ -2649,8 +2835,11 @@
       "away_team": "Erandio",
       "confidence": "HIGH",
       "prob": 90.8,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "loss",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "2-3",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:07.459500"
     },
     {
       "date": "2026-12-19",
@@ -2660,8 +2849,11 @@
       "away_team": "Amurrio Club",
       "confidence": "HIGH",
       "prob": 92.2,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "2-0",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:07.464603"
     },
     {
       "date": "2026-12-19",
@@ -2671,8 +2863,11 @@
       "away_team": "SC Torrevieja",
       "confidence": "HIGH",
       "prob": 82.9,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "2-1",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-20T06:02:07.497522"
     },
     {
       "date": "2026-12-19",
@@ -2682,8 +2877,11 @@
       "away_team": "Arandina",
       "confidence": "HIGH",
       "prob": 82.3,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "loss",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "1-1",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-20T06:02:07.525656"
     },
     {
       "date": "2026-12-19",
@@ -2693,8 +2891,11 @@
       "away_team": "Guijuelo",
       "confidence": "HIGH",
       "prob": 87.7,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "loss",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "2-2",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:07.525656"
     },
     {
       "date": "2026-12-19",
@@ -2704,8 +2905,11 @@
       "away_team": "Mancha",
       "confidence": "HIGH",
       "prob": 84.4,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "2-0",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:07.535199"
     },
     {
       "date": "2026-12-19",
@@ -2715,8 +2919,11 @@
       "away_team": "Andratx",
       "confidence": "HIGH",
       "prob": 84.2,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "loss",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "0-1",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:07.536198"
     },
     {
       "date": "2026-12-19",
@@ -2726,8 +2933,11 @@
       "away_team": "UD Playas de Sotavento",
       "confidence": "HIGH",
       "prob": 94.2,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "4-1",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:07.547811"
     },
     {
       "date": "2026-12-19",
@@ -2737,8 +2947,11 @@
       "away_team": "Santa Amalia",
       "confidence": "HIGH",
       "prob": 82.6,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "3-0",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-20T06:02:07.573046"
     },
     {
       "date": "2026-12-19",
@@ -2748,8 +2961,11 @@
       "away_team": "Beti Kozkor",
       "confidence": "HIGH",
       "prob": 84.4,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "3-0",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-20T06:02:07.608892"
     },
     {
       "date": "2026-12-19",
@@ -2759,8 +2975,11 @@
       "away_team": "Cortes",
       "confidence": "HIGH",
       "prob": 85.5,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "2-0",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-20T06:02:07.639128"
     },
     {
       "date": "2026-12-19",
@@ -2770,8 +2989,11 @@
       "away_team": "Huesca B",
       "confidence": "HIGH",
       "prob": 92.2,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "1-0",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:07.640131"
     },
     {
       "date": "2026-12-19",
@@ -2781,8 +3003,11 @@
       "away_team": "Robres",
       "confidence": "HIGH",
       "prob": 84.9,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "loss",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "0-0",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:07.642129"
     },
     {
       "date": "2026-12-19",
@@ -2806,8 +3031,11 @@
       "away_team": "Bandirmaspor",
       "confidence": "HIGH",
       "prob": 82.3,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "8-1",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-20T06:02:07.672960"
     },
     {
       "date": "2026-12-19",
@@ -2817,8 +3045,11 @@
       "away_team": "Menemenspor",
       "confidence": "HIGH",
       "prob": 83.3,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "5-1",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-20T06:02:07.706580"
     },
     {
       "date": "2026-12-19",
@@ -2828,8 +3059,11 @@
       "away_team": "Hatayspor",
       "confidence": "HIGH",
       "prob": 90.2,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "2-0",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:07.706580"
     },
     {
       "date": "2026-12-19",
@@ -2839,8 +3073,11 @@
       "away_team": "Bulvarspor",
       "confidence": "HIGH",
       "prob": 83.4,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "loss",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "0-0",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-20T06:02:07.747507"
     },
     {
       "date": "2026-12-19",
@@ -2850,8 +3087,11 @@
       "away_team": "Cekmekoy W",
       "confidence": "HIGH",
       "prob": 88.6,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.405342"
+      "result": "win",
+      "recorded_at": "2026-12-19T06:17:58.405342",
+      "final_score": "4-0",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:07.749545"
     },
     {
       "date": "2026-12-19",
@@ -2889,8 +3129,11 @@
       "away_team": "Kansanshi",
       "confidence": "HIGH",
       "prob": 83.5,
-      "result": "pending",
-      "recorded_at": "2026-12-19T06:17:58.406344"
+      "result": "loss",
+      "recorded_at": "2026-12-19T06:17:58.406344",
+      "final_score": "0-0",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-20T06:02:07.776164"
     },
     {
       "date": "2026-12-19",
@@ -2900,8 +3143,11 @@
       "away_team": "Europa Point",
       "confidence": "HIGH",
       "prob": 86.0,
-      "result": "pending",
-      "recorded_at": "2026-12-19T10:58:44.423296"
+      "result": "win",
+      "recorded_at": "2026-12-19T10:58:44.423296",
+      "final_score": "2-0",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:07.784705"
     },
     {
       "date": "2026-12-19",
@@ -2911,8 +3157,11 @@
       "away_team": "Yacoub El Mansour",
       "confidence": "HIGH",
       "prob": 86.9,
-      "result": "pending",
-      "recorded_at": "2026-12-19T10:58:44.423296"
+      "result": "win",
+      "recorded_at": "2026-12-19T10:58:44.423296",
+      "final_score": "2-1",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:07.794223"
     },
     {
       "date": "2026-12-19",
@@ -2922,8 +3171,11 @@
       "away_team": "Crown FC",
       "confidence": "HIGH",
       "prob": 83.2,
-      "result": "pending",
-      "recorded_at": "2026-12-19T10:58:44.423296"
+      "result": "loss",
+      "recorded_at": "2026-12-19T10:58:44.423296",
+      "final_score": "1-1",
+      "result_source": "manual",
+      "updated_at": "2026-12-20T06:02:07.806238"
     },
     {
       "date": "2026-12-20",
@@ -3584,6 +3836,116 @@
       "prob": 87.3,
       "result": "pending",
       "recorded_at": "2026-12-20T05:23:05.190089"
+    },
+    {
+      "date": "2026-12-20",
+      "type": "home_win_banker",
+      "league": "BELGIUM: Challenger Pro League",
+      "home_team": "K. Lierse S.K.",
+      "away_team": "Genk U23",
+      "confidence": "HIGH",
+      "prob": 83.3,
+      "result": "pending",
+      "recorded_at": "2026-12-20T06:22:42.248761"
+    },
+    {
+      "date": "2026-12-20",
+      "type": "home_win_banker",
+      "league": "GHANA: Premier League",
+      "home_team": "Heart of Lions",
+      "away_team": "Debibi",
+      "confidence": "HIGH",
+      "prob": 82.8,
+      "result": "pending",
+      "recorded_at": "2026-12-20T06:22:42.248761"
+    },
+    {
+      "date": "2026-12-20",
+      "type": "home_win_banker",
+      "league": "GREECE: Super League 2",
+      "home_team": "Panserraikos",
+      "away_team": "Marko",
+      "confidence": "HIGH",
+      "prob": 82.6,
+      "result": "pending",
+      "recorded_at": "2026-12-20T06:22:42.248761"
+    },
+    {
+      "date": "2026-12-20",
+      "type": "home_win_banker",
+      "league": "GREECE: Gamma Ethniki - Group 10",
+      "home_team": "Giouchtas",
+      "away_team": "Agios Nikolaos",
+      "confidence": "HIGH",
+      "prob": 82.8,
+      "result": "pending",
+      "recorded_at": "2026-12-20T06:22:42.248761"
+    },
+    {
+      "date": "2026-12-20",
+      "type": "home_win_banker",
+      "league": "JAMAICA: Premier League",
+      "home_team": "Cavalier",
+      "away_team": "Dunbeholden",
+      "confidence": "HIGH",
+      "prob": 82.5,
+      "result": "pending",
+      "recorded_at": "2026-12-20T06:22:42.248761"
+    },
+    {
+      "date": "2026-12-20",
+      "type": "home_win_banker",
+      "league": "MOROCCO: Botola 2",
+      "home_team": "Stade Marocain",
+      "away_team": "USM Oujda",
+      "confidence": "HIGH",
+      "prob": 82.7,
+      "result": "pending",
+      "recorded_at": "2026-12-20T06:22:42.250267"
+    },
+    {
+      "date": "2026-12-20",
+      "type": "home_win_banker",
+      "league": "PORTUGAL: Campeonato de Portugal - Group B",
+      "home_team": "Ovarense",
+      "away_team": "Machico",
+      "confidence": "HIGH",
+      "prob": 82.8,
+      "result": "pending",
+      "recorded_at": "2026-12-20T06:22:42.250267"
+    },
+    {
+      "date": "2026-12-20",
+      "type": "home_win_banker",
+      "league": "SOUTH AFRICA: Betway Premiership",
+      "home_team": "AmaZulu",
+      "away_team": "Kruger United",
+      "confidence": "HIGH",
+      "prob": 83.3,
+      "result": "pending",
+      "recorded_at": "2026-12-20T06:22:42.250267"
+    },
+    {
+      "date": "2026-12-20",
+      "type": "home_win_banker",
+      "league": "SPAIN: Tercera RFEF - Group 10",
+      "home_team": "Sevilla FC C",
+      "away_team": "Bollullos",
+      "confidence": "HIGH",
+      "prob": 82.1,
+      "result": "pending",
+      "recorded_at": "2026-12-20T06:22:42.250267"
+    },
+    {
+      "date": "2026-12-20",
+      "type": "home_win_banker",
+      "league": "UNITED ARAB EMIRATES: Division 1",
+      "home_team": "Al Urooba",
+      "away_team": "Gulf United",
+      "confidence": "HIGH",
+      "prob": 83.3,
+      "result": "pending",
+      "recorded_at": "2026-12-20T06:22:42.250267"
     }
   ],
   "bb_caution": []
