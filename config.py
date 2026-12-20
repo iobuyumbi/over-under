@@ -130,6 +130,12 @@ OVER_REQUIRE_LAST6_OVER15 = True
 OVER_LAST6_WINDOW = 6
 OVER_LAST6_MIN_TOTAL = 2
 OVER_LAST6_MIN_GAMES = 4
+# Volume safety valve: how many of the last OVER_LAST6_WINDOW matches must carry
+# the trend for a side to pass — for BOTH the overall and the venue check.
+# 6 = strict all-six, which only ~23.5% of team samples clear on their own; the
+# overall AND venue gates stack on the same fixture, so if the board goes bare
+# lower this to 5 (~55% of samples) for a one-line, reversible relaxation.
+OVER_LAST6_MIN_HITS = 6
 # Also require the venue-specific last-6 (home side's home games / away side's
 # away games) to carry the same >= 2 goals trend (2026-12-20).
 OVER_REQUIRE_LAST6_OVER15_VENUE = True

@@ -708,6 +708,15 @@ class OverRecentOver15GateTests(unittest.TestCase):
         self.assertTrue(over25_soccerbase._team_over15_every_recent_match(form_ok))
         self.assertFalse(over25_soccerbase._team_over15_every_recent_match(form_bad))
 
+    def test_default_is_strict_five_of_six_still_fails(self):
+        form = [(1, 1), (2, 0), (3, 1), (1, 2), (2, 2), (1, 0)]  # 5 of 6 over 1.5
+        self.assertFalse(over25_soccerbase._team_over15_every_recent_match(form))
+
+    def test_min_hits_valve_relaxes_to_five_of_six(self):
+        form = [(1, 1), (2, 0), (3, 1), (1, 2), (2, 2), (1, 0)]
+        with patch.object(over25_soccerbase, "OVER_LAST6_MIN_HITS", 5):
+            self.assertTrue(over25_soccerbase._team_over15_every_recent_match(form))
+
 
 class ConflictResolverTests(unittest.TestCase):
     """resolve_git_conflicts.py must union-merge the append-only data files.

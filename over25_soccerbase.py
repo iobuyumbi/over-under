@@ -56,6 +56,7 @@ from config import (
     OVER_LAST6_WINDOW,
     OVER_LAST6_MIN_TOTAL,
     OVER_LAST6_MIN_GAMES,
+    OVER_LAST6_MIN_HITS,
     OVER_REQUIRE_LAST6_OVER15_VENUE,
 
     # Under-2.5 recent-form requirement (both sides' last 6 OVERALL and VENUE
@@ -235,30 +236,45 @@ def _count_under_25_overall(form):
     return sum(1 for gf, ga in form[:6] if gf + ga < 2.5)
 
 
-def _team_over15_every_recent_match(form):
-    """True when EACH of a team's last OVER_LAST6_WINDOW OVERALL matches had
-    at least OVER_LAST6_MIN_TOTAL goals (the "over 1.5" = >= 2 goals trend).
+def _recent_form_trend_ok(form, window, min_games, threshold, compare, min_hits=None):
+    """True when at least ``min_hits`` of a team's last ``window`` matches satisfy
+    ``compare(total_goals, threshold)``.
 
-    A side with fewer than OVER_LAST6_MIN_GAMES overall games on record cannot
-    prove the trend, so it returns False (Over is the safe-games market here).
+    ``form`` is any ``(gf, ga)`` list — the OVERALL form or the venue form — so
+    the same rule serves both the overall and the venue gates. ``min_hits``
+    defaults to ``window`` (the strict "every match" rule); lowering it is the
+    volume safety valve. A side with fewer than ``min_games`` games on record
+    cannot prove the trend, so it returns False (both markets are "safe games"
+    and thin data must not sneak through).
     """
-    sample = (form or [])[:OVER_LAST6_WINDOW]
-    if len(sample) < OVER_LAST6_MIN_GAMES:
+    sample = (form or [])[:window]
+    if len(sample) < min_games:
         return False
-    return all(gf + ga >= OVER_LAST6_MIN_TOTAL for gf, ga in sample)
+    hits = sum(1 for gf, ga in sample if compare(gf + ga, threshold))
+    return hits >= min(min_hits if min_hits is not None else window, len(sample))
+
+
+def _team_over15_every_recent_match(form):
+    """True when a team's recent form shows a sustained over-1.5 (>= 2 goals)
+    trend — at least OVER_LAST6_MIN_HITS of the last OVER_LAST6_WINDOW matches
+    (works on the overall OR the venue form list)."""
+    return _recent_form_trend_ok(
+        form, window=OVER_LAST6_WINDOW, min_games=OVER_LAST6_MIN_GAMES,
+        threshold=OVER_LAST6_MIN_TOTAL, compare=lambda total, thr: total >= thr,
+        min_hits=OVER_LAST6_MIN_HITS,
+    )
 
 
 def _team_under35_every_recent_match(form):
-    """True when EACH of a team's last UNDER_LAST6_UNDER35_WINDOW matches
-    stayed under 3.5 goals (<= UNDER_LAST6_UNDER35_MAX_TOTAL).
-
-    A side with fewer than UNDER_LAST6_UNDER35_MIN_GAMES games on record cannot
-    prove the trend, so it returns False (Under is the safe-games market here).
-    """
-    sample = (form or [])[:UNDER_LAST6_UNDER35_WINDOW]
-    if len(sample) < UNDER_LAST6_UNDER35_MIN_GAMES:
-        return False
-    return all(gf + ga <= UNDER_LAST6_UNDER35_MAX_TOTAL for gf, ga in sample)
+    """True when a team's recent form shows a sustained under-3.5 (<= 3 goals)
+    trend — each of the last UNDER_LAST6_UNDER35_WINDOW matches (works on the
+    overall OR the venue form list)."""
+    return _recent_form_trend_ok(
+        form, window=UNDER_LAST6_UNDER35_WINDOW,
+        min_games=UNDER_LAST6_UNDER35_MIN_GAMES,
+        threshold=UNDER_LAST6_UNDER35_MAX_TOTAL,
+        compare=lambda total, thr: total <= thr,
+    )
 
 
 # _thin_count/_thin_total and _count_* form helpers are imported from scraping.py —

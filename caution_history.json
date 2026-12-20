@@ -3551,6 +3551,39 @@
       "prob": 84.9,
       "result": "pending",
       "recorded_at": "2026-12-20T01:16:57.203080"
+    },
+    {
+      "date": "2026-12-20",
+      "type": "home_win_banker",
+      "league": "ALBANIA: Abissnet Superiore",
+      "home_team": "Egnatia",
+      "away_team": "Dinamo City",
+      "confidence": "HIGH",
+      "prob": 87.9,
+      "result": "pending",
+      "recorded_at": "2026-12-20T05:23:05.190089"
+    },
+    {
+      "date": "2026-12-20",
+      "type": "home_win_banker",
+      "league": "ISRAEL: Liga Alef North",
+      "home_team": "Nof Hagalil",
+      "away_team": "Hapoel Bnei Musmus",
+      "confidence": "HIGH",
+      "prob": 87.7,
+      "result": "pending",
+      "recorded_at": "2026-12-20T05:23:05.190089"
+    },
+    {
+      "date": "2026-12-20",
+      "type": "home_win_banker",
+      "league": "NIGERIA: NPFL",
+      "home_team": "Bendel",
+      "away_team": "Plateau United",
+      "confidence": "HIGH",
+      "prob": 87.3,
+      "result": "pending",
+      "recorded_at": "2026-12-20T05:23:05.190089"
     }
   ],
   "bb_caution": []
