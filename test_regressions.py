@@ -21,6 +21,7 @@ import resolve_git_conflicts
 import scraping
 import send_daily_telegram
 import send_local_telegram
+import site_crosscheck
 import build_telegram_daily
 
 
@@ -1702,6 +1703,46 @@ class OO05VenueStreakGateTests(unittest.TestCase):
         )
         self.assertTrue(passed)
         self.assertTrue(label.startswith("overall_"))
+
+
+class SiteCrosscheckOo05StreakTests(unittest.TestCase):
+    """Team-to-score cross-check only shows a goal streak of 10+ in a row."""
+
+    def _verdict(self, home_facts, away_facts, side="home"):
+        pick = site_crosscheck.OurPick("Home", "Away", "oo05", side=side)
+        row = site_crosscheck.TCRow("Home", "Away", f"{home_facts} {away_facts}".strip())
+        return site_crosscheck._oo05_verdict(pick, row, False)
+
+    def test_long_scoring_streak_agrees(self):
+        status, value, _ = self._verdict(
+            "Home team scored goal(s) in all of their last 12 matches", "")
+        self.assertEqual(status, site_crosscheck.AGREE)
+        self.assertIn("scored 12 in a row", value)
+
+    def test_short_scoring_streak_is_dropped(self):
+        status, _, detail = self._verdict(
+            "Home team scored goal(s) in all of their last 9 matches", "")
+        self.assertEqual(detail, site_crosscheck._OO05_SKIP)
+
+    def test_exactly_ten_matches_is_shown(self):
+        status, value, _ = self._verdict(
+            "Home team scored goal(s) in all of their last 10 matches", "")
+        self.assertEqual(status, site_crosscheck.AGREE)
+        self.assertIn("scored 10 in a row", value)
+
+    def test_long_conceded_streak_on_opponent_diverges(self):
+        # Away side's opponent (Home) conceded in 11 straight -> opposes a
+        # home-to-score pick, and is long enough to be shown.
+        status, value, _ = self._verdict(
+            "Home team conceded goal(s) in all of their last 11 matches", "")
+        self.assertEqual(status, site_crosscheck.DIVERGE)
+        self.assertIn("we conceded 11 in a row", value)
+
+    def test_short_streaks_on_both_sides_are_dropped(self):
+        _, _, detail = self._verdict(
+            "Home team scored goal(s) in all of their last 5 matches",
+            "Away team conceded goal(s) in all of their last 6 matches")
+        self.assertEqual(detail, site_crosscheck._OO05_SKIP)
 
 
 class O25TipsOverHardGateTests(unittest.TestCase):

@@ -15,7 +15,9 @@ Sources (per market):
   BTTS                 -> statarea.com/predictions      (Yes >=55, No <=45)
   Over 0.5 Team Goal   -> totalcorner.com/match/today/featured
                           (team "scored goal(s) in all of their last N"  OR
-                           opponent "conceded goal(s) in all of their last N")
+                           opponent "conceded goal(s) in all of their last N",
+                           only shown when that streak is >= OO05_MIN_STREAK
+                           (10) matches in a row; shorter streaks are dropped)
 
 Home Win is fetched from Forebet.  Cloudflare blocks the site's "More" AJAX
 unless the client sends a real browser TLS fingerprint, so the request goes
@@ -56,6 +58,7 @@ THRESH_OVER = 70        # statarea over-2.5 %  -> over  agrees
 THRESH_UNDER = 40       # statarea over-2.5 %  -> under agrees
 THRESH_HOME = 55        # forebet OR statarea home-win %  -> home agrees
 THRESH_BTTS = 55        # statarea BTTS %      -> BTTS Yes agrees (No mirrors)
+OO05_MIN_STREAK = 10    # team-to-score: only surface a goal streak of 10+ in a row
 
 TOTALCORNER_URL = "https://www.totalcorner.com/match/today/featured"
 TC_CACHE_DIR = Path(".totalcorner_cache")
@@ -598,10 +601,13 @@ def _oo05_verdict(pick: OurPick, row, swapped: bool) -> Tuple[str, str, str]:
 
     # Streak length N ("scored 7 in a row") is included so the reviewer can see
     # how many matches back the record runs — most useful on the good side.
-    pos_bits = [f"{label} {n} in a row" for n, label in pos if n]
+    # Only a sustained streak of OO05_MIN_STREAK (10) or more is surfaced; a
+    # shorter goal streak is not a strong enough signal to show (see the
+    # team-to-score cross-check policy), so those fixtures are dropped.
+    pos_bits = [f"{label} {n} in a row" for n, label in pos if n and n >= OO05_MIN_STREAK]
     if pos_bits:
         return AGREE, " + ".join(pos_bits), ""
-    neg_bits = [f"{label} {n} in a row" for n, label in neg if n]
+    neg_bits = [f"{label} {n} in a row" for n, label in neg if n and n >= OO05_MIN_STREAK]
     if neg_bits:
         return DIVERGE, " + ".join(neg_bits), ""
     return DIVERGE, "no streak", _OO05_SKIP
