@@ -130,6 +130,18 @@ OVER_REQUIRE_LAST6_OVER15 = True
 OVER_LAST6_WINDOW = 6
 OVER_LAST6_MIN_TOTAL = 2
 OVER_LAST6_MIN_GAMES = 4
+# Also require the venue-specific last-6 (home side's home games / away side's
+# away games) to carry the same >= 2 goals trend (2026-12-20).
+OVER_REQUIRE_LAST6_OVER15_VENUE = True
+
+# Under-2.5 recent-form gate (2026-12-20): BOTH sides' last 6 OVERALL matches
+# AND last 6 VENUE matches must EACH have stayed under 3.5 goals (<= 3) — a
+# sustained low-scoring trend. Thin data (< UNDER_LAST6_UNDER35_MIN_GAMES)
+# cannot prove the trend, so it fails the gate.
+UNDER_REQUIRE_LAST6_UNDER35 = True
+UNDER_LAST6_UNDER35_WINDOW = 6
+UNDER_LAST6_UNDER35_MAX_TOTAL = 3
+UNDER_LAST6_UNDER35_MIN_GAMES = 4
 
 # Lambda thresholds
 # Over gate raised 2.75 -> 3.10 (combined-lambda equivalent of a ~60% model

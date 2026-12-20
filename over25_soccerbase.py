@@ -56,6 +56,14 @@ from config import (
     OVER_LAST6_WINDOW,
     OVER_LAST6_MIN_TOTAL,
     OVER_LAST6_MIN_GAMES,
+    OVER_REQUIRE_LAST6_OVER15_VENUE,
+
+    # Under-2.5 recent-form requirement (both sides' last 6 OVERALL and VENUE
+    # matches each stayed under 3.5 goals)
+    UNDER_REQUIRE_LAST6_UNDER35,
+    UNDER_LAST6_UNDER35_WINDOW,
+    UNDER_LAST6_UNDER35_MAX_TOTAL,
+    UNDER_LAST6_UNDER35_MIN_GAMES,
 
     # One-sided goal volume (scored OR opponent conceded, last 6)
     OVER_SCORED_OR_CONCEDED_MIN_6,
@@ -238,6 +246,19 @@ def _team_over15_every_recent_match(form):
     if len(sample) < OVER_LAST6_MIN_GAMES:
         return False
     return all(gf + ga >= OVER_LAST6_MIN_TOTAL for gf, ga in sample)
+
+
+def _team_under35_every_recent_match(form):
+    """True when EACH of a team's last UNDER_LAST6_UNDER35_WINDOW matches
+    stayed under 3.5 goals (<= UNDER_LAST6_UNDER35_MAX_TOTAL).
+
+    A side with fewer than UNDER_LAST6_UNDER35_MIN_GAMES games on record cannot
+    prove the trend, so it returns False (Under is the safe-games market here).
+    """
+    sample = (form or [])[:UNDER_LAST6_UNDER35_WINDOW]
+    if len(sample) < UNDER_LAST6_UNDER35_MIN_GAMES:
+        return False
+    return all(gf + ga <= UNDER_LAST6_UNDER35_MAX_TOTAL for gf, ga in sample)
 
 
 # _thin_count/_thin_total and _count_* form helpers are imported from scraping.py —
@@ -2023,6 +2044,25 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
         over15_home_ok = _team_over15_every_recent_match(home_overall_6)
         over15_away_ok = _team_over15_every_recent_match(away_overall_6)
         over15_recent_gate = OVER_REQUIRE_LAST6_OVER15 and not (over15_home_ok and over15_away_ok)
+        # The same 2+ goals trend must also hold at each side's VENUE, so the
+        # current fixture is not a one-off against a shared overall pattern.
+        over15_venue_home_ok = _team_over15_every_recent_match(home_6)
+        over15_venue_away_ok = _team_over15_every_recent_match(away_6)
+        over15_venue_gate = (
+            OVER_REQUIRE_LAST6_OVER15_VENUE
+            and not (over15_venue_home_ok and over15_venue_away_ok)
+        )
+
+        # Recent under-3.5 trend: BOTH sides' last 6 OVERALL and last 6 VENUE
+        # matches must each have stayed under 3.5 goals before the fixture.
+        under35_home_overall_ok = _team_under35_every_recent_match(home_overall_6)
+        under35_away_overall_ok = _team_under35_every_recent_match(away_overall_6)
+        under35_home_venue_ok = _team_under35_every_recent_match(home_6)
+        under35_away_venue_ok = _team_under35_every_recent_match(away_6)
+        under35_recent_gate = UNDER_REQUIRE_LAST6_UNDER35 and not (
+            under35_home_overall_ok and under35_away_overall_ok
+            and under35_home_venue_ok and under35_away_venue_ok
+        )
 
         under3_result = apply_under_algorithm(home_3, away_3)
         if under3_result[0] is None:
@@ -2107,6 +2147,7 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
             and not one_sided_blank_veto and not venue_h2h_veto
             and not opponent_elite_defense_veto
             and not over15_recent_gate
+            and not over15_venue_gate
         )
         under_qualifies = (
             data_volume_ok
@@ -2121,6 +2162,7 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
             and not under_overall_leak_veto
             and not h2h_under_high_scoring_veto
             and not non_league_veto
+            and not under35_recent_gate
         )
 
         if over_qualifies or under_qualifies:
@@ -2250,6 +2292,20 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
                 f"(home {'ok' if over15_home_ok else 'no'}, "
                 f"away {'ok' if over15_away_ok else 'no'})"
             )
+        if over15_venue_gate:
+            regressions.append(
+                f"recent venue over-1.5 trend missing "
+                f"(home {'ok' if over15_venue_home_ok else 'no'}, "
+                f"away {'ok' if over15_venue_away_ok else 'no'})"
+            )
+        if under35_recent_gate:
+            regressions.append(
+                "recent under-3.5 trend missing "
+                f"(home ov {'ok' if under35_home_overall_ok else 'no'}, "
+                f"away ov {'ok' if under35_away_overall_ok else 'no'}, "
+                f"home ven {'ok' if under35_home_venue_ok else 'no'}, "
+                f"away ven {'ok' if under35_away_venue_ok else 'no'})"
+            )
         if not data_volume_ok:
             regressions.append(
                 f"insufficient data volume "
@@ -2320,6 +2376,9 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
                     "over15_recent_gate": over15_recent_gate,
                     "over15_home_ok": over15_home_ok,
                     "over15_away_ok": over15_away_ok,
+                    "over15_venue_gate": over15_venue_gate,
+                    "over15_venue_home_ok": over15_venue_home_ok,
+                    "over15_venue_away_ok": over15_venue_away_ok,
                     "early_season_mult": round(early_mult, 2),
                     "home_btts_6": home_btts_6,
                     "away_btts_6": away_btts_6,
@@ -2407,6 +2466,11 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
                     "under_blowout_risk_reason": under_blowout_reason,
                     "under_peak_game_veto": under_peak_game_veto,
                     "under_peak_game_reason": under_peak_game_reason,
+                    "under35_recent_gate": under35_recent_gate,
+                    "under35_home_overall_ok": under35_home_overall_ok,
+                    "under35_away_overall_ok": under35_away_overall_ok,
+                    "under35_home_venue_ok": under35_home_venue_ok,
+                    "under35_away_venue_ok": under35_away_venue_ok,
                     "derby_veto": derby_veto,
                     "derby_reason": derby_reason,
                     "non_league_veto": non_league_veto,

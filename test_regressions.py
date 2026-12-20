@@ -690,6 +690,23 @@ class OverRecentOver15GateTests(unittest.TestCase):
         form = [(1, 1), (2, 0), (3, 1)]
         self.assertFalse(over25_soccerbase._team_over15_every_recent_match(form))
 
+    def test_under35_all_six_low_scoring_matches_pass(self):
+        form = [(1, 1), (0, 2), (1, 0), (2, 1), (0, 0), (1, 2)]  # totals 2,2,1,3,0,3
+        self.assertTrue(over25_soccerbase._team_under35_every_recent_match(form))
+
+    def test_under35_a_four_goal_match_fails(self):
+        form = [(1, 1), (0, 2), (1, 0), (2, 2), (0, 0), (1, 2)]  # 4-goal game fails
+        self.assertFalse(over25_soccerbase._team_under35_every_recent_match(form))
+
+    def test_under35_thin_data_cannot_prove_the_trend(self):
+        self.assertFalse(over25_soccerbase._team_under35_every_recent_match([(1, 1), (0, 2)]))
+
+    def test_venue_form_reuses_the_same_over15_helper(self):
+        form_ok = [(1, 1), (2, 0), (3, 1), (1, 2), (2, 2), (0, 2)]
+        form_bad = [(1, 1), (2, 0), (3, 1), (1, 2), (2, 2), (1, 0)]
+        self.assertTrue(over25_soccerbase._team_over15_every_recent_match(form_ok))
+        self.assertFalse(over25_soccerbase._team_over15_every_recent_match(form_bad))
+
 
 class ConflictResolverTests(unittest.TestCase):
     """resolve_git_conflicts.py must union-merge the append-only data files.
