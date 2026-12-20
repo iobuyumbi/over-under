@@ -117,6 +117,20 @@ OVER_REQUIRE_HOT_VENUE = False
 OVER_HOT_VENUE_WINDOW = 6
 OVER_HOT_VENUE_MIN_GAMES = 4
 
+# Over-2.5 recent-form gate (2026-12-20): BOTH teams' last OVER_LAST6_WINDOW
+# matches OVERALL (not venue-specific) must EACH have produced at least
+# OVER_LAST6_MIN_TOTAL goals — i.e. a sustained "over 1.5" trend (>= 2 goals a
+# game) going into the current fixture. Judged only when a side has at least
+# OVER_LAST6_MIN_GAMES overall games on record; a side with thin data cannot
+# prove the trend, so it fails the gate (Over is the "safe games" market here).
+# This is a momentum/streak style filter, like O25TIPS_OVER_HARD_GATE and
+# OVER_REQUIRE_HOT_VENUE above, so it stays config-driven and can be switched
+# off if it regresses Over hit-rate.
+OVER_REQUIRE_LAST6_OVER15 = True
+OVER_LAST6_WINDOW = 6
+OVER_LAST6_MIN_TOTAL = 2
+OVER_LAST6_MIN_GAMES = 4
+
 # Lambda thresholds
 # Over gate raised 2.75 -> 3.10 (combined-lambda equivalent of a ~60% model
 # Over probability). Settled Over 2.5 picks at >=60% model probability have

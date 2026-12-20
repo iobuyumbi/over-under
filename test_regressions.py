@@ -671,6 +671,26 @@ class OverUnderDataHardeningTests(unittest.TestCase):
         self.assertGreater(floor, 6)
 
 
+class OverRecentOver15GateTests(unittest.TestCase):
+    """Both sides' last 6 OVERALL matches must each have >= 2 goals (over 1.5)."""
+
+    def test_all_six_over_15_matches_pass(self):
+        form = [(1, 1), (2, 0), (3, 1), (1, 2), (2, 2), (0, 2)]
+        self.assertTrue(over25_soccerbase._team_over15_every_recent_match(form))
+
+    def test_a_single_low_scoring_match_fails(self):
+        form = [(1, 1), (2, 0), (3, 1), (1, 2), (2, 2), (1, 0)]
+        self.assertFalse(over25_soccerbase._team_over15_every_recent_match(form))
+
+    def test_only_the_last_six_are_considered(self):
+        form = [(1, 1), (2, 0), (3, 1), (1, 2), (2, 2), (0, 2), (0, 0)]
+        self.assertTrue(over25_soccerbase._team_over15_every_recent_match(form))
+
+    def test_thin_data_cannot_prove_the_trend(self):
+        form = [(1, 1), (2, 0), (3, 1)]
+        self.assertFalse(over25_soccerbase._team_over15_every_recent_match(form))
+
+
 class ConflictResolverTests(unittest.TestCase):
     """resolve_git_conflicts.py must union-merge the append-only data files.
 

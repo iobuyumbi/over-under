@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T09:00:34",
+  "updated": "2026-12-20T03:41:26",
   "picks": [
     {
       "date": "2026-12-05",
@@ -6468,6 +6468,54 @@
       "source": "TotalCorner",
       "confidence": 79.4,
       "site": "opp conceded 5 in a row"
+    },
+    {
+      "date": "2026-12-20",
+      "home": "Aberdeen",
+      "away": "Celtic",
+      "league": "Scottish Premier",
+      "market": "over",
+      "side": "",
+      "pick_text": "Over 2.5",
+      "source": "Statarea",
+      "confidence": 64.5,
+      "site": "73%"
+    },
+    {
+      "date": "2026-12-20",
+      "home": "Arsenal",
+      "away": "Man Utd",
+      "league": "Premier League",
+      "market": "over",
+      "side": "",
+      "pick_text": "Over 2.5",
+      "source": "Statarea",
+      "confidence": 75.3,
+      "site": "70%"
+    },
+    {
+      "date": "2026-12-20",
+      "home": "Deportivo",
+      "away": "Real Madrid",
+      "league": "Spanish La Liga",
+      "market": "over",
+      "side": "",
+      "pick_text": "Over 2.5",
+      "source": "Statarea",
+      "confidence": 68.8,
+      "site": "77%"
+    },
+    {
+      "date": "2026-12-20",
+      "home": "Olympiakos",
+      "away": "Panetolikos",
+      "league": "Greek Super League",
+      "market": "home_win",
+      "side": "",
+      "pick_text": "Home Win",
+      "source": "Forebet/Statarea",
+      "confidence": 88.7,
+      "site": "FB 71%✅  SA 76%✅"
     }
   ]
 }

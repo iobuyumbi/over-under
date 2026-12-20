@@ -50,6 +50,13 @@ from config import (
     OVER_HOT_VENUE_WINDOW,
     OVER_HOT_VENUE_MIN_GAMES,
 
+    # Over-2.5 recent-form requirement (both sides' last 6 OVERALL matches
+    # each produced >= 2 goals — a sustained over-1.5 trend)
+    OVER_REQUIRE_LAST6_OVER15,
+    OVER_LAST6_WINDOW,
+    OVER_LAST6_MIN_TOTAL,
+    OVER_LAST6_MIN_GAMES,
+
     # One-sided goal volume (scored OR opponent conceded, last 6)
     OVER_SCORED_OR_CONCEDED_MIN_6,
 
@@ -218,6 +225,19 @@ def _one_sided_goal_volume(team_form, opp_form, team_len, opp_len):
 
 def _count_under_25_overall(form):
     return sum(1 for gf, ga in form[:6] if gf + ga < 2.5)
+
+
+def _team_over15_every_recent_match(form):
+    """True when EACH of a team's last OVER_LAST6_WINDOW OVERALL matches had
+    at least OVER_LAST6_MIN_TOTAL goals (the "over 1.5" = >= 2 goals trend).
+
+    A side with fewer than OVER_LAST6_MIN_GAMES overall games on record cannot
+    prove the trend, so it returns False (Over is the safe-games market here).
+    """
+    sample = (form or [])[:OVER_LAST6_WINDOW]
+    if len(sample) < OVER_LAST6_MIN_GAMES:
+        return False
+    return all(gf + ga >= OVER_LAST6_MIN_TOTAL for gf, ga in sample)
 
 
 # _thin_count/_thin_total and _count_* form helpers are imported from scraping.py —
@@ -1998,6 +2018,12 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
             home_3, away_3
         )
 
+        # Recent over-1.5 trend: BOTH sides' last 6 OVERALL matches must each
+        # have produced >= 2 goals before the current fixture (safe-games gate).
+        over15_home_ok = _team_over15_every_recent_match(home_overall_6)
+        over15_away_ok = _team_over15_every_recent_match(away_overall_6)
+        over15_recent_gate = OVER_REQUIRE_LAST6_OVER15 and not (over15_home_ok and over15_away_ok)
+
         under3_result = apply_under_algorithm(home_3, away_3)
         if under3_result[0] is None:
             under3_passed, under3_failed, under3_details, under3_perfect = [], [], {}, False
@@ -2080,6 +2106,7 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
             and not h2h_zero_bogey_veto and not borderline_one_veto
             and not one_sided_blank_veto and not venue_h2h_veto
             and not opponent_elite_defense_veto
+            and not over15_recent_gate
         )
         under_qualifies = (
             data_volume_ok
@@ -2217,6 +2244,12 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
             regressions.append(f"0-or-1-goal cluster ({borderline_one_reason})")
         if one_sided_blank_veto:
             regressions.append(f"home blank + away mid-range ({one_sided_blank_reason})")
+        if over15_recent_gate:
+            regressions.append(
+                f"recent overall over-1.5 trend missing "
+                f"(home {'ok' if over15_home_ok else 'no'}, "
+                f"away {'ok' if over15_away_ok else 'no'})"
+            )
         if not data_volume_ok:
             regressions.append(
                 f"insufficient data volume "
@@ -2284,6 +2317,9 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
                     "borderline_one_reason": borderline_one_reason,
                     "one_sided_blank_veto": one_sided_blank_veto,
                     "one_sided_blank_reason": one_sided_blank_reason,
+                    "over15_recent_gate": over15_recent_gate,
+                    "over15_home_ok": over15_home_ok,
+                    "over15_away_ok": over15_away_ok,
                     "early_season_mult": round(early_mult, 2),
                     "home_btts_6": home_btts_6,
                     "away_btts_6": away_btts_6,
