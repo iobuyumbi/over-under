@@ -231,6 +231,48 @@
       "auto": true,
       "blocked_on": "2026-12-19",
       "reason": "lost 2-2 vs Mexico FC"
+    },
+    {
+      "name": "Ittihad Khemisset",
+      "auto": true,
+      "blocked_on": "2026-12-20",
+      "reason": "lost 2-3 vs Chabab Benguerir"
+    },
+    {
+      "name": "Egnatia",
+      "auto": true,
+      "blocked_on": "2026-12-20",
+      "reason": "lost 1-1 vs Dinamo City"
+    },
+    {
+      "name": "Cavaliers",
+      "auto": true,
+      "blocked_on": "2026-12-20",
+      "reason": "lost 1-2 vs Pantheres"
+    },
+    {
+      "name": "Ezulwini",
+      "auto": true,
+      "blocked_on": "2026-12-20",
+      "reason": "lost 1-1 vs PPK Professionals"
+    },
+    {
+      "name": "Real Tamale",
+      "auto": true,
+      "blocked_on": "2026-12-20",
+      "reason": "lost 0-1 vs Tamale City"
+    },
+    {
+      "name": "Bendel",
+      "auto": true,
+      "blocked_on": "2026-12-20",
+      "reason": "lost 0-0 vs Plateau United"
+    },
+    {
+      "name": "Folgore",
+      "auto": true,
+      "blocked_on": "2026-12-20",
+      "reason": "lost 2-2 vs Domagnano"
     }
   ],
   "blocked_basketball_home_win_teams": [
