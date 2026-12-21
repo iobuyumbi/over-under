@@ -96,6 +96,26 @@ For informational purposes only
 Gamble responsibly
 
 
+<!-- report: daily 2026-12-21 -->
+## Daily Picks — 2026-12-21
+
+### Over/Under 2.5  (8)
+  ✅ Bubali vs River Plate (ARUBA: Division di Honor) — Over 2.5 · High 74.2%
+  ✅ Leicester U21 vs Chelsea U21 (ENGLAND: Premier League 2) — Over 2.5 · High 77.8%
+  ✅ VZN vs NDL (ENGLAND: Baller League - UK) — Over 2.5 · High 96.6%
+  ✅ Prime vs RTG FC (ENGLAND: Baller League - UK) — Over 2.5 · High 96.1%
+  ✅ P17 FC vs Gold Devils (ENGLAND: Baller League - UK) — Over 2.5 · High 94.7%
+  ✅ Albinoleffe U20 vs Torino U20 (ITALY: Primavera 1) — Over 2.5 · High 81.5%
+  ✅ Dep. A Coruna vs Real Madrid (SPAIN: LaLiga) — Over 2.5 · High 77.6%
+  ✅ Migori vs Bandari (KENYA: Premier League) — Under 2.5 · High 80.4%
+
+### Home Win  (4)
+  🔥 Al Ula vs Al Taee (SAUDI ARABIA: Division 1) — Home Win · High 94.5%
+  ✅ Macarthur FC vs Central Coast Mariners (AUSTRALIA: A-League) — Home Win · High 84.9%
+  ✅ Ebony FC vs Pac Academy (GHANA: Division One League) — Home Win · High 87.3%
+  ✅ BS Bouhajla vs AS Gabes (TUNISIA: Ligue 2) — Home Win · High 77.8%
+
+
 <!-- report: daily 2026-12-20 -->
 ## Daily Picks — 2026-12-20
 

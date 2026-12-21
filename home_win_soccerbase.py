@@ -34,8 +34,6 @@ from config import (
     HW_WEIGHT_EDGE,
     HW_TIER_PREMIUM_CUTOFF,
     HW_TIER_SOLID_CUTOFF,
-    HW_REQUIRE_PERFECT_FOR_SOLID,
-    HW_REQUIRE_PERFECT_FOR_WATCHLIST,
     HW_MIN_MODEL_PROB,
     HW_MIN_STRENGTH_GAP,
     HW_HALFLIFE,
@@ -801,7 +799,7 @@ def hw_compute_confidence_score(rule_score, max_score, model_prob_pct, decimal_o
 def hw_tier_from_confidence(score, gate_passes, is_perfect=True):
     if score >= HW_TIER_PREMIUM_CUTOFF and gate_passes and is_perfect:
         return "perfect"
-    if score >= HW_TIER_SOLID_CUTOFF and gate_passes:
+    if score >= HW_TIER_SOLID_CUTOFF:
         return "qualified"
     return "close"
 
@@ -1309,18 +1307,11 @@ def hw_lane_for_pick(data):
     One of: 'perfect', 'qualified', 'close' (both 'close' and 'watchlist'
     feed the 👀 Watchlist lane), or None (not surfaced). A vetoed pick never
     lands in the Watchlist: the near-miss branch requires no fired veto.
-
-    Tightening (2026-12-20): the Solid and Watchlist lanes must now also clear
-    the FULL 'perfect rulebook' (is_perfect) — i.e. a Premium-grade fixture
-    that merely scored lower. Non-perfect picks are not surfaced at all.
     """
     tier = data.get("tier")
     if tier == "perfect":
         return "perfect"
-    is_perfect = bool(data.get("is_perfect"))
     if tier == "qualified":
-        if HW_REQUIRE_PERFECT_FOR_SOLID and not is_perfect:
-            return None
         last_home_ok = not data.get("last_home_veto", False)
         # The strong-favourite override already waved the draw-risk veto
         # through in process_single_match, so don't re-demote those picks.
@@ -1329,9 +1320,6 @@ def hw_lane_for_pick(data):
             or data.get("strong_favourite_override", False)
         )
         return "qualified" if (last_home_ok and draw_risk_ok) else "close"
-    # Watchlist lane (tier 'close', or a non-qualifying high-score near-miss).
-    if HW_REQUIRE_PERFECT_FOR_WATCHLIST and not is_perfect:
-        return None
     if tier == "close":
         return "close"
     if data.get("score", 0) >= MAX_HOME_WIN_SCORE - 2 and not _hw_pick_is_vetoed(data):
