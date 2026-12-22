@@ -181,28 +181,6 @@
       "reject_reason": null
     },
     {
-      "fixture": "Celtic B vs Gretna 2008",
-      "date": "2026-12-22",
-      "league": "SCOTLAND: Lowland League",
-      "market": "Home Win",
-      "pick": "Home Win",
-      "confidence_pct": 85.0,
-      "confidence_label": "High",
-      "tier": "Solid",
-      "xg_home": null,
-      "xg_away": null,
-      "stake_pct": "1.8% @ 2.8",
-      "ev_per_dollar": "+138.0c/$  ·  Edge +138.0%",
-      "has_weak_flag": false,
-      "has_thin_data": false,
-      "profile_checks": "Profile: 10/11 checks passed",
-      "notes": [
-        "H2H note: Away defence gate: venue_4/5 (PASS)",
-        "Missed: Away goals scored (13 > 5)"
-      ],
-      "reject_reason": null
-    },
-    {
       "fixture": "Orlando Pirates vs Polokwane",
       "date": "2026-12-22",
       "league": "SOUTH AFRICA: Betway Premiership",
@@ -221,6 +199,28 @@
       "notes": [
         "H2H note: Away defence gate: venue_5/5 (PASS)",
         "Missed: Home recent form (1/2 < 2)"
+      ],
+      "reject_reason": null
+    },
+    {
+      "fixture": "Celtic B vs Gretna 2008",
+      "date": "2026-12-22",
+      "league": "SCOTLAND: Lowland League",
+      "market": "Home Win",
+      "pick": "Home Win",
+      "confidence_pct": 85.0,
+      "confidence_label": "High",
+      "tier": "Solid",
+      "xg_home": null,
+      "xg_away": null,
+      "stake_pct": "1.8% @ 2.8",
+      "ev_per_dollar": "+138.0c/$  ·  Edge +138.0%",
+      "has_weak_flag": false,
+      "has_thin_data": false,
+      "profile_checks": "Profile: 10/11 checks passed",
+      "notes": [
+        "H2H note: Away defence gate: venue_4/5 (PASS)",
+        "Missed: Away goals scored (13 > 5)"
       ],
       "reject_reason": null
     },
