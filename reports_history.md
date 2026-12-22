@@ -4,6 +4,44 @@ Consolidated archive of generated reports (newest first): weekly/monthly
 performance reports plus a compact per-day digest of the market picks.
 Maintained automatically by `consolidate_reports.py` -- do not edit by hand.
 
+<!-- report: daily 2026-12-23 -->
+## Daily Picks — 2026-12-23
+
+### BTTS  (2)
+  🔥 Niroye Zamini vs Naft Bandar Abbas (IRAN: Azadegan League) — BTTS No · High 71.0%
+  ✅ Aluminium Arak vs Tractor (IRAN: Persian Gulf Pro League) — BTTS No · High 68.9%
+
+### Home Win  (5)
+  🔥 Galatasaray W vs Giresun W (TURKEY: Super Lig Women) — Home Win · High 94.4%
+  ✅ Al Jabalain vs Al Adalah (SAUDI ARABIA: Division 1) — Home Win · High 87.3%
+  ✅ Celtic B vs Gretna 2008 (SCOTLAND: Lowland League) — Home Win · High 85.1%
+  ✅ Horriya vs Al Jaish (SYRIA: Premier League) — Home Win · High 89.5%
+  ✅ Hakkarigucu Spor W vs Haymanaspor W (TURKEY: Super Lig Women) — Home Win · High 91.0%
+
+### Team Goals Over 0.5  (21)
+  ✅ Inter Star vs Le Messager Ngozi (BURUNDI: Primus League) — Home to Score · High 87.1%
+  ✅ Taunton vs Frome (ENGLAND: Southern League Premier South) — Home to Score · High 86.6%
+  ✅ Johor DT vs Selangor (MALAYSIA: Super League) — Home to Score · High 91.0%
+  ✅ Club America W vs Monterrey W (MEXICO: Liga MX Women - Apertura - Play Offs) — Home to Score · High 86.7%
+  ✅ Berkane vs Widad Temara (MOROCCO: Botola Pro) — Home to Score · Medium 75.1%
+  ✅ Sporting CP vs Estoril (PORTUGAL: Liga Portugal) — Home to Score · High 97.0%
+  ✅ Al Najma vs Al Saqer (SAUDI ARABIA: Division 1) — Home to Score · High 88.7%
+  ✅ FAR Rabat vs Amal Tiznit (MOROCCO: Botola Pro) — Home to Score · Low 66.4%
+  ✅ Musselburgh vs Berwick (SCOTLAND: Lowland League) — Home to Score · High 82.3%
+  ✅ Fomget GSK W vs Bakirkoy W (TURKEY: Super Lig Women) — Home to Score · High 88.5%
+  ✅ Galatasaray W vs Giresun W (TURKEY: Super Lig Women) — Home to Score · High 97.0%
+  ✅ Ajman vs Al Wasl (UNITED ARAB EMIRATES: UAE League) — Home to Score · Medium 71.3%
+  ✅ Majestic vs ASFA Yennega (BURKINA FASO: Premier League) — Away to Score · Medium 70.8%
+  ✅ Union SA vs Gazelle (CAMEROON: Elite One) — Away to Score · High 88.1%
+  ✅ Arbroath vs Inverness (SCOTLAND: Championship) — Away to Score · High 86.6%
+  ✅ Gala Fairydean vs Tranent (SCOTLAND: Lowland League) — Away to Score · High 86.5%
+  ✅ Strathspey Thistle vs Banks O' Dee (SCOTLAND: Highland League) — Away to Score · High 78.6%
+  ✅ Elgin City vs Forfar Athletic (SCOTLAND: League Two) — Away to Score · High 78.8%
+  ✅ Al Taqadom vs Hilal Alsahil (SUDAN: Premier League) — Away to Score · Medium 67.7%
+  ✅ Rasisalai Utd vs Prachuap (THAILAND: Thai League 1) — Away to Score · High 94.3%
+  ✅ Ajman vs Al Wasl (UNITED ARAB EMIRATES: UAE League) — Away to Score · High 91.8%
+
+
 <!-- report: daily 2026-12-22 -->
 ## Daily Picks — 2026-12-22
 
