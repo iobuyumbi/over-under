@@ -39,6 +39,7 @@ from config import (
     BB_HW_HOME_WIN_PCT_MIN,
     BB_HW_AWAY_WIN_PCT_MAX,
     BB_HW_BANKER_MIN_PROB,
+    BB_ALLOW_WATCHLIST,
     BBALL_SHRINKAGE_WEIGHT,
 )
 
@@ -185,9 +186,13 @@ def process_match(conn, card, games=10, evaluate_blocked=False):
     elif prob >= BB_HW_TIER_SOLID_CUTOFF:
         confidence = "qualified"
         tier = "Solid"
-    else:
+    elif BB_ALLOW_WATCHLIST:
         confidence = "close"
         tier = "Watchlist"
+    else:
+        # Watchlist lane dropped: a pick below the Solid cutoff is not
+        # published (see config.BB_ALLOW_WATCHLIST).
+        return None
 
     return {
         "match": {

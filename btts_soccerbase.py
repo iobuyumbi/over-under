@@ -62,6 +62,7 @@ from config import (
     BTTS_WEIGHT_EDGE,
     BTTS_TIER_PREMIUM_CUTOFF,
     BTTS_TIER_SOLID_CUTOFF,
+    BTTS_NO_MIN_SCORE_BUMP,
     BTTS_MIN_DATA_GAMES,
     BTTS_MIN_FORM_HALFLIFE,
 
@@ -1625,7 +1626,9 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
         base_min_y = MAX_BTTS_YES_SCORE - 3 if weak else MAX_BTTS_YES_SCORE - 4
         yes_min = max(9, base_min_y + thin_gap)
         base_min_n = MAX_BTTS_NO_SCORE - 3 if weak else MAX_BTTS_NO_SCORE - 4
-        no_min = max(8, base_min_n + thin_gap)
+        # BTTS No quality bar: require BTTS_NO_MIN_SCORE_BUMP extra No rules so
+        # the weak mid-tier stops publishing (see config).
+        no_min = max(8, base_min_n + thin_gap) + BTTS_NO_MIN_SCORE_BUMP
         yes_qualifies = (
             bool(yes_passed) and yes_score >= yes_min and yes_gate
             and btts_gate and o25tips_yes_ok

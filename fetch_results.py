@@ -852,6 +852,13 @@ def pick_to_report_item(pick, ptype):
         prediction = "BTTS Yes" if pred in ("yes", "btts_yes") else "BTTS No"
     elif ptype == "oo05":
         prediction = "Over 0.5 Team Goal"
+    elif ptype == "bb_home_win":
+        prediction = "BB Home Win"
+    elif ptype == "bb_q4_under":
+        try:
+            prediction = f"BB Q4 Under {int(float(pick.get('line')))}"
+        except (TypeError, ValueError):
+            prediction = "BB Q4 Under"
     else:
         prediction = (
             "Over 2.5"
@@ -890,6 +897,16 @@ def collect_settled_picks_for_date(history, date_str):
             continue
         if pick.get("result") in ("win", "loss", "push") and pick.get("final_score"):
             items.append(pick_to_report_item(pick, "oo05"))
+    for pick in history.get("bb_home_win", []):
+        if pick.get("date", "")[:10] != date_str:
+            continue
+        if pick.get("result") in ("win", "loss", "push") and pick.get("final_score"):
+            items.append(pick_to_report_item(pick, "bb_home_win"))
+    for pick in history.get("bb_q4_under", []):
+        if pick.get("date", "")[:10] != date_str:
+            continue
+        if pick.get("result") in ("win", "loss", "push") and pick.get("final_score"):
+            items.append(pick_to_report_item(pick, "bb_q4_under"))
     return items
 
 
@@ -924,6 +941,20 @@ def collect_unmatched_pending_for_date(history, date_str):
             home = pick.get("home_team", pick.get("home"))
             away = pick.get("away_team", pick.get("away"))
             unmatched.append(f"OO05: {home} vs {away}")
+    for pick in history.get("bb_home_win", []):
+        if pick.get("date", "")[:10] != date_str:
+            continue
+        if pick.get("result") == "pending" and pick_is_overdue(pick) and not pick_is_stale_pending(pick):
+            home = pick.get("home_team", pick.get("home"))
+            away = pick.get("away_team", pick.get("away"))
+            unmatched.append(f"BB-HW: {home} vs {away}")
+    for pick in history.get("bb_q4_under", []):
+        if pick.get("date", "")[:10] != date_str:
+            continue
+        if pick.get("result") == "pending" and pick_is_overdue(pick) and not pick_is_stale_pending(pick):
+            home = pick.get("home_team", pick.get("home"))
+            away = pick.get("away_team", pick.get("away"))
+            unmatched.append(f"Q4U: {home} vs {away}")
     return unmatched
 
 

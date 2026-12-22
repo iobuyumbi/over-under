@@ -1568,6 +1568,12 @@ def settle_basketball_predictions(dry_run=False):
     import basketball_data as bbdata
 
     today = datetime.now().strftime("%Y-%m-%d")
+    # A 1-day window left late-tip-off and postponed fixtures pending forever;
+    # widen it to match the football settlement window (config).
+    try:
+        from config import BB_SETTLEMENT_MATCH_WINDOW_DAYS as _bb_window
+    except Exception:
+        _bb_window = 3
     settled = 0
     skipped_q4 = 0
     conn = bbdata.open_results_db()
@@ -1577,7 +1583,7 @@ def settle_basketball_predictions(dry_run=False):
             if not date_str or date_str > today:
                 continue
             game = bbdata.find_result(conn, date_str, pick.get("home_team"),
-                                      pick.get("away_team"))
+                                      pick.get("away_team"), window=_bb_window)
             if not game or game["home_score"] is None or game["away_score"] is None:
                 continue
             hs, as_ = game["home_score"], game["away_score"]
@@ -1604,7 +1610,7 @@ def settle_basketball_predictions(dry_run=False):
             if not date_str or date_str > today:
                 continue
             game = bbdata.find_result(conn, date_str, pick.get("home_team"),
-                                      pick.get("away_team"))
+                                      pick.get("away_team"), window=_bb_window)
             if not game:
                 continue
             q4_total = bbdata.q4_total_if_valid(game)
@@ -1996,7 +2002,8 @@ def get_pending_predictions(days_old=None, due_only=True):
     pending = []
     today = datetime.now().date()
 
-    for p_type in ["home_win", "over_under", "btts", "oo05"]:
+    for p_type in ["home_win", "over_under", "btts", "oo05",
+                   "bb_home_win", "bb_q4_under"]:
         section = history.get(p_type, [])
         for idx, pick in enumerate(section):
             if pick["result"] != "pending":
@@ -2271,6 +2278,9 @@ VIP_RESULT_GROUPS = (
     "Home Win",
     "Home to Score",
     "Away to Score",
+    "BB Home Win",
+    "BB Q4 Under 40",
+    "BB Q4 Under 43",
 )
 
 # Confidence tiers, strongest first, mirroring the VIP board's tip grouping.
@@ -2306,6 +2316,19 @@ def oo05_side_label(pick):
     """'Home to Score' or 'Away to Score' for an over-0.5-team-goal pick."""
     value = str(pick.get("prediction", "")).lower()
     return "Away to Score" if "away" in value else "Home to Score"
+
+
+def bb_q4_side_label(pick):
+    """'BB Q4 Under 40' / 'BB Q4 Under 43' for a basketball Q4-under pick.
+
+    Each line is tracked (and reported) separately, mirroring how the engine
+    publishes one row per line (see config.BB_Q4_LINES).
+    """
+    try:
+        line = int(float(pick.get("line")))
+    except (TypeError, ValueError):
+        return "BB Q4 Under"
+    return f"BB Q4 Under {line}"
 
 
 def get_yesterday_market_breakdown():
@@ -2355,6 +2378,8 @@ def get_yesterday_market_breakdown():
     tally_section("btts", btts_key, btts_side_label)
     tally_section("home_win", home_win_key, lambda pick: "Home Win")
     tally_section("oo05", oo05_key, oo05_side_label)
+    tally_section("bb_home_win", bb_home_win_key, lambda pick: "BB Home Win")
+    tally_section("bb_q4_under", bb_q4_under_key, bb_q4_side_label)
 
     rows = []
     for label in VIP_RESULT_GROUPS:
@@ -2381,6 +2406,9 @@ _LABEL_TO_MARKET = {
     "Home Win": MARKET_HOME_WIN,
     "Home to Score": MARKET_OVER05_TG,
     "Away to Score": MARKET_OVER05_TG,
+    "BB Home Win": MARKET_BB_HOME_WIN,
+    "BB Q4 Under 40": MARKET_BB_Q4_UNDER,
+    "BB Q4 Under 43": MARKET_BB_Q4_UNDER,
 }
 
 
@@ -2441,6 +2469,8 @@ def get_yesterday_pick_results():
     collect("btts", btts_key, btts_side_label)
     collect("home_win", home_win_key, lambda pick: "Home Win")
     collect("oo05", oo05_key, oo05_side_label)
+    collect("bb_home_win", bb_home_win_key, lambda pick: "BB Home Win")
+    collect("bb_q4_under", bb_q4_under_key, bb_q4_side_label)
 
     rows = []
     for label in VIP_RESULT_GROUPS:

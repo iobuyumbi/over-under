@@ -42,6 +42,7 @@ from config import (
     BB_Q4_TIER_SOLID_CUTOFF,
     BB_Q4_EDGE_BUFFER,
     BB_Q4_LINE_EDGE_BUFFER,
+    BB_ALLOW_WATCHLIST,
     BBALL_SHRINKAGE_WEIGHT,
 )
 
@@ -175,9 +176,13 @@ def process_match(conn, card, games=10):
         elif prob_under >= BB_Q4_TIER_SOLID_CUTOFF:
             confidence = "qualified"
             tier = "Solid"
-        else:
+        elif BB_ALLOW_WATCHLIST:
             confidence = "close"
             tier = "Watchlist"
+        else:
+            # Watchlist lane dropped: a pick below the Solid cutoff is not
+            # published (see config.BB_ALLOW_WATCHLIST).
+            continue
 
         picks.append({
             "match": {

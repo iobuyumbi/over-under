@@ -180,6 +180,13 @@ OU_MIN_DATA_GAMES = 4
 #   * Thin data may lower the min rule-score bar by at most this much.
 OU_THIN_DATA_SCORE_GAP_CAP = 2
 
+# Under-2.5 quality bar (2026-12-22): the Under side is a rare, losing lane
+# (10W/13L all-time) that fired on borderline signals.  Add this many extra
+# Under rules to the minimum rule-score before an Under may publish, so only a
+# very strong under signal qualifies (fewer, stronger Under picks).  The Over
+# bar is deliberately untouched.  Set 0 to disable.
+UNDER_MIN_SCORE_BUMP = 2
+
 # =============================================================================
 # Home Win
 # =============================================================================
@@ -306,6 +313,11 @@ BTTS_WEIGHT_EDGE = 0.20
 # dropped.
 BTTS_TIER_PREMIUM_CUTOFF = 0.68
 BTTS_TIER_SOLID_CUTOFF = 0.54
+# BTTS No quality bar (2026-12-22): the No side's Solid lane is the drag
+# (28W/30L = 48.3%) while its top lane runs 61%.  Add this many extra No rules
+# to the minimum rule-score so the weak mid-tier stops publishing and only the
+# stronger No signals ship.  The Yes bar is untouched.  Set 0 to disable.
+BTTS_NO_MIN_SCORE_BUMP = 1
 BTTS_MIN_DATA_GAMES = 5
 BTTS_MIN_FORM_HALFLIFE = 3.0
 
@@ -437,6 +449,20 @@ BB_Q4_EDGE_BUFFER = 2.0
 # sample and lost; 43 picks now need a real margin, not a coin-flip.
 BB_Q4_LINE_MIN_MODEL_PROB = {40.0: 0.42, 43.0: 0.50}
 BB_Q4_LINE_EDGE_BUFFER = {40.0: 1.0, 43.0: 2.0}
+
+# Watchlist (the weakest tier).  Both basketball markets' "close" picks have
+# been their weakest performers (Q4 Under ~70%, Home Win ~61%, against the
+# Solid/Premium tiers), so the lane is dropped entirely -- a pick that fails to
+# clear the Solid cutoff is not published instead of being shipped as 👀
+# Watchlist.  Set True to bring the low-confidence lane back.
+BB_ALLOW_WATCHLIST = False
+
+# How many days either side of a pick's date settlement will search the local
+# results store for its final score.  A late US tip-off can be stamped on the
+# next calendar day, and a postponed fixture slips by a day or two; a 1-day
+# window left such picks pending forever.  Mirrors the football
+# SETTLEMENT_RESCHEDULE_WINDOW_DAYS so the two sports settle alike.
+BB_SETTLEMENT_MATCH_WINDOW_DAYS = 3
 
 # =============================================================================
 # World football (Flashscore-backed extra leagues)

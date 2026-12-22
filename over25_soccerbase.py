@@ -92,6 +92,7 @@ from config import (
     # Structural hardening (data-volume floor + thin-data score cap) — Over & Under
     OU_MIN_DATA_GAMES,
     OU_THIN_DATA_SCORE_GAP_CAP,
+    UNDER_MIN_SCORE_BUMP,
 )
 
 # ─── Shared infrastructure helpers ────────────────────────────────────────
@@ -2135,7 +2136,9 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
         base_over_min = MAX_OVER_SCORE - 3 if is_weak_roi_league(league_name, WEAK_ROI_LEAGUE_KEYWORDS) else MAX_OVER_SCORE - 4
         base_under_min = MAX_UNDER_SCORE - 2 if is_weak_roi_league(league_name, WEAK_ROI_LEAGUE_KEYWORDS) else MAX_UNDER_SCORE - 3
         over_min_score = max(6, base_over_min - thin_data_gap)
-        under_min_score = max(5, base_under_min - thin_data_gap)
+        # Under-2.5 quality bar: require UNDER_MIN_SCORE_BUMP extra Under rules
+        # so only very strong under signals publish (see config).
+        under_min_score = max(5, base_under_min - thin_data_gap) + UNDER_MIN_SCORE_BUMP
 
         # Early-season gate: if either team has fewer than 3 home games played,
         # require a higher minimum score to compensate for thin data noise
