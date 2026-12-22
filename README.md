@@ -6,8 +6,8 @@ Automated daily soccer predictions with performance tracking for monetization.
 - 🔥 Over/Under 2.5 goals predictions with Poisson modeling and Dixon-Coles correction
 - 🎯 BTTS (Both Teams To Score) Yes / No predictions
 - 🧠 Head-to-Head (H2H) vetoes across all three markets to catch opponent-specific bogeys missed by general form
-- 🚦 Two-tier league filtering:
-  - **Static blocks** (integrity/region) via `blacklist.json` — fully skipped
+- 🚦 League filtering:
+  - **Club blocks** (Home Win) via `blacklist.json` — — clubs excluded from Home Win picks only
   - **Statistical blocks** (weak ROI, poor win-rate) — tracked as `published=false` so ROI data builds and they auto-unblock when improving
 - 📊 Automatic performance tracking with win/loss history and rolling auto-block statistics
 - 📈 Monthly/weekly performance reports
@@ -116,7 +116,7 @@ Set these environment variables in GitHub Secrets for better reliability:
 | update_manual_results.py | Auto-populate `manual_results.csv` from `prediction_history.json` |
 | generate_monthly_report.py | Monthly performance report generator |
 | generate_weekly_report.py | Weekly performance report generator |
-| blacklist.json | Static / integrity region/team blocklist (optional - empty = auto-only mode) |
+| blacklist.json | Home Win club blocklists (football `blocked_home_win_teams` & basketball `blocked_basketball_home_win_teams`) |
 | prediction_history.json | Full history store: home_win / over_under / btts picks with `result`, `final_score`, and `published: false` for shadow (stat-blocked) picks |
 | manual_results.csv | Auto-populated CSV - add `score` values for leagues not covered by free APIs |
 | .github/workflows/run_daily.yml | GitHub Actions workflow |
@@ -134,12 +134,12 @@ Set these environment variables in GitHub Secrets for better reliability:
 
 ## System Architecture
 
-### Two-Tier League Filtering
-Leagues are evaluated across two independent filter layers. A pick must pass **only the static filter** to be processed and tracked.
+### League Filtering & Club Blocks
+Leagues are evaluated across two independent filter layers. Region/league blocking has been retired, so a fixture is skipped only when its club is on the Home Win blocklist.
 
 | Layer | Source | Effect |
 |-------|--------|--------|
-| **Static / Integrity block** | `blacklist.json` → `BLOCKED_REGIONS` | Fixture fully skipped. Not processed, not tracked, not in CSV. Used for region / ethical exclusions. |
+| **Club block (Home Win)** | `blacklist.json` → `blocked_home_win_teams` / `blocked_basketball_home_win_teams` | Club excluded from Home Win picks only. Football and basketball lists are kept separate. |
 | **Statistical auto-block** | Rolling 120-day win-rate from `prediction_history.json` | Pick is **processed and recorded** with `"published": false` (a "shadow entry"). Result is counted toward future ROI stats so the league can auto-unblock. Never appears in user-facing reports. |
 
 ### `published` Flag Lifecycle
@@ -150,7 +150,7 @@ Each entry in `prediction_history.json` stores `"published": true | false`:
 ### Data-Driven Feedback Loop
 The auto-unblock cycle runs as follows (code in `prediction_tracker.py`):
 
-1. **Predict phase**: Each predictor skips only static blocks. Qualifying picks from statistically-blocked leagues are collected normally.
+1. **Predict phase**: Each predictor skips only the Home Win club blocks. Qualifying picks from statistically-blocked leagues are collected normally.
 2. **Record phase**: `record_predictions()` calls `is_statistical_block_only()` → sets `"published": false` for statistical-only blocks.
 3. **Result phase**: Results are populated via APIs or `manual_results.csv` regardless of `published` flag.
 4. **Stats phase**: `_compute_poor_league_tables()` reads ALL settled picks (no `published` filter) to compute per-market bucket win-rates.

@@ -65,7 +65,6 @@ class ResultTrackingTests(unittest.TestCase):
             try:
                 os.chdir(directory)
                 with patch.object(prediction_tracker, "HISTORY_FILE", "history.json"), \
-                     patch.object(prediction_tracker, "BLOCKED_REGIONS", []), \
                      patch.object(prediction_tracker, "is_statistical_block_only", return_value=False):
                     stats = prediction_tracker.record_predictions(
                         "2026-09-11",
@@ -100,7 +99,6 @@ class FixtureDedupTests(unittest.TestCase):
             try:
                 os.chdir(directory)
                 with patch.object(prediction_tracker, "HISTORY_FILE", "history.json"), \
-                     patch.object(prediction_tracker, "BLOCKED_REGIONS", []), \
                      patch.object(prediction_tracker, "is_statistical_block_only", return_value=False):
                     first = prediction_tracker.record_predictions(date_str[0], **{key: [picks[0]]})
                     second = prediction_tracker.record_predictions(date_str[1], **{key: [picks[1]]})
@@ -951,14 +949,6 @@ class HomeWinTeamBlockTests(unittest.TestCase):
             "Real Madrid", "Getafe", "Spanish La Liga", market="over25"))
         self.assertFalse(self.static_match("Real Madrid", "Getafe", "Spanish La Liga"))
 
-    def test_other_static_blocks_still_apply_to_every_market(self):
-        with patch.object(prediction_tracker, "BLOCKED_REGIONS", [{
-            "name": "Testland", "league_keywords": ["testland"],
-            "team_keywords": ["banned fc"],
-        }]):
-            self.assertTrue(self.static_match("Banned FC", "Anyone", "Some League",
-                                              market="over25"))
-
     def test_shipped_blacklist_lists_the_requested_clubs(self):
         # Read the shipped file directly: setUp patches the module attribute,
         # which would otherwise hide the real list.  Accept a club's display
@@ -983,12 +973,6 @@ class HomeWinTeamBlockTests(unittest.TestCase):
             {"home": "Real Madrid", "away": "Getafe", "league": "Spanish La Liga"}))
         self.assertFalse(prediction_tracker.is_home_win_team_blocked_fixture(
             {"home": "Arsenal", "away": "Getafe", "league": "Premier League"}))
-        # Integrity blocks are never surfaced as caution.
-        with patch.object(prediction_tracker, "BLOCKED_REGIONS", [{
-            "name": "Testland", "league_keywords": ["testland"], "team_keywords": [],
-        }]):
-            self.assertFalse(prediction_tracker.is_home_win_team_blocked_fixture(
-                {"home": "Real Madrid", "away": "Getafe", "league": "Testland League"}))
 
     def test_blocked_home_win_pick_is_shown_in_a_caution_section(self):
         import home_win_soccerbase
@@ -1208,7 +1192,6 @@ class HomeWinAutoBlockTests(unittest.TestCase):
         self.path = os.path.join(self._tmp.name, "blacklist.json")
         with open(self.path, "w", encoding="utf-8") as f:
             json.dump({
-                "blocked_regions": ["Singapore"],
                 "blocked_home_win_teams": ["Inter Milan"],
             }, f)
         self._patcher = patch.object(
@@ -1236,7 +1219,6 @@ class HomeWinAutoBlockTests(unittest.TestCase):
         self.assertTrue(entry["auto"])
         self.assertEqual(entry["blocked_on"], "2026-12-20")
         self.assertIn("Inter Milan", names)
-        self.assertIn("blocked_regions", data)
 
     def test_blocking_the_same_club_twice_is_a_no_op(self):
         self.assertTrue(prediction_tracker.block_home_win_team("Pogradeci"))
@@ -1623,10 +1605,12 @@ class Q4UnderEdgeGateTests(unittest.TestCase):
 
     def test_43_line_with_a_real_margin_survives(self):
         with tempfile.TemporaryDirectory() as directory:
-            # Expected Q4 total 41 clears 43 by 2.0, exactly the buffer.
-            conn = self._conn_with_games(directory, "TEST: Edge41", 21, 20)
+            # Expected Q4 total 38 clears 43 by 5.0, so the under-probability
+            # clears the Solid cutoff and the pick publishes (with the Watchlist
+            # lane dropped, a 43 line at only the 2.0 buffer falls short).
+            conn = self._conn_with_games(directory, "TEST: Edge38", 19, 19)
             card = {"home_team": "Home FC", "away_team": "Away FC",
-                    "league": "TEST: Edge41", "date": "2026-12-14"}
+                    "league": "TEST: Edge38", "date": "2026-12-14"}
             try:
                 picks = basketball_q4_under.process_match(conn, card)
             finally:

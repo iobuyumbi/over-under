@@ -208,44 +208,6 @@ def build_telegram_yesterday_block(max_lines=None):
     return lines
 
 
-def _load_blocked_regions():
-    """Load blocked regions from blacklist.json. Static blocking is disabled by default
-    (auto-only mode). blacklist.json can still populate the list if user edits it, but
-    empty/missing returns no hard-coded blocks.
-    """
-    blacklist_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), BLACKLIST_FILE)
-    if not os.path.exists(blacklist_path):
-        logger.info("blacklist.json not found, static blocking disabled (auto-only mode)")
-        return []
-    try:
-        with open(blacklist_path, "r", encoding="utf-8") as f:
-            data = json.load(f)
-    except (json.JSONDecodeError, OSError) as exc:
-        logger.warning("Failed to parse blacklist.json (%s), static blocking disabled (auto-only mode)", exc)
-        return []
-    regions = data.get("blocked_regions") or data.get("blocked_leagues")
-    if not isinstance(regions, list) or not regions:
-        logger.info("blacklist.json has no blocked_regions, static blocking disabled (auto-only mode)")
-        return []
-    normalized = []
-    for region in regions:
-        if not isinstance(region, dict):
-            continue
-        normalized.append({
-            "name": region.get("name", "Unnamed"),
-            "league_keywords": list(region.get("league_keywords", []) or []),
-            "team_keywords": list(region.get("team_keywords", []) or []),
-        })
-    if not normalized:
-        logger.info("blacklist.json had no valid region entries, static blocking disabled (auto-only mode)")
-        return []
-    logger.info("Loaded %d blocked region(s) from blacklist.json", len(normalized))
-    return normalized
-
-
-BLOCKED_REGIONS = _load_blocked_regions()
-
-
 def _load_blocked_team_list(key, label):
     """Load a normalised club blocklist from blacklist.json under ``key``.
 
@@ -820,18 +782,16 @@ def _market_keyword_match(normalized_league, keywords):
 
 
 def is_blocked_league(league, market=None):
-    """True when a league belongs to a flagged region (static) or auto-blocked for `market`.
+    """True when a league is statistically auto-blocked for `market`.
 
-    Static blocklist always applies (integrity/region concerns). When `market` is provided,
-    the per-market auto-block set is also consulted. Otherwise the legacy combined
+    Region/integrity league blocking has been retired; only the statistical
+    auto-block (weak ROI / poor win rate) remains. When `market` is provided the
+    per-market auto-block set is consulted; otherwise the legacy combined
     auto-block set is used for backward compatibility.
     """
     normalized = _normalize_label(league)
     if not normalized:
         return False
-    for region in BLOCKED_REGIONS:
-        if any(keyword in normalized for keyword in region["league_keywords"]):
-            return True
     if market in SUPPORTED_MARKETS and _weak_roi_blocks_market(league, market):
         return True
     if market in SUPPORTED_MARKETS:
@@ -841,26 +801,13 @@ def is_blocked_league(league, market=None):
     return _market_keyword_match(normalized, keywords)
 
 
-def is_blocked_team(team_name):
-    """True when a club name matches a flagged region (static blocklist only)."""
-    normalized = _normalize_label(team_name)
-    if not normalized:
-        return False
-    for region in BLOCKED_REGIONS:
-        if any(keyword in normalized for keyword in region["team_keywords"]):
-            return True
-    return False
-
-
 def is_blocked_match(home, away, league="", market=None):
     """True when a fixture should be excluded from new predictions for `market`.
 
-    Static blocking (team/league region) applies to all markets. Per-market
-    auto-blocking applies only when `market` is provided.
+    Region/integrity blocking has been retired, so only the statistical
+    per-market auto-block applies (consulted when `market` is provided).
     """
-    if is_blocked_league(league, market=market):
-        return True
-    return is_blocked_team(home) or is_blocked_team(away)
+    return is_blocked_league(league, market=market)
 
 
 def is_blocked_pick(pick, market=None):
@@ -915,38 +862,22 @@ def is_blocked_fixture(fixture, market=None):
     )
 
 
-def _is_static_blocked_league(league):
-    """Integrity/static league block only (BLOCKED_REGIONS) — ignores statistical auto-block."""
-    normalized = _normalize_label(league)
-    if not normalized:
-        return False
-    for region in BLOCKED_REGIONS:
-        if any(keyword in normalized for keyword in region["league_keywords"]):
-            return True
-    return False
-
-
 def is_static_blocked_match(home, away, league="", market=None):
-    """Integrity/static blocking only (BLOCKED_REGIONS team/league).
+    """Static blocking for ``market`` — the home-win club blocklist only.
 
-    Statistical auto-blocks (weak ROI, poor-league win rates) are explicitly
-    NOT checked here. This lets predictors still compute picks for
-    statistically-blocked leagues so the history stats can be built.
-
-    ``market=MARKET_HOME_WIN`` additionally consults the home-win team
+    Region/integrity blocking has been retired. Statistical auto-blocks (weak
+    ROI, poor-league win rates) are deliberately NOT checked here, so predictors
+    still compute picks for statistically-blocked leagues and the history stats
+    can be built. ``market=MARKET_HOME_WIN`` consults the home-win team
     blocklist, which names clubs excluded from Home Win picks alone.
     """
-    if _is_static_blocked_league(league):
-        return True
-    if is_blocked_team(home) or is_blocked_team(away):
-        return True
     if market == MARKET_HOME_WIN:
         return is_blocked_home_win_team(home) or is_blocked_home_win_team(away)
     return False
 
 
 def is_static_blocked_fixture(fixture, market=None):
-    """Integrity/static-only block equivalent of is_blocked_fixture()."""
+    """Static-block (club list) equivalent of is_blocked_fixture()."""
     return is_static_blocked_match(
         fixture.get("home", fixture.get("home_team", "")),
         fixture.get("away", fixture.get("away_team", "")),
@@ -956,30 +887,24 @@ def is_static_blocked_fixture(fixture, market=None):
 
 
 def is_home_win_team_blocked_fixture(fixture):
-    """True when the ONLY reason a fixture is excluded is the home-win club list.
+    """True when a fixture is excluded from Home Win picks by the club list.
 
     These are the clubs that keep drawing as favourites. They are still
     analysed and shown, but parked in a separate caution block instead of the
-    picks. Fixtures blocked for integrity reasons (blocked leagues/teams) are
-    NOT included here — those stay hard-blocked and invisible.
+    picks.
     """
     home = fixture.get("home", fixture.get("home_team", ""))
     away = fixture.get("away", fixture.get("away_team", ""))
-    if is_static_blocked_match(home, away, fixture.get("league", "")):
-        return False
     return is_blocked_home_win_team(home) or is_blocked_home_win_team(away)
 
 
 def is_statistical_block_only(home, away, league, market):
     """True when the fixture is blocked ONLY by statistical auto-blocks.
 
-    - Returns False if it is blocked by static/integrity rules.
     - Returns False if it is NOT blocked at all.
-    - Returns True only if is_blocked_match() is True but static-blocking
-      would NOT block it. This is exactly the "track but don't publish" case.
+    - Returns True only for a statistical per-market auto-block, which is
+      exactly the "track but don't publish" case.
     """
-    if is_static_blocked_match(home, away, league):
-        return False
     return bool(market in SUPPORTED_MARKETS and is_blocked_league(league, market=market))
 
 
@@ -1002,12 +927,6 @@ def describe_pick_categories(home, away, league, market=None, tier=None, weak_ro
             categories.append(f"Auto-flag: {name} — weak ROI history on this market")
         else:
             categories.append(f"Auto-flag: {name} — poor league win rate on this market")
-
-    if is_static_blocked_match(home, away, league):
-        if _is_static_blocked_league(league):
-            categories.append("Integrity note: league matches blocklist")
-        if is_blocked_team(home) or is_blocked_team(away):
-            categories.append("Integrity note: team matches blocklist")
 
     if not categories:
         categories.append("Standard pick — no extra flags")
@@ -1375,9 +1294,6 @@ def record_predictions(date_str, home_win_picks=None, over_under_picks=None, btt
             home = pick.get("home", pick.get("home_team", ""))
             away = pick.get("away", pick.get("away_team", ""))
             league = pick.get("league", "")
-            if is_static_blocked_match(home, away, league):
-                skipped += 1
-                continue
             prediction = str(pick.get("prediction", "over")).strip().lower()
             market = MARKET_OVER25 if prediction == "over" else MARKET_UNDER25
             published = not is_statistical_block_only(home, away, league, market)
@@ -1407,9 +1323,6 @@ def record_predictions(date_str, home_win_picks=None, over_under_picks=None, btt
             home = pick.get("home", pick.get("home_team", ""))
             away = pick.get("away", pick.get("away_team", ""))
             league = pick.get("league", "")
-            if is_static_blocked_match(home, away, league):
-                skipped += 1
-                continue
             prediction = str(pick.get("prediction", "yes")).strip().lower()
             market = MARKET_BTTS_YES if prediction == "yes" else MARKET_BTTS_NO
             published = not is_statistical_block_only(home, away, league, market)
@@ -1439,9 +1352,6 @@ def record_predictions(date_str, home_win_picks=None, over_under_picks=None, btt
             home = pick.get("home", pick.get("home_team", ""))
             away = pick.get("away", pick.get("away_team", ""))
             league = pick.get("league", "")
-            if is_static_blocked_match(home, away, league):
-                skipped += 1
-                continue
             prediction = str(pick.get("prediction", MARKET_OVER05_TG)).strip().lower()
             market = _market_for_oo05_pick(pick)
             published = not is_statistical_block_only(home, away, league, market)
@@ -2155,7 +2065,7 @@ def format_pick_result_lines(pick, market_label, compact=False):
 def get_yesterday_results(prediction_type=None, detailed=False, compact=False):
     """Get yesterday's results for daily reports.
 
-    Blocked regions are still included here so past results stay visible.
+    Statistically blocked fixtures are still included here so past results stay visible.
     """
     history = load_history()
     yesterday = (datetime.now() - timedelta(days=1)).strftime("%Y-%m-%d")
