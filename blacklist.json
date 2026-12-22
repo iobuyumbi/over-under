@@ -273,6 +273,18 @@
       "auto": true,
       "blocked_on": "2026-12-20",
       "reason": "lost 2-2 vs Domagnano"
+    },
+    {
+      "name": "Macarthur FC",
+      "auto": true,
+      "blocked_on": "2026-12-21",
+      "reason": "lost 2-3 vs Central Coast Mariners"
+    },
+    {
+      "name": "BS Bouhajla",
+      "auto": true,
+      "blocked_on": "2026-12-21",
+      "reason": "lost 1-1 vs AS Gabes"
     }
   ],
   "blocked_basketball_home_win_teams": [
@@ -294,6 +306,66 @@
       "auto": true,
       "blocked_on": "2026-12-19",
       "reason": "lost 78-83 vs BC Lulea"
+    },
+    {
+      "name": "Decin",
+      "auto": true,
+      "blocked_on": "2026-12-19",
+      "reason": "lost 71-73 vs Hradec Kralove"
+    },
+    {
+      "name": "Rotterdam",
+      "auto": true,
+      "blocked_on": "2026-12-19",
+      "reason": "lost 72-85 vs Zwolle"
+    },
+    {
+      "name": "Juventus",
+      "auto": true,
+      "blocked_on": "2026-12-19",
+      "reason": "lost 90-91 vs Siauliai"
+    },
+    {
+      "name": "Rio Grande Valley Vipers",
+      "auto": true,
+      "blocked_on": "2026-12-19",
+      "reason": "lost 119-124 vs Motor City Cruise"
+    },
+    {
+      "name": "Maryland",
+      "auto": true,
+      "blocked_on": "2026-12-19",
+      "reason": "lost 66-75 vs South Carolina"
+    },
+    {
+      "name": "Chattanooga Mocs",
+      "auto": true,
+      "blocked_on": "2026-12-19",
+      "reason": "lost 73-79 vs Mercer"
+    },
+    {
+      "name": "Auburn",
+      "auto": true,
+      "blocked_on": "2026-12-19",
+      "reason": "lost 60-74 vs Wisconsin"
+    },
+    {
+      "name": "Georgia Southern W",
+      "auto": true,
+      "blocked_on": "2026-12-19",
+      "reason": "lost 71-85 vs Arkansas State W"
+    },
+    {
+      "name": "Mercer Bears W",
+      "auto": true,
+      "blocked_on": "2026-12-19",
+      "reason": "lost 48-68 vs Winthrop W"
+    },
+    {
+      "name": "Florida A&M W",
+      "auto": true,
+      "blocked_on": "2026-12-19",
+      "reason": "lost 57-77 vs South Carolina State W"
     }
   ]
 }

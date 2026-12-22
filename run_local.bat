@@ -7,6 +7,11 @@ REM "UnicodeEncodeError: 'charmap' codec can't encode ..." on a Windows console
 REM whose default code page is cp1252. Applies to every python call below.
 set "PYTHONUTF8=1"
 
+REM Prefer the project's local virtualenv so `python` resolves to an interpreter
+REM that actually has requirements.txt installed. Falls back to whatever
+REM `python` is on PATH when no .venv exists.
+if exist ".venv\Scripts\python.exe" set "PATH=%CD%\.venv\Scripts;%PATH%"
+
 REM ============================================================
 REM  Soccer Picks -- local launcher
 REM

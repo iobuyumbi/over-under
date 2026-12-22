@@ -150,3 +150,9 @@ _runner*/
 .diag/
 _work/
 
+# --- Decrypted secret material (produced by secrets/env_crypto.ps1) ---
+# env_bundle.zip and env_restore/ are PLAINTEXT copies of the project's .env
+# files. They must never be committed (the encrypted form lives in secrets/).
+env_bundle.zip
+env_restore/
+

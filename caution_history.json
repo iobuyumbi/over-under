@@ -4206,8 +4206,11 @@
       "away_team": "Deportivo Camioneros",
       "confidence": "HIGH",
       "prob": 89.4,
-      "result": "pending",
-      "recorded_at": "2026-12-21T17:34:30.665028"
+      "result": "loss",
+      "recorded_at": "2026-12-21T17:34:30.665028",
+      "final_score": "1-1",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-21T20:03:16.439169"
     },
     {
       "date": "2026-12-21",
@@ -4228,8 +4231,11 @@
       "away_team": "Xelaju",
       "confidence": "HIGH",
       "prob": 86.9,
-      "result": "pending",
-      "recorded_at": "2026-12-21T17:34:30.665050"
+      "result": "loss",
+      "recorded_at": "2026-12-21T17:34:30.665050",
+      "final_score": "1-1",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-21T20:03:16.440693"
     },
     {
       "date": "2026-12-21",
@@ -4239,8 +4245,11 @@
       "away_team": "Nusantara",
       "confidence": "HIGH",
       "prob": 88.7,
-      "result": "pending",
-      "recorded_at": "2026-12-21T17:34:30.665060"
+      "result": "loss",
+      "recorded_at": "2026-12-21T17:34:30.665060",
+      "final_score": "0-0",
+      "result_source": "manual",
+      "updated_at": "2026-12-21T20:03:16.440962"
     },
     {
       "date": "2026-12-21",
@@ -4261,8 +4270,11 @@
       "away_team": "Dunbeholden",
       "confidence": "HIGH",
       "prob": 84.1,
-      "result": "pending",
-      "recorded_at": "2026-12-21T17:34:30.665069"
+      "result": "loss",
+      "recorded_at": "2026-12-21T17:34:30.665069",
+      "final_score": "2-3",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-21T20:03:16.442590"
     },
     {
       "date": "2026-12-21",
@@ -4272,8 +4284,11 @@
       "away_team": "Spitfire FC",
       "confidence": "HIGH",
       "prob": 84.9,
-      "result": "pending",
-      "recorded_at": "2026-12-21T17:34:30.665073"
+      "result": "loss",
+      "recorded_at": "2026-12-21T17:34:30.665073",
+      "final_score": "1-1",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-21T20:03:16.443687"
     },
     {
       "date": "2026-12-21",
@@ -4305,8 +4320,11 @@
       "away_team": "Granada CF",
       "confidence": "HIGH",
       "prob": 82.0,
-      "result": "pending",
-      "recorded_at": "2026-12-21T17:34:30.665083"
+      "result": "win",
+      "recorded_at": "2026-12-21T17:34:30.665083",
+      "final_score": "1-0",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-21T20:03:16.446574"
     },
     {
       "date": "2026-12-21",
@@ -4340,7 +4358,140 @@
       "prob": 87.1,
       "result": "pending",
       "recorded_at": "2026-12-21T17:34:30.665093"
+    },
+    {
+      "date": "2026-12-22",
+      "type": "home_win_banker",
+      "league": "Portuguese Liga",
+      "home_team": "Braga",
+      "away_team": "Academico de Viseu",
+      "confidence": "HIGH",
+      "prob": 83.9,
+      "result": "pending",
+      "recorded_at": "2026-12-22T11:35:47.668612"
+    },
+    {
+      "date": "2026-12-22",
+      "type": "home_win_banker",
+      "league": "ALGERIA: Ligue 1",
+      "home_team": "CR Belouizdad",
+      "away_team": "Kabylie",
+      "confidence": "HIGH",
+      "prob": 91.2,
+      "result": "pending",
+      "recorded_at": "2026-12-22T11:38:54.433192"
+    },
+    {
+      "date": "2026-12-22",
+      "type": "home_win_banker",
+      "league": "EGYPT: Premier League",
+      "home_team": "National Bank Egypt",
+      "away_team": "Al Qanah",
+      "confidence": "HIGH",
+      "prob": 83.2,
+      "result": "pending",
+      "recorded_at": "2026-12-22T11:38:54.433211"
+    },
+    {
+      "date": "2026-12-22",
+      "type": "home_win_banker",
+      "league": "GABON: Championnat D1",
+      "home_team": "Mberi Sportif",
+      "away_team": "Lozo",
+      "confidence": "HIGH",
+      "prob": 85.1,
+      "result": "pending",
+      "recorded_at": "2026-12-22T11:38:54.433219"
+    },
+    {
+      "date": "2026-12-22",
+      "type": "home_win_banker",
+      "league": "INDONESIA: Super League",
+      "home_team": "Java United",
+      "away_team": "PSS Sleman",
+      "confidence": "HIGH",
+      "prob": 88.6,
+      "result": "pending",
+      "recorded_at": "2026-12-22T11:38:54.433223"
+    },
+    {
+      "date": "2026-12-22",
+      "type": "home_win_banker",
+      "league": "PORTUGAL: Liga Portugal",
+      "home_team": "Braga",
+      "away_team": "Academico Viseu",
+      "confidence": "HIGH",
+      "prob": 87.4,
+      "result": "pending",
+      "recorded_at": "2026-12-22T11:38:54.433228"
+    },
+    {
+      "date": "2026-12-22",
+      "type": "home_win_banker",
+      "league": "SUDAN: Premier League",
+      "home_team": "Dabrosa Halfa",
+      "away_team": "Al Mergheni",
+      "confidence": "HIGH",
+      "prob": 83.0,
+      "result": "pending",
+      "recorded_at": "2026-12-22T11:38:54.433231"
+    },
+    {
+      "date": "2026-12-22",
+      "type": "home_win_banker",
+      "league": "SUDAN: Premier League",
+      "home_team": "Al Hilal Omdurman II",
+      "away_team": "Al Rabita Alsaleem",
+      "confidence": "HIGH",
+      "prob": 94.4,
+      "result": "pending",
+      "recorded_at": "2026-12-22T11:38:54.433235"
+    },
+    {
+      "date": "2026-12-22",
+      "type": "home_win_banker",
+      "league": "TUNISIA: Ligue 2",
+      "home_team": "Ksour Essef",
+      "away_team": "EGS Gafsa",
+      "confidence": "HIGH",
+      "prob": 86.7,
+      "result": "pending",
+      "recorded_at": "2026-12-22T11:38:54.433239"
+    },
+    {
+      "date": "2026-12-22",
+      "type": "home_win_banker",
+      "league": "VIETNAM: V.League 1",
+      "home_team": "Phu Dong Ninh Binh",
+      "away_team": "Viettel",
+      "confidence": "HIGH",
+      "prob": 82.6,
+      "result": "pending",
+      "recorded_at": "2026-12-22T11:38:54.433242"
     }
   ],
-  "bb_caution": []
+  "bb_caution": [
+    {
+      "date": "2026-12-22",
+      "type": "basketball_home_win_caution",
+      "league": "EUROPE: Euroleague",
+      "home_team": "Virtus Bologna",
+      "away_team": "Real Madrid",
+      "confidence": "qualified",
+      "prob": 62.1,
+      "result": "pending",
+      "recorded_at": "2026-12-22T11:39:49.611332"
+    },
+    {
+      "date": "2026-12-22",
+      "type": "basketball_home_win_caution",
+      "league": "USA: NCAA Women",
+      "home_team": "Florida Gators W",
+      "away_team": "Florida A&M W",
+      "confidence": "qualified",
+      "prob": 71.4,
+      "result": "pending",
+      "recorded_at": "2026-12-22T11:39:49.611351"
+    }
+  ]
 }

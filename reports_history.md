@@ -4,6 +4,45 @@ Consolidated archive of generated reports (newest first): weekly/monthly
 performance reports plus a compact per-day digest of the market picks.
 Maintained automatically by `consolidate_reports.py` -- do not edit by hand.
 
+<!-- report: daily 2026-12-22 -->
+## Daily Picks — 2026-12-22
+
+### Over/Under 2.5  (4)
+  ✅ Luton vs Crystal Palace U21 (ENGLAND: EFL Trophy - Play Offs) — Over 2.5 · High 75.4%
+  ✅ Bolton U21 vs Wigan U21 (ENGLAND: Professional Development League) — Over 2.5 · High 91.3%
+  ✅ P17 FC vs Gold Devils (ENGLAND: Baller League - UK) — Over 2.5 · High 94.7%
+  ✅ Prime vs RTG FC (ENGLAND: Baller League - UK) — Over 2.5 · High 96.1%
+
+### BTTS  (4)
+  🔥 West Ham U21 vs Millwall U21 (ENGLAND: Premier League Cup) — BTTS Yes · High 70.7%
+  🔥 Maroons vs Express (UGANDA: Premier League) — BTTS No · High 74.4%
+  🔥 Mbarara City vs BUL (UGANDA: Premier League) — BTTS No · High 77.5%
+  ✅ Al Hilal Omdurman II vs Al Rabita Alsaleem (SUDAN: Premier League) — BTTS No · Medium 56.3%
+
+### Home Win  (5)
+  🔥 Al Ittihad Aleppo vs Tishreen (SYRIA: Premier League) — Home Win · High 83.7%
+  ✅ Al Zulfi vs Al Okhdood (SAUDI ARABIA: Division 1) — Home Win · High 75.3%
+  ✅ Celtic B vs Gretna 2008 (SCOTLAND: Lowland League) — Home Win · High 85.2%
+  ✅ Orlando Pirates vs Polokwane (SOUTH AFRICA: Betway Premiership) — Home Win · High 90.6%
+  ✅ Esperance Tunis vs Zarzis (TUNISIA: Ligue Professionnelle 1) — Home Win · High 94.4%
+
+### Team Goals Over 0.5  (14)
+  ✅ Sumqayit vs Kapaz (AZERBAIJAN: Premier League) — Home to Score · Medium 77.5%
+  ✅ Taunton vs Frome (ENGLAND: Southern League Premier South) — Home to Score · High 86.6%
+  ✅ Sheffield Wed U21 vs Peterborough U21 (ENGLAND: Professional Development League) — Home to Score · High 86.9%
+  ✅ P17 FC vs Gold Devils (ENGLAND: Baller League - UK) — Home to Score · High 97.0%
+  ✅ Goa vs Mohun Bagan (INDIA: ISL) — Home to Score · Medium 75.1%
+  ✅ Prime vs RTG FC (ENGLAND: Baller League - UK) — Home to Score · High 97.0%
+  ✅ Braga vs Academico Viseu (PORTUGAL: Liga Portugal) — Home to Score · High 90.7%
+  ✅ Esperance Tunis vs Zarzis (TUNISIA: Ligue Professionnelle 1) — Home to Score · High 87.0%
+  ✅ P17 FC vs Gold Devils (ENGLAND: Baller League - UK) — Away to Score · High 95.8%
+  ✅ Bolton U21 vs Wigan U21 (ENGLAND: Professional Development League) — Away to Score · High 96.9%
+  ✅ Prime vs RTG FC (ENGLAND: Baller League - UK) — Away to Score · High 97.0%
+  ✅ FC Porto B vs Sporting CP B (PORTUGAL: Liga Portugal 2) — Away to Score · High 87.3%
+  ✅ Jeddah vs Al Anwar (SAUDI ARABIA: Division 1) — Away to Score · High 79.8%
+  ✅ Rayong FC vs Sisaket United (THAILAND: Thai League 1) — Away to Score · High 79.8%
+
+
 <!-- report: weekly 2026-12-21 -->
 ## Weekly Report — 2026-12-21
 
