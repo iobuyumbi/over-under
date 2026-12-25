@@ -4,6 +4,64 @@ Consolidated archive of generated reports (newest first): weekly/monthly
 performance reports plus a compact per-day digest of the market picks.
 Maintained automatically by `consolidate_reports.py` -- do not edit by hand.
 
+<!-- report: daily 2026-12-25 -->
+## Daily Picks — 2026-12-25
+
+### BTTS  (1)
+  ✅ Hottain vs Al Qwarah (SAUDI ARABIA: Division 2) — BTTS Yes · High 66.1%
+
+### Home Win  (4)
+  ✅ Telaghema vs Nezla (ALGERIA: Ligue 2) — Home Win · High 89.8%
+  ✅ US Chaouia vs Azazga (ALGERIA: Ligue 2) — Home Win · High 90.6%
+  ✅ Al Ittihad Aleppo vs Damascus Al Ahli (SYRIA: Premier League) — Home Win · High 89.9%
+  ✅ Al Jazira vs Al Dhafra (UNITED ARAB EMIRATES: UAE League) — Home Win · High 93.2%
+
+### Team Goals Over 0.5  (18)
+  ✅ Kolea vs JSM Tiaret (ALGERIA: Ligue 2) — Home to Score · High 78.1%
+  ✅ Telaghema vs Nezla (ALGERIA: Ligue 2) — Home to Score · High 80.0%
+  ✅ Hapoel Bnei Musmus vs Tzeirey Tamra (ISRAEL: Liga Alef North) — Home to Score · Medium 74.3%
+  ✅ Al Nairea vs Arar (SAUDI ARABIA: Division 2) — Home to Score · High 86.7%
+  ✅ Hottain vs Al Qwarah (SAUDI ARABIA: Division 2) — Home to Score · Medium 75.3%
+  ✅ Shabab Al Ahli Dubai vs Al Wahda (UNITED ARAB EMIRATES: UAE League) — Home to Score · High 87.0%
+  ✅ Al Jazira vs Al Dhafra (UNITED ARAB EMIRATES: UAE League) — Home to Score · High 89.8%
+  ✅ Stade Tunisien vs JS Omrane (TUNISIA: Ligue Professionnelle 1) — Home to Score · Medium 75.3%
+  ✅ Cong An Ha Noi vs Bac Ninh (VIETNAM: V.League 1) — Home to Score · High 87.9%
+  ✅ Manama Club vs Al Najma (BAHRAIN: Premier League) — Away to Score · High 88.4%
+  ✅ PWD Sports Club vs Bashundara Kings (BANGLADESH: BFL) — Away to Score · High 95.7%
+  ✅ HOPS W vs Kickstart W (INDIA: IWL Women) — Away to Score · High 95.6%
+  ✅ Nordia Jerusalem vs Hapoel Sderot (ISRAEL: Liga Alef South) — Away to Score · High 88.9%
+  ✅ Hapoel Ihud Bnei Jatt vs Ironi Baka (ISRAEL: Liga Alef North) — Away to Score · High 78.1%
+  ✅ Al Sharara vs Al Nasr (LIBYA: Premier League) — Away to Score · High 86.1%
+  ✅ Hottain vs Al Qwarah (SAUDI ARABIA: Division 2) — Away to Score · High 90.3%
+  ✅ Al Batin vs Al Gottah (SAUDI ARABIA: Division 2) — Away to Score · Medium 69.0%
+  ✅ Al Wahda vs Horriya (SYRIA: Premier League) — Away to Score · High 89.7%
+
+
+<!-- report: daily 2026-12-24 -->
+## Daily Picks — 2026-12-24
+
+### BTTS  (5)
+  ✅ Al Tahaddi vs Al Batnan (LIBYA: Premier League) — BTTS Yes · High 72.1%
+  🔥 Haras El Hodood vs Maleyeit Kafr El Zayiat (EGYPT: Division 2 A) — BTTS No · High 77.2%
+  ✅ US Comoe vs Kadiogo (BURKINA FASO: Premier League) — BTTS No · High 67.4%
+  ✅ Vitesse vs Salitas (BURKINA FASO: Premier League) — BTTS No · High 79.1%
+  ✅ Dodoma Jiji vs Young Africans (TANZANIA: Ligi Kuu Bara) — BTTS No · High 66.4%
+
+### Home Win  (1)
+  ✅ Waterhouse vs Humble Lions (JAMAICA: Premier League) — Home Win · High 88.0%
+
+### Team Goals Over 0.5  (9)
+  ✅ Alajuelense vs Cartagines (COSTA RICA: Primera Division - Apertura - Play Offs) — Home to Score · High 78.8%
+  ✅ Al Tahaddi vs Al Batnan (LIBYA: Premier League) — Home to Score · High 94.0%
+  ✅ FAR Rabat vs Amal Tiznit (MOROCCO: Botola Pro) — Home to Score · Low 66.4%
+  ✅ Huntly vs Formartine Utd (SCOTLAND: Highland League) — Home to Score · High 91.5%
+  ✅ Al Merreikh Obeid vs Umm Mughad (SUDAN: Premier League) — Home to Score · High 87.8%
+  ✅ Olympique Beja vs CS Sfaxien (TUNISIA: Ligue Professionnelle 1) — Home to Score · Low 66.7%
+  ✅ Al Tahaddi vs Al Batnan (LIBYA: Premier League) — Away to Score · Medium 73.6%
+  ✅ Strathspey Thistle vs Banks O' Dee (SCOTLAND: Highland League) — Away to Score · High 78.6%
+  ✅ Al Nasr vs Khorfakkan (UNITED ARAB EMIRATES: UAE League) — Away to Score · Medium 68.7%
+
+
 <!-- report: daily 2026-12-23 -->
 ## Daily Picks — 2026-12-23
 

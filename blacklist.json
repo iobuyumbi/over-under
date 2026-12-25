@@ -239,6 +239,12 @@
       "auto": true,
       "blocked_on": "2026-12-21",
       "reason": "lost 1-1 vs AS Gabes"
+    },
+    {
+      "name": "Al Jabalain",
+      "auto": true,
+      "blocked_on": "2026-12-23",
+      "reason": "lost 1-1 vs Al Adalah"
     }
   ],
   "blocked_basketball_home_win_teams": [
@@ -326,6 +332,48 @@
       "auto": true,
       "blocked_on": "2026-12-22",
       "reason": "lost 76-80 vs Zhejiang Golden Bulls W"
+    },
+    {
+      "name": "Hebei W",
+      "auto": true,
+      "blocked_on": "2026-12-22",
+      "reason": "lost 76-81 vs Liaoning W"
+    },
+    {
+      "name": "Belmont Bruins W",
+      "auto": true,
+      "blocked_on": "2026-12-22",
+      "reason": "lost 55-58 vs Bradley W"
+    },
+    {
+      "name": "Rice",
+      "auto": true,
+      "blocked_on": "2026-12-22",
+      "reason": "lost 79-83 vs Texas Southern"
+    },
+    {
+      "name": "Ulm",
+      "auto": true,
+      "blocked_on": "2026-12-23",
+      "reason": "lost 77-81 vs PAOK"
+    },
+    {
+      "name": "FC Porto",
+      "auto": true,
+      "blocked_on": "2026-12-23",
+      "reason": "lost 96-98 vs Bonn"
+    },
+    {
+      "name": "Pardubice",
+      "auto": true,
+      "blocked_on": "2026-12-23",
+      "reason": "lost 93-105 vs Reggiana"
+    },
+    {
+      "name": "Arkansas State W",
+      "auto": true,
+      "blocked_on": "2026-12-23",
+      "reason": "lost 58-70 vs Southern Indiana W"
     }
   ]
 }

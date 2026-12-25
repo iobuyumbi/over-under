@@ -1,146 +1,50 @@
-📅 Daily Soccer Picks · 2026-12-23
+📅 Daily Soccer Picks · 2026-12-25
 Every fixture, split by market and side, grouped by confidence.
 
-📊 Over/Under 2.5 0 · BTTS 2 · Home Win 5 · Over 0.5 Team Goal 27
-   Total: 34 picks
+📊 Over/Under 2.5 0 · BTTS 1 · Home Win 4 · Over 0.5 Team Goal 18
+   Total: 23 picks
 
 Tier: 🔥 Premium · ✅ Solid · 👀 Watchlist    ⚠ weak-ROI caution
 
 ═══════════════════════════
-📊 YESTERDAY · 2026-12-22
+📊 YESTERDAY · 2026-12-24
 ═══════════════════════════
-Market / Side   Tier       Tot  W  L  P  Pend  Win%
----------------------------------------------------
-Over 2.5        Solid      4    2  0  0  2     100.0%
-BTTS Yes        Premium    1    0  0  0  1     -
-BTTS No         Premium    2    0  0  0  2     -
-Home Win        Premium    1    0  0  0  1     -
-Home Win        Solid      5    1  0  0  4     100.0%
-Home Win        Watchlist  1    0  0  0  1     -
-Home Win        ALL        7    1  0  0  6     100.0%
-Home to Score   Premium    1    0  0  0  1     -
-Home to Score   Solid      14   3  0  0  11    100.0%
-Home to Score   ALL        15   3  0  0  12    100.0%
-Away to Score   Solid      6    1  0  0  5     100.0%
-BB Home Win     Premium    5    0  0  0  5     -
-BB Home Win     Solid      15   0  1  0  14    0.0%
-BB Home Win     Watchlist  5    0  0  0  5     -
-BB Home Win     ALL        25   0  1  0  24    0.0%
-BB Q4 Under 40  Premium    6    0  0  0  6     -
-BB Q4 Under 40  Solid      7    0  0  0  7     -
-BB Q4 Under 40  Watchlist  4    0  0  1  3     -
-BB Q4 Under 40  ALL        17   0  0  1  16    -
-BB Q4 Under 43  Premium    16   0  0  0  16    -
-BB Q4 Under 43  Solid      2    1  1  0  0     50.0%
-BB Q4 Under 43  Watchlist  3    0  0  0  3     -
-BB Q4 Under 43  ALL        21   1  1  0  19    50.0%
-TOTAL                      98   8  2  1  87    80.0%
+Market / Side   Tier     Tot  W   L  P  Pend  Win%
+--------------------------------------------------
+BTTS Yes        Solid    1    1   0  0  0     100.0%
+BTTS No         Premium  1    1   0  0  0     100.0%
+BTTS No         Solid    3    2   1  0  0     66.7%
+BTTS No         ALL      4    3   1  0  0     75.0%
+Home Win        Solid    1    1   0  0  0     100.0%
+Home to Score   Solid    4    3   1  0  0     75.0%
+Away to Score   Solid    2    2   0  0  0     100.0%
+BB Home Win     Premium  1    0   0  0  1     -
+BB Q4 Under 40  Premium  1    0   0  0  1     -
+BB Q4 Under 43  Premium  1    0   0  0  1     -
+TOTAL                    15   10  2  0  3     83.3%
 
 Tot = picks · W-L-P = win-loss-push (void) · Pend awaits settlement · Win% = W/(W+L)
 
 ═══════════════════════════
-📋 YESTERDAY PICKS · 2026-12-22
+📋 YESTERDAY PICKS · 2026-12-24
 ═══════════════════════════
-Market / Side   Match                       League            Result   Score   Flag
------------------------------------------------------------------------------------
-Over 2.5        Wycombe vs Arsenal U        Football League…  Win      3-1
-Over 2.5        Luton vs C Palace U         Football League…  Win      5-1
-Over 2.5        Luton vs Crystal Palace U…  ENGLAND: EFL Tr…  Pending  -
-Over 2.5        Bolton U21 vs Wigan U21     ENGLAND: Profes…  Pending  -
-BTTS Yes        West Ham U21 vs Millwall …  ENGLAND: Premie…  Pending  -
-BTTS No         Maroons vs Express          UGANDA: Premier…  Pending  -
-BTTS No         Mbarara City vs BUL         UGANDA: Premier…  Pending  -
-Home Win        Celtic II vs Gretna         Scottish Lowlan…  Pending  -
-Home Win        Sporting vs Estoril         Portuguese Liga   Pending  -
-Home Win        Al Ittihad Aleppo vs Tish…  SYRIA: Premier …  Pending  -
-Home Win        Al Zulfi vs Al Okhdood      SAUDI ARABIA: D…  Win      3-2
-Home Win        Celtic B vs Gretna 2008     SCOTLAND: Lowla…  Pending  -
-Home Win        Orlando Pirates vs Polokw…  SOUTH AFRICA: B…  Pending  -
-Home Win        Esperance Tunis vs Zarzis   TUNISIA: Ligue …  Pending  -
-Home to Score   Sporting vs Estoril         Portuguese Liga   Pending  -
-Home to Score   Wycombe vs Arsenal U        Football League…  Win      3-1
-Home to Score   Notts Co vs Blackpool       Football League…  Pending  -
-Home to Score   Celtic II vs Gretna         Scottish Lowlan…  Pending  -
-Home to Score   Braga vs Academico de Vis…  Portuguese Liga   Win      3-2
-Home to Score   Luton vs C Palace U         Football League…  Win      5-1
-Home to Score   Caernarfon vs Haverfordwe…  Welsh Premier     Pending  -
-Home to Score   Inter vs Lazio              Italian Super C…  Pending  -
-Home to Score   Taunton Town vs Frome       Southern League…  Pending  -
-Home to Score   Sumqayit vs Kapaz           AZERBAIJAN: Pre…  Pending  -
-Home to Score   Taunton vs Frome            ENGLAND: Southe…  Pending  -
-Home to Score   Sheffield Wed U21 vs Pete…  ENGLAND: Profes…  Pending  -
-Home to Score   Goa vs Mohun Bagan          INDIA: ISL        Pending  -       ⚠
-Home to Score   Braga vs Academico Viseu    PORTUGAL: Liga …  Pending  -
-Home to Score   Esperance Tunis vs Zarzis   TUNISIA: Ligue …  Pending  -
-Away to Score   Mansfield vs Leyton Orient  Football League…  Pending  -
-Away to Score   Taunton Town vs Frome       Southern League…  Pending  -
-Away to Score   Bolton U21 vs Wigan U21     ENGLAND: Profes…  Pending  -
-Away to Score   FC Porto B vs Sporting CP…  PORTUGAL: Liga …  Pending  -
-Away to Score   Jeddah vs Al Anwar          SAUDI ARABIA: D…  Pending  -
-Away to Score   Rayong FC vs Sisaket Unit…  THAILAND: Thai …  Win      4-1
-BB Home Win     Beijing vs Jiangsu Dragons  CHINA: CBA        Pending  -
-BB Home Win     Beijing W vs Zhejiang Gol…  CHINA: WCBA Wom…  Loss     76-80
-BB Home Win     Hebei W vs Liaoning W       CHINA: WCBA Wom…  Pending  -
-BB Home Win     Sichuan W vs Wuhan W        CHINA: WCBA Wom…  Pending  -
-BB Home Win     Bahcesehir Kol. vs KK Bos…  EUROPE: Eurocup   Pending  -
-BB Home Win     Aris vs Rostock             EUROPE: Eurocup   Pending  -
-BB Home Win     BC Roma vs Manresa          EUROPE: Eurocup   Pending  -
-BB Home Win     Alba Berlin vs Slavia Pra…  EUROPE: Champio…  Pending  -
-BB Home Win     Kibirkstis Vilnius W vs T…  LITHUANIA: Mote…  Pending  -
-BB Home Win     Lublin W vs Bochnia W       POLAND: Basket …  Pending  -
-BB Home Win     Sosnowiec W vs Torun W      POLAND: Basket …  Pending  -
-BB Home Win     Wisconsin Herd vs Salt La…  USA: NBA G Leag…  Pending  -
-BB Home Win     Rice vs Texas Southern      USA: NCAA         Pending  -
-BB Home Win     Colorado vs North Dakota    USA: NCAA         Pending  -
-BB Home Win     James Madison vs Coppin S…  USA: NCAA         Pending  -
-BB Home Win     Louisiana Tech vs Jackson…  USA: NCAA         Pending  -
-BB Home Win     Liberty vs Md.-East. Shore  USA: NCAA         Pending  -
-BB Home Win     Ohio State vs Miss. Valle…  USA: NCAA         Pending  -
-BB Home Win     Ole Miss vs Southern Miss   USA: NCAA         Pending  -
-BB Home Win     South Carolina vs N. Caro…  USA: NCAA         Pending  -
-BB Home Win     UAB W vs UT Martin W        USA: NCAA Women   Pending  -
-BB Home Win     Texas A&M W vs Prairie Vi…  USA: NCAA Women   Pending  -
-BB Home Win     Belmont Bruins W vs Bradl…  USA: NCAA Women   Pending  -
-BB Home Win     Missouri State W vs Austi…  USA: NCAA Women   Pending  -
-BB Home Win     Fresno State Bulldogs W v…  USA: NCAA Women   Pending  -
-BB Q4 Under 40  Guangxi W vs Fujian W       CHINA: WCBA Wom…  Push     75-105
-BB Q4 Under 40  Sichuan W vs Wuhan W        CHINA: WCBA Wom…  Pending  -
-BB Q4 Under 40  Jelenia Gora W vs Pruszko…  POLAND: Basket …  Pending  -
-BB Q4 Under 40  Lublin W vs Bochnia W       POLAND: Basket …  Pending  -
-BB Q4 Under 40  Sosnowiec W vs Torun W      POLAND: Basket …  Pending  -
-BB Q4 Under 40  Widzew Lodz W vs Polonia …  POLAND: Basket …  Pending  -
-BB Q4 Under 40  Seoul Thunders vs Mobis P…  SOUTH KOREA: KBL  Pending  -
-BB Q4 Under 40  Illinois Fighting Illini …  USA: NCAA Women   Pending  -
-BB Q4 Under 40  UAB W vs UT Martin W        USA: NCAA Women   Pending  -
-BB Q4 Under 40  Florida Gators W vs Flori…  USA: NCAA Women   Pending  -
-BB Q4 Under 40  Ohio Bobcats W vs Davidso…  USA: NCAA Women   Pending  -
-BB Q4 Under 40  Texas A&M W vs Prairie Vi…  USA: NCAA Women   Pending  -
-BB Q4 Under 40  Virginia Cavaliers W vs S…  USA: NCAA Women   Pending  -
-BB Q4 Under 40  Belmont Bruins W vs Bradl…  USA: NCAA Women   Pending  -
-BB Q4 Under 40  Missouri State W vs Austi…  USA: NCAA Women   Pending  -
-BB Q4 Under 40  Northern Colorado W vs No…  USA: NCAA Women   Pending  -
-BB Q4 Under 40  Fresno State Bulldogs W v…  USA: NCAA Women   Pending  -
-BB Q4 Under 43  Beijing W vs Zhejiang Gol…  CHINA: WCBA Wom…  Loss     76-80
-BB Q4 Under 43  Guangxi W vs Fujian W       CHINA: WCBA Wom…  Win      75-105
-BB Q4 Under 43  Hebei W vs Liaoning W       CHINA: WCBA Wom…  Pending  -
-BB Q4 Under 43  Sichuan W vs Wuhan W        CHINA: WCBA Wom…  Pending  -
-BB Q4 Under 43  Lietkabelis vs Balkan       EUROPE: Eurocup   Pending  -
-BB Q4 Under 43  Kibirkstis Vilnius W vs T…  LITHUANIA: Mote…  Pending  -
-BB Q4 Under 43  Jelenia Gora W vs Pruszko…  POLAND: Basket …  Pending  -
-BB Q4 Under 43  Lublin W vs Bochnia W       POLAND: Basket …  Pending  -
-BB Q4 Under 43  Sosnowiec W vs Torun W      POLAND: Basket …  Pending  -
-BB Q4 Under 43  Widzew Lodz W vs Polonia …  POLAND: Basket …  Pending  -
-BB Q4 Under 43  Seoul Thunders vs Mobis P…  SOUTH KOREA: KBL  Pending  -
-BB Q4 Under 43  Illinois Fighting Illini …  USA: NCAA Women   Pending  -
-BB Q4 Under 43  UAB W vs UT Martin W        USA: NCAA Women   Pending  -
-BB Q4 Under 43  Florida Gators W vs Flori…  USA: NCAA Women   Pending  -
-BB Q4 Under 43  Ohio Bobcats W vs Davidso…  USA: NCAA Women   Pending  -
-BB Q4 Under 43  Texas A&M W vs Prairie Vi…  USA: NCAA Women   Pending  -
-BB Q4 Under 43  Virginia Cavaliers W vs S…  USA: NCAA Women   Pending  -
-BB Q4 Under 43  Belmont Bruins W vs Bradl…  USA: NCAA Women   Pending  -
-BB Q4 Under 43  Missouri State W vs Austi…  USA: NCAA Women   Pending  -
-BB Q4 Under 43  Northern Colorado W vs No…  USA: NCAA Women   Pending  -
-BB Q4 Under 43  Fresno State Bulldogs W v…  USA: NCAA Women   Pending  -
+Market / Side   Match                       League            Result   Score  Flag
+----------------------------------------------------------------------------------
+BTTS Yes        Al Tahaddi vs Al Batnan     LIBYA: Premier …  Win      2-1
+BTTS No         Haras El Hodood vs Maleye…  EGYPT: Division…  Win      0-1
+BTTS No         US Comoe vs Kadiogo         BURKINA FASO: P…  Loss     1-2
+BTTS No         Vitesse vs Salitas          BURKINA FASO: P…  Win      0-0
+BTTS No         Dodoma Jiji vs Young Afri…  TANZANIA: Ligi …  Win      0-5
+Home Win        Waterhouse vs Humble Lions  JAMAICA: Premie…  Win      6-0
+Home to Score   Alajuelense vs Cartagines   COSTA RICA: Pri…  Win      1-0
+Home to Score   Al Tahaddi vs Al Batnan     LIBYA: Premier …  Win      2-1
+Home to Score   Al Merreikh Obeid vs Umm …  SUDAN: Premier …  Loss     0-1
+Home to Score   Olympique Beja vs CS Sfax…  TUNISIA: Ligue …  Win      2-3
+Away to Score   Al Tahaddi vs Al Batnan     LIBYA: Premier …  Win      2-1
+Away to Score   Al Nasr vs Khorfakkan       UNITED ARAB EMI…  Win      3-1
+BB Home Win     Elitzur Ramla W vs Maccab…  ISRAEL: WBL Wom…  Pending  -
+BB Q4 Under 40  Elitzur Ramla W vs Maccab…  ISRAEL: WBL Wom…  Pending  -
+BB Q4 Under 43  Elitzur Ramla W vs Maccab…  ISRAEL: WBL Wom…  Pending  -
 
 ⚠ = league keeps failing (auto-blocked on that market)
 
@@ -150,134 +54,87 @@ BB Q4 Under 43  Fresno State Bulldogs W v…  USA: NCAA Women   Pending  -
 — none
 
 ═══════════════════════════
-🎯 BTTS (YES / NO)  (2)
+🎯 BTTS (YES / NO)  (1)
 ═══════════════════════════
-── 🚫 BTTS NO  (2) ──
-━━━ 🟢 HIGH CONFIDENCE  (2) ━━━
+── ✅ BTTS YES  (1) ──
+━━━ 🟢 HIGH CONFIDENCE  (1) ━━━
+#  Match                 League                Conf   Tier
+----------------------------------------------------------
+1  Hottain vs Al Qwarah  SAUDI ARABIA: Divis…  66.1%  ✅
+
+═══════════════════════════
+🏠 HOME WIN  (4)
+═══════════════════════════
+━━━ 🟢 HIGH CONFIDENCE  (4) ━━━
 #  Match                             League                Conf   Tier
 ----------------------------------------------------------------------
-1  Niroye Zamini vs Naft Bandar Ab…  IRAN: Azadegan Leag…  71.0%  🔥
-2  Aluminium Arak vs Tractor         IRAN: Persian Gulf …  68.9%  ✅
+1  Al Jazira vs Al Dhafra            UNITED ARAB EMIRATE…  93.2%  ✅
+2  US Chaouia vs Azazga              ALGERIA: Ligue 2      90.6%  ✅
+3  Al Ittihad Aleppo vs Damascus A…  SYRIA: Premier Leag…  89.9%  ✅
+4  Telaghema vs Nezla                ALGERIA: Ligue 2      89.8%  ✅
 
 ═══════════════════════════
-🏠 HOME WIN  (5)
+🎯 OVER 0.5 TEAM GOAL  (18)
 ═══════════════════════════
-━━━ 🟢 HIGH CONFIDENCE  (5) ━━━
+── 🏠 HOME TO SCORE  (9) ──
+━━━ 🟢 HIGH CONFIDENCE  (6) ━━━
 #  Match                             League                Conf   Tier
 ----------------------------------------------------------------------
-1  Galatasaray W vs Giresun W        TURKEY: Super Lig W…  94.4%  🔥
-2  Hakkarigucu Spor W vs Haymanasp…  TURKEY: Super Lig W…  91.0%  ✅
-3  Horriya vs Al Jaish               SYRIA: Premier Leag…  89.5%  ✅
-4  Al Jabalain vs Al Adalah          SAUDI ARABIA: Divis…  87.3%  ✅
-5  Celtic B vs Gretna 2008           SCOTLAND: Lowland L…  85.1%  ✅
+1  Al Jazira vs Al Dhafra            UNITED ARAB EMIRATE…  89.8%  ✅
+2  Cong An Ha Noi vs Bac Ninh        VIETNAM: V.League 1   87.9%  ✅
+3  Shabab Al Ahli Dubai vs Al Wahda  UNITED ARAB EMIRATE…  87.0%  ✅
+4  Al Nairea vs Arar                 SAUDI ARABIA: Divis…  86.7%  ✅
+5  Telaghema vs Nezla                ALGERIA: Ligue 2      80.0%  ✅
+6  Kolea vs JSM Tiaret               ALGERIA: Ligue 2      78.1%  ✅
 
-═══════════════════════════
-🎯 OVER 0.5 TEAM GOAL  (27)
-═══════════════════════════
-── 🏠 HOME TO SCORE  (15) ──
-━━━ 🟢 HIGH CONFIDENCE  (12) ━━━
-#   Match                            League                Conf   Tier
+━━━ 🟡 MEDIUM CONFIDENCE  (3) ━━━
+#  Match                             League                Conf   Tier
 ----------------------------------------------------------------------
-1   Galatasaray W vs Giresun W       TURKEY: Super Lig W…  97.0%  ✅
-2   Sporting CP vs Estoril           PORTUGAL: Liga Port…  97.0%  ✅
-3   Huntly vs Formartine Utd         Scottish Highland L…  91.0%  ✅
-4   Johor DT vs Selangor             MALAYSIA: Super Lea…  91.0%  ✅
-5   Al Najma vs Al Saqer             SAUDI ARABIA: Divis…  88.7%  ✅
-6   Fomget GSK W vs Bakirkoy W       TURKEY: Super Lig W…  88.5%  ✅
-7   Inter Star vs Le Messager Ngozi  BURUNDI: Primus Lea…  87.1%  ✅
-8   Club America W vs Monterrey W    MEXICO: Liga MX Wom…  86.7%  ✅
-9   Ross County vs Montrose          Scottish League One   86.6%  ✅
-10  Taunton vs Frome                 ENGLAND: Southern L…  86.6%  ✅
-11  Musselburgh Ath vs Berwick       Scottish Lowland Le…  83.8%  ✅
-12  Musselburgh vs Berwick           SCOTLAND: Lowland L…  82.3%  ✅
+1  Hottain vs Al Qwarah              SAUDI ARABIA: Divis…  75.3%  ✅
+2  Stade Tunisien vs JS Omrane       TUNISIA: Ligue Prof…  75.3%  ✅
+3  Hapoel Bnei Musmus vs Tzeirey T…  ISRAEL: Liga Alef N…  74.3%  ✅
 
-━━━ 🟡 MEDIUM CONFIDENCE  (2) ━━━
-#  Match                    League                Conf   Tier
--------------------------------------------------------------
-1  Berkane vs Widad Temara  MOROCCO: Botola Pro   75.1%  ✅
-2  Ajman vs Al Wasl         UNITED ARAB EMIRATE…  71.3%  ✅
+── ✈️ AWAY TO SCORE  (9) ──
+━━━ 🟢 HIGH CONFIDENCE  (8) ━━━
+#  Match                             League                Conf   Tier
+----------------------------------------------------------------------
+1  PWD Sports Club vs Bashundara K…  BANGLADESH: BFL       95.7%  ✅
+2  HOPS W vs Kickstart W             INDIA: IWL Women      95.6%  ✅
+3  Hottain vs Al Qwarah              SAUDI ARABIA: Divis…  90.3%  ✅
+4  Al Wahda vs Horriya               SYRIA: Premier Leag…  89.7%  ✅
+5  Nordia Jerusalem vs Hapoel Sder…  ISRAEL: Liga Alef S…  88.9%  ✅
+6  Manama Club vs Al Najma           BAHRAIN: Premier Le…  88.4%  ✅
+7  Al Sharara vs Al Nasr             LIBYA: Premier Leag…  86.1%  ✅
+8  Hapoel Ihud Bnei Jatt vs Ironi …  ISRAEL: Liga Alef N…  78.1%  ✅
 
-━━━ 🔵 LOW CONFIDENCE  (1) ━━━
-#  Match                     League               Conf   Tier
--------------------------------------------------------------
-1  FAR Rabat vs Amal Tiznit  MOROCCO: Botola Pro  66.4%  ✅
-
-── ✈️ AWAY TO SCORE  (12) ──
-━━━ 🟢 HIGH CONFIDENCE  (10) ━━━
-#   Match                             League                Conf   Tier
------------------------------------------------------------------------
-1   Rasisalai Utd vs Prachuap         THAILAND: Thai Leag…  94.3%  ✅
-2   Ajman vs Al Wasl                  UNITED ARAB EMIRATE…  91.8%  ✅
-3   Union SA vs Gazelle               CAMEROON: Elite One   88.1%  ✅
-4   Arbroath vs Inverness             SCOTLAND: Champions…  86.6%  ✅
-5   Gala Fairydean vs Tranent         SCOTLAND: Lowland L…  86.5%  ✅
-6   Gala Fairydean vs Tranent Junio…  Scottish Lowland Le…  84.9%  ✅
-7   Elgin City vs Forfar              Scottish League Two   79.0%  ✅
-8   Elgin City vs Forfar Athletic     SCOTLAND: League Two  78.8%  ✅
-9   Strathspey Thistle vs Banks O' …  SCOTLAND: Highland …  78.6%  ✅
-10  Strathspey T vs Banks o'Dee       Scottish Highland L…  76.8%  ✅
-
-━━━ 🟡 MEDIUM CONFIDENCE  (2) ━━━
-#  Match                        League                Conf   Tier
------------------------------------------------------------------
-1  Majestic vs ASFA Yennega     BURKINA FASO: Premi…  70.8%  ✅
-2  Al Taqadom vs Hilal Alsahil  SUDAN: Premier Leag…  67.7%  ✅
+━━━ 🟡 MEDIUM CONFIDENCE  (1) ━━━
+#  Match                  League                Conf   Tier
+-----------------------------------------------------------
+1  Al Batin vs Al Gottah  SAUDI ARABIA: Divis…  69.0%  ✅
 
 ═══════════════════════════
 🏀 BASKETBALL
 ═══════════════════════════
 ── 🏠 HOME WIN ──
-🔥 Premium (7)
-FC Porto vs Bonn · BB-HW · 73.5% · 2026-12-23
-Nacional vs Larranaga · BB-HW · 74.9% · 2026-12-23
-Rice vs Texas Southern · BB-HW · 74.2% · 2026-12-23
-James Madison vs Coppin State · BB-HW · 77.0% · 2026-12-23
-Liberty vs Md.-East. Shore · BB-HW · 73.2% · 2026-12-23
-South Carolina vs N. Carolina Central · BB-HW · 75.8% · 2026-12-23
-VCU Rams vs Morgan State · BB-HW · 78.4% · 2026-12-23
-
-✅ Solid (14)
-Penarol vs Argentino · BB-HW · 65.7% · 2026-12-23
-Shanghai vs Sichuan · BB-HW · 70.2% · 2026-12-23
-Ulm vs PAOK · BB-HW · 62.8% · 2026-12-23
-Pardubice vs Reggiana · BB-HW · 63.1% · 2026-12-23
-Cinkarna Celje W vs Brod na Savi W · BB-HW · 62.0% · 2026-12-23
-Colorado vs North Dakota · BB-HW · 64.0% · 2026-12-23
-Louisiana Tech vs Jackson State · BB-HW · 68.9% · 2026-12-23
-Ohio State vs Miss. Valley St. · BB-HW · 71.8% · 2026-12-23
-Ole Miss vs Southern Miss · BB-HW · 68.4% · 2026-12-23
-LSU vs Louisiana Lafayette · BB-HW · 68.1% · 2026-12-23
-Miami (Ohio) vs Wright State · BB-HW · 70.9% · 2026-12-23
-Fresno State Bulldogs W vs Hawaii W · BB-HW · 62.2% · 2026-12-23
-Pacific W vs Texas A&M-CC W · BB-HW · 66.4% · 2026-12-23
-Arkansas State W vs Southern Indiana W · BB-HW · 68.9% · 2026-12-23
+✅ Solid (1)
+Utsunomiya Brex vs Kobe · BB-HW · 63.5% · 2026-12-25
 
 ── 🎯 4TH QUARTER UNDER ──
-🔥 Premium (11)
-Arkansas State W vs Southern Indiana W · Q4U 43.0 · 80.9%
-Creighton Bluejays W vs Butler W · Q4U 43.0 · 72.0%
-Fresno State Bulldogs W vs Hawaii W · Q4U 43.0 · 74.6%
-Loyola Chicago W vs Colorado State W · Q4U 40.0 · 76.4%
-Loyola Chicago W vs Colorado State W · Q4U 43.0 · 85.8%
-Northern Colorado W vs North Texas W · Q4U 43.0 · 82.3%
-Pacific W vs Texas A&M-CC W · Q4U 40.0 · 79.3%
-Pacific W vs Texas A&M-CC W · Q4U 43.0 · 87.9%
-SMU Mustangs W vs Incarnate Word W · Q4U 40.0 · 81.0%
-SMU Mustangs W vs Incarnate Word W · Q4U 43.0 · 89.1%
-Shandong W vs Hefei W · Q4U 43.0 · 78.9%
+🔥 Premium (6)
+Beijing W vs Shaanxi Tianze W · Q4U 43.0 · 74.4%
+Guizhou W vs Fujian W · Q4U 43.0 · 76.3%
+Samsung Blue Minx W vs S-Birds W · Q4U 40.0 · 88.3%
+Samsung Blue Minx W vs S-Birds W · Q4U 43.0 · 93.9%
+Shandong W vs Hefei W · Q4U 43.0 · 74.2%
+Shanghai W vs Xinjiang W · Q4U 43.0 · 77.1%
 
-✅ Solid (11)
-Aguada vs Malvin · Q4U 43.0 · 63.0%
-Arkansas State W vs Southern Indiana W · Q4U 40.0 · 69.9%
-Cinkarna Celje W vs Brod na Savi W · Q4U 43.0 · 66.7%
-FC Porto vs Bonn · Q4U 43.0 · 67.3%
-Fresno State Bulldogs W vs Hawaii W · Q4U 40.0 · 62.2%
-Independiente de Oliva vs Platense · Q4U 43.0 · 67.4%
-Nacional vs Larranaga · Q4U 43.0 · 65.0%
-Northern Colorado W vs North Texas W · Q4U 40.0 · 71.7%
-Olimpia Milano vs Paris · Q4U 43.0 · 67.8%
-Shandong W vs Hefei W · Q4U 40.0 · 67.4%
-Shanghai W vs Xinjiang W · Q4U 43.0 · 71.9%
+✅ Solid (6)
+Dubai vs KK Bosna · Q4U 43.0 · 65.2%
+Guizhou W vs Fujian W · Q4U 40.0 · 64.2%
+Parma Perm vs MBA Moscow · Q4U 43.0 · 67.4%
+Seoul Knights vs Seoul Thunders · Q4U 43.0 · 70.1%
+Shanghai W vs Xinjiang W · Q4U 40.0 · 65.2%
+Utsunomiya Brex vs Kobe · Q4U 43.0 · 64.4%
 
 ───────────
 Info only · gamble responsibly
