@@ -4,6 +4,87 @@ Consolidated archive of generated reports (newest first): weekly/monthly
 performance reports plus a compact per-day digest of the market picks.
 Maintained automatically by `consolidate_reports.py` -- do not edit by hand.
 
+<!-- report: daily 2026-12-26 -->
+## Daily Picks — 2026-12-26
+
+### Over/Under 2.5  (1)
+  ✅ Rahmatgonj MFS vs Fortis (BANGLADESH: BFL) — Over 2.5 · High 83.1%
+
+### BTTS  (11)
+  ✅ Warrington Rylands vs Warrington (ENGLAND: NPL Premier Division) — BTTS Yes · High 72.5%
+  🔥 AS Cotonou vs Bani Ganse (BENIN: Ligue 1) — BTTS No · High 80.0%
+  🔥 Bibiani Gold Stars vs Berekum Chelsea (GHANA: Premier League) — BTTS No · High 73.0%
+  🔥 Moghreb Tetouan vs FAR Rabat (MOROCCO: Botola Pro) — BTTS No · High 79.7%
+  🔥 Sohar vs Al Nahda (OMAN: Sultan Cup) — BTTS No · High 73.4%
+  ✅ Flamurtari vs Oriku (ALBANIA: Kategoria e Parë) — BTTS No · High 69.5%
+  ✅ FC Loto vs AS Sobemap (BENIN: Ligue 1) — BTTS No · High 63.3%
+  ✅ Bhantal vs Ports Authority (SIERRA LEONE: Premier League) — BTTS No · High 77.1%
+  ✅ Bo Rangers vs Old Edwardians (SIERRA LEONE: Premier League) — BTTS No · High 58.0%
+  ✅ Alamal Atbara vs Al Ahly Merowe (SUDAN: Premier League) — BTTS No · Medium 56.2%
+  ✅ Power Dynamos vs MUZA (ZAMBIA: Super League) — BTTS No · High 72.4%
+
+### Home Win  (5)
+  ✅ Besa Kavaje vs Kukesi (ALBANIA: Kategoria e Parë) — Home Win · High 90.6%
+  ✅ Leicester vs AFC Wimbledon (ENGLAND: League One) — Home Win · High 92.1%
+  ✅ Oxford Utd vs Plymouth (ENGLAND: League One) — Home Win · High 92.7%
+  ✅ Boreham Wood vs Wealdstone (ENGLAND: National League) — Home Win · High 88.1%
+  ✅ Semper vs Kotoku Royals (GHANA: Division One League) — Home Win · High 85.0%
+
+### Team Goals Over 0.5  (52)
+  ✅ Besa Kavaje vs Kukesi (ALBANIA: Kategoria e Parë) — Home to Score · High 91.3%
+  ✅ Kastrioti vs Beselidhja Lezha (ALBANIA: Kategoria e Parë) — Home to Score · Medium 69.6%
+  ✅ WS Wanderers vs Newcastle Jets (AUSTRALIA: A-League) — Home to Score · High 89.1%
+  ✅ Rahmatgonj MFS vs Fortis (BANGLADESH: BFL) — Home to Score · Medium 77.5%
+  ✅ Leuven vs Westerlo (BELGIUM: Jupiler Pro League) — Home to Score · High 85.6%
+  ✅ Oxford Utd vs Plymouth (ENGLAND: League One) — Home to Score · High 93.1%
+  ✅ Leicester vs AFC Wimbledon (ENGLAND: League One) — Home to Score · High 88.5%
+  ✅ Solihull Moors vs Tamworth (ENGLAND: National League) — Home to Score · High 93.9%
+  ✅ Dorking vs Horsham FC (ENGLAND: National League South) — Home to Score · High 80.0%
+  ✅ Harborough vs Bedford (ENGLAND: National League North) — Home to Score · High 83.5%
+  ✅ Warrington Rylands vs Warrington (ENGLAND: NPL Premier Division) — Home to Score · High 90.5%
+  ✅ Bury Town vs Peterborough Sports (ENGLAND: Southern League Premier Central) — Home to Score · High 78.3%
+  ✅ Racing Club Warwick vs Leamington (ENGLAND: Southern League Premier Central) — Home to Score · High 87.6%
+  ✅ Semper vs Kotoku Royals (GHANA: Division One League) — Home to Score · High 92.3%
+  ✅ Lee Man Warriors vs Kowloon City (HONG KONG: Senior Shield) — Home to Score · High 83.6%
+  ✅ Bali United vs Persebaya (INDONESIA: Super League) — Home to Score · High 82.8%
+  ✅ Maccabi Neve Shaanan Eldad vs Nof Hagalil (ISRAEL: Liga Alef North) — Home to Score · Medium 75.8%
+  ✅ Dungannon vs Portadown (NORTHERN IRELAND: NIFL Premiership) — Home to Score · High 86.2%
+  ✅ Glenavon vs Annagh (NORTHERN IRELAND: NIFL Championship) — Home to Score · High 84.4%
+  ✅ Al Loa vs Jubbah (SAUDI ARABIA: Division 2) — Home to Score · High 85.8%
+  ✅ Al Entesar vs Qilwah (SAUDI ARABIA: Division 2) — Home to Score · High 85.6%
+  ✅ East Kilbride vs Queen of South (SCOTLAND: League One) — Home to Score · High 90.1%
+  ✅ Albion Rovers vs Pollok (SCOTLAND: Lowland League) — Home to Score · High 85.9%
+  ✅ Hill Of Beath vs Brechin (SCOTLAND: Lowland League) — Home to Score · High 84.3%
+  ✅ Lochee United vs Cowdenbeath (SCOTLAND: Lowland League) — Home to Score · High 81.2%
+  ✅ Partick Thistle vs Queen's Park (SCOTLAND: Championship) — Home to Score · High 91.4%
+  ✅ Qamishli vs Tishreen (SYRIA: Premier League) — Home to Score · High 86.2%
+  ✅ Port FC vs Uthai Thani (THAILAND: Thai League 1) — Home to Score · High 88.7%
+  ✅ Muang Thong Utd vs Chanthaburi (THAILAND: Thai League 2) — Home to Score · Medium 76.1%
+  ✅ Muang Loei vs Mahasarakham (THAILAND: Thai League 2) — Home to Score · High 83.3%
+  ✅ AS Gabes vs EM Mahdia (TUNISIA: Ligue 2) — Home to Score · Low 66.0%
+  ✅ Barry vs Penybont (WALES: Cymru Premier) — Home to Score · High 83.5%
+  ✅ Llantwit Major vs Pontypridd (WALES: Cymru South) — Home to Score · Medium 75.8%
+  ✅ Ynyshir Albions vs Newport City (WALES: Cymru South) — Home to Score · High 93.5%
+  ✅ Bala vs Llanuwchllyn (WALES: Cymru North) — Home to Score · High 91.5%
+  ✅ Treowen vs Aberystwyth (WALES: Cymru South) — Home to Score · Medium 73.0%
+  ✅ Newtown vs Caersws FC (WALES: Cymru North) — Home to Score · High 88.4%
+  ✅ St. Liege vs Royale Union SG (BELGIUM: Jupiler Pro League) — Away to Score · High 81.0%
+  ✅ Tiffy Army vs Svay Rieng (CAMBODIA: CPL) — Away to Score · High 88.9%
+  ✅ Newcastle vs Manchester City (ENGLAND: Premier League) — Away to Score · Medium 72.7%
+  ✅ Bury Town vs Peterborough Sports (ENGLAND: Southern League Premier Central) — Away to Score · High 83.3%
+  ✅ Stamford vs Anstey Nomads (ENGLAND: Southern League Premier Central) — Away to Score · High 95.5%
+  ✅ Yate Town vs Bath (ENGLAND: Southern League Premier South) — Away to Score · High 84.4%
+  ✅ Gamo Chencha vs Ethio Electric (ETHIOPIA: Premier League) — Away to Score · Medium 71.1%
+  ✅ Golden Warriors vs 7th Wave (GHANA: Division One League) — Away to Score · Medium 68.7%
+  ✅ Maccabi Neve Shaanan Eldad vs Nof Hagalil (ISRAEL: Liga Alef North) — Away to Score · Medium 73.8%
+  ✅ Queens Univ. vs Newington (NORTHERN IRELAND: NIFL Championship) — Away to Score · High 94.5%
+  ✅ Sunrise vs Al Hilal Omdurman (RWANDA: Premier League) — Away to Score · Medium 67.4%
+  ✅ Cambrian United vs Cardiff Metropolitan (WALES: Cymru Premier) — Away to Score · High 84.4%
+  ✅ Carmarthen Town vs Pontardawe (WALES: Cymru South) — Away to Score · High 97.0%
+  ✅ Newtown vs Caersws FC (WALES: Cymru North) — Away to Score · High 80.6%
+  ✅ Buckley vs Mold Alexandra (WALES: Cymru North) — Away to Score · High 92.1%
+
+
 <!-- report: daily 2026-12-25 -->
 ## Daily Picks — 2026-12-25
 

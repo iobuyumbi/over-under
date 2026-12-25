@@ -1,8 +1,8 @@
-✦ CURATED PICKS · 2026-12-25
+✦ CURATED PICKS · 2026-12-26
   Input reports:
-    OU   → over_under_vip_report_2026-12-25.txt
-    BTTS → btts_vip_report_2026-12-25.txt
-    HW   → home_win_vip_report_2026-12-25.txt
+    OU   → over_under_vip_report_2026-12-26.txt
+    BTTS → btts_vip_report_2026-12-26.txt
+    HW   → home_win_vip_report_2026-12-26.txt
 
   Calibrated from the 30/08/2026 8/8 winning 28.56-odds accumulator:
     • Tier: Premium/Solid only (Watchlist dropped)
@@ -11,30 +11,55 @@
     • Weak-ROI / poor-win-rate leagues → blocked
     • Over 2.5 min xG sum ≥ 2.5
     • Conservative league keywords (MLS / Mexican / Bulgarian / Conference N&S etc.) → blocked
-    • Today only (2026-12-25)
+    • Today only (2026-12-26)
 
-━━━ OVER / UNDER 2.5  (0 accepted) ━━━
-  (none)
+━━━ OVER / UNDER 2.5  (1 accepted) ━━━
+   1. ✅ Rahmatgonj MFS vs Fortis  (BANGLADESH: BFL)
+      Over 2.5 · High 83.1% · xG 1.22–3.32
+      Stake 2.4% @ 2.0  ·  EV +66.2c/$  ·  Edge +66.2%
 
-━━━ BTTS (Yes / No)  (0 accepted) ━━━
-  (none)
+━━━ BTTS (Yes / No)  (8 accepted) ━━━
+   1. 🔥 AS Cotonou vs Bani Ganse  (BENIN: Ligue 1)
+      BTTS No · High 80.0% · xG 0.50–0.71
+      Stake 0.8% @ 1.85  ·  EV 
+   2. 🔥 Moghreb Tetouan vs FAR Rabat  (MOROCCO: Botola Pro)
+      BTTS No · High 79.7% · xG 0.51–0.71
+      Stake 0.8% @ 1.85  ·  EV 
+   3. ✅ Bhantal vs Ports Authority  (SIERRA LEONE: Premier League)
+      BTTS No · High 77.1% · xG 0.87–0.50
+      Stake 0.7% @ 1.85  ·  EV 
+   4. 🔥 Sohar vs Al Nahda  (OMAN: Sultan Cup)
+      BTTS No · High 73.4% · xG 0.55–0.99
+      Stake 0.6% @ 1.85  ·  EV 
+   5. 🔥 Bibiani Gold Stars vs Berekum Chelsea  (GHANA: Premier League)
+      BTTS No · High 73.0% · xG 0.88–0.62
+      Stake 0.6% @ 1.85  ·  EV 
+   6. ✅ Warrington Rylands vs Warrington  (ENGLAND: NPL Premier Division)
+      BTTS Yes · High 72.5% · xG 2.03–1.80
+      Stake 2.1% @ 1.9  ·  EV 
+   7. ✅ Power Dynamos vs MUZA  (ZAMBIA: Super League)
+      BTTS No · High 72.4% · xG 0.77–0.72
+      Stake 0.5% @ 1.85  ·  EV 
+   8. ✅ Flamurtari vs Oriku  (ALBANIA: Kategoria e Parë)
+      BTTS No · High 69.5% · xG 1.00–0.66
+      Stake 0.5% @ 1.85  ·  EV 
 
 ━━━ HOME WIN  (4 accepted) ━━━
-   1. ✅ Al Jazira vs Al Dhafra  (UNITED ARAB EMIRATES: UAE League)
-      Home Win · High 93.2%
-      Stake 1.9% @ 2.8  ·  EV +161.0c/$  ·  Edge +161.0%
-   2. ✅ US Chaouia vs Azazga  (ALGERIA: Ligue 2)
+   1. ✅ Oxford Utd vs Plymouth  (ENGLAND: League One)
+      Home Win · High 92.7%
+      Stake 2.4% @ 2.8  ·  EV +159.6c/$  ·  Edge +159.6%
+   2. ✅ Leicester vs AFC Wimbledon  (ENGLAND: League One)
+      Home Win · High 92.1%
+      Stake 2.4% @ 2.8  ·  EV +157.9c/$  ·  Edge +157.9%
+   3. ✅ Besa Kavaje vs Kukesi  (ALBANIA: Kategoria e Parë)
       Home Win · High 90.6%
-      Stake 1.8% @ 2.8  ·  EV +153.7c/$  ·  Edge +153.7%
-   3. ✅ Al Ittihad Aleppo vs Damascus Al Ahli  (SYRIA: Premier League)
-      Home Win · High 89.9%
-      Stake 1.8% @ 2.8  ·  EV +151.7c/$  ·  Edge +151.7%
-   4. ✅ Telaghema vs Nezla  (ALGERIA: Ligue 2)
-      Home Win · High 89.8%
-      Stake 1.8% @ 2.8  ·  EV +151.4c/$  ·  Edge +151.4%
+      Stake 2.4% @ 2.8  ·  EV +153.7c/$  ·  Edge +153.7%
+   4. ✅ Boreham Wood vs Wealdstone  (ENGLAND: National League)
+      Home Win · High 88.1%
+      Stake 2.2% @ 2.8  ·  EV +146.7c/$  ·  Edge +146.7%
 
-📊 Summary: 4 curated picks
-   Parsed total: 52   Rejected: 48   Accepted: 4
+📊 Summary: 13 curated picks
+   Parsed total: 48   Rejected: 35   Accepted: 13
 
 ---
 For informational purposes only · Gamble responsibly

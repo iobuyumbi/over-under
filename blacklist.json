@@ -245,6 +245,12 @@
       "auto": true,
       "blocked_on": "2026-12-23",
       "reason": "lost 1-1 vs Al Adalah"
+    },
+    {
+      "name": "US Chaouia",
+      "auto": true,
+      "blocked_on": "2026-12-25",
+      "reason": "lost 1-1 vs Azazga"
     }
   ],
   "blocked_basketball_home_win_teams": [
