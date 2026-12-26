@@ -1057,7 +1057,11 @@ class HomeWinCupDropTests(unittest.TestCase):
 
 
 class HomeWinWatchlistGuardTests(unittest.TestCase):
-    """Vetoed Home Win picks must never resurface in the 👀 Watchlist lane."""
+    """Vetoed Home Win picks must never resurface in the 👀 Watchlist lane.
+
+    The lane is retired by default (config.HW_ALLOW_WATCHLIST=False); tests
+    that exercise its mechanics re-enable it explicitly.
+    """
 
     def _pick(self, **overrides):
         import home_win_soccerbase as hw
@@ -1071,6 +1075,12 @@ class HomeWinWatchlistGuardTests(unittest.TestCase):
         data.update(overrides)
         return data
 
+    def _enable_watchlist(self):
+        import home_win_soccerbase as hw
+
+        hw.HW_ALLOW_WATCHLIST = True
+        self.addCleanup(setattr, hw, "HW_ALLOW_WATCHLIST", False)
+
     def test_vetoed_high_score_pick_is_not_surfaced(self):
         import home_win_soccerbase as hw
 
@@ -1079,9 +1089,17 @@ class HomeWinWatchlistGuardTests(unittest.TestCase):
         self.assertTrue(hw._hw_pick_is_vetoed(data))
         self.assertIsNone(hw.hw_lane_for_pick(data))
 
+    def test_watchlist_lane_is_retired_by_default(self):
+        import home_win_soccerbase as hw
+
+        # A shape that would be a Watchlist near-miss never surfaces when the
+        # lane is off.
+        self.assertIsNone(hw.hw_lane_for_pick(self._pick()))
+
     def test_unvetoed_near_miss_still_reaches_the_watchlist(self):
         import home_win_soccerbase as hw
 
+        self._enable_watchlist()
         data = self._pick()  # score at the bar, no veto fired
         self.assertFalse(hw._hw_pick_is_vetoed(data))
         self.assertEqual(hw.hw_lane_for_pick(data), "watchlist")
@@ -1095,6 +1113,7 @@ class HomeWinWatchlistGuardTests(unittest.TestCase):
     def test_strong_favourite_override_waves_draw_risk_through(self):
         import home_win_soccerbase as hw
 
+        self._enable_watchlist()
         data = self._pick(draw_risk_veto=True, strong_favourite_override=True)
         self.assertFalse(hw._hw_pick_is_vetoed(data))
         self.assertEqual(hw.hw_lane_for_pick(data), "watchlist")
@@ -1102,8 +1121,15 @@ class HomeWinWatchlistGuardTests(unittest.TestCase):
     def test_qualified_pick_with_last_home_veto_is_demoted(self):
         import home_win_soccerbase as hw
 
+        self._enable_watchlist()
         data = self._pick(tier="qualified", last_home_veto=True)
         self.assertEqual(hw.hw_lane_for_pick(data), "close")
+
+    def test_demoted_qualified_pick_is_dropped_when_retired(self):
+        import home_win_soccerbase as hw
+
+        data = self._pick(tier="qualified", last_home_veto=True)
+        self.assertIsNone(hw.hw_lane_for_pick(data))
 
     def test_perfect_tier_is_its_own_lane(self):
         import home_win_soccerbase as hw

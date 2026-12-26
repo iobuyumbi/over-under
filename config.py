@@ -210,6 +210,12 @@ HW_MIN_MODEL_PROB = 0.55
 HW_MIN_STRENGTH_GAP = 0.12
 HW_HALFLIFE = 3.0
 
+# Watchlist (close-calls) lane: home-win near-misses that fell short of the
+# Solid bar or were demoted by a veto. Retired after the December review:
+# the lane slipped to 55.5% (n=220) vs 68.4% (n=171) the month before, while
+# perfect/qualified held up. With this off, only perfect + qualified publish.
+HW_ALLOW_WATCHLIST = False
+
 # "Home banker" lane: a SEPARATE, additive block for home teams the model rates
 # very highly (strong home favourite) that the value rules did NOT qualify —
 # e.g. they missed the 9/11 rule-score bar or were knocked out by a veto. These

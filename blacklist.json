@@ -251,6 +251,24 @@
       "auto": true,
       "blocked_on": "2026-12-25",
       "reason": "lost 1-1 vs Azazga"
+    },
+    {
+      "name": "Chelmsford",
+      "auto": true,
+      "blocked_on": "2026-12-26",
+      "reason": "lost 2-3 vs Braintree"
+    },
+    {
+      "name": "Oxford Utd",
+      "auto": true,
+      "blocked_on": "2026-12-26",
+      "reason": "lost 0-2 vs Plymouth"
+    },
+    {
+      "name": "Boreham Wood",
+      "auto": true,
+      "blocked_on": "2026-12-26",
+      "reason": "lost 2-2 vs Wealdstone"
     }
   ],
   "blocked_basketball_home_win_teams": [

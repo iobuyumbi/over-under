@@ -34,6 +34,7 @@ from config import (
     HW_WEIGHT_EDGE,
     HW_TIER_PREMIUM_CUTOFF,
     HW_TIER_SOLID_CUTOFF,
+    HW_ALLOW_WATCHLIST,
     HW_MIN_MODEL_PROB,
     HW_MIN_STRENGTH_GAP,
     HW_HALFLIFE,
@@ -1307,6 +1308,10 @@ def hw_lane_for_pick(data):
     One of: 'perfect', 'qualified', 'close' (both 'close' and 'watchlist'
     feed the 👀 Watchlist lane), or None (not surfaced). A vetoed pick never
     lands in the Watchlist: the near-miss branch requires no fired veto.
+
+    The Watchlist lane is retired by default (see config.HW_ALLOW_WATCHLIST):
+    when it is off, only 'perfect' and 'qualified' survive and every close /
+    near-miss pick returns None.
     """
     tier = data.get("tier")
     if tier == "perfect":
@@ -1319,7 +1324,11 @@ def hw_lane_for_pick(data):
             not data.get("draw_risk_veto", False)
             or data.get("strong_favourite_override", False)
         )
-        return "qualified" if (last_home_ok and draw_risk_ok) else "close"
+        if last_home_ok and draw_risk_ok:
+            return "qualified"
+        return "close" if HW_ALLOW_WATCHLIST else None
+    if not HW_ALLOW_WATCHLIST:
+        return None
     if tier == "close":
         return "close"
     if data.get("score", 0) >= MAX_HOME_WIN_SCORE - 2 and not _hw_pick_is_vetoed(data):
