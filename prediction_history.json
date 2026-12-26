@@ -110569,9 +110569,12 @@
       "away_team": "Tartu Ulikool",
       "confidence": "qualified",
       "prob": 62.3,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:44.005855",
-      "published": true
+      "published": true,
+      "final_score": "103-71",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.430847"
     },
     {
       "date": "2026-12-26",
@@ -110582,9 +110585,12 @@
       "away_team": "Basketball Braunschweig",
       "confidence": "qualified",
       "prob": 67.3,
-      "result": "pending",
+      "result": "loss",
       "recorded_at": "2026-12-26T00:45:44.005922",
-      "published": true
+      "published": true,
+      "final_score": "106-109",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.431140"
     },
     {
       "date": "2026-12-26",
@@ -110595,9 +110601,12 @@
       "away_team": "Tortona",
       "confidence": "qualified",
       "prob": 66.3,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:44.005978",
-      "published": true
+      "published": true,
+      "final_score": "109-104",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.434520"
     },
     {
       "date": "2026-12-26",
@@ -110608,9 +110617,12 @@
       "away_team": "Saga",
       "confidence": "qualified",
       "prob": 62.3,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:44.006035",
-      "published": true
+      "published": true,
+      "final_score": "76-48",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.434919"
     },
     {
       "date": "2026-12-26",
@@ -110621,9 +110633,12 @@
       "away_team": "Osaka",
       "confidence": "qualified",
       "prob": 63.3,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:44.006082",
-      "published": true
+      "published": true,
+      "final_score": "97-61",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.435364"
     },
     {
       "date": "2026-12-26",
@@ -110650,9 +110665,12 @@
       "away_team": "Sunshine Rabbits W",
       "confidence": "qualified",
       "prob": 67.3,
-      "result": "pending",
+      "result": "loss",
       "recorded_at": "2026-12-26T00:45:44.006183",
-      "published": true
+      "published": true,
+      "final_score": "66-70",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.435989"
     },
     {
       "date": "2026-12-26",
@@ -110663,9 +110681,12 @@
       "away_team": "Aisin Wings W",
       "confidence": "qualified",
       "prob": 63.4,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:44.006239",
-      "published": true
+      "published": true,
+      "final_score": "83-63",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.450365"
     },
     {
       "date": "2026-12-26",
@@ -110676,9 +110697,12 @@
       "away_team": "Szczecin",
       "confidence": "qualified",
       "prob": 62.1,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:44.006294",
-      "published": true
+      "published": true,
+      "final_score": "111-81",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.451013"
     },
     {
       "date": "2026-12-26",
@@ -110689,9 +110713,12 @@
       "away_team": "Vladimir W",
       "confidence": "qualified",
       "prob": 64.5,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:44.006344",
-      "published": true
+      "published": true,
+      "final_score": "90-54",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.451728"
     },
     {
       "date": "2026-12-26",
@@ -110702,9 +110729,12 @@
       "away_team": "Hana Bank W",
       "confidence": "qualified",
       "prob": 64.2,
-      "result": "pending",
+      "result": "loss",
       "recorded_at": "2026-12-26T00:45:44.006399",
-      "published": true
+      "published": true,
+      "final_score": "54-61",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.452469"
     },
     {
       "date": "2026-12-26",
@@ -110715,9 +110745,12 @@
       "away_team": "Turk Telekom",
       "confidence": "qualified",
       "prob": 62.5,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:44.006453",
-      "published": true
+      "published": true,
+      "final_score": "87-75",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.465433"
     },
     {
       "date": "2026-12-26",
@@ -110728,9 +110761,12 @@
       "away_team": "Philadelphia 76ers",
       "confidence": "qualified",
       "prob": 65.3,
-      "result": "pending",
+      "result": "loss",
       "recorded_at": "2026-12-26T00:45:44.006503",
-      "published": true
+      "published": true,
+      "final_score": "104-126",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.466385"
     },
     {
       "date": "2026-12-27",
@@ -110806,9 +110842,12 @@
       "away_team": "Saitama",
       "confidence": "qualified",
       "prob": 65.5,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-27T01:48:46.514409",
-      "published": true
+      "published": true,
+      "final_score": "94-57",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.492224"
     },
     {
       "date": "2026-12-27",
@@ -121997,9 +122036,13 @@
       "line": 43.0,
       "confidence": "qualified",
       "prob": 62.6,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:49.546746",
-      "published": true
+      "published": true,
+      "q4_total": 40,
+      "final_score": "75-93",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.836351"
     },
     {
       "date": "2026-12-26",
@@ -122012,9 +122055,13 @@
       "line": 43.0,
       "confidence": "qualified",
       "prob": 67.5,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:49.546809",
-      "published": true
+      "published": true,
+      "q4_total": 30,
+      "final_score": "76-48",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.836708"
     },
     {
       "date": "2026-12-26",
@@ -122027,9 +122074,13 @@
       "line": 43.0,
       "confidence": "qualified",
       "prob": 68.3,
-      "result": "pending",
+      "result": "loss",
       "recorded_at": "2026-12-26T00:45:49.546876",
-      "published": true
+      "published": true,
+      "q4_total": 44,
+      "final_score": "99-85",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.837065"
     },
     {
       "date": "2026-12-26",
@@ -122042,9 +122093,13 @@
       "line": 43.0,
       "confidence": "qualified",
       "prob": 62.4,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:49.546937",
-      "published": true
+      "published": true,
+      "q4_total": 29,
+      "final_score": "97-61",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.837434"
     },
     {
       "date": "2026-12-26",
@@ -122057,9 +122112,13 @@
       "line": 43.0,
       "confidence": "qualified",
       "prob": 63.6,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:49.547009",
-      "published": true
+      "published": true,
+      "q4_total": 31,
+      "final_score": "64-92",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.838011"
     },
     {
       "date": "2026-12-26",
@@ -122072,9 +122131,13 @@
       "line": 43.0,
       "confidence": "qualified",
       "prob": 65.6,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:49.547080",
-      "published": true
+      "published": true,
+      "q4_total": 25,
+      "final_score": "74-70",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.838664"
     },
     {
       "date": "2026-12-26",
@@ -122087,9 +122150,13 @@
       "line": 43.0,
       "confidence": "qualified",
       "prob": 63.9,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:49.547137",
-      "published": true
+      "published": true,
+      "q4_total": 37,
+      "final_score": "75-74",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.839115"
     },
     {
       "date": "2026-12-26",
@@ -122102,9 +122169,13 @@
       "line": 40.0,
       "confidence": "qualified",
       "prob": 66.2,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:49.547207",
-      "published": true
+      "published": true,
+      "q4_total": 30,
+      "final_score": "62-72",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.839635"
     },
     {
       "date": "2026-12-26",
@@ -122117,9 +122188,13 @@
       "line": 43.0,
       "confidence": "perfect",
       "prob": 78.0,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:49.547280",
-      "published": true
+      "published": true,
+      "q4_total": 30,
+      "final_score": "62-72",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.840425"
     },
     {
       "date": "2026-12-26",
@@ -122162,9 +122237,13 @@
       "line": 43.0,
       "confidence": "qualified",
       "prob": 63.1,
-      "result": "pending",
+      "result": "loss",
       "recorded_at": "2026-12-26T00:45:49.547510",
-      "published": true
+      "published": true,
+      "q4_total": 50,
+      "final_score": "84-80",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.841975"
     },
     {
       "date": "2026-12-26",
@@ -122177,9 +122256,13 @@
       "line": 43.0,
       "confidence": "perfect",
       "prob": 74.3,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:49.547597",
-      "published": true
+      "published": true,
+      "q4_total": 38,
+      "final_score": "94-57",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.842499"
     },
     {
       "date": "2026-12-26",
@@ -122192,9 +122275,13 @@
       "line": 43.0,
       "confidence": "qualified",
       "prob": 71.2,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:49.547655",
-      "published": true
+      "published": true,
+      "q4_total": 36,
+      "final_score": "85-87",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.843070"
     },
     {
       "date": "2026-12-26",
@@ -122207,9 +122294,13 @@
       "line": 43.0,
       "confidence": "qualified",
       "prob": 64.6,
-      "result": "pending",
+      "result": "loss",
       "recorded_at": "2026-12-26T00:45:49.547733",
-      "published": true
+      "published": true,
+      "q4_total": 48,
+      "final_score": "92-77",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.843597"
     },
     {
       "date": "2026-12-26",
@@ -122222,9 +122313,13 @@
       "line": 43.0,
       "confidence": "qualified",
       "prob": 71.2,
-      "result": "pending",
+      "result": "loss",
       "recorded_at": "2026-12-26T00:45:49.547793",
-      "published": true
+      "published": true,
+      "q4_total": 45,
+      "final_score": "86-106",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.844109"
     },
     {
       "date": "2026-12-26",
@@ -122237,9 +122332,13 @@
       "line": 43.0,
       "confidence": "qualified",
       "prob": 66.6,
-      "result": "pending",
+      "result": "loss",
       "recorded_at": "2026-12-26T00:45:49.547872",
-      "published": true
+      "published": true,
+      "q4_total": 46,
+      "final_score": "82-83",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.844741"
     },
     {
       "date": "2026-12-26",
@@ -122252,9 +122351,13 @@
       "line": 43.0,
       "confidence": "qualified",
       "prob": 69.9,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:49.547951",
-      "published": true
+      "published": true,
+      "q4_total": 39,
+      "final_score": "77-58",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.845264"
     },
     {
       "date": "2026-12-26",
@@ -122267,9 +122370,13 @@
       "line": 40.0,
       "confidence": "perfect",
       "prob": 86.4,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:49.548026",
-      "published": true
+      "published": true,
+      "q4_total": 30,
+      "final_score": "66-70",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.845792"
     },
     {
       "date": "2026-12-26",
@@ -122282,9 +122389,13 @@
       "line": 43.0,
       "confidence": "perfect",
       "prob": 92.7,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:49.548085",
-      "published": true
+      "published": true,
+      "q4_total": 30,
+      "final_score": "66-70",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.846317"
     },
     {
       "date": "2026-12-26",
@@ -122297,9 +122408,13 @@
       "line": 40.0,
       "confidence": "perfect",
       "prob": 85.5,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:49.548143",
-      "published": true
+      "published": true,
+      "q4_total": 19,
+      "final_score": "83-63",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.846848"
     },
     {
       "date": "2026-12-26",
@@ -122312,9 +122427,13 @@
       "line": 43.0,
       "confidence": "perfect",
       "prob": 92.1,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:49.548211",
-      "published": true
+      "published": true,
+      "q4_total": 19,
+      "final_score": "83-63",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.847507"
     },
     {
       "date": "2026-12-26",
@@ -122327,9 +122446,13 @@
       "line": 40.0,
       "confidence": "perfect",
       "prob": 80.9,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:49.548271",
-      "published": true
+      "published": true,
+      "q4_total": 29,
+      "final_score": "68-73",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.848023"
     },
     {
       "date": "2026-12-26",
@@ -122342,9 +122465,13 @@
       "line": 43.0,
       "confidence": "perfect",
       "prob": 89.0,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:49.548333",
-      "published": true
+      "published": true,
+      "q4_total": 29,
+      "final_score": "68-73",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.848572"
     },
     {
       "date": "2026-12-26",
@@ -122357,9 +122484,13 @@
       "line": 40.0,
       "confidence": "perfect",
       "prob": 81.9,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:49.548395",
-      "published": true
+      "published": true,
+      "q4_total": 37,
+      "final_score": "54-81",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.849091"
     },
     {
       "date": "2026-12-26",
@@ -122372,9 +122503,13 @@
       "line": 43.0,
       "confidence": "perfect",
       "prob": 89.7,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:49.548457",
-      "published": true
+      "published": true,
+      "q4_total": 37,
+      "final_score": "54-81",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.849608"
     },
     {
       "date": "2026-12-26",
@@ -122387,9 +122522,13 @@
       "line": 43.0,
       "confidence": "qualified",
       "prob": 65.2,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:49.548515",
-      "published": true
+      "published": true,
+      "q4_total": 40,
+      "final_score": "111-81",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.850193"
     },
     {
       "date": "2026-12-26",
@@ -122402,9 +122541,13 @@
       "line": 43.0,
       "confidence": "qualified",
       "prob": 68.4,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:49.548572",
-      "published": true
+      "published": true,
+      "q4_total": 29,
+      "final_score": "85-72",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.850792"
     },
     {
       "date": "2026-12-26",
@@ -122417,9 +122560,13 @@
       "line": 40.0,
       "confidence": "perfect",
       "prob": 79.8,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:49.548627",
-      "published": true
+      "published": true,
+      "q4_total": 33,
+      "final_score": "90-54",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.851435"
     },
     {
       "date": "2026-12-26",
@@ -122432,9 +122579,13 @@
       "line": 43.0,
       "confidence": "perfect",
       "prob": 88.3,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:49.548685",
-      "published": true
+      "published": true,
+      "q4_total": 33,
+      "final_score": "90-54",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.852079"
     },
     {
       "date": "2026-12-26",
@@ -122447,9 +122598,13 @@
       "line": 43.0,
       "confidence": "qualified",
       "prob": 71.3,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:49.548742",
-      "published": true
+      "published": true,
+      "q4_total": 28,
+      "final_score": "71-76",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.852757"
     },
     {
       "date": "2026-12-26",
@@ -122462,9 +122617,13 @@
       "line": 43.0,
       "confidence": "qualified",
       "prob": 67.6,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:49.548799",
-      "published": true
+      "published": true,
+      "q4_total": 39,
+      "final_score": "87-78",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.853437"
     },
     {
       "date": "2026-12-26",
@@ -122477,9 +122636,13 @@
       "line": 40.0,
       "confidence": "perfect",
       "prob": 79.0,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:49.548858",
-      "published": true
+      "published": true,
+      "q4_total": 34,
+      "final_score": "54-61",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.854132"
     },
     {
       "date": "2026-12-26",
@@ -122492,9 +122655,13 @@
       "line": 43.0,
       "confidence": "perfect",
       "prob": 87.7,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:49.548917",
-      "published": true
+      "published": true,
+      "q4_total": 34,
+      "final_score": "54-61",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.854822"
     },
     {
       "date": "2026-12-26",
@@ -122507,9 +122674,13 @@
       "line": 40.0,
       "confidence": "perfect",
       "prob": 87.0,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:49.548974",
-      "published": true
+      "published": true,
+      "q4_total": 31,
+      "final_score": "67-80",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.855801"
     },
     {
       "date": "2026-12-26",
@@ -122522,9 +122693,13 @@
       "line": 43.0,
       "confidence": "perfect",
       "prob": 93.1,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-26T00:45:49.549044",
-      "published": true
+      "published": true,
+      "q4_total": 31,
+      "final_score": "67-80",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.856722"
     },
     {
       "date": "2026-12-26",
@@ -122537,9 +122712,13 @@
       "line": 43.0,
       "confidence": "qualified",
       "prob": 62.2,
-      "result": "pending",
+      "result": "loss",
       "recorded_at": "2026-12-26T00:45:49.549105",
-      "published": true
+      "published": true,
+      "q4_total": 48,
+      "final_score": "74-98",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.857759"
     },
     {
       "date": "2026-12-27",
@@ -122612,9 +122791,13 @@
       "line": 40.0,
       "confidence": "qualified",
       "prob": 68.2,
-      "result": "pending",
+      "result": "win",
       "recorded_at": "2026-12-27T01:48:59.414697",
-      "published": true
+      "published": true,
+      "q4_total": 25,
+      "final_score": "89-47",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-27T02:08:30.866347"
     },
     {
       "date": "2026-12-27",

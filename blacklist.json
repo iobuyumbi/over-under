@@ -398,6 +398,30 @@
       "auto": true,
       "blocked_on": "2026-12-23",
       "reason": "lost 58-70 vs Southern Indiana W"
+    },
+    {
+      "name": "Rostock",
+      "auto": true,
+      "blocked_on": "2026-12-26",
+      "reason": "lost 106-109 vs Basketball Braunschweig"
+    },
+    {
+      "name": "Denso Iris W",
+      "auto": true,
+      "blocked_on": "2026-12-26",
+      "reason": "lost 66-70 vs Sunshine Rabbits W"
+    },
+    {
+      "name": "KB Stars W",
+      "auto": true,
+      "blocked_on": "2026-12-26",
+      "reason": "lost 54-61 vs Hana Bank W"
+    },
+    {
+      "name": "Los Angeles Lakers",
+      "auto": true,
+      "blocked_on": "2026-12-26",
+      "reason": "lost 104-126 vs Philadelphia 76ers"
     }
   ]
 }

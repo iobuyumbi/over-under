@@ -21,30 +21,30 @@
   💷 Home bankers — strong home favourites (separate lane)
   Model rates these high, but they are NOT value picks:
 
-  💷 Anderlecht vs St. Truiden
-     Date: 2026-12-27
-     League: BELGIUM: Jupiler Pro League
-     Model: Home Win 87.3% · banker (not a value pick)
-
   💷 Al Muharraq vs Al Hidd
      Date: 2026-12-27
      League: BAHRAIN: Premier League
-     Model: Home Win 87.6% · banker (not a value pick)
+     Model: Home Win 87.5% · banker (not a value pick)
 
   💷 ASPAC vs Damissa
      Date: 2026-12-27
      League: BENIN: Ligue 1
-     Model: Home Win 85.1% · banker (not a value pick)
+     Model: Home Win 85.0% · banker (not a value pick)
+
+  💷 Dynamo Abomey vs Espoir
+     Date: 2026-12-27
+     League: BENIN: Ligue 1
+     Model: Home Win 83.3% · banker (not a value pick)
 
   💷 Coton FC vs ASVO
      Date: 2026-12-27
      League: BENIN: Ligue 1
      Model: Home Win 87.5% · banker (not a value pick)
 
-  💷 Dynamo Abomey vs Espoir
+  💷 Anderlecht vs St. Truiden
      Date: 2026-12-27
-     League: BENIN: Ligue 1
-     Model: Home Win 83.3% · banker (not a value pick)
+     League: BELGIUM: Jupiler Pro League
+     Model: Home Win 87.2% · banker (not a value pick)
 
   💷 Cartagines vs Alajuelense
      Date: 2026-12-27
@@ -64,17 +64,12 @@
   💷 Hearts of Oak vs Ashanti
      Date: 2026-12-27
      League: GHANA: Premier League
-     Model: Home Win 85.7% · banker (not a value pick)
+     Model: Home Win 85.6% · banker (not a value pick)
 
   💷 Elmina Sharks vs Ebiemo FC
      Date: 2026-12-27
      League: GHANA: Division One League
      Model: Home Win 83.3% · banker (not a value pick)
-
-  💷 Sampdoria vs Verona
-     Date: 2026-12-27
-     League: ITALY: Serie B
-     Model: Home Win 87.2% · banker (not a value pick)
 
   💷 Catanzaro vs Empoli
      Date: 2026-12-27
@@ -91,30 +86,35 @@
      League: JAMAICA: Premier League
      Model: Home Win 83.5% · banker (not a value pick)
 
+  💷 Sampdoria vs Verona
+     Date: 2026-12-27
+     League: ITALY: Serie B
+     Model: Home Win 87.2% · banker (not a value pick)
+
   💷 COD Meknes vs Maghreb Fez
      Date: 2026-12-27
      League: MOROCCO: Botola Pro
-     Model: Home Win 83.1% · banker (not a value pick)
+     Model: Home Win 83.0% · banker (not a value pick)
 
   💷 Dcheira vs Stade Marocain
      Date: 2026-12-27
      League: MOROCCO: Botola 2
      Model: Home Win 88.5% · banker (not a value pick)
 
-  💷 Khonkaen Utd. vs Uttaradit
-     Date: 2026-12-27
-     League: THAILAND: Thai League 2
-     Model: Home Win 85.3% · banker (not a value pick)
-
-  💷 Gomido vs Kara
-     Date: 2026-12-27
-     League: TOGO: Championnat National
-     Model: Home Win 86.4% · banker (not a value pick)
-
   💷 Nakhon Ratchasima FC vs Satun FC
      Date: 2026-12-27
      League: THAILAND: Thai League 2
      Model: Home Win 88.7% · banker (not a value pick)
+
+  💷 Khonkaen Utd. vs Uttaradit
+     Date: 2026-12-27
+     League: THAILAND: Thai League 2
+     Model: Home Win 85.2% · banker (not a value pick)
+
+  💷 Gomido vs Kara
+     Date: 2026-12-27
+     League: TOGO: Championnat National
+     Model: Home Win 86.3% · banker (not a value pick)
 
   💷 CS Sfaxien vs Metlaoui
      Date: 2026-12-27

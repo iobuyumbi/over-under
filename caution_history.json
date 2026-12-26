@@ -5487,8 +5487,11 @@
       "away_team": "Maghreb Fez",
       "confidence": "HIGH",
       "prob": 83.1,
-      "result": "pending",
-      "recorded_at": "2026-12-27T01:47:35.300189"
+      "result": "loss",
+      "recorded_at": "2026-12-27T01:47:35.300189",
+      "final_score": "0-0",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-27T02:08:36.284890"
     },
     {
       "date": "2026-12-27",
