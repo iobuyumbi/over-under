@@ -189,6 +189,14 @@ OU_THIN_DATA_SCORE_GAP_CAP = 2
 # Set 0 to disable.
 UNDER_MIN_SCORE_BUMP = 3
 
+# Under-2.5 hard rules (2026-12-27).  The backtest has no Under `prob` history
+# to sweep, so the bar is raised structurally instead: every Under window
+# (last-3 venue, last-6 venue, overall) must be perfect, and the combined
+# expected-goals lambda must sit inside the premium band rather than merely
+# under the loose Under cap.  Both default on; set a flag False to relax it.
+UNDER_REQUIRE_PERFECT = True
+UNDER_REQUIRE_LOW_LAMBDA = True
+
 # =============================================================================
 # Home Win
 # =============================================================================
@@ -327,6 +335,13 @@ BTTS_TIER_SOLID_CUTOFF = 0.54
 # Raised 1 -> 2 on 2026-12-27 after the No side stayed sub-56% with the bump
 # at 1.  The Yes bar is untouched.  Set 0 to disable.
 BTTS_NO_MIN_SCORE_BUMP = 2
+# BTTS model-probability floor (2026-12-27).  The backtest shows BTTS win% rises
+# cleanly with the model probability (P(both score) for Yes, P(not both) for No):
+# all settled picks are 58.9%, prob>=70 is 62.4% (n=170) and prob>=75 is 71.4%
+# (n=84).  Borrowed from overunder-v2, which gates every market on a numeric
+# confidence floor.  A pick must clear this on its own side's probability
+# (0..1 scale).  Set 0 to disable.
+BTTS_MIN_MODEL_PROB = 0.70
 BTTS_MIN_DATA_GAMES = 5
 BTTS_MIN_FORM_HALFLIFE = 3.0
 
@@ -416,7 +431,7 @@ BBALL_SHRINKAGE_WEIGHT = 0.55
 # ----- Home Win -----
 BB_HW_MAX_SCORE = 10
 BB_HW_MIN_DATA_GAMES = 2
-BB_HW_MIN_MODEL_PROB = 0.60
+BB_HW_MIN_MODEL_PROB = 0.68
 BB_HW_MIN_STRENGTH_GAP = 4.0          # avg point-diff edge (home - away)
 BB_HW_TIER_PREMIUM_CUTOFF = 0.72
 BB_HW_TIER_SOLID_CUTOFF = 0.62
@@ -442,9 +457,12 @@ BB_Q4_MIN_DATA_GAMES = 2
 BB_Q4_MIN_MODEL_PROB = 0.58
 BB_Q4_TIER_PREMIUM_CUTOFF = 0.72
 # Solid cutoff raised 0.62 -> 0.66 on 2026-12-27: the qualified tier ran only
-# 66.0% (n=100) against 87.8% for perfect.  With BB_ALLOW_WATCHLIST off, picks
-# in [0.62, 0.66) fall to the retired Watchlist lane and are dropped.
-BB_Q4_TIER_SOLID_CUTOFF = 0.66
+# 66.0% (n=100) against 87.8% for perfect.  Raised again 0.66 -> 0.72 on
+# 2026-12-27 (same day): the backtest shows the whole sub-premium band still
+# drags (prob>=70 -> 87.4%, the 0.66-0.72 Solid picks ~66%), so Q4 Under is now
+# Premium-only -- with BB_ALLOW_WATCHLIST off, anything below the Premium cutoff
+# falls to the retired lane and is dropped.
+BB_Q4_TIER_SOLID_CUTOFF = 0.72
 
 # How far under the line the combined expected Q4 total must sit for the edge
 # to count (points of buffer).

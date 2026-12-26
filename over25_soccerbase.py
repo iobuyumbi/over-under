@@ -93,6 +93,8 @@ from config import (
     OU_MIN_DATA_GAMES,
     OU_THIN_DATA_SCORE_GAP_CAP,
     UNDER_MIN_SCORE_BUMP,
+    UNDER_REQUIRE_PERFECT,
+    UNDER_REQUIRE_LOW_LAMBDA,
 )
 
 # ─── Shared infrastructure helpers ────────────────────────────────────────
@@ -2182,6 +2184,12 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
             and not h2h_under_high_scoring_veto
             and not non_league_veto
             and not under35_recent_gate
+            # Hard rules added 2026-12-27: Under has no prob history to sweep, so
+            # require every Under window to be perfect, and the combined lambda to
+            # sit inside the premium band (not merely under the loose Under cap).
+            and (under_is_perfect or not UNDER_REQUIRE_PERFECT)
+            and ((home_lambda + away_lambda) <= PREMIUM_COMBINED_LAMBDA_UNDER
+                 or not UNDER_REQUIRE_LOW_LAMBDA)
         )
 
         if over_qualifies or under_qualifies:

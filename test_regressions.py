@@ -1631,10 +1631,11 @@ class Q4UnderEdgeGateTests(unittest.TestCase):
 
     def test_43_line_with_a_real_margin_survives(self):
         with tempfile.TemporaryDirectory() as directory:
-            # Expected Q4 total 38 clears 43 by 5.0, so the under-probability
-            # clears the Solid cutoff and the pick publishes (with the Watchlist
-            # lane dropped, a 43 line at only the 2.0 buffer falls short).
-            conn = self._conn_with_games(directory, "TEST: Edge38", 19, 19)
+            # Expected Q4 total 37 clears 43 by 6.0, so the under-probability
+            # clears the Premium cutoff and the pick publishes.  Q4 Under is now
+            # Premium-only (2026-12-27), so a margin must clear the higher bar;
+            # a 43 line with less buffer falls to the retired Watchlist lane.
+            conn = self._conn_with_games(directory, "TEST: Edge38", 18, 19)
             card = {"home_team": "Home FC", "away_team": "Away FC",
                     "league": "TEST: Edge38", "date": "2026-12-14"}
             try:

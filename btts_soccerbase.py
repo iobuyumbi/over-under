@@ -63,6 +63,7 @@ from config import (
     BTTS_TIER_PREMIUM_CUTOFF,
     BTTS_TIER_SOLID_CUTOFF,
     BTTS_NO_MIN_SCORE_BUMP,
+    BTTS_MIN_MODEL_PROB,
     BTTS_MIN_DATA_GAMES,
     BTTS_MIN_FORM_HALFLIFE,
 
@@ -1629,8 +1630,16 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
         # BTTS No quality bar: require BTTS_NO_MIN_SCORE_BUMP extra No rules so
         # the weak mid-tier stops publishing (see config).
         no_min = max(8, base_min_n + thin_gap) + BTTS_NO_MIN_SCORE_BUMP
+        # Numeric confidence floor (2026-12-27, borrowed from overunder-v2,
+        # which gates every market on a model-probability floor): each side must
+        # clear BTTS_MIN_MODEL_PROB on its OWN probability.  Backtest: BTTS win%
+        # rises cleanly with the floor (58.9% all -> 62.4% at prob>=70).
+        min_prob_pct = BTTS_MIN_MODEL_PROB * 100.0
+        yes_prob_ok = btts_yes_pct >= min_prob_pct
+        no_prob_ok = btts_no_pct >= min_prob_pct
         yes_qualifies = (
             bool(yes_passed) and yes_score >= yes_min and yes_gate
+            and yes_prob_ok
             and btts_gate and o25tips_yes_ok
             and (hot_venue_ok or not BTTS_YES_REQUIRE_HOT_VENUE)
             and (hot_btts_venue_ok or not BTTS_YES_REQUIRE_HOT_BTTS_VENUE)
@@ -1654,6 +1663,7 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
         )
         no_qualifies = (
             bool(no_passed) and no_score >= no_min and no_gate
+            and no_prob_ok
             and non_btts_gate and o25tips_no_ok
             and not h2h_btts_no_blocked
             and not non_league_veto
