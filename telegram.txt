@@ -1,324 +1,560 @@
-📅 Daily Soccer Picks · 2026-12-26
+📅 Daily Soccer Picks · 2026-12-27
 Every fixture, split by market and side, grouped by confidence.
 
-📊 Over/Under 2.5 1 · BTTS 13 · Home Win 13 · Over 0.5 Team Goal 105
-   Total: 132 picks
+📊 Over/Under 2.5 0 · BTTS 11 · Home Win 3 · Over 0.5 Team Goal 32
+   Total: 46 picks
+   Window: 2026-12-26 → 2026-12-27
 
 Tier: 🔥 Premium · ✅ Solid · 👀 Watchlist    ⚠ weak-ROI caution
 
 ═══════════════════════════
-📊 YESTERDAY · 2026-12-25
+📊 YESTERDAY · 2026-12-26
 ═══════════════════════════
-Market / Side   Tier     Tot  W   L  P  Pend  Win%
---------------------------------------------------
-BTTS Yes        Solid    1    1   0  0  0     100.0%
-Home Win        Solid    4    3   1  0  0     75.0%
-Home to Score   Solid    9    8   1  0  0     88.9%
-Away to Score   Solid    9    9   0  0  0     100.0%
-BB Home Win     Solid    1    0   0  0  1     -
-BB Q4 Under 40  Premium  1    0   0  0  1     -
-BB Q4 Under 40  Solid    2    1   0  0  1     100.0%
-BB Q4 Under 40  ALL      3    1   0  0  2     100.0%
-BB Q4 Under 43  Premium  3    0   0  0  3     -
-BB Q4 Under 43  Solid    4    0   0  0  4     -
-BB Q4 Under 43  ALL      7    0   0  0  7     -
-TOTAL                    34   22  2  0  10    91.7%
+Market / Side   Tier       Tot  W    L   P  Pend  Win%
+------------------------------------------------------
+Over 2.5        Solid      23   12   9   2  0     57.1%
+Under 2.5       Solid      1    0    1   0  0     0.0%
+BTTS Yes        Solid      10   4    6   0  0     40.0%
+BTTS No         Premium    4    2    2   0  0     50.0%
+BTTS No         Solid      7    4    2   0  1     66.7%
+BTTS No         ALL        11   6    4   0  1     60.0%
+Home Win        Solid      9    6    3   0  0     66.7%
+Home Win        Watchlist  18   10   8   0  0     55.6%
+Home Win        ALL        27   16   11  0  0     59.3%
+Home to Score   Premium    17   13   2   2  0     86.7%
+Home to Score   Solid      108  80   22  2  4     78.4%
+Home to Score   ALL        125  93   24  4  4     79.5%
+Away to Score   Premium    11   10   1   0  0     90.9%
+Away to Score   Solid      74   62   9   3  0     87.3%
+Away to Score   ALL        85   72   10  3  0     87.8%
+BB Home Win     Solid      13   1    0   0  12    100.0%
+BB Q4 Under 40  Premium    7    0    0   0  7     -
+BB Q4 Under 40  Solid      3    1    0   0  2     100.0%
+BB Q4 Under 40  ALL        10   1    0   0  9     100.0%
+BB Q4 Under 43  Premium    11   1    0   0  10    100.0%
+BB Q4 Under 43  Solid      18   0    0   0  18    -
+BB Q4 Under 43  ALL        29   1    0   0  28    100.0%
+TOTAL                      334  206  65  9  54    76.0%
 
 Tot = picks · W-L-P = win-loss-push (void) · Pend awaits settlement · Win% = W/(W+L)
 
 ═══════════════════════════
-📋 YESTERDAY PICKS · 2026-12-25
+📋 YESTERDAY PICKS · 2026-12-26
 ═══════════════════════════
-Market / Side   Match                       League            Result   Score  Flag
-----------------------------------------------------------------------------------
-BTTS Yes        Hottain vs Al Qwarah        SAUDI ARABIA: D…  Win      2-1
-Home Win        Telaghema vs Nezla          ALGERIA: Ligue 2  Win      1-0
-Home Win        US Chaouia vs Azazga        ALGERIA: Ligue 2  Loss     1-1
-Home Win        Al Ittihad Aleppo vs Dama…  SYRIA: Premier …  Win      1-0
-Home Win        Al Jazira vs Al Dhafra      UNITED ARAB EMI…  Win      2-0
-Home to Score   Kolea vs JSM Tiaret         ALGERIA: Ligue 2  Win      1-0
-Home to Score   Telaghema vs Nezla          ALGERIA: Ligue 2  Win      1-0
-Home to Score   Hapoel Bnei Musmus vs Tze…  ISRAEL: Liga Al…  Loss     0-1
-Home to Score   Al Nairea vs Arar           SAUDI ARABIA: D…  Win      1-1
-Home to Score   Hottain vs Al Qwarah        SAUDI ARABIA: D…  Win      2-1
-Home to Score   Shabab Al Ahli Dubai vs A…  UNITED ARAB EMI…  Win      1-2
-Home to Score   Al Jazira vs Al Dhafra      UNITED ARAB EMI…  Win      2-0
-Home to Score   Stade Tunisien vs JS Omra…  TUNISIA: Ligue …  Win      1-0
-Home to Score   Cong An Ha Noi vs Bac Ninh  VIETNAM: V.Leag…  Win      5-2
-Away to Score   Manama Club vs Al Najma     BAHRAIN: Premie…  Win      6-2
-Away to Score   PWD Sports Club vs Bashun…  BANGLADESH: BFL   Win      0-1
-Away to Score   HOPS W vs Kickstart W       INDIA: IWL Women  Win      2-3
-Away to Score   Nordia Jerusalem vs Hapoe…  ISRAEL: Liga Al…  Win      1-4
-Away to Score   Hapoel Ihud Bnei Jatt vs …  ISRAEL: Liga Al…  Win      2-1
-Away to Score   Al Sharara vs Al Nasr       LIBYA: Premier …  Win      2-2
-Away to Score   Hottain vs Al Qwarah        SAUDI ARABIA: D…  Win      2-1
-Away to Score   Al Batin vs Al Gottah       SAUDI ARABIA: D…  Win      1-2
-Away to Score   Al Wahda vs Horriya         SYRIA: Premier …  Win      0-2
-BB Home Win     Utsunomiya Brex vs Kobe     JAPAN: B.League…  Pending  -
-BB Q4 Under 40  Guizhou W vs Fujian W       CHINA: WCBA Wom…  Pending  -
-BB Q4 Under 40  Shanghai W vs Xinjiang W    CHINA: WCBA Wom…  Win      72-83
-BB Q4 Under 40  Samsung Blue Minx W vs S-…  SOUTH KOREA: WK…  Pending  -
-BB Q4 Under 43  Beijing W vs Shaanxi Tian…  CHINA: WCBA Wom…  Pending  -
-BB Q4 Under 43  Guizhou W vs Fujian W       CHINA: WCBA Wom…  Pending  -
-BB Q4 Under 43  Dubai vs KK Bosna           EUROPE: Admiral…  Pending  -
-BB Q4 Under 43  Utsunomiya Brex vs Kobe     JAPAN: B.League…  Pending  -
-BB Q4 Under 43  Parma Perm vs MBA Moscow    RUSSIA: VTB Uni…  Pending  -
-BB Q4 Under 43  Seoul Knights vs Seoul Th…  SOUTH KOREA: KBL  Pending  -
-BB Q4 Under 43  Samsung Blue Minx W vs S-…  SOUTH KOREA: WK…  Pending  -
+Market / Side   Match                       League            Result   Score   Flag
+-----------------------------------------------------------------------------------
+Over 2.5        Cardiff vs Millwall         Football League…  Loss     0-1     ⚠
+Over 2.5        Luton vs Bromley            Football League…  Win      5-0     ⚠
+Over 2.5        Cheltenham vs Port Vale     Football League…  Loss     1-1
+Over 2.5        Gateshead vs Carlisle       National League   Win      2-3
+Over 2.5        Boreham W vs Wealdstone     National League   Win      2-2
+Over 2.5        Barrow vs Fylde             National League   Push     POSTP…
+Over 2.5        Kidderminster vs Forest G…  National League   Win      0-4
+Over 2.5        Solihull M vs Tamworth      National League   Win      3-1
+Over 2.5        Celtic vs Motherwell        Scottish Premier  Loss     1-1
+Over 2.5        Kilmarnock vs Rangers       Scottish Premier  Win      1-4
+Over 2.5        Dumbarton vs Clyde          Scottish League…  Loss     1-1
+Over 2.5        Brora Rangers vs Buckie T…  Scottish Highla…  Win      3-1
+Over 2.5        O-H Leuven vs Westerlo      Belgium League    Loss     0-0
+Over 2.5        Western Sydney vs Newcast…  Australian A-Le…  Win      4-2
+Over 2.5        Barry Town vs Penybont      Welsh Premier     Loss     0-2
+Over 2.5        Albion vs Pollok            Scottish Lowlan…  Push     POSTP…
+Over 2.5        Maidstone vs Billericay     Football Confer…  Win      2-1
+Over 2.5        Basingstoke vs Wimborne T   Southern League…  Loss     0-0
+Over 2.5        Sholing vs Havant & W       Southern League…  Win      1-4
+Over 2.5        Leek vs Quorn               Unibond Premier   Win      1-2
+Over 2.5        Stockton T vs Workington    Unibond Premier   Win      1-3
+Over 2.5        Rylands vs Warrington       Unibond Premier   Loss     0-2
+Over 2.5        Rahmatgonj MFS vs Fortis    BANGLADESH: BFL   Loss     0-0
+Under 2.5       Stoke vs Wrexham            Football League…  Loss     1-2
+BTTS Yes        Bradford vs Stockport       Football League…  Loss     0-2
+BTTS Yes        Gateshead vs Carlisle       National League   Win      2-3
+BTTS Yes        Kidderminster vs Forest G…  National League   Loss     0-4
+BTTS Yes        Kilmarnock vs Rangers       Scottish Premier  Win      1-4
+BTTS Yes        O-H Leuven vs Westerlo      Belgium League    Loss     0-0     ⚠
+BTTS Yes        Stockton T vs Workington    Unibond Premier   Win      1-3
+BTTS Yes        Sholing vs Havant & W       Southern League…  Win      1-4
+BTTS Yes        Chorley vs Morecambe        Football Confer…  Loss     0-0
+BTTS Yes        Rylands vs Warrington       Unibond Premier   Loss     0-2
+BTTS Yes        Warrington Rylands vs War…  ENGLAND: NPL Pr…  Loss     0-2
+BTTS No         Stoke vs Wrexham            Football League…  Loss     1-2
+BTTS No         AS Cotonou vs Bani Ganse    BENIN: Ligue 1    Win      0-0
+BTTS No         Bibiani Gold Stars vs Ber…  GHANA: Premier …  Loss     2-1
+BTTS No         Moghreb Tetouan vs FAR Ra…  MOROCCO: Botola…  Win      0-2
+BTTS No         Sohar vs Al Nahda           OMAN: Sultan Cup  Loss     1-1
+BTTS No         Flamurtari vs Oriku         ALBANIA: Katego…  Win      1-0
+BTTS No         FC Loto vs AS Sobemap       BENIN: Ligue 1    Pending  -
+BTTS No         Bhantal vs Ports Authority  SIERRA LEONE: P…  Win      2-0
+BTTS No         Bo Rangers vs Old Edwardi…  SIERRA LEONE: P…  Win      1-0
+BTTS No         Alamal Atbara vs Al Ahly …  SUDAN: Premier …  Loss     1-1
+BTTS No         Power Dynamos vs MUZA       ZAMBIA: Super L…  Win      2-0
+Home Win        Hartlepool vs Boston Utd    National League   Win      3-1
+Home Win        East Kilbride vs Queen of…  Scottish League…  Win      7-0
+Home Win        Chelmsford vs Braintree     Football Confer…  Loss     2-3
+Home Win        Wolves vs Swansea           Football League…  Loss     2-2
+Home Win        Cardiff vs Millwall         Football League…  Loss     0-1
+Home Win        Oxford vs Plymouth          Football League…  Loss     0-2
+Home Win        Leicester vs AFC W'bledon   Football League…  Win      4-1
+Home Win        Barnet vs Colchester        Football League…  Win      2-0
+Home Win        Chesterfield vs Northampt…  Football League…  Win      3-0
+Home Win        Fleetwood vs Crewe          Football League…  Loss     1-1
+Home Win        Southend vs Hornchurch      National League   Win      2-1
+Home Win        Boreham W vs Wealdstone     National League   Loss     2-2
+Home Win        Celtic vs Motherwell        Scottish Premier  Loss     1-1
+Home Win        Dunfermline vs Raith        Scottish Champi…  Win      1-0
+Home Win        Livingston vs Stenh'semuir  Scottish Champi…  Win      3-2
+Home Win        Cove Rangers vs Peterhead   Scottish League…  Loss     1-2
+Home Win        Clachnacuddin vs Rothes     Scottish Highla…  Win      8-1
+Home Win        Marine vs Southport         Football Confer…  Loss     1-1
+Home Win        Ebbsfleet vs Dag & Red      Football Confer…  Win      2-1
+Home Win        Tonbridge vs AFC Totton     Football Confer…  Win      3-0
+Home Win        Salisbury FC vs Weston S-…  Football Confer…  Win      3-1
+Home Win        Larne vs Carrick Rangers    Northern Irish …  Win      2-1
+Home Win        Besa Kavaje vs Kukesi       ALBANIA: Katego…  Win      4-2     ⚠
+Home Win        Leicester vs AFC Wimbledon  ENGLAND: League…  Win      4-1
+Home Win        Oxford Utd vs Plymouth      ENGLAND: League…  Loss     0-2
+Home Win        Boreham Wood vs Wealdstone  ENGLAND: Nation…  Loss     2-2
+Home Win        Semper vs Kotoku Royals     GHANA: Division…  Win      3-1
+Home to Score   Tottenham vs Bournemouth    Premier League    Win      1-0
+Home to Score   Wolves vs Swansea           Football League…  Win      2-2
+Home to Score   Oxford vs Plymouth          Football League…  Loss     0-2
+Home to Score   Leicester vs AFC W'bledon   Football League…  Win      4-1
+Home to Score   Salford vs Grimsby          Football League…  Win      1-1
+Home to Score   Eastleigh vs Worthing       National League   Win      1-0
+Home to Score   Boreham W vs Wealdstone     National League   Win      2-2
+Home to Score   Kidderminster vs Forest G…  National League   Loss     0-4
+Home to Score   Barrow vs Fylde             National League   Push     POSTP…
+Home to Score   Solihull M vs Tamworth      National League   Win      3-1
+Home to Score   Albion vs Pollok            Scottish Lowlan…  Push     POSTP…
+Home to Score   Radcliffe Boro vs Spennym…  Football Confer…  Win      3-1
+Home to Score   Harborough T vs Bedford     Football Confer…  Win      2-2
+Home to Score   Tonbridge vs AFC Totton     Football Confer…  Win      3-0
+Home to Score   Slough vs Maidenhead        Football Confer…  Win      1-0
+Home to Score   Sholing vs Havant & W       Southern League…  Win      1-4
+Home to Score   Malvern Town vs Evesham     Southern League…  Win      1-2
+Home to Score   Hull vs Liverpool           Premier League    Win      1-1
+Home to Score   Newcastle vs Man City       Premier League    Win      1-2
+Home to Score   Bolton vs Burnley           Football League…  Win      2-1
+Home to Score   Preston vs Derby            Football League…  Win      1-1
+Home to Score   Charlton vs Southampton     Football League…  Win      2-1
+Home to Score   QPR vs Bristol C            Football League…  Win      1-1
+Home to Score   Stoke vs Wrexham            Football League…  Win      1-2
+Home to Score   Cardiff vs Millwall         Football League…  Loss     0-1
+Home to Score   West Ham vs Norwich         Football League…  Win      1-1
+Home to Score   Notts Co vs Cambridge U     Football League…  Win      2-0
+Home to Score   Huddersfield vs Blackpool   Football League…  Win      1-1
+Home to Score   Doncaster vs Wigan          Football League…  Win      2-0
+Home to Score   Luton vs Bromley            Football League…  Win      5-0
+Home to Score   Burton vs Sheff Wed         Football League…  Win      1-1
+Home to Score   MK Dons vs Leyton Orient    Football League…  Win      3-1
+Home to Score   Shrewsbury vs Swindon       Football League…  Loss     0-1
+Home to Score   Cheltenham vs Port Vale     Football League…  Win      1-1
+Home to Score   Barnet vs Colchester        Football League…  Win      2-0
+Home to Score   Oldham vs York              Football League…  Win      5-1
+Home to Score   Chesterfield vs Northampt…  Football League…  Win      3-0
+Home to Score   Exeter vs Newport Co        Football League…  Loss     0-2
+Home to Score   Fleetwood vs Crewe          Football League…  Win      1-1
+Home to Score   Aldershot vs Woking         National League   Win      1-2
+Home to Score   Yeovil vs Sutton Utd        National League   Win      3-0
+Home to Score   Gateshead vs Carlisle       National League   Win      2-3
+Home to Score   Southend vs Hornchurch      National League   Win      2-1
+Home to Score   Hartlepool vs Boston Utd    National League   Win      3-1
+Home to Score   Scunthorpe vs Altrincham    National League   Loss     0-3
+Home to Score   Celtic vs Motherwell        Scottish Premier  Win      1-1
+Home to Score   St Johnstone vs Aberdeen    Scottish Premier  Win      2-3
+Home to Score   Falkirk vs Dundee Utd       Scottish Premier  Loss     0-1
+Home to Score   Dundee vs St Mirren         Scottish Premier  Win      3-2
+Home to Score   Kilmarnock vs Rangers       Scottish Premier  Win      1-4
+Home to Score   Partick vs Queen's Park     Scottish Champi…  Win      3-1
+Home to Score   East Kilbride vs Queen of…  Scottish League…  Win      7-0
+Home to Score   Cove Rangers vs Peterhead   Scottish League…  Win      1-2
+Home to Score   Dumbarton vs Clyde          Scottish League…  Win      1-1
+Home to Score   Spartans vs Edinburgh C     Scottish League…  Win      2-1
+Home to Score   Kelty Hearts vs Stirling    Scottish League…  Win      1-0
+Home to Score   Clachnacuddin vs Rothes     Scottish Highla…  Win      8-1
+Home to Score   Brora Rangers vs Buckie T…  Scottish Highla…  Win      3-1
+Home to Score   Deveronvale vs Invergordon  Scottish Highla…  Loss     0-0
+Home to Score   RAAL La Louviere vs W Bev…  Belgium League    Loss     0-1
+Home to Score   O-H Leuven vs Westerlo      Belgium League    Loss     0-0
+Home to Score   Barry Town vs Penybont      Welsh Premier     Loss     0-2
+Home to Score   Caernarfon vs Airbus UK     Welsh Premier     Push     POSTP…
+Home to Score   Hebburn Town vs South Shi…  Football Confer…  Loss     0-2
+Home to Score   Brackley vs Oxford C        Football Confer…  Loss     0-1
+Home to Score   Chester vs Telford          Football Confer…  Win      2-2
+Home to Score   Hereford vs Merthyr         Football Confer…  Win      5-0
+Home to Score   Maidstone vs Billericay     Football Confer…  Win      2-1
+Home to Score   Chelmsford vs Braintree     Football Confer…  Win      2-3
+Home to Score   Walton & H vs Hampton & R   Football Confer…  Win      2-1
+Home to Score   Dorking W vs Horsham        Football Confer…  Win      2-1
+Home to Score   Berkhamsted vs Bracknell    Southern League…  Win      2-2
+Home to Score   Frome vs Poole Town         Southern League…  Win      1-2
+Home to Score   Gloucester vs Chippenham    Southern League…  Win      5-1
+Home to Score   Stockton T vs Workington    Unibond Premier   Win      1-3
+Home to Score   Gainsborough vs Guiseley    Unibond Premier   Win      1-2
+Home to Score   Leek vs Quorn               Unibond Premier   Win      1-2
+Home to Score   FC Utd vs Bury              Unibond Premier   Win      3-5
+Home to Score   Rylands vs Warrington       Unibond Premier   Loss     0-2
+Home to Score   Whitby vs Redcar Athletic   Unibond Premier   Win      1-2
+Home to Score   Tranmere vs Accrington      Football League…  Win      3-0
+Home to Score   Dunfermline vs Raith        Scottish Champi…  Win      1-0
+Home to Score   Lochee Utd vs Cowdenbeath   Scottish Lowlan…  Win      4-1
+Home to Score   HOB Hawthorn vs Brechin     Scottish Lowlan…  Push     POSTP…
+Home to Score   Western Sydney vs Newcast…  Australian A-Le…  Win      4-2
+Home to Score   Larne vs Carrick Rangers    Northern Irish …  Win      2-1
+Home to Score   Dungannon Sw vs Portadown   Northern Irish …  Win      2-0
+Home to Score   Hyde vs Ashton Utd          Unibond Premier   Win      3-2
+Home to Score   Besa Kavaje vs Kukesi       ALBANIA: Katego…  Win      4-2
+Home to Score   Kastrioti vs Beselidhja L…  ALBANIA: Katego…  Loss     0-1
+Home to Score   WS Wanderers vs Newcastle…  AUSTRALIA: A-Le…  Win      4-2
+Home to Score   Rahmatgonj MFS vs Fortis    BANGLADESH: BFL   Loss     0-0
+Home to Score   Leuven vs Westerlo          BELGIUM: Jupile…  Loss     0-0
+Home to Score   Oxford Utd vs Plymouth      ENGLAND: League…  Loss     0-2
+Home to Score   Leicester vs AFC Wimbledon  ENGLAND: League…  Win      4-1
+Home to Score   Solihull Moors vs Tamworth  ENGLAND: Nation…  Win      3-1
+Home to Score   Dorking vs Horsham FC       ENGLAND: Nation…  Win      2-1
+Home to Score   Harborough vs Bedford       ENGLAND: Nation…  Win      2-2
+Home to Score   Warrington Rylands vs War…  ENGLAND: NPL Pr…  Loss     0-2
+Home to Score   Bury Town vs Peterborough…  ENGLAND: Southe…  Win      2-3
+Home to Score   Racing Club Warwick vs Le…  ENGLAND: Southe…  Win      4-3
+Home to Score   Semper vs Kotoku Royals     GHANA: Division…  Win      3-1
+Home to Score   Lee Man Warriors vs Kowlo…  HONG KONG: Seni…  Loss     0-1
+Home to Score   Bali United vs Persebaya    INDONESIA: Supe…  Win      4-0
+Home to Score   Maccabi Neve Shaanan Elda…  ISRAEL: Liga Al…  Win      1-1
+Home to Score   Dungannon vs Portadown      NORTHERN IRELAN…  Win      2-0
+Home to Score   Glenavon vs Annagh          NORTHERN IRELAN…  Win      1-0
+Home to Score   Al Loa vs Jubbah            SAUDI ARABIA: D…  Win      2-1
+Home to Score   Al Entesar vs Qilwah        SAUDI ARABIA: D…  Win      1-1
+Home to Score   East Kilbride vs Queen of…  SCOTLAND: Leagu…  Win      7-0
+Home to Score   Albion Rovers vs Pollok     SCOTLAND: Lowla…  Pending  -
+Home to Score   Hill Of Beath vs Brechin    SCOTLAND: Lowla…  Pending  -
+Home to Score   Lochee United vs Cowdenbe…  SCOTLAND: Lowla…  Win      4-1
+Home to Score   Partick Thistle vs Queen'…  SCOTLAND: Champ…  Win      3-1
+Home to Score   Qamishli vs Tishreen        SYRIA: Premier …  Loss     0-3
+Home to Score   Port FC vs Uthai Thani      THAILAND: Thai …  Loss     0-1
+Home to Score   Muang Thong Utd vs Chanth…  THAILAND: Thai …  Win      1-1
+Home to Score   Muang Loei vs Mahasarakham  THAILAND: Thai …  Win      1-2
+Home to Score   AS Gabes vs EM Mahdia       TUNISIA: Ligue 2  Win      2-1
+Home to Score   Barry vs Penybont           WALES: Cymru Pr…  Loss     0-2
+Home to Score   Llantwit Major vs Pontypr…  WALES: Cymru So…  Pending  -
+Home to Score   Ynyshir Albions vs Newpor…  WALES: Cymru So…  Loss     0-1
+Home to Score   Bala vs Llanuwchllyn        WALES: Cymru No…  Win      2-0
+Home to Score   Treowen vs Aberystwyth      WALES: Cymru So…  Pending  -
+Home to Score   Newtown vs Caersws FC       WALES: Cymru No…  Win      2-1
+Away to Score   Newcastle vs Man City       Premier League    Win      1-2
+Away to Score   Tranmere vs Accrington      Football League…  Loss     3-0
+Away to Score   Boreham W vs Wealdstone     National League   Win      2-2
+Away to Score   Hamilton vs Airdrieonians   Scottish League…  Win      1-1
+Away to Score   Cambrian United vs Cardif…  Welsh Premier     Win      0-3
+Away to Score   Llandudno vs Colwyn Bay     Welsh Premier     Win      0-2
+Away to Score   Maidstone vs Billericay     Football Confer…  Win      2-1
+Away to Score   Farnborough vs Farnham To…  Football Confer…  Win      2-1
+Away to Score   Frome vs Poole Town         Southern League…  Win      1-2
+Away to Score   Leek vs Quorn               Unibond Premier   Win      1-2
+Away to Score   Avro vs Curzon A            Unibond Premier   Win      0-2
+Away to Score   Ipswich vs Brentford        Premier League    Loss     0-0
+Away to Score   Hull vs Liverpool           Premier League    Win      1-1
+Away to Score   Bolton vs Burnley           Football League…  Win      2-1
+Away to Score   Charlton vs Southampton     Football League…  Win      2-1
+Away to Score   Lincoln vs West Brom        Football League…  Loss     0-0
+Away to Score   Blackburn vs Birmingham     Football League…  Win      0-2
+Away to Score   West Ham vs Norwich         Football League…  Win      1-1
+Away to Score   Doncaster vs Wigan          Football League…  Loss     2-0
+Away to Score   Mansfield vs Barnsley       Football League…  Win      1-3
+Away to Score   Peterborough vs Wycombe     Football League…  Win      2-1
+Away to Score   Bradford vs Stockport       Football League…  Win      0-2
+Away to Score   Salford vs Grimsby          Football League…  Win      1-1
+Away to Score   MK Dons vs Leyton Orient    Football League…  Win      3-1
+Away to Score   Cheltenham vs Port Vale     Football League…  Win      1-1
+Away to Score   Bristol R vs Walsall        Football League…  Win      1-2
+Away to Score   Oldham vs York              Football League…  Win      5-1
+Away to Score   Crawley vs Gillingham       Football League…  Win      2-2
+Away to Score   Exeter vs Newport Co        Football League…  Win      0-2
+Away to Score   Gateshead vs Carlisle       National League   Win      2-3
+Away to Score   Southend vs Hornchurch      National League   Win      2-1
+Away to Score   Kidderminster vs Forest G…  National League   Win      0-4
+Away to Score   Barrow vs Fylde             National League   Push     POSTP…
+Away to Score   Harrogate vs Halifax        National League   Win      1-3
+Away to Score   Solihull M vs Tamworth      National League   Win      3-1
+Away to Score   Celtic vs Motherwell        Scottish Premier  Win      1-1
+Away to Score   Dundee vs St Mirren         Scottish Premier  Win      3-2
+Away to Score   Kilmarnock vs Rangers       Scottish Premier  Win      1-4
+Away to Score   Dumbarton vs Clyde          Scottish League…  Win      1-1
+Away to Score   Kelty Hearts vs Stirling    Scottish League…  Loss     1-0
+Away to Score   Brora Rangers vs Buckie T…  Scottish Highla…  Win      3-1
+Away to Score   Albion vs Pollok            Scottish Lowlan…  Push     POSTP…
+Away to Score   Club Brugge vs Charleroi    Belgium League    Win      2-2
+Away to Score   Kortrijk vs Cercle Bruges   Belgium League    Win      0-1
+Away to Score   St Liege vs Union St Gill…  Belgium League    Win      0-3
+Away to Score   Barry Town vs Penybont      Welsh Premier     Win      0-2
+Away to Score   Trefelin vs Briton Ferry …  Welsh Premier     Win      1-2
+Away to Score   Holywell Town vs Flint To…  Welsh Premier     Win      0-2
+Away to Score   Caernarfon vs Airbus UK     Welsh Premier     Push     POSTP…
+Away to Score   Hebburn Town vs South Shi…  Football Confer…  Win      0-2
+Away to Score   Darlington vs Scarborough…  Football Confer…  Win      1-3
+Away to Score   Chorley vs Morecambe        Football Confer…  Loss     0-0
+Away to Score   Macclesfield vs Buxton      Football Confer…  Win      2-2
+Away to Score   Chester vs Telford          Football Confer…  Win      2-2
+Away to Score   Marine vs Southport         Football Confer…  Win      1-1
+Away to Score   Folkestone vs Dover         Football Confer…  Win      0-2
+Away to Score   Harborough T vs Bedford     Football Confer…  Win      2-2
+Away to Score   Hemel vs Chesham            Football Confer…  Win      1-1
+Away to Score   Slough vs Maidenhead        Football Confer…  Loss     1-0
+Away to Score   Dorking W vs Horsham        Football Confer…  Win      2-1
+Away to Score   Berkhamsted vs Bracknell    Southern League…  Win      2-2
+Away to Score   Plymouth P vs Taunton Town  Southern League…  Loss     1-0
+Away to Score   Stockton T vs Workington    Unibond Premier   Win      1-3
+Away to Score   Sholing vs Havant & W       Southern League…  Win      1-4
+Away to Score   Malvern Town vs Evesham     Southern League…  Win      1-2
+Away to Score   Gainsborough vs Guiseley    Unibond Premier   Win      1-2
+Away to Score   Hyde vs Ashton Utd          Unibond Premier   Win      3-2
+Away to Score   AFC Emley vs Cleethorpes T  Unibond Premier   Win      0-6
+Away to Score   Rylands vs Warrington       Unibond Premier   Win      0-2
+Away to Score   Whitby vs Redcar Athletic   Unibond Premier   Win      1-2
+Away to Score   Yate vs Bath City           Southern League…  Win      1-3
+Away to Score   St. Liege vs Royale Union…  BELGIUM: Jupile…  Win      0-3
+Away to Score   Tiffy Army vs Svay Rieng    CAMBODIA: CPL     Win      1-4
+Away to Score   Bury Town vs Peterborough…  ENGLAND: Southe…  Win      2-3
+Away to Score   Stamford vs Anstey Nomads   ENGLAND: Southe…  Win      1-1
+Away to Score   Yate Town vs Bath           ENGLAND: Southe…  Win      1-3
+Away to Score   Gamo Chencha vs Ethio Ele…  ETHIOPIA: Premi…  Loss     0-0
+Away to Score   Golden Warriors vs 7th Wa…  GHANA: Division…  Loss     2-0
+Away to Score   Maccabi Neve Shaanan Elda…  ISRAEL: Liga Al…  Win      1-1
+Away to Score   Queens Univ. vs Newington   NORTHERN IRELAN…  Win      0-6
+Away to Score   Sunrise vs Al Hilal Omdur…  RWANDA: Premier…  Win      1-2
+Away to Score   Cambrian United vs Cardif…  WALES: Cymru Pr…  Win      0-3
+Away to Score   Carmarthen Town vs Pontar…  WALES: Cymru So…  Win      3-2
+Away to Score   Newtown vs Caersws FC       WALES: Cymru No…  Win      2-1
+Away to Score   Buckley vs Mold Alexandra   WALES: Cymru No…  Win      3-4
+BB Home Win     Rigas Zelli vs Tartu Ulik…  EUROPE: Latvian…  Pending  -
+BB Home Win     Rostock vs Basketball Bra…  GERMANY: BBL      Pending  -
+BB Home Win     Virtus Bologna vs Tortona   ITALY: Lega A     Pending  -
+BB Home Win     Shimane vs Saga             JAPAN: B.League…  Pending  -
+BB Home Win     Diamond Dolphins vs Osaka   JAPAN: B.League…  Pending  -
+BB Home Win     Fukuoka vs Kagoshima Rebn…  JAPAN: B.League…  Win      89-72
+BB Home Win     Denso Iris W vs Sunshine …  JAPAN: W League…  Pending  -
+BB Home Win     Toyota Antelopes W vs Ais…  JAPAN: W League…  Pending  -
+BB Home Win     Zielona Gora vs Szczecin    POLAND: Basket …  Pending  -
+BB Home Win     MBA Moscow W vs Vladimir W  RUSSIA: Premier…  Pending  -
+BB Home Win     KB Stars W vs Hana Bank W   SOUTH KOREA: WK…  Pending  -
+BB Home Win     Galatasaray vs Turk Telek…  TURKEY: Super L…  Pending  -
+BB Home Win     Los Angeles Lakers vs Phi…  USA: NBA          Pending  -
+BB Q4 Under 40  Zhejiang Golden Bulls W v…  CHINA: WCBA Wom…  Win      76-58
+BB Q4 Under 40  Earthfriends Tokyo Z vs T…  JAPAN: B.League…  Pending  -
+BB Q4 Under 40  Niigata vs Tokyo Hachioji…  JAPAN: B.League…  Pending  -
+BB Q4 Under 40  Denso Iris W vs Sunshine …  JAPAN: W League…  Pending  -
+BB Q4 Under 40  Toyota Antelopes W vs Ais…  JAPAN: W League…  Pending  -
+BB Q4 Under 40  Hitachi Cougars W vs Chan…  JAPAN: W League…  Pending  -
+BB Q4 Under 40  Eneos Sunflowers W vs Fuj…  JAPAN: W League…  Pending  -
+BB Q4 Under 40  MBA Moscow W vs Vladimir W  RUSSIA: Premier…  Pending  -
+BB Q4 Under 40  KB Stars W vs Hana Bank W   SOUTH KOREA: WK…  Pending  -
+BB Q4 Under 40  Busan BNK Sum W vs Woori …  SOUTH KOREA: WK…  Pending  -
+BB Q4 Under 43  Zhejiang Golden Bulls W v…  CHINA: WCBA Wom…  Win      76-58
+BB Q4 Under 43  Shinshu vs Nagasaki         JAPAN: B.League…  Pending  -
+BB Q4 Under 43  Shimane vs Saga             JAPAN: B.League…  Pending  -
+BB Q4 Under 43  Akita vs Toyama             JAPAN: B.League…  Pending  -
+BB Q4 Under 43  Diamond Dolphins vs Osaka   JAPAN: B.League…  Pending  -
+BB Q4 Under 43  Yokohama vs Sendai          JAPAN: B.League…  Pending  -
+BB Q4 Under 43  Kyoto vs Ryukyu             JAPAN: B.League…  Pending  -
+BB Q4 Under 43  Brave Thunders vs Chiba     JAPAN: B.League…  Pending  -
+BB Q4 Under 43  Earthfriends Tokyo Z vs T…  JAPAN: B.League…  Pending  -
+BB Q4 Under 43  Niigata vs Tokyo Hachioji…  JAPAN: B.League…  Pending  -
+BB Q4 Under 43  Kagawa Five Arrows vs Ehi…  JAPAN: B.League…  Pending  -
+BB Q4 Under 43  Kumamoto vs Saitama         JAPAN: B.League…  Pending  -
+BB Q4 Under 43  Aomori vs Gifu Swoops       JAPAN: B.League…  Pending  -
+BB Q4 Under 43  Iwate vs Nara               JAPAN: B.League…  Pending  -
+BB Q4 Under 43  Kanazawa vs Yokohama Exce…  JAPAN: B.League…  Pending  -
+BB Q4 Under 43  Tachikawa Dice vs Shizuoka  JAPAN: B.League…  Pending  -
+BB Q4 Under 43  Tokushima Gambarous vs Tr…  JAPAN: B.League…  Pending  -
+BB Q4 Under 43  Denso Iris W vs Sunshine …  JAPAN: W League…  Pending  -
+BB Q4 Under 43  Toyota Antelopes W vs Ais…  JAPAN: W League…  Pending  -
+BB Q4 Under 43  Hitachi Cougars W vs Chan…  JAPAN: W League…  Pending  -
+BB Q4 Under 43  Eneos Sunflowers W vs Fuj…  JAPAN: W League…  Pending  -
+BB Q4 Under 43  Zielona Gora vs Szczecin    POLAND: Basket …  Pending  -
+BB Q4 Under 43  Torun vs Anwil Wloclawek    POLAND: Basket …  Pending  -
+BB Q4 Under 43  MBA Moscow W vs Vladimir W  RUSSIA: Premier…  Pending  -
+BB Q4 Under 43  Wonju DB vs Anyang JungKw…  SOUTH KOREA: KBL  Pending  -
+BB Q4 Under 43  Suwon KT vs KCC Egis        SOUTH KOREA: KBL  Pending  -
+BB Q4 Under 43  KB Stars W vs Hana Bank W   SOUTH KOREA: WK…  Pending  -
+BB Q4 Under 43  Busan BNK Sum W vs Woori …  SOUTH KOREA: WK…  Pending  -
+BB Q4 Under 43  Denizli Basket vs Fenerba…  TURKEY: Super L…  Pending  -
 
 ⚠ = league keeps failing (auto-blocked on that market)
 
 ═══════════════════════════
-⚽️ OVER / UNDER 2.5  (1)
+⚽️ OVER / UNDER 2.5  (0)
 ═══════════════════════════
-── ⬆️ OVER 2.5  (1) ──
-━━━ 🟢 HIGH CONFIDENCE  (1) ━━━
-#  Match                     League           Conf   Tier
----------------------------------------------------------
-1  Rahmatgonj MFS vs Fortis  BANGLADESH: BFL  83.1%  ✅
+— none
 
 ═══════════════════════════
-🎯 BTTS (YES / NO)  (13)
+🎯 BTTS (YES / NO)  (11)
 ═══════════════════════════
-── ✅ BTTS YES  (3) ──
-━━━ 🟢 HIGH CONFIDENCE  (3) ━━━
-#  Match                             League                Conf   Tier
-----------------------------------------------------------------------
-1  Chorley vs Morecambe              Football Conference…  73.4%  ✅
-2  Warrington Rylands vs Warrington  ENGLAND: NPL Premie…  72.5%  ✅
-3  Rylands vs Warrington             Unibond Premier       70.5%  ✅
-
-── 🚫 BTTS NO  (10) ──
-━━━ 🟢 HIGH CONFIDENCE  (9) ━━━
-#  Match                             League                Conf   Tier
-----------------------------------------------------------------------
-1  AS Cotonou vs Bani Ganse          BENIN: Ligue 1        80.0%  🔥
-2  Moghreb Tetouan vs FAR Rabat      MOROCCO: Botola Pro   79.7%  🔥
-3  Bhantal vs Ports Authority        SIERRA LEONE: Premi…  77.1%  ✅
-4  Sohar vs Al Nahda                 OMAN: Sultan Cup      73.4%  🔥
-5  Bibiani Gold Stars vs Berekum C…  GHANA: Premier Leag…  73.0%  🔥
-6  Power Dynamos vs MUZA             ZAMBIA: Super League  72.4%  ✅
-7  Flamurtari vs Oriku               ALBANIA: Kategoria …  69.5%  ✅
-8  FC Loto vs AS Sobemap             BENIN: Ligue 1        63.3%  ✅
-9  Bo Rangers vs Old Edwardians      SIERRA LEONE: Premi…  58.0%  ✅
-
-━━━ 🟡 MEDIUM CONFIDENCE  (1) ━━━
-#  Match                            League                Conf   Tier
+── ✅ BTTS YES  (2) ──
+━━━ 🟢 HIGH CONFIDENCE  (2) ━━━
+#  Match                  Date        League              Conf   Tier
 ---------------------------------------------------------------------
-1  Alamal Atbara vs Al Ahly Merowe  SUDAN: Premier Leag…  56.2%  ✅
+1  Chorley vs Morecambe   2026-12-26  Football Conferen…  73.4%  ✅
+2  Rylands vs Warrington  2026-12-26  Unibond Premier     70.5%  ✅
+
+── 🚫 BTTS NO  (9) ──
+━━━ 🟢 HIGH CONFIDENCE  (9) ━━━
+#  Match                       Date        League              Conf   Tier
+--------------------------------------------------------------------------
+1  Mbour vs Casa               2026-12-27  SENEGAL: Ligue 1    81.2%  ✅
+2  Binah vs Gbohloe-Su         2026-12-27  TOGO: Championnat…  79.8%  ✅
+3  Coton FC vs ASVO            2026-12-27  BENIN: Ligue 1      70.0%  ✅
+4  Juk vs JS Talangai          2026-12-27  REPUBLIC OF THE C…  69.8%  ✅
+5  Kigali FC vs Police         2026-12-27  RWANDA: Premier L…  66.6%  ✅
+6  Ethiopia Nigd Bank vs Wel…  2026-12-27  ETHIOPIA: Premier…  65.6%  🔥
+7  FC Loto vs AS Sobemap       2026-12-27  BENIN: Ligue 1      63.6%  ✅
+8  Alfalah Atbra vs Al Hilal…  2026-12-27  SUDAN: Premier Le…  63.0%  🔥
+9  Dcheira vs Stade Marocain   2026-12-27  MOROCCO: Botola 2   62.9%  ✅
 
 ═══════════════════════════
-🏠 HOME WIN  (13)
+🏠 HOME WIN  (3)
 ═══════════════════════════
-━━━ 🟢 HIGH CONFIDENCE  (13) ━━━
-#   Match                          League                Conf   Tier
---------------------------------------------------------------------
-1   Oxford Utd vs Plymouth         ENGLAND: League One   92.7%  ✅
-2   Leicester vs AFC Wimbledon     ENGLAND: League One   92.1%  ✅
-3   Oxford vs Plymouth             Football League One   92.0%  ✅
-4   Leicester vs AFC W'bledon      Football League One   91.5%  ✅
-5   Celtic vs Motherwell           Scottish Premier      91.2%  ✅
-6   Besa Kavaje vs Kukesi          ALBANIA: Kategoria …  90.6%  ✅
-7   Boreham Wood vs Wealdstone     ENGLAND: National L…  88.1%  ✅
-8   Dunfermline vs Raith           Scottish Championsh…  87.6%  ✅
-9   Semper vs Kotoku Royals        GHANA: Division One…  85.0%  ✅⚠
-10  Chelmsford vs Braintree        Football Conference…  82.9%  ✅
-11  East Kilbride vs Queen of Sth  Scottish League One   80.8%  ✅
-12  Hartlepool vs Boston Utd       National League       78.6%  ✅
-13  Larne vs Carrick Rangers       Northern Irish Prem…  75.6%  ✅
+━━━ 🟢 HIGH CONFIDENCE  (3) ━━━
+#  Match                       Date        League              Conf   Tier
+--------------------------------------------------------------------------
+1  Anderlecht vs Sint-Truide…  2026-12-27  Belgium League      88.7%  ✅
+2  Modena vs Palermo           2026-12-27  ITALY: Serie B      88.6%  ✅
+3  Dreams vs Young Apostles    2026-12-27  GHANA: Premier Le…  84.7%  ✅
 
 ═══════════════════════════
-🎯 OVER 0.5 TEAM GOAL  (105)
+🎯 OVER 0.5 TEAM GOAL  (32)
 ═══════════════════════════
-── 🏠 HOME TO SCORE  (77) ──
-━━━ 🟢 HIGH CONFIDENCE  (69) ━━━
-#   Match                             League                Conf   Tier
------------------------------------------------------------------------
-1   Oxford vs Plymouth                Football League One   95.4%  ✅
-2   Deveronvale vs Invergordon        Scottish Highland L…  94.2%  ✅
-3   Solihull Moors vs Tamworth        ENGLAND: National L…  93.9%  ✅
-4   Larne vs Carrick Rangers          Northern Irish Prem…  93.5%  ✅
-5   Solihull M vs Tamworth            National League       93.5%  ✅
-6   Ynyshir Albions vs Newport City   WALES: Cymru South    93.5%  ✅
-7   Brora Rangers vs Buckie Thistle   Scottish Highland L…  93.3%  ✅
-8   Hartlepool vs Boston Utd          National League       93.2%  ✅
-9   Oxford Utd vs Plymouth            ENGLAND: League One   93.1%  ✅
-10  Celtic vs Motherwell              Scottish Premier      93.0%  ✅
-11  Semper vs Kotoku Royals           GHANA: Division One…  92.3%  ✅
-12  Sholing vs Havant & W             Southern League Pre…  92.3%  ✅
-13  Bala vs Llanuwchllyn              WALES: Cymru North    91.5%  ✅
-14  Partick Thistle vs Queen's Park   SCOTLAND: Champions…  91.4%  ✅
-15  Besa Kavaje vs Kukesi             ALBANIA: Kategoria …  91.3%  ✅
-16  Luton vs Bromley                  Football League One   91.2%  ✅
-17  Scunthorpe vs Altrincham          National League       90.9%  ✅
-18  Leicester vs AFC W'bledon         Football League One   90.5%  ✅
-19  Partick vs Queen's Park           Scottish Championsh…  90.5%  ✅
-20  Warrington Rylands vs Warrington  ENGLAND: NPL Premie…  90.5%  ✅
-21  East Kilbride vs Queen of Sth     Scottish League One   90.4%  ✅
-22  East Kilbride vs Queen of South   SCOTLAND: League One  90.1%  ✅
-23  Rylands vs Warrington             Unibond Premier       90.1%  ✅
-24  Wolves vs Swansea                 Football League Cha…  90.0%  ✅
-25  WS Wanderers vs Newcastle Jets    AUSTRALIA: A-League   89.1%  ✅
-26  Eastleigh vs Worthing             National League       88.7%  ✅
-27  Port FC vs Uthai Thani            THAILAND: Thai Leag…  88.7%  ✅
-28  Leicester vs AFC Wimbledon        ENGLAND: League One   88.5%  ✅
-29  Newtown vs Caersws FC             WALES: Cymru North    88.4%  ✅
-30  Dungannon Sw vs Portadown         Northern Irish Prem…  87.6%  ✅
-31  Hyde vs Ashton Utd                Unibond Premier       87.6%  ✅
-32  Racing Club Warwick vs Leamingt…  ENGLAND: Southern L…  87.6%  ✅
-33  Tonbridge vs AFC Totton           Football Conference…  87.5%  ✅
-34  Tottenham vs Bournemouth          Premier League        87.5%  ✅
-35  Dunfermline vs Raith              Scottish Championsh…  87.4%  ✅
-36  Southend vs Hornchurch            National League       86.9%  ✅
-37  Cove Rangers vs Peterhead         Scottish League One   86.7%  ✅
-38  Western Sydney vs Newcastle Jets  Australian A-League   86.3%  ✅
-39  Dungannon vs Portadown            NORTHERN IRELAND: N…  86.2%  ✅
-40  Qamishli vs Tishreen              SYRIA: Premier Leag…  86.2%  ✅
-41  Slough vs Maidenhead              Football Conference…  86.2%  ✅
-42  Albion Rovers vs Pollok           SCOTLAND: Lowland L…  85.9%  ✅
-43  Al Loa vs Jubbah                  SAUDI ARABIA: Divis…  85.8%  ✅
-44  Al Entesar vs Qilwah              SAUDI ARABIA: Divis…  85.6%  ✅
-45  Leuven vs Westerlo                BELGIUM: Jupiler Pr…  85.6%  ✅
-46  Harborough T vs Bedford           Football Conference…  85.3%  ✅
-47  Malvern Town vs Evesham           Southern League Pre…  85.2%  ✅
-48  HOB Hawthorn vs Brechin           Scottish Lowland Le…  84.6%  ✅
-49  Bolton vs Burnley                 Football League Cha…  84.4%  ✅
-50  Glenavon vs Annagh                NORTHERN IRELAND: N…  84.4%  ✅
-51  Hill Of Beath vs Brechin          SCOTLAND: Lowland L…  84.3%  ✅
-52  O-H Leuven vs Westerlo            Belgium League        84.3%  ✅
-53  Lochee Utd vs Cowdenbeath         Scottish Lowland Le…  84.0%  ✅
-54  Shrewsbury vs Swindon             Football League Two   83.8%  ✅
-55  Lee Man Warriors vs Kowloon City  HONG KONG: Senior S…  83.6%  ✅
-56  Barnet vs Colchester              Football League Two   83.5%  ✅
-57  Barry vs Penybont                 WALES: Cymru Premier  83.5%  ✅
-58  Harborough vs Bedford             ENGLAND: National L…  83.5%  ✅
-59  Muang Loei vs Mahasarakham        THAILAND: Thai Leag…  83.3%  ✅
-60  Bali United vs Persebaya          INDONESIA: Super Le…  82.8%  ✅
-61  Barry Town vs Penybont            Welsh Premier         81.4%  ✅
-62  Lochee United vs Cowdenbeath      SCOTLAND: Lowland L…  81.2%  ✅
-63  Dorking W vs Horsham              Football Conference…  81.0%  ✅
-64  Kidderminster vs Forest Green     National League       80.8%  ✅
-65  Hull vs Liverpool                 Premier League        80.4%  ✅
-66  Dorking vs Horsham FC             ENGLAND: National L…  80.0%  ✅
-67  Tranmere vs Accrington            Football League Two   79.6%  ✅
-68  Salford vs Grimsby                Football League Two   79.4%  ✅
-69  Bury Town vs Peterborough Sports  ENGLAND: Southern L…  78.3%  ✅
+── 🏠 HOME TO SCORE  (24) ──
+━━━ 🟢 HIGH CONFIDENCE  (16) ━━━
+#   Match                       Date        League              Conf   Tier
+---------------------------------------------------------------------------
+1   Catanzaro vs Empoli         2026-12-27  ITALY: Serie B      90.7%  ✅
+2   Gent vs Royal Antwerp       2026-12-27  Belgium League      88.1%  ✅
+3   Dynamo Douala vs Canon Ya…  2026-12-27  CAMEROON: Elite O…  87.3%  ✅
+4   Gent vs Antwerp             2026-12-27  BELGIUM: Jupiler …  86.9%  ✅
+5   Anderlecht vs Sint-Truide…  2026-12-27  Belgium League      86.3%  ✅
+6   Anderlecht vs St. Truiden   2026-12-27  BELGIUM: Jupiler …  86.1%  ✅
+7   Life FC vs NagaWorld        2026-12-27  CAMBODIA: CPL       85.3%  ✅
+8   Modena vs Palermo           2026-12-27  ITALY: Serie B      84.7%  ✅
+9   Hearts vs Hibernian         2026-12-27  Scottish Premier    84.3%  ✅
+10  Gulf United vs Dubai City   2026-12-27  UNITED ARAB EMIRA…  84.0%  ✅
+11  Monastir vs Olympique Beja  2026-12-27  TUNISIA: Ligue Pr…  81.7%  ✅
+12  Hearts of Oak vs Ashanti    2026-12-27  GHANA: Premier Le…  81.4%  ✅
+13  Yamoussoukro vs Korhogo     2026-12-27  IVORY COAST: Ligu…  80.8%  ✅
+14  Felgueiras vs Academica     2026-12-27  PORTUGAL: Liga Po…  80.2%  ✅
+15  AFS vs FC Porto B           2026-12-27  PORTUGAL: Liga Po…  79.0%  ✅
+16  Mount Pleasant vs Dunbeho…  2026-12-27  JAMAICA: Premier …  78.3%  ✅
 
-━━━ 🟡 MEDIUM CONFIDENCE  (7) ━━━
-#  Match                             League                Conf   Tier
-----------------------------------------------------------------------
-1  Kilmarnock vs Rangers             Scottish Premier      77.9%  ✅
-2  Rahmatgonj MFS vs Fortis          BANGLADESH: BFL       77.5%  ✅
-3  Muang Thong Utd vs Chanthaburi    THAILAND: Thai Leag…  76.1%  ✅
-4  Llantwit Major vs Pontypridd      WALES: Cymru South    75.8%  ✅
-5  Maccabi Neve Shaanan Eldad vs N…  ISRAEL: Liga Alef N…  75.8%  ✅
-6  Treowen vs Aberystwyth            WALES: Cymru South    73.0%  ✅
-7  Kastrioti vs Beselidhja Lezha     ALBANIA: Kategoria …  69.6%  ✅
+━━━ 🟡 MEDIUM CONFIDENCE  (8) ━━━
+#  Match                       Date        League              Conf   Tier
+--------------------------------------------------------------------------
+1  Mighty Royals vs Bectero …  2026-12-27  GHANA: Division O…  77.5%  ✅
+2  Techiman Liberty vs VC Wa…  2026-12-27  GHANA: Division O…  76.1%  ✅
+3  Wydad Fes vs Ittihad Khem…  2026-12-27  MOROCCO: Botola 2   74.8%  ✅
+4  Crystal Palace vs Arsenal   2026-12-27  ENGLAND: Premier …  73.6%  ✅
+5  Zarzis vs Etoile Sahel      2026-12-27  TUNISIA: Ligue Pr…  73.0%  ✅
+6  Nathalys vs V. Club Mokan…  2026-12-27  REPUBLIC OF THE C…  72.7%  ✅
+7  C Palace vs Arsenal         2026-12-27  Premier League      71.9%  ✅
+8  Inter Allies vs Hakla SC    2026-12-27  GHANA: Division O…  68.0%  ✅
 
-━━━ 🔵 LOW CONFIDENCE  (1) ━━━
-#  Match                  League            Conf   Tier
--------------------------------------------------------
-1  AS Gabes vs EM Mahdia  TUNISIA: Ligue 2  66.0%  ✅
+── ✈️ AWAY TO SCORE  (8) ──
+━━━ 🟢 HIGH CONFIDENCE  (3) ━━━
+#  Match                       Date        League              Conf   Tier
+--------------------------------------------------------------------------
+1  Aston Villa vs Green City   2026-12-27  ANTIGUA & BARBUDA…  87.0%  ✅
+2  Al Ittifaq vs Al Fujairah   2026-12-27  UNITED ARAB EMIRA…  86.9%  ✅
+3  Khonkaen Utd. vs Uttaradit  2026-12-27  THAILAND: Thai Le…  76.5%  ✅
 
-── ✈️ AWAY TO SCORE  (28) ──
-━━━ 🟢 HIGH CONFIDENCE  (22) ━━━
-#   Match                             League                Conf   Tier
------------------------------------------------------------------------
-1   Carmarthen Town vs Pontardawe     WALES: Cymru South    97.0%  ✅
-2   Stamford vs Anstey Nomads         ENGLAND: Southern L…  95.5%  ✅
-3   Queens Univ. vs Newington         NORTHERN IRELAND: N…  94.5%  ✅
-4   Gateshead vs Carlisle             National League       93.3%  ✅
-5   Buckley vs Mold Alexandra         WALES: Cymru North    92.1%  ✅
-6   Leek vs Quorn                     Unibond Premier       91.2%  ✅
-7   Kilmarnock vs Rangers             Scottish Premier      89.4%  ✅
-8   Tiffy Army vs Svay Rieng          CAMBODIA: CPL         88.9%  ✅
-9   Peterborough vs Wycombe           Football League One   87.3%  ✅
-10  Chorley vs Morecambe              Football Conference…  86.9%  ✅
-11  Chester vs Telford                Football Conference…  85.3%  ✅
-12  Yate vs Bath City                 Southern League Pre…  85.2%  ✅
-13  Trefelin vs Briton Ferry Ath      Welsh Premier         84.7%  ✅
-14  Cambrian United vs Cardiff Metr…  WALES: Cymru Premier  84.4%  ✅
-15  Yate Town vs Bath                 ENGLAND: Southern L…  84.4%  ✅
-16  Bury Town vs Peterborough Sports  ENGLAND: Southern L…  83.3%  ✅
-17  Hebburn Town vs South Shields     Football Conference…  83.3%  ✅
-18  Tranmere vs Accrington            Football League Two   82.1%  ✅
-19  St Liege vs Union St Gilloise     Belgium League        81.5%  ✅
-20  St. Liege vs Royale Union SG      BELGIUM: Jupiler Pr…  81.0%  ✅
-21  Newtown vs Caersws FC             WALES: Cymru North    80.6%  ✅
-22  Hyde vs Ashton Utd                Unibond Premier       80.2%  ✅
-
-━━━ 🟡 MEDIUM CONFIDENCE  (6) ━━━
-#  Match                             League                Conf   Tier
-----------------------------------------------------------------------
-1  Maccabi Neve Shaanan Eldad vs N…  ISRAEL: Liga Alef N…  73.8%  ✅
-2  Newcastle vs Manchester City      ENGLAND: Premier Le…  72.7%  ✅
-3  Newcastle vs Man City             Premier League        72.5%  ✅
-4  Gamo Chencha vs Ethio Electric    ETHIOPIA: Premier L…  71.1%  ✅
-5  Golden Warriors vs 7th Wave       GHANA: Division One…  68.7%  ✅
-6  Sunrise vs Al Hilal Omdurman      RWANDA: Premier Lea…  67.4%  ✅
+━━━ 🟡 MEDIUM CONFIDENCE  (5) ━━━
+#  Match                       Date        League              Conf   Tier
+--------------------------------------------------------------------------
+1  C Palace vs Arsenal         2026-12-27  Premier League      73.0%  ✅
+2  APEJES Academy vs Gazelle   2026-12-27  CAMEROON: Elite O…  72.7%  ✅
+3  Crystal Palace vs Arsenal   2026-12-27  ENGLAND: Premier …  72.7%  ✅
+4  Newcastle vs Manchester C…  2026-12-27  ENGLAND: Premier …  72.7%  ✅
+5  Life FC vs NagaWorld        2026-12-27  CAMBODIA: CPL       67.7%  ✅
 
 ═══════════════════════════
 🏀 BASKETBALL
 ═══════════════════════════
 ── 🏠 HOME WIN ──
-✅ Solid (13)
-Rigas Zelli vs Tartu Ulikool · BB-HW · 62.3% · 2026-12-26
-Rostock vs Basketball Braunschweig · BB-HW · 67.3% · 2026-12-26
-Virtus Bologna vs Tortona · BB-HW · 66.3% · 2026-12-26
-Shimane vs Saga · BB-HW · 62.3% · 2026-12-26
-Diamond Dolphins vs Osaka · BB-HW · 63.3% · 2026-12-26
-Fukuoka vs Kagoshima Rebnise · BB-HW · 64.0% · 2026-12-26
-Denso Iris W vs Sunshine Rabbits W · BB-HW · 67.3% · 2026-12-26
-Toyota Antelopes W vs Aisin Wings W · BB-HW · 63.4% · 2026-12-26
-Zielona Gora vs Szczecin · BB-HW · 62.1% · 2026-12-26
-MBA Moscow W vs Vladimir W · BB-HW · 64.5% · 2026-12-26
-KB Stars W vs Hana Bank W · BB-HW · 64.2% · 2026-12-26
-Galatasaray vs Turk Telekom · BB-HW · 62.5% · 2026-12-26
-Los Angeles Lakers vs Philadelphia 76ers · BB-HW · 65.3% · 2026-12-26
+🔥 Premium (3)
+Dynamo Moscow W vs Nadezhda W · BB-HW · 72.4% · 2026-12-27
+LSU Tigers W vs Alcorn State W · BB-HW · 89.9% · 2026-12-27
+Ole Miss W vs Miss. Valley St. W · BB-HW · 78.4% · 2026-12-27
+
+✅ Solid (15)
+Shanghai vs Xinjiang · BB-HW · 63.4% · 2026-12-27
+Zhejiang Chouzhou vs Ningbo Rockets · BB-HW · 65.9% · 2026-12-27
+Brno vs Opava · BB-HW · 66.3% · 2026-12-27
+Olympiacos vs Mykonos · BB-HW · 62.4% · 2026-12-27
+Hapoel Jerusalem vs Ironi Kiryat Ata · BB-HW · 62.6% · 2026-12-27
+Shimane vs Saga · BB-HW · 68.2% · 2026-12-27
+Diamond Dolphins vs Osaka · BB-HW · 71.0% · 2026-12-27
+Utsunomiya Brex vs Kobe · BB-HW · 62.4% · 2026-12-27
+Kumamoto vs Saitama · BB-HW · 65.5% · 2026-12-27
+Toyota Antelopes W vs Aisin Wings W · BB-HW · 67.9% · 2026-12-27
+Enisey Krasnoyarsk W vs Novosibirsk W · BB-HW · 68.4% · 2026-12-27
+Jamtland vs Sodertalje · BB-HW · 64.0% · 2026-12-27
+Orlando Magic vs Toronto Raptors · BB-HW · 62.8% · 2026-12-27
+Maine Celtics vs Capital City Go-Go · BB-HW · 65.1% · 2026-12-27
+Delaware Blue Coats vs Wisconsin Herd · BB-HW · 66.8% · 2026-12-27
 
 ── 🎯 4TH QUARTER UNDER ──
-🔥 Premium (18)
-Busan BNK Sum W vs Woori WON W · Q4U 40.0 · 87.0%
-Busan BNK Sum W vs Woori WON W · Q4U 43.0 · 93.1%
-Denso Iris W vs Sunshine Rabbits W · Q4U 40.0 · 86.4%
-Denso Iris W vs Sunshine Rabbits W · Q4U 43.0 · 92.7%
-Earthfriends Tokyo Z vs Tokyo United BC · Q4U 43.0 · 78.0%
-Eneos Sunflowers W vs Fujitsu W · Q4U 40.0 · 81.9%
-Eneos Sunflowers W vs Fujitsu W · Q4U 43.0 · 89.7%
-Hitachi Cougars W vs Chanson V-Magic W · Q4U 40.0 · 80.9%
-Hitachi Cougars W vs Chanson V-Magic W · Q4U 43.0 · 89.0%
-KB Stars W vs Hana Bank W · Q4U 40.0 · 79.0%
-KB Stars W vs Hana Bank W · Q4U 43.0 · 87.7%
-Kumamoto vs Saitama · Q4U 43.0 · 74.3%
-MBA Moscow W vs Vladimir W · Q4U 40.0 · 79.8%
-MBA Moscow W vs Vladimir W · Q4U 43.0 · 88.3%
-Niigata vs Tokyo Hachioji Trains · Q4U 43.0 · 81.7%
-Toyota Antelopes W vs Aisin Wings W · Q4U 40.0 · 85.5%
-Toyota Antelopes W vs Aisin Wings W · Q4U 43.0 · 92.1%
-Zhejiang Golden Bulls W vs Xiamen W · Q4U 43.0 · 80.0%
+🔥 Premium (33)
+Beijing W vs Shaanxi Tianze W · Q4U 43.0 · 79.5%
+Bristol Flyers vs Sheffield Sharks · Q4U 43.0 · 76.1%
+Denso Iris W vs Sunshine Rabbits W · Q4U 40.0 · 87.1%
+Denso Iris W vs Sunshine Rabbits W · Q4U 43.0 · 93.1%
+Dynamo Moscow W vs Nadezhda W · Q4U 43.0 · 80.7%
+Earthfriends Tokyo Z vs Tokyo United BC · Q4U 43.0 · 78.5%
+Eneos Sunflowers W vs Fujitsu W · Q4U 40.0 · 81.2%
+Eneos Sunflowers W vs Fujitsu W · Q4U 43.0 · 89.2%
+Enisey Krasnoyarsk W vs Novosibirsk W · Q4U 40.0 · 72.7%
+Enisey Krasnoyarsk W vs Novosibirsk W · Q4U 43.0 · 83.1%
+Guangdong W vs Shandong W · Q4U 43.0 · 75.3%
+Guizhou W vs Fujian W · Q4U 43.0 · 77.1%
+Hitachi Cougars W vs Chanson V-Magic W · Q4U 40.0 · 84.1%
+Hitachi Cougars W vs Chanson V-Magic W · Q4U 43.0 · 91.2%
+Inter Basket vs Nitra Blue Wings · Q4U 43.0 · 75.0%
+KB Stars W vs S-Birds W · Q4U 40.0 · 83.7%
+KB Stars W vs S-Birds W · Q4U 43.0 · 90.9%
+Kyoto vs Ryukyu · Q4U 43.0 · 72.3%
+LSU Tigers W vs Alcorn State W · Q4U 43.0 · 81.8%
+Minas vs Flamengo · Q4U 43.0 · 75.0%
+Neftyanik Omsk W vs Ivanovo W · Q4U 40.0 · 74.7%
+Neftyanik Omsk W vs Ivanovo W · Q4U 43.0 · 84.6%
+Niigata vs Tokyo Hachioji Trains · Q4U 43.0 · 80.6%
+Ole Miss W vs Miss. Valley St. W · Q4U 40.0 · 73.0%
+Ole Miss W vs Miss. Valley St. W · Q4U 43.0 · 83.3%
+Paulistano vs Caxias do Sul · Q4U 43.0 · 76.0%
+Samara W vs UMMC Ekaterinburg W · Q4U 40.0 · 75.5%
+Samara W vs UMMC Ekaterinburg W · Q4U 43.0 · 85.2%
+Shimane vs Saga · Q4U 43.0 · 72.2%
+Spartak Moscow W vs Dynamo Kursk W · Q4U 40.0 · 75.0%
+Spartak Moscow W vs Dynamo Kursk W · Q4U 43.0 · 84.8%
+Toyota Antelopes W vs Aisin Wings W · Q4U 40.0 · 90.3%
+Toyota Antelopes W vs Aisin Wings W · Q4U 43.0 · 95.1%
 
-✅ Solid (21)
-Akita vs Toyama · Q4U 43.0 · 68.3%
-Aomori vs Gifu Swoops · Q4U 43.0 · 71.2%
-Brave Thunders vs Chiba · Q4U 43.0 · 63.9%
-Denizli Basket vs Fenerbahce · Q4U 43.0 · 62.2%
-Diamond Dolphins vs Osaka · Q4U 43.0 · 62.4%
-Earthfriends Tokyo Z vs Tokyo United BC · Q4U 40.0 · 66.2%
-Iwate vs Nara · Q4U 43.0 · 64.6%
-Kagawa Five Arrows vs Ehime Orange Vikings · Q4U 43.0 · 63.1%
-Kanazawa vs Yokohama Excellence · Q4U 43.0 · 71.2%
-Kyoto vs Ryukyu · Q4U 43.0 · 65.6%
-Niigata vs Tokyo Hachioji Trains · Q4U 40.0 · 70.9%
-Shimane vs Saga · Q4U 43.0 · 67.5%
-Shinshu vs Nagasaki · Q4U 43.0 · 62.6%
-Suwon KT vs KCC Egis · Q4U 43.0 · 67.6%
-Tachikawa Dice vs Shizuoka · Q4U 43.0 · 66.6%
-Tokushima Gambarous vs Tryhoop Okayama · Q4U 43.0 · 69.9%
-Torun vs Anwil Wloclawek · Q4U 43.0 · 68.4%
-Wonju DB vs Anyang JungKwanJang · Q4U 43.0 · 71.3%
-Yokohama vs Sendai · Q4U 43.0 · 63.6%
-Zhejiang Golden Bulls W vs Xiamen W · Q4U 40.0 · 68.7%
-Zielona Gora vs Szczecin · Q4U 43.0 · 65.2%
+✅ Solid (20)
+Aomori vs Gifu Swoops · Q4U 43.0 · 70.6%
+Beijing W vs Shaanxi Tianze W · Q4U 40.0 · 68.2%
+Brave Thunders vs Chiba · Q4U 43.0 · 67.0%
+Bydgoszcz vs Dziki Warszawa · Q4U 43.0 · 66.7%
+Cedevita Olimpija vs Siroki Brijeg · Q4U 43.0 · 71.2%
+Corinthians Paulista vs Uniao Corinthians · Q4U 43.0 · 68.9%
+Diamond Dolphins vs Osaka · Q4U 43.0 · 69.4%
+Dynamo Moscow W vs Nadezhda W · Q4U 40.0 · 69.7%
+Earthfriends Tokyo Z vs Tokyo United BC · Q4U 40.0 · 66.8%
+KK Krka Novo mesto vs Cibona · Q4U 43.0 · 71.0%
+Kumamoto vs Saitama · Q4U 43.0 · 71.5%
+LG Sakers vs Goyang Sono · Q4U 43.0 · 71.0%
+LSU Tigers W vs Alcorn State W · Q4U 40.0 · 71.1%
+Niigata vs Tokyo Hachioji Trains · Q4U 40.0 · 69.5%
+Osasco vs Franca · Q4U 43.0 · 70.2%
+Seoul Knights vs Mobis Phoebus · Q4U 43.0 · 68.9%
+Spisski Rytieri vs MBK Handlova · Q4U 43.0 · 67.8%
+Tokushima Gambarous vs Tryhoop Okayama · Q4U 43.0 · 67.8%
+Utsunomiya Brex vs Kobe · Q4U 43.0 · 66.7%
+Yokohama vs Sendai · Q4U 43.0 · 69.0%
 
 ───────────
 Info only · gamble responsibly

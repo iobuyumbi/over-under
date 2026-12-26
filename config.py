@@ -180,12 +180,14 @@ OU_MIN_DATA_GAMES = 4
 #   * Thin data may lower the min rule-score bar by at most this much.
 OU_THIN_DATA_SCORE_GAP_CAP = 2
 
-# Under-2.5 quality bar (2026-12-22): the Under side is a rare, losing lane
-# (10W/13L all-time) that fired on borderline signals.  Add this many extra
-# Under rules to the minimum rule-score before an Under may publish, so only a
-# very strong under signal qualifies (fewer, stronger Under picks).  The Over
-# bar is deliberately untouched.  Set 0 to disable.
-UNDER_MIN_SCORE_BUMP = 2
+# Under-2.5 quality bar: the Under side is a rare, losing lane (10W/14L,
+# 41.7% settled) that fires on borderline signals.  Add this many extra Under
+# rules to the minimum rule-score before an Under may publish, so only a very
+# strong under signal qualifies (fewer, stronger Under picks).  Raised 2 -> 3
+# on 2026-12-27 (with the config set at 2 the lane still ran 41.7%), so Under
+# now needs a near-perfect rule card.  The Over bar is deliberately untouched.
+# Set 0 to disable.
+UNDER_MIN_SCORE_BUMP = 3
 
 # =============================================================================
 # Home Win
@@ -319,11 +321,12 @@ BTTS_WEIGHT_EDGE = 0.20
 # dropped.
 BTTS_TIER_PREMIUM_CUTOFF = 0.68
 BTTS_TIER_SOLID_CUTOFF = 0.54
-# BTTS No quality bar (2026-12-22): the No side's Solid lane is the drag
-# (28W/30L = 48.3%) while its top lane runs 61%.  Add this many extra No rules
-# to the minimum rule-score so the weak mid-tier stops publishing and only the
-# stronger No signals ship.  The Yes bar is untouched.  Set 0 to disable.
-BTTS_NO_MIN_SCORE_BUMP = 1
+# BTTS No quality bar: the No side is the drag (55.9% settled, n=118) versus
+# Yes at 60.6%.  Add this many extra No rules to the minimum rule-score so the
+# weak mid-tier stops publishing and only the stronger No signals ship.
+# Raised 1 -> 2 on 2026-12-27 after the No side stayed sub-56% with the bump
+# at 1.  The Yes bar is untouched.  Set 0 to disable.
+BTTS_NO_MIN_SCORE_BUMP = 2
 BTTS_MIN_DATA_GAMES = 5
 BTTS_MIN_FORM_HALFLIFE = 3.0
 
@@ -438,7 +441,10 @@ BB_Q4_MIN_DATA_GAMES = 2
 # Model probability that the combined Q4 total lands under the line.
 BB_Q4_MIN_MODEL_PROB = 0.58
 BB_Q4_TIER_PREMIUM_CUTOFF = 0.72
-BB_Q4_TIER_SOLID_CUTOFF = 0.62
+# Solid cutoff raised 0.62 -> 0.66 on 2026-12-27: the qualified tier ran only
+# 66.0% (n=100) against 87.8% for perfect.  With BB_ALLOW_WATCHLIST off, picks
+# in [0.62, 0.66) fall to the retired Watchlist lane and are dropped.
+BB_Q4_TIER_SOLID_CUTOFF = 0.66
 
 # How far under the line the combined expected Q4 total must sit for the edge
 # to count (points of buffer).
