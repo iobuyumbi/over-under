@@ -4,6 +4,54 @@ Consolidated archive of generated reports (newest first): weekly/monthly
 performance reports plus a compact per-day digest of the market picks.
 Maintained automatically by `consolidate_reports.py` -- do not edit by hand.
 
+<!-- report: daily 2026-12-27 -->
+## Daily Picks — 2026-12-27
+
+### BTTS  (9)
+  🔥 Ethiopia Nigd Bank vs Welayta Dicha (ETHIOPIA: Premier League) — BTTS No · High 65.6%
+  🔥 Alfalah Atbra vs Al Hilal Karima (SUDAN: Premier League) — BTTS No · High 63.0%
+  ✅ FC Loto vs AS Sobemap (BENIN: Ligue 1) — BTTS No · High 63.6%
+  ✅ Coton FC vs ASVO (BENIN: Ligue 1) — BTTS No · High 70.0%
+  ✅ Dcheira vs Stade Marocain (MOROCCO: Botola 2) — BTTS No · High 62.9%
+  ✅ Juk vs JS Talangai (REPUBLIC OF THE CONGO: Ligue 1) — BTTS No · High 69.8%
+  ✅ Kigali FC vs Police (RWANDA: Premier League) — BTTS No · High 66.6%
+  ✅ Mbour vs Casa (SENEGAL: Ligue 1) — BTTS No · High 81.2%
+  ✅ Binah vs Gbohloe-Su (TOGO: Championnat National) — BTTS No · High 79.8%
+
+### Home Win  (2)
+  ✅ Dreams vs Young Apostles (GHANA: Premier League) — Home Win · High 84.7%
+  ✅ Modena vs Palermo (ITALY: Serie B) — Home Win · High 88.6%
+
+### Team Goals Over 0.5  (27)
+  ✅ Gent vs Antwerp (BELGIUM: Jupiler Pro League) — Home to Score · High 86.9%
+  ✅ Anderlecht vs St. Truiden (BELGIUM: Jupiler Pro League) — Home to Score · High 86.1%
+  ✅ Life FC vs NagaWorld (CAMBODIA: CPL) — Home to Score · High 85.3%
+  ✅ Dynamo Douala vs Canon Yaounde (CAMEROON: Elite One) — Home to Score · High 87.3%
+  ✅ Crystal Palace vs Arsenal (ENGLAND: Premier League) — Home to Score · Medium 73.6%
+  ✅ Hearts of Oak vs Ashanti (GHANA: Premier League) — Home to Score · High 81.4%
+  ✅ Mighty Royals vs Bectero Sasana (GHANA: Division One League) — Home to Score · Medium 77.5%
+  ✅ Techiman Liberty vs VC Warriors (GHANA: Division One League) — Home to Score · Medium 76.1%
+  ✅ Inter Allies vs Hakla SC (GHANA: Division One League) — Home to Score · Medium 68.0%
+  ✅ Modena vs Palermo (ITALY: Serie B) — Home to Score · High 84.7%
+  ✅ Catanzaro vs Empoli (ITALY: Serie B) — Home to Score · High 90.7%
+  ✅ Yamoussoukro vs Korhogo (IVORY COAST: Ligue 1) — Home to Score · High 80.8%
+  ✅ Mount Pleasant vs Dunbeholden (JAMAICA: Premier League) — Home to Score · High 78.3%
+  ✅ Wydad Fes vs Ittihad Khemisset (MOROCCO: Botola 2) — Home to Score · Medium 74.8%
+  ✅ AFS vs FC Porto B (PORTUGAL: Liga Portugal 2) — Home to Score · High 79.0%
+  ✅ Felgueiras vs Academica (PORTUGAL: Liga Portugal 2) — Home to Score · High 80.2%
+  ✅ Nathalys vs V. Club Mokanda (REPUBLIC OF THE CONGO: Ligue 1) — Home to Score · Medium 72.7%
+  ✅ Monastir vs Olympique Beja (TUNISIA: Ligue Professionnelle 1) — Home to Score · High 81.7%
+  ✅ Zarzis vs Etoile Sahel (TUNISIA: Ligue Professionnelle 1) — Home to Score · Medium 73.0%
+  ✅ Gulf United vs Dubai City (UNITED ARAB EMIRATES: Division 1) — Home to Score · High 84.0%
+  ✅ Aston Villa vs Green City (ANTIGUA & BARBUDA: ABFA Premier League) — Away to Score · High 87.0%
+  ✅ Life FC vs NagaWorld (CAMBODIA: CPL) — Away to Score · Medium 67.7%
+  ✅ APEJES Academy vs Gazelle (CAMEROON: Elite One) — Away to Score · Medium 72.7%
+  ✅ Crystal Palace vs Arsenal (ENGLAND: Premier League) — Away to Score · Medium 72.7%
+  ✅ Newcastle vs Manchester City (ENGLAND: Premier League) — Away to Score · Medium 72.7%
+  ✅ Khonkaen Utd. vs Uttaradit (THAILAND: Thai League 2) — Away to Score · High 76.5%
+  ✅ Al Ittifaq vs Al Fujairah (UNITED ARAB EMIRATES: Division 1) — Away to Score · High 86.9%
+
+
 <!-- report: daily 2026-12-26 -->
 ## Daily Picks — 2026-12-26
 
