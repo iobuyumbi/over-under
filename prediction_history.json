@@ -83333,9 +83333,12 @@
       "prediction": "home_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "push",
       "recorded_at": "2026-12-09T14:27:19.245888",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-28T10:46:08.595842",
+      "final_score": "NOT PLAYED",
+      "result_source": "manual"
     },
     {
       "date": "2026-12-13",
