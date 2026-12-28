@@ -4,6 +4,47 @@ Consolidated archive of generated reports (newest first): weekly/monthly
 performance reports plus a compact per-day digest of the market picks.
 Maintained automatically by `consolidate_reports.py` -- do not edit by hand.
 
+<!-- report: daily 2026-12-28 -->
+## Daily Picks — 2026-12-28
+
+### Over/Under 2.5  (2)
+  ✅ Brentwood vs Aveley (ENGLAND: Isthmian League Premier Division) — Over 2.5 · High 86.0%
+  ✅ Wembley Rangers vs NDL (ENGLAND: Baller League - UK - Play Offs) — Over 2.5 · High 96.9%
+
+### BTTS  (1)
+  🔥 Wembley Rangers vs NDL (ENGLAND: Baller League - UK - Play Offs) — BTTS Yes · High 93.8%
+
+### Home Win  (1)
+  ✅ Stade Malien vs AS Kayes (MALI: Premiere Division) — Home Win · High 89.7%
+
+### Team Goals Over 0.5  (25)
+  🔥 Uxbridge vs Chertsey (ENGLAND: Southern League Premier South) — Home to Score · High 93.9%
+  ✅ Merthyr Town vs Brackley Town (ENGLAND: National League North) — Home to Score · High 79.8%
+  ✅ Buxton vs Radcliffe (ENGLAND: National League North) — Home to Score · High 82.4%
+  ✅ Chichester vs Gosport (ENGLAND: Southern League Premier South) — Home to Score · High 91.7%
+  ✅ Dartford vs Dulwich Hamlet (ENGLAND: Isthmian League Premier Division) — Home to Score · High 91.7%
+  ✅ Wingate & Finchley vs St. Albans (ENGLAND: Isthmian League Premier Division) — Home to Score · High 82.8%
+  ✅ Wembley Rangers vs NDL (ENGLAND: Baller League - UK - Play Offs) — Home to Score · High 96.5%
+  ✅ Borneo vs Madura United (INDONESIA: Super League) — Home to Score · High 81.2%
+  ✅ Montego Bay vs Racing United (JAMAICA: Premier League) — Home to Score · High 92.9%
+  ✅ Mount Pleasant vs Dunbeholden (JAMAICA: Premier League) — Home to Score · High 78.3%
+  ✅ Katsina Utd vs Bendel (NIGERIA: NPFL) — Home to Score · Medium 77.9%
+  ✅ Nasarawa vs Abia Warriors (NIGERIA: NPFL) — Home to Score · High 91.6%
+  ✅ Garden Stars vs Grenades (ANTIGUA & BARBUDA: ABFA Premier League) — Away to Score · High 80.6%
+  ✅ Aston Villa vs Green City (ANTIGUA & BARBUDA: ABFA Premier League) — Away to Score · High 87.0%
+  ✅ Oxford City vs Hereford (ENGLAND: National League North) — Away to Score · High 85.0%
+  ✅ Farnham vs Dorking (ENGLAND: National League South) — Away to Score · High 84.6%
+  ✅ Worcester vs Halesowen (ENGLAND: Southern League Premier Central) — Away to Score · High 84.3%
+  ✅ SDS vs Prime (ENGLAND: Baller League - UK - Play Offs) — Away to Score · High 96.5%
+  ✅ Wembley Rangers vs NDL (ENGLAND: Baller League - UK - Play Offs) — Away to Score · High 97.0%
+  ✅ Arema FC vs Persita (INDONESIA: Super League) — Away to Score · High 92.6%
+  ✅ Al Ittihad Misurata vs Al Ahly Tripoli (LIBYA: Premier League) — Away to Score · High 92.5%
+  ✅ Ranchers Bees vs Sporting Lagos (NIGERIA: NPFL) — Away to Score · Medium 72.7%
+  ✅ Nairn County vs Inverurie (SCOTLAND: Highland League) — Away to Score · High 94.6%
+  ✅ Colombo vs Sea Hawks (SRI LANKA: Super League - Championship Group) — Away to Score · High 80.0%
+  ✅ Central FC vs La Horquetta (TRINIDAD AND TOBAGO: TT Premier League) — Away to Score · High 83.0%
+
+
 <!-- report: daily 2026-12-27 -->
 ## Daily Picks — 2026-12-27
 

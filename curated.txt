@@ -1,8 +1,8 @@
-✦ CURATED PICKS · 2026-12-27
+✦ CURATED PICKS · 2026-12-28
   Input reports:
-    OU   → over_under_vip_report_2026-12-27.txt
-    BTTS → btts_vip_report_2026-12-27.txt
-    HW   → home_win_vip_report_2026-12-27.txt
+    OU   → over_under_vip_report_2026-12-28.txt
+    BTTS → btts_vip_report_2026-12-28.txt
+    HW   → home_win_vip_report_2026-12-28.txt
 
   Calibrated from the 30/08/2026 8/8 winning 28.56-odds accumulator:
     • Tier: Premium/Solid only (Watchlist dropped)
@@ -11,29 +11,25 @@
     • Weak-ROI / poor-win-rate leagues → blocked
     • Over 2.5 min xG sum ≥ 2.5
     • Conservative league keywords (MLS / Mexican / Bulgarian / Conference N&S etc.) → blocked
-    • Today only (2026-12-27)
+    • Today only (2026-12-28)
 
-━━━ OVER / UNDER 2.5  (0 accepted) ━━━
-  (none)
+━━━ OVER / UNDER 2.5  (1 accepted) ━━━
+   1. ✅ Wembley Rangers vs NDL  (ENGLAND: Baller League - UK - Play Offs)
+      Over 2.5 · High 96.9% · xG 3.13–3.80
+      Stake 4.2% @ 2.0  ·  EV +93.8c/$  ·  Edge +93.8%
 
-━━━ BTTS (Yes / No)  (3 accepted) ━━━
-   1. ✅ Mbour vs Casa  (SENEGAL: Ligue 1)
-      BTTS No · High 81.2% · xG 0.53–0.61
-      Stake 1.9% @ 1.85  ·  EV 
-   2. ✅ Binah vs Gbohloe-Su  (TOGO: Championnat National)
-      BTTS No · High 79.8% · xG 0.66–0.54
-      Stake 1.8% @ 1.85  ·  EV 
-   3. ✅ Coton FC vs ASVO  (BENIN: Ligue 1)
-      BTTS No · High 70.0% · xG 1.07–0.61
-      Stake 1.1% @ 1.85  ·  EV 
+━━━ BTTS (Yes / No)  (1 accepted) ━━━
+   1. 🔥 Wembley Rangers vs NDL  (ENGLAND: Baller League - UK - Play Offs)
+      BTTS Yes · High 93.8% · xG 3.20–3.80
+      Stake 8.7% @ 1.9  ·  EV 
 
 ━━━ HOME WIN  (1 accepted) ━━━
-   1. ✅ Modena vs Palermo  (ITALY: Serie B)
-      Home Win · High 88.6%
-      Stake 2.3% @ 2.8  ·  EV +148.1c/$  ·  Edge +148.1%
+   1. ✅ Stade Malien vs AS Kayes  (MALI: Premiere Division)
+      Home Win · High 89.7%
+      Stake 5.0% @ 2.8  ·  EV +151.2c/$  ·  Edge +151.2%
 
-📊 Summary: 4 curated picks
-   Parsed total: 28   Rejected: 24   Accepted: 4
+📊 Summary: 3 curated picks
+   Parsed total: 17   Rejected: 14   Accepted: 3
 
 ---
 For informational purposes only · Gamble responsibly

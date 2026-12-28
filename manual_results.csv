@@ -5040,7 +5040,7 @@ date,home_team,away_team,score
 2026-12-26,Eastleigh,Worthing,1-0
 2026-12-26,Ebbsfleet,Dag & Red,2-1
 2026-12-26,Exeter,Newport Co,0-2
-2026-12-26,FC Loto,AS Sobemap,
+2026-12-26,FC Loto,AS Sobemap,0-1
 2026-12-26,FC Utd,Bury,3-5
 2026-12-26,Falkirk,Dundee Utd,0-1
 2026-12-26,Farnborough,Farnham Town,2-1
@@ -5155,46 +5155,91 @@ date,home_team,away_team,score
 2026-12-26,Yate Town,Bath,1-3
 2026-12-26,Yeovil,Sutton Utd,3-0
 2026-12-26,Ynyshir Albions,Newport City,0-1
-2026-12-27,AFS,FC Porto B,
-2026-12-27,APEJES Academy,Gazelle,
-2026-12-27,Al Ittifaq,Al Fujairah,
-2026-12-27,Alfalah Atbra,Al Hilal Karima,
-2026-12-27,Anderlecht,Sint-Truidense,
-2026-12-27,Anderlecht,St. Truiden,
+2026-12-27,AFS,FC Porto B,2-3
+2026-12-27,APEJES Academy,Gazelle,0-0
+2026-12-27,Al Ittifaq,Al Fujairah,0-1
+2026-12-27,Alfalah Atbra,Al Hilal Karima,1-0
+2026-12-27,Anderlecht,Sint-Truidense,2-2
+2026-12-27,Anderlecht,St. Truiden,2-2
 2026-12-27,Aston Villa,Green City,
-2026-12-27,Binah,Gbohloe-Su,
-2026-12-27,C Palace,Arsenal,
-2026-12-27,Catanzaro,Empoli,
-2026-12-27,Coton FC,ASVO,
-2026-12-27,Coventry,Chelsea,
-2026-12-27,Crystal Palace,Arsenal,
-2026-12-27,Dcheira,Stade Marocain,
-2026-12-27,Dreams,Young Apostles,
-2026-12-27,Dynamo Douala,Canon Yaounde,
-2026-12-27,Ethiopia Nigd Bank,Welayta Dicha,
-2026-12-27,Felgueiras,Academica,
-2026-12-27,Genk,Lommel,
-2026-12-27,Gent,Antwerp,
-2026-12-27,Gent,Royal Antwerp,
-2026-12-27,Gulf United,Dubai City,
+2026-12-27,Binah,Gbohloe-Su,0-0
+2026-12-27,C Palace,Arsenal,1-1
+2026-12-27,Catanzaro,Empoli,0-0
+2026-12-27,Coton FC,ASVO,2-0
+2026-12-27,Coventry,Chelsea,1-3
+2026-12-27,Crystal Palace,Arsenal,1-1
+2026-12-27,Dcheira,Stade Marocain,1-0
+2026-12-27,Dreams,Young Apostles,0-0
+2026-12-27,Dynamo Douala,Canon Yaounde,0-4
+2026-12-27,Ethiopia Nigd Bank,Welayta Dicha,1-0
+2026-12-27,Felgueiras,Academica,2-1
+2026-12-27,Genk,Lommel,0-1
+2026-12-27,Gent,Antwerp,3-0
+2026-12-27,Gent,Royal Antwerp,3-0
+2026-12-27,Gulf United,Dubai City,2-1
 2026-12-27,Hearts,Hibernian,1-0
-2026-12-27,Hearts of Oak,Ashanti,
-2026-12-27,Inter Allies,Hakla SC,
-2026-12-27,Juk,JS Talangai,
+2026-12-27,Hearts of Oak,Ashanti,2-2
+2026-12-27,Inter Allies,Hakla SC,1-2
+2026-12-27,Juk,JS Talangai,0-1
 2026-12-27,Khonkaen Utd.,Uttaradit,3-0
-2026-12-27,Kigali FC,Police,
+2026-12-27,Kigali FC,Police,2-1
 2026-12-27,Life FC,NagaWorld,1-1
-2026-12-27,Man Utd,Nottm Forest,
-2026-12-27,Mbour,Casa,
+2026-12-27,Man Utd,Nottm Forest,2-0
+2026-12-27,Mbour,Casa,0-1
 2026-12-27,Melbourne C,Auckland,3-0
-2026-12-27,Mighty Royals,Bectero Sasana,
+2026-12-27,Mighty Royals,Bectero Sasana,1-0
 2026-12-27,Modena,Palermo,1-1
-2026-12-27,Monastir,Olympique Beja,
-2026-12-27,Mount Pleasant,Dunbeholden,
+2026-12-27,Monastir,Olympique Beja,2-1
+2026-12-27,Mount Pleasant,Dunbeholden,1-0
 2026-12-27,Nathalys,V. Club Mokanda,
-2026-12-27,Santa Clara,Estrela,
-2026-12-27,Techiman Liberty,VC Warriors,
+2026-12-27,Santa Clara,Estrela,4-0
+2026-12-27,Techiman Liberty,VC Warriors,1-0
 2026-12-27,Troon,Cumnock,
-2026-12-27,Wydad Fes,Ittihad Khemisset,
-2026-12-27,Yamoussoukro,Korhogo,
-2026-12-27,Zarzis,Etoile Sahel,
+2026-12-27,Wydad Fes,Ittihad Khemisset,0-1
+2026-12-27,Yamoussoukro,Korhogo,1-0
+2026-12-27,Zarzis,Etoile Sahel,1-1
+2026-12-28,Brentwood T,Aveley,
+2026-12-28,Worthing,Aldershot,
+2026-12-28,Halifax,Scunthorpe,
+2026-12-28,Chesham,Slough,
+2026-12-28,Carlisle,Hartlepool,
+2026-12-28,Porto,Nacional,
+2026-12-28,Merthyr,Brackley,
+2026-12-28,Hednesford,Chorley,
+2026-12-28,Buxton,Radcliffe Boro,
+2026-12-28,Morecambe,Marine,
+2026-12-28,Billericay,Chelmsford,
+2026-12-28,Wingate & F,St Albans,
+2026-12-28,Dartford,Dulwich H,
+2026-12-28,Chichester C,Gosport Bor,
+2026-12-28,Tamworth,Kidderminster,
+2026-12-28,Nairn County,Inverurie Locos,
+2026-12-28,Southport,Chester,
+2026-12-28,Oxford C,Hereford,
+2026-12-28,Torquay,Salisbury FC,
+2026-12-28,Farnham Town,Dorking W,
+2026-12-28,Lewes,Welling,
+2026-12-28,Brentwood,Aveley,
+2026-12-28,Wembley Rangers,NDL,
+2026-12-28,Stade Malien,AS Kayes,
+2026-12-28,Uxbridge,Chertsey,
+2026-12-28,Merthyr Town,Brackley Town,
+2026-12-28,Buxton,Radcliffe,
+2026-12-28,Chichester,Gosport,
+2026-12-28,Dartford,Dulwich Hamlet,
+2026-12-28,Wingate & Finchley,St. Albans,
+2026-12-28,Borneo,Madura United,
+2026-12-28,Montego Bay,Racing United,
+2026-12-28,Katsina Utd,Bendel,
+2026-12-28,Nasarawa,Abia Warriors,
+2026-12-28,Garden Stars,Grenades,
+2026-12-28,Oxford City,Hereford,
+2026-12-28,Farnham,Dorking,
+2026-12-28,Worcester,Halesowen,
+2026-12-28,SDS,Prime,
+2026-12-28,Arema FC,Persita,
+2026-12-28,Al Ittihad Misurata,Al Ahly Tripoli,
+2026-12-28,Ranchers Bees,Sporting Lagos,
+2026-12-28,Nairn County,Inverurie,
+2026-12-28,Colombo,Sea Hawks,
+2026-12-28,Central FC,La Horquetta,

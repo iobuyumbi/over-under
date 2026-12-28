@@ -269,6 +269,24 @@
       "auto": true,
       "blocked_on": "2026-12-26",
       "reason": "lost 2-2 vs Wealdstone"
+    },
+    {
+      "name": "Anderlecht",
+      "auto": true,
+      "blocked_on": "2026-12-27",
+      "reason": "lost 2-2 vs Sint-Truidense"
+    },
+    {
+      "name": "Dreams",
+      "auto": true,
+      "blocked_on": "2026-12-27",
+      "reason": "lost 0-0 vs Young Apostles"
+    },
+    {
+      "name": "Modena",
+      "auto": true,
+      "blocked_on": "2026-12-27",
+      "reason": "lost 1-1 vs Palermo"
     }
   ],
   "blocked_basketball_home_win_teams": [
