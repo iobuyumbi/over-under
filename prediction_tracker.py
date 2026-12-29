@@ -51,6 +51,7 @@ TIER_ICON = {
     "perfect": "🔥", "qualified": "✅", "close": "👀",
     "premium": "🔥", "solid": "✅", "watchlist": "👀",
     "Premium": "🔥", "Solid": "✅", "Watchlist": "👀",
+    "elite": "🎯",
 }
 MARKET_SECTION_DIVIDER = "───────────"
 
@@ -87,6 +88,7 @@ def format_confidence_label(confidence):
         "perfect": "Premium",
         "qualified": "Solid",
         "close": "Watchlist",
+        "elite": "Elite (90%+ scenario)",
     }
     text = str(confidence or "N/A")
     return mapping.get(text, mapping.get(text.upper(), text))
@@ -1214,17 +1216,19 @@ def save_history(history):
 
 
 def load_caution_history():
-    """Separate store for the home-win side lanes (caution + banker).
+    """Separate store for the home-win side lanes (caution + banker + elite).
 
     Kept entirely apart from prediction_history.json so these never appear in
-    the picks, the win/loss stats, or the results reports. Three lists:
+    the picks, the win/loss stats, or the results reports. Four lists:
       - "caution"    : football blocked clubs (blacklist) — logged to review the block.
       - "banker"     : football high-probability home favourites the value rules
                        didn't qualify — logged so the banker lane can be measured alone.
+      - "elite"      : football strict >=90% "Home Elite" scenario picks (home
+                       dominance vs a side that loses away), measured alone.
       - "bb_caution" : basketball blocked clubs — logged so the basketball block
                        can be reviewed and auto-released the same way.
     """
-    default = {"caution": [], "banker": [], "bb_caution": []}
+    default = {"caution": [], "banker": [], "elite": [], "bb_caution": []}
     if not os.path.exists(CAUTION_HISTORY_FILE):
         return default
     try:
@@ -1600,13 +1604,14 @@ def settle_basketball_caution_predictions(dry_run=False):
 
 
 def record_caution_predictions(date_str, picks, kind="caution"):
-    """Record a home-win side lane (caution/banker) in a SEPARATE file.
+    """Record a home-win side lane (caution/banker/elite) in a SEPARATE file.
 
     These fixtures are never published as normal value picks, so they must not
     touch prediction_history.json or the stats. ``kind`` selects the list:
     "caution" (football blocked clubs), "banker" (football high-probability
-    home favourites the rules didn't qualify) or "bb_caution" (basketball
-    blocked clubs). Deduped on (date, home, away).
+    home favourites the rules didn't qualify), "elite" (football strict >=90%
+    home-dominance scenario) or "bb_caution" (basketball blocked clubs).
+    Deduped on (date, home, away).
     """
     picks = list(picks or [])
     if not picks:
@@ -1617,6 +1622,7 @@ def record_caution_predictions(date_str, picks, kind="caution"):
     type_label = {
         "caution": "home_win_caution",
         "banker": "home_win_banker",
+        "elite": "home_win_elite",
         "bb_caution": "basketball_home_win_caution",
     }.get(kind, kind)
     existing = {
@@ -1653,15 +1659,15 @@ def record_caution_predictions(date_str, picks, kind="caution"):
 
 
 def settle_caution_predictions(dry_run=False, kind=None):
-    """Settle pending side-lane picks (caution/banker) against real results.
+    """Settle pending side-lane picks (caution/banker/elite) against real results.
 
     Reuses the tracker's own score sources and Home Win win/loss rule (lazy
     import keeps this out of the fetch_results <-> prediction_tracker import
-    cycle). ``kind`` limits to one list; the default settles both. Results land
-    only in caution_history.json.
+    cycle). ``kind`` limits to one list; the default settles them all. Results
+    land only in caution_history.json.
     """
     history = load_caution_history()
-    kinds = [kind] if kind else ["caution", "banker"]
+    kinds = [kind] if kind else ["caution", "banker", "elite"]
     pending = [
         p for k in kinds for p in history.get(k, [])
         if p.get("result") == "pending"

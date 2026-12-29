@@ -38,7 +38,14 @@ from config import (
     HW_MIN_MODEL_PROB,
     HW_MIN_STRENGTH_GAP,
     HW_HALFLIFE,
+    HW_BANKER_ENABLED,
     HW_BANKER_MIN_PROB,
+    HW_ELITE_ENABLED,
+    HW_ELITE_WINDOW,
+    HW_ELITE_HOME_WIN_RATE,
+    HW_ELITE_HOME_GA_MAX,
+    HW_ELITE_AWAY_LOSS_RATE,
+    HW_ELITE_MIN_GAMES,
     HW_STRONG_FAVOURITE_MIN_PROB,
     HW_STRONG_FAVOURITE_MIN_GAP,
     HW_STRONG_FAVOURITE_SCORE_TOLERANCE,
@@ -888,6 +895,12 @@ def process_single_match(match, target_date, default_odds=2.8):
         non_league_veto, non_league_reason = non_league_reliability_veto(league_name, home_form, away_form)
         away_def_pass, away_def_label = _opponent_concession_gate(away_form, away_overall_10)
 
+        # Strict >=90% "Home Elite" scenario (see hw_elite_gate / config):
+        # a home-dominance vs away-weakness mismatch, independent of the tier.
+        elite_gate, elite_detail = (False, "disabled")
+        if HW_ELITE_ENABLED:
+            elite_gate, elite_detail = hw_elite_gate(home_form, away_form)
+
         weak_league = is_weak_roi_league(league_name, HW_WEAK_ROI_LEAGUE_KEYWORDS)
         cup_competition = is_weak_roi_league(league_name, HW_CUP_COMPETITION_KEYWORDS)
         cup_drop = HW_DROP_CUP_COMPETITIONS and cup_competition
@@ -1006,6 +1019,8 @@ def process_single_match(match, target_date, default_odds=2.8):
                 "non_league_veto": non_league_veto,
                 "non_league_reason": non_league_reason,
                 "away_defence_gate": {"passed": away_def_pass, "label": away_def_label},
+                "elite_gate": elite_gate,
+                "elite_detail": elite_detail,
                 "data_mult": round(data_mult, 2),
                 "weak_league_mult": round(league_mult, 2),
                 "cup_competition": cup_competition,
@@ -1060,7 +1075,7 @@ def process_single_match(match, target_date, default_odds=2.8):
 # =============================================================================
 def build_report(perfect, qualified, close_calls, scanned_dates, bankroll, odds, detailed=False, compact=False,
                  include_yesterday=True, include_header=True, include_footer=True, report_date=None, report_dates=None,
-                 bankers=None):
+                 bankers=None, elite=None):
     """
     Build a clean, mobile-friendly report with all qualifying picks across scanned days.
     Returns: (report, base_date, included_perfect, included_qualified, included_close)
@@ -1098,6 +1113,16 @@ def build_report(perfect, qualified, close_calls, scanned_dates, bankroll, odds,
     ]
     if window:
         banker_items = filter_pick_items_by_dates(banker_items, window)
+
+    # Home "Elite" lane: the strict >=90% scenario (see hw_elite_gate). These
+    # fixtures are routed exclusively here in main(), so they never overlap the
+    # value lanes below. Integrity/blacklist blocks still apply.
+    elite_items = [
+        item for item in (elite or [])
+        if not is_static_blocked_fixture(item.get("match", {}), market=MARKET_HOME_WIN)
+    ]
+    if window:
+        elite_items = filter_pick_items_by_dates(elite_items, window)
     included_dates = scanned_dates
 
     base_date = scanned_dates[0] if scanned_dates else datetime.now().strftime("%Y-%m-%d")
@@ -1175,6 +1200,23 @@ def build_report(perfect, qualified, close_calls, scanned_dates, bankroll, odds,
                 league=m.get("league"),
                 categories=categories,
             ))
+
+    # Home "Elite" lane first — the strict >=90% scenario is the headline
+    # product. Rendered before the value tiers so it is never buried.
+    if elite_items:
+        lines.append("")
+        if compact:
+            lines.append("  🎯 Home Elite (90%+ scenario)")
+            for item in elite_items:
+                m = item["match"]
+                lines.append(f"  {format_compact_pick_line(
+                    m['home'], m['away'], 'HW', 'elite', item['model']['home_win_prob'],
+                    m['date'] if show_date else None,
+                )}")
+        else:
+            lines.append("  🎯 Home Elite — strict 90%+ scenario")
+            lines.append("  Home dominance at home vs a side that loses away:")
+            append_items(elite_items, "elite")
 
     if compact:
         groups = [
@@ -1302,6 +1344,44 @@ def _hw_pick_is_vetoed(data):
     ])
 
 
+def hw_elite_gate(home_form, away_form):
+    """Return ``(passed, detail)`` for the strict >=90% "Home Elite" scenario.
+
+    Built from a 4,188-match scenario backtest where the only gate clearing 90%
+    was a home-dominance / away-weakness MISMATCH (not the model probability):
+
+      * home won >= HW_ELITE_HOME_WIN_RATE of its last HW_ELITE_WINDOW HOME games
+      * home conceded <= HW_ELITE_HOME_GA_MAX across those home games
+      * away lost >= HW_ELITE_AWAY_LOSS_RATE of its last 5 AWAY games
+
+    ``home_form``/``away_form`` are venue-specific form lists of match dicts
+    (keys ``result``/``gf``/``ga``). Both sides need HW_ELITE_MIN_GAMES.
+    """
+    home = list(home_form or [])[:HW_ELITE_WINDOW]
+    away = list(away_form or [])[:HW_ELITE_WINDOW]
+    if len(home) < HW_ELITE_MIN_GAMES or len(away) < HW_ELITE_MIN_GAMES:
+        return False, "thin data"
+
+    home_wins = sum(1 for m in home if m.get("result") == "W")
+    home_ga = sum(int(m.get("ga") or 0) for m in home)
+    home_win_rate = home_wins / len(home)
+
+    away_last5 = away[:5]
+    away_losses = sum(1 for m in away_last5 if m.get("result") == "L")
+    away_loss_rate = away_losses / len(away_last5)
+
+    detail = (
+        f"home {home_wins}/{len(home)} won ({home_win_rate:.0%}) · "
+        f"home GA {home_ga} · away {away_losses}/{len(away_last5)} lost ({away_loss_rate:.0%})"
+    )
+    passed = (
+        home_win_rate >= HW_ELITE_HOME_WIN_RATE
+        and home_ga <= HW_ELITE_HOME_GA_MAX
+        and away_loss_rate >= HW_ELITE_AWAY_LOSS_RATE
+    )
+    return passed, detail
+
+
 def hw_lane_for_pick(data):
     """Return the lane a processed Home Win pick belongs to.
 
@@ -1415,6 +1495,7 @@ def main():
     scan_days = max(scan_days, (publish_start - start_date).days + publish_days)
     perfect, qualified, close_calls = [], [], []
     bankers = []
+    elite = []
     scanned_dates = []
 
     print(f"Starting Home Win analysis from {args.date}...")
@@ -1462,6 +1543,12 @@ def main():
                         continue
                     tier = data.get("tier")
                     prob = (data.get("model") or {}).get("home_win_prob") or 0
+                    # Strict >=90% "Home Elite" lane: routed EXCLUSIVELY here so
+                    # the elite fixtures are never diluted by (or duplicated in)
+                    # the value lanes. See hw_elite_gate / HW_ELITE_* config.
+                    if data.get("elite_gate"):
+                        elite.append(data)
+                        continue
                     lane = hw_lane_for_pick(data)
                     if lane == "perfect":
                         perfect.append(data)
@@ -1472,7 +1559,9 @@ def main():
                     # Separate "banker" lane: the model rates this a very strong
                     # home favourite, but the value rules did not qualify it
                     # (missed the score bar / a veto fired). Never a value pick.
-                    if tier is None and prob >= HW_BANKER_MIN_PROB:
+                    # Retired by default (HW_BANKER_ENABLED) — it settled at
+                    # 55.3% and is superseded by the Elite lane.
+                    if HW_BANKER_ENABLED and tier is None and prob >= HW_BANKER_MIN_PROB:
                         bankers.append(data)
 
     # Apply portfolio Kelly cap
@@ -1482,17 +1571,17 @@ def main():
     # Build and output reports (both free and detailed)
     free_report, base_date, included_perfect, included_qualified, included_close = build_report(
         perfect, qualified, close_calls, scanned_dates, args.bankroll, args.odds, detailed=False,
-        bankers=bankers,
+        bankers=bankers, elite=elite,
     )
     telegram_report, _, _, _, _ = build_report(
         perfect, qualified, close_calls, scanned_dates, args.bankroll, args.odds,
         detailed=False, compact=False,
         include_yesterday=False, include_header=False, include_footer=False,
-        report_dates=publish_dates, bankers=bankers,
+        report_dates=publish_dates, bankers=bankers, elite=elite,
     )
     detailed_report, _, _, _, _ = build_report(
         perfect, qualified, close_calls, scanned_dates, args.bankroll, args.odds, detailed=True,
-        bankers=bankers,
+        bankers=bankers, elite=elite,
     )
 
     # Output free report (default)
@@ -1520,7 +1609,8 @@ def main():
             "perfect": perfect,
             "qualified": qualified,
             "close_calls": close_calls,
-            "bankers": bankers
+            "bankers": bankers,
+            "elite": elite,
         }, f, indent=2, default=str)
 
     # Record predictions for tracking
@@ -1596,6 +1686,29 @@ def main():
                 print(f"Banker picks tracked separately ({bstats['added']} new)")
     except Exception as e:
         print(f"Could not record banker picks: {e}")
+
+    # Track the strict >=90% Home Elite lane in its own list so it can be
+    # measured against the 90% target without touching the value stats.
+    try:
+        elite_picks = []
+        for pick in filter_pick_items_by_dates(elite, publish_dates):
+            m = pick.get("match", {})
+            if is_static_blocked_fixture(m, market=MARKET_HOME_WIN):
+                continue
+            elite_picks.append({
+                "league": m.get("league"),
+                "home": m.get("home"),
+                "away": m.get("away"),
+                "date": m.get("date"),
+                "confidence": "elite",
+                "prob": (pick.get("model") or {}).get("home_win_prob"),
+            })
+        if elite_picks:
+            estats = record_caution_predictions(base_date, elite_picks, kind="elite")
+            if estats["added"]:
+                print(f"Elite picks tracked separately ({estats['added']} new)")
+    except Exception as e:
+        print(f"Could not record elite picks: {e}")
 
     print(f"\nReport saved: {output_path}")
     print(f"VIP report saved: {detailed_report_path}")

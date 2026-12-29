@@ -226,11 +226,30 @@ HW_HALFLIFE = 3.0
 # perfect/qualified held up. With this off, only perfect + qualified publish.
 HW_ALLOW_WATCHLIST = False
 
+# ── Home "Elite" lane (>=90%-win-rate target) ─────────────────────────────
+# Built from a 4,188-match scenario backtest (Soccerbase results, Dec 2026).
+# Every probability-based cut failed: the prob>=82 "banker" lane hit only
+# 55.3% (n=389) and 53% of its losses were DRAWS. The only gate that cleared
+# 90% was a home-dominance / away-weakness MISMATCH — a host that wins AT HOME
+# against a visitor that loses AWAY, behind a solid home defence.
+# Backtest (non-cup): 11W-0L-1D = 91.7% (n=12, ~6 picks/week).
+# The lane publishes separately; value picks are never loosened by it.
+HW_ELITE_ENABLED = True
+HW_ELITE_WINDOW = 6             # judge on the last 6 matches per side
+HW_ELITE_HOME_WIN_RATE = 0.83   # home won >=5 of last 6 AT HOME
+HW_ELITE_HOME_GA_MAX = 3        # conceded <=3 goals across those 6 home games
+HW_ELITE_AWAY_LOSS_RATE = 0.80  # away lost >=80% of its last 5 AWAY games
+HW_ELITE_MIN_GAMES = 4          # need >=4 matches per side to judge
+
 # "Home banker" lane: a SEPARATE, additive block for home teams the model rates
 # very highly (strong home favourite) that the value rules did NOT qualify —
 # e.g. they missed the 9/11 rule-score bar or were knocked out by a veto. These
 # are shown apart from the value picks and tracked in their own list, so the
 # value model is never loosened. None of this changes which picks qualify.
+# RETIRED (kept for reference): the prob-only banker lane settled at 55.3%
+# (n=389) with 53% of losses ending in draws — the exact losses the Elite lane
+# replaces. Set HW_BANKER_ENABLED=True to bring it back.
+HW_BANKER_ENABLED = False
 HW_BANKER_MIN_PROB = 82.0
 
 # Strong-favourite override: a genuinely dominant home side (very high model
