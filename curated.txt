@@ -1,4 +1,4 @@
-✦ CURATED PICKS · 2026-12-30
+✦ CURATED PICKS · 2026-12-30 → 2027-01-12
   Input reports:
     OU   → over_under_vip_report_2026-12-30.txt
     BTTS → btts_vip_report_2026-12-30.txt
@@ -11,19 +11,175 @@
     • Weak-ROI / poor-win-rate leagues → blocked
     • Over 2.5 min xG sum ≥ 2.5
     • Conservative league keywords (MLS / Mexican / Bulgarian / Conference N&S etc.) → blocked
-    • Today only (2026-12-30)
+    • Publish window (2026-12-30 → 2027-01-12)
 
-━━━ OVER / UNDER 2.5  (0 accepted) ━━━
-  (none)
+━━━ OVER / UNDER 2.5  (5 accepted) ━━━
+   1. ✅ Somerset vs Devonshire Cougars  (BERMUDA: Premier League)
+      Over 2.5 · High 88.9% · xG 1.38–3.80
+      Stake 2.9% @ 2.0  ·  EV +77.8c/$  ·  Edge +77.8%
+   2. ✅ FC Porto vs Benfica  (PORTUGAL: League Cup)
+      Over 2.5 · High 83.4% · xG 2.08–2.49
+      Stake 2.5% @ 2.0  ·  EV +66.8c/$  ·  Edge +66.8%
+   3. ✅ FC Porto vs Benfica  (PORTUGAL: League Cup)
+      Over 2.5 · High 83.4% · xG 2.08–2.49
+      Stake 2.5% @ 2.0  ·  EV +66.8c/$  ·  Edge +66.8%
+   4. ✅ Loughgall vs Queens Univ.  (NORTHERN IRELAND: NIFL Championship)
+      Over 2.5 · High 76.3% · xG 1.17–2.84
+      Stake 1.9% @ 2.0  ·  EV +52.6c/$  ·  Edge +52.6%
+   5. ✅ Afragolese vs Gelbison  (ITALY: Serie D - Group G)
+      Over 2.5 · High 74.8% · xG 2.72–1.19
+      Stake 1.8% @ 2.0  ·  EV +49.6c/$  ·  Edge +49.6%
 
-━━━ BTTS (Yes / No)  (0 accepted) ━━━
-  (none)
+━━━ BTTS (Yes / No)  (21 accepted) ━━━
+   1. ✅ Star Sport Academy vs Bhantal  (SIERRA LEONE: Premier League)
+      BTTS No · High 84.5% · xG 0.50–0.50
+      Stake 0.8% @ 1.85  ·  EV 
+   2. 🔥 Ebiemo FC vs Sefwi All Stars  (GHANA: Division One League)
+      BTTS No · High 81.9% · xG 0.54–0.57
+      Stake 0.7% @ 1.85  ·  EV 
+   3. ✅ Biskra vs Olympique Akbou  (ALGERIA: Ligue 1)
+      BTTS No · High 81.8% · xG 0.50–0.62
+      Stake 0.7% @ 1.85  ·  EV 
+   4. 🔥 King Faisal vs Nations FC  (GHANA: Division One League)
+      BTTS No · High 81.2% · xG 0.50–0.65
+      Stake 0.7% @ 1.85  ·  EV 
+   5. 🔥 Karela vs Bibiani Gold Stars  (GHANA: Premier League)
+      BTTS No · High 81.0% · xG 0.66–0.50
+      Stake 0.7% @ 1.85  ·  EV 
+   6. ✅ NAPSA Stars vs Kansanshi  (ZAMBIA: Super League)
+      BTTS No · High 80.8% · xG 0.50–0.67
+      Stake 0.7% @ 1.85  ·  EV 
+   7. 🔥 Vigor Lamezia vs Nissa  (ITALY: Serie D - Group I)
+      BTTS No · High 80.6% · xG 0.68–0.50
+      Stake 0.7% @ 1.85  ·  EV 
+   8. 🔥 Entente II vs Tambo  (TOGO: Championnat National)
+      BTTS No · High 79.5% · xG 0.64–0.57
+      Stake 0.7% @ 1.85  ·  EV 
+   9. 🔥 FUS Rabat vs FAR Rabat  (MOROCCO: Botola Pro)
+      BTTS No · High 78.6% · xG 0.56–0.69
+      Stake 0.7% @ 1.85  ·  EV 
+  10. 🔥 FUS Rabat vs FAR Rabat  (MOROCCO: Botola Pro)
+      BTTS No · High 78.6% · xG 0.56–0.69
+      Stake 0.7% @ 1.85  ·  EV 
+  11. ✅ Al Majd vs Al Ittihad Misurata  (LIBYA: Premier League)
+      BTTS No · High 78.5% · xG 0.50–0.79
+      Stake 0.6% @ 1.85  ·  EV 
+  12. ✅ Olympique de Safi vs KAC Kenitra  (MOROCCO: Botola 2)
+      BTTS No · High 78.2% · xG 0.62–0.64
+      Stake 0.6% @ 1.85  ·  EV 
+  13. 🔥 AS Sobemap vs AS Cotonou  (BENIN: Ligue 1)
+      BTTS No · High 78.0% · xG 0.78–0.52
+      Stake 0.6% @ 1.85  ·  EV 
+  14. ✅ Rouisset vs Oran  (ALGERIA: Ligue 1)
+      BTTS No · High 77.6% · xG 0.82–0.51
+      Stake 0.6% @ 1.85  ·  EV 
+  15. ✅ Hawks vs Colley Stars  (GAMBIA: GFA League)
+      BTTS No · High 77.2% · xG 0.64–0.66
+      Stake 0.6% @ 1.85  ·  EV 
+  16. ✅ North District vs Eastern AA  (HONG KONG: Premier League)
+      BTTS Yes · High 76.5% · xG 1.91–2.28
+      Stake 6.3% @ 1.9  ·  EV 
+  17. ✅ MUZA vs Nchanga Rangers  (ZAMBIA: Super League)
+      BTTS No · High 76.4% · xG 0.85–0.53
+      Stake 0.6% @ 1.85  ·  EV 
+  18. 🔥 Panthere vs Aigle Royal  (CAMEROON: Elite One)
+      BTTS Yes · High 76.2% · xG 2.11–2.02
+      Stake 6.2% @ 1.9  ·  EV 
+  19. ✅ Medeama vs Hearts of Oak  (GHANA: Premier League)
+      BTTS No · High 75.9% · xG 0.95–0.50
+      Stake 0.6% @ 1.85  ·  EV 
+  20. ✅ Berekum Chelsea vs Hearts of Oak  (GHANA: Premier League)
+      BTTS No · High 75.6% · xG 0.90–0.53
+      Stake 0.6% @ 1.85  ·  EV 
+  21. 🔥 Marbelli vs Mancha  (SPAIN: Tercera RFEF - Group 9)
+      BTTS No · High 75.3% · xG 0.94–0.52
+      Stake 0.6% @ 1.85  ·  EV 
 
-━━━ HOME WIN  (0 accepted) ━━━
-  (none)
+━━━ HOME WIN  (27 accepted) ━━━
+   1. ✅ Ravenna vs Reggiana  (ITALY: Serie C - Group B)
+      Home Win · High 92.3%
+      Stake 0.6% @ 2.8  ·  EV +158.4c/$  ·  Edge +158.4%
+   2. ✅ Lentigione vs Pro Sesto  (ITALY: Serie D - Group D)
+      Home Win · High 92.3%
+      Stake 0.6% @ 2.8  ·  EV +158.4c/$  ·  Edge +158.4%
+   3. ✅ Bnei Yehuda vs H. Akko  (ISRAEL: Leumit League)
+      Home Win · High 91.8%
+      Stake 0.6% @ 2.8  ·  EV +157.0c/$  ·  Edge +157.0%
+   4. ✅ Spezia vs Grosseto  (ITALY: Serie C - Group B)
+      Home Win · High 91.1%
+      Stake 0.6% @ 2.8  ·  EV +155.1c/$  ·  Edge +155.1%
+   5. ✅ Mintack vs Kumba  (CAMEROON: Elite Two)
+      Home Win · High 91.1%
+      Stake 0.6% @ 2.8  ·  EV +155.1c/$  ·  Edge +155.1%
+   6. ✅ Sport Recife vs Decisao  (BRAZIL: Pernambucano - Second stage)
+      Home Win · High 91.0%
+      Stake 0.6% @ 2.8  ·  EV +154.8c/$  ·  Edge +154.8%
+   7. ✅ Samartex vs Heart of Lions  (GHANA: Premier League)
+      Home Win · High 91.0%
+      Stake 0.6% @ 2.8  ·  EV +154.8c/$  ·  Edge +154.8%
+   8. ✅ CRB U20 vs Portuguesa Santista U20  (BRAZIL: Copinha)
+      Home Win · High 91.0%
+      Stake 0.6% @ 2.8  ·  EV +154.8c/$  ·  Edge +154.8%
+   9. ✅ Siena vs Scandicci  (ITALY: Serie D - Group E)
+      Home Win · High 90.6%
+      Stake 0.6% @ 2.8  ·  EV +153.7c/$  ·  Edge +153.7%
+  10. ✅ Teramo vs Maceratese  (ITALY: Serie D - Group F)
+      Home Win · High 90.6%
+      Stake 0.6% @ 2.8  ·  EV +153.7c/$  ·  Edge +153.7%
+  11. ✅ Ibis Sport Club vs Maguary  (BRAZIL: Pernambucano - Second stage)
+      Home Win · High 89.9%
+      Stake 0.6% @ 2.8  ·  EV +151.7c/$  ·  Edge +151.7%
+  12. ✅ Al Anwar vs Al Bukiryah  (SAUDI ARABIA: Division 1)
+      Home Win · High 89.9%
+      Stake 0.6% @ 2.8  ·  EV +151.7c/$  ·  Edge +151.7%
+  13. ✅ ZESCO vs Nkwazi  (ZAMBIA: Super League)
+      Home Win · High 89.8%
+      Stake 0.6% @ 2.8  ·  EV +151.4c/$  ·  Edge +151.4%
+  14. ✅ TNS vs Holywell  (WALES: Cymru Premier)
+      Home Win · High 89.6%
+      Stake 0.6% @ 2.8  ·  EV +150.9c/$  ·  Edge +150.9%
+  15. ✅ Mberi Sportif vs Missile  (GABON: Championnat D1)
+      Home Win · High 89.5%
+      Stake 0.6% @ 2.8  ·  EV +150.6c/$  ·  Edge +150.6%
+  16. ✅ Monastir vs Sarrabus Ogliastra  (ITALY: Serie D - Group G)
+      Home Win · High 89.4%
+      Stake 0.6% @ 2.8  ·  EV +150.3c/$  ·  Edge +150.3%
+  17. ✅ Modica vs USD Ragusa  (GHANA: Premier League)
+      Home Win · High 89.0%
+      Stake 0.6% @ 2.8  ·  EV +149.2c/$  ·  Edge +149.2%
+  18. ✅ Nautico U20 vs Ituano U20  (BRAZIL: Copinha)
+      Home Win · High 88.6%
+      Stake 0.6% @ 2.8  ·  EV +148.1c/$  ·  Edge +148.1%
+  19. ✅ Nautico U20 vs Ituano U20  (BRAZIL: Copinha)
+      Home Win · High 88.6%
+      Stake 0.6% @ 2.8  ·  EV +148.1c/$  ·  Edge +148.1%
+  20. ✅ Cambridge Utd vs Mansfield  (ENGLAND: League One)
+      Home Win · High 88.0%
+      Stake 0.6% @ 2.8  ·  EV +146.4c/$  ·  Edge +146.4%
+  21. ✅ Motril vs Huetor Vega  (SPAIN: Tercera RFEF - Group 9)
+      Home Win · High 87.8%
+      Stake 0.6% @ 2.8  ·  EV +145.8c/$  ·  Edge +145.8%
+  22. ✅ Asante Kotoko vs Debibi  (GHANA: Premier League)
+      Home Win · High 87.7%
+      Stake 0.6% @ 2.8  ·  EV +145.6c/$  ·  Edge +145.6%
+  23. ✅ VC Warriors vs Mighty Royals  (GHANA: Division One League)
+      Home Win · High 87.4%
+      Stake 0.0% @ 2.8  ·  EV +144.7c/$  ·  Edge +144.7%
+  24. ✅ Pure Swansea vs Afan Lido  (WALES: Cymru South)
+      Home Win · High 87.3%
+      Stake 0.5% @ 2.8  ·  EV +144.4c/$  ·  Edge +144.4%
+  25. ✅ MS Tira vs M. Kiryat Ata-Bialik  (ISRAEL: Liga Alef North)
+      Home Win · High 86.6%
+      Stake 0.5% @ 2.8  ·  EV +142.5c/$  ·  Edge +142.5%
+  26. ✅ Esperance Tunis vs CA Bizertin  (TUNISIA: Ligue Professionnelle 1)
+      Home Win · High 86.2%
+      Stake 0.5% @ 2.8  ·  EV +141.4c/$  ·  Edge +141.4%
+  27. 🔥 Leo Victor vs Flora  (SURINAME: SML)
+      Home Win · High 85.9%
+      Stake 0.5% @ 2.8  ·  EV +140.5c/$  ·  Edge +140.5%
 
-📊 Summary: 0 curated picks
-   Parsed total: 28   Rejected: 28   Accepted: 0
+📊 Summary: 53 curated picks
+   Parsed total: 77   Rejected: 24   Accepted: 53
 
 ---
 For informational purposes only · Gamble responsibly

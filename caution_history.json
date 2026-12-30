@@ -95,6 +95,42 @@
       "prediction": null,
       "result": "pending",
       "recorded_at": "2026-12-30T04:22:39.958442"
+    },
+    {
+      "date": "2027-01-03",
+      "type": "home_win_caution",
+      "league": "Italian Serie A",
+      "home_team": "Inter",
+      "away_team": "Sassuolo",
+      "confidence": "qualified",
+      "prob": 73.6,
+      "prediction": null,
+      "result": "pending",
+      "recorded_at": "2026-12-30T13:53:21.113173"
+    },
+    {
+      "date": "2027-01-06",
+      "type": "home_win_caution",
+      "league": "Italian Serie A",
+      "home_team": "Juventus",
+      "away_team": "Torino",
+      "confidence": "qualified",
+      "prob": 88.3,
+      "prediction": null,
+      "result": "pending",
+      "recorded_at": "2026-12-30T13:53:21.113173"
+    },
+    {
+      "date": "2027-01-02",
+      "type": "home_win_caution",
+      "league": "MOROCCO: Botola 2",
+      "home_team": "Ittihad Khemisset",
+      "away_team": "Jeunesse Massira",
+      "confidence": "qualified",
+      "prob": 88.6,
+      "prediction": null,
+      "result": "pending",
+      "recorded_at": "2026-12-30T14:26:08.231578"
     }
   ],
   "banker": [
@@ -6706,8 +6742,262 @@
       "recorded_at": "2026-12-30T05:47:17.051342"
     }
   ],
-  "over_elite": [],
-  "btts_yes_elite": [],
+  "over_elite": [
+    {
+      "date": "2027-01-03",
+      "type": "over_elite",
+      "league": "Spanish Segunda",
+      "home_team": "Cadiz",
+      "away_team": "Albacete",
+      "confidence": "elite",
+      "prob": null,
+      "prediction": "over",
+      "result": "pending",
+      "recorded_at": "2026-12-30T13:43:27.736234"
+    },
+    {
+      "date": "2027-01-09",
+      "type": "over_elite",
+      "league": "Scottish League One",
+      "home_team": "Ross County",
+      "away_team": "East Kilbride",
+      "confidence": "elite",
+      "prob": null,
+      "prediction": "over",
+      "result": "pending",
+      "recorded_at": "2026-12-30T13:43:27.736234"
+    },
+    {
+      "date": "2027-01-09",
+      "type": "over_elite",
+      "league": "Scottish Highland League",
+      "home_team": "Deveronvale",
+      "away_team": "Keith",
+      "confidence": "elite",
+      "prob": null,
+      "prediction": "over",
+      "result": "pending",
+      "recorded_at": "2026-12-30T13:43:27.736234"
+    },
+    {
+      "date": "2027-01-09",
+      "type": "over_elite",
+      "league": "Southern League Premier",
+      "home_team": "Hanworth Villa",
+      "away_team": "Frome",
+      "confidence": "elite",
+      "prob": null,
+      "prediction": "over",
+      "result": "pending",
+      "recorded_at": "2026-12-30T13:43:27.736234"
+    },
+    {
+      "date": "2027-01-12",
+      "type": "over_elite",
+      "league": "Southern League Premier",
+      "home_team": "Hanworth Villa",
+      "away_team": "Berkhamsted",
+      "confidence": "elite",
+      "prob": null,
+      "prediction": "over",
+      "result": "pending",
+      "recorded_at": "2026-12-30T13:43:27.736234"
+    },
+    {
+      "date": "2027-01-01",
+      "type": "over_elite",
+      "league": "SYRIA: Premier League",
+      "home_team": "Homs Al Fidaa",
+      "away_team": "Al Karamah",
+      "confidence": "elite",
+      "prob": null,
+      "prediction": "over",
+      "result": "pending",
+      "recorded_at": "2026-12-30T14:25:28.663668"
+    },
+    {
+      "date": "2027-01-02",
+      "type": "over_elite",
+      "league": "NORTHERN IRELAND: NIFL Championship",
+      "home_team": "Annagh",
+      "away_team": "Dundela",
+      "confidence": "elite",
+      "prob": null,
+      "prediction": "over",
+      "result": "pending",
+      "recorded_at": "2026-12-30T14:25:28.663668"
+    },
+    {
+      "date": "2027-01-03",
+      "type": "over_elite",
+      "league": "BRAZIL: Copinha",
+      "home_team": "Criciuma U20",
+      "away_team": "EC Sao Bernardo U20",
+      "confidence": "elite",
+      "prob": null,
+      "prediction": "over",
+      "result": "pending",
+      "recorded_at": "2026-12-30T14:25:28.663668"
+    },
+    {
+      "date": "2027-01-03",
+      "type": "over_elite",
+      "league": "CAMBODIA: CPL",
+      "home_team": "Visakha",
+      "away_team": "Boeung Ket",
+      "confidence": "elite",
+      "prob": null,
+      "prediction": "over",
+      "result": "pending",
+      "recorded_at": "2026-12-30T14:25:28.663668"
+    },
+    {
+      "date": "2027-01-03",
+      "type": "over_elite",
+      "league": "VIETNAM: Vietnamese Cup",
+      "home_team": "Ho Chi Minh",
+      "away_team": "Becamex HCMC",
+      "confidence": "elite",
+      "prob": null,
+      "prediction": "over",
+      "result": "pending",
+      "recorded_at": "2026-12-30T14:25:28.663668"
+    },
+    {
+      "date": "2027-01-04",
+      "type": "over_elite",
+      "league": "BRAZIL: Copinha",
+      "home_team": "Santos U20",
+      "away_team": "Itabaiana U20",
+      "confidence": "elite",
+      "prob": null,
+      "prediction": "over",
+      "result": "pending",
+      "recorded_at": "2026-12-30T14:25:28.663668"
+    },
+    {
+      "date": "2027-01-05",
+      "type": "over_elite",
+      "league": "SOUTH AFRICA: Betway Premiership",
+      "home_team": "Mamelodi Sundowns",
+      "away_team": "Orlando Pirates",
+      "confidence": "elite",
+      "prob": null,
+      "prediction": "over",
+      "result": "pending",
+      "recorded_at": "2026-12-30T14:25:28.663668"
+    },
+    {
+      "date": "2027-01-06",
+      "type": "over_elite",
+      "league": "BRAZIL: Copinha",
+      "home_team": "Canaa U20",
+      "away_team": "Criciuma U20",
+      "confidence": "elite",
+      "prob": null,
+      "prediction": "over",
+      "result": "pending",
+      "recorded_at": "2026-12-30T14:25:28.663668"
+    },
+    {
+      "date": "2027-01-06",
+      "type": "over_elite",
+      "league": "BRAZIL: Copinha",
+      "home_team": "Barra FC U20",
+      "away_team": "Vasco U20",
+      "confidence": "elite",
+      "prob": null,
+      "prediction": "over",
+      "result": "pending",
+      "recorded_at": "2026-12-30T14:25:28.663668"
+    }
+  ],
+  "btts_yes_elite": [
+    {
+      "date": "2027-01-02",
+      "type": "btts_yes_elite",
+      "league": "National League",
+      "home_team": "Woking",
+      "away_team": "Scunthorpe",
+      "confidence": "elite",
+      "prob": 71.6,
+      "prediction": "yes",
+      "result": "pending",
+      "recorded_at": "2026-12-30T14:15:21.817404"
+    },
+    {
+      "date": "2027-01-09",
+      "type": "btts_yes_elite",
+      "league": "Southern League Premier",
+      "home_team": "Hanworth Villa",
+      "away_team": "Frome",
+      "confidence": "elite",
+      "prob": 51.9,
+      "prediction": "yes",
+      "result": "pending",
+      "recorded_at": "2026-12-30T14:15:21.817404"
+    },
+    {
+      "date": "2027-01-12",
+      "type": "btts_yes_elite",
+      "league": "National League",
+      "home_team": "Kidderminster",
+      "away_team": "Scunthorpe",
+      "confidence": "elite",
+      "prob": 64.0,
+      "prediction": "yes",
+      "result": "pending",
+      "recorded_at": "2026-12-30T14:15:21.817404"
+    },
+    {
+      "date": "2027-01-12",
+      "type": "btts_yes_elite",
+      "league": "Southern League Premier",
+      "home_team": "Hanworth Villa",
+      "away_team": "Berkhamsted",
+      "confidence": "elite",
+      "prob": 57.4,
+      "prediction": "yes",
+      "result": "pending",
+      "recorded_at": "2026-12-30T14:15:21.817404"
+    },
+    {
+      "date": "2027-01-02",
+      "type": "btts_yes_elite",
+      "league": "ENGLAND: Southern League Premier Central",
+      "home_team": "Leiston",
+      "away_team": "Bury Town",
+      "confidence": "elite",
+      "prob": 69.4,
+      "prediction": "yes",
+      "result": "pending",
+      "recorded_at": "2026-12-30T14:27:03.617088"
+    },
+    {
+      "date": "2027-01-03",
+      "type": "btts_yes_elite",
+      "league": "BERMUDA: Premier League",
+      "home_team": "Somerset",
+      "away_team": "Devonshire Cougars",
+      "confidence": "elite",
+      "prob": 73.4,
+      "prediction": "yes",
+      "result": "pending",
+      "recorded_at": "2026-12-30T14:27:03.617088"
+    },
+    {
+      "date": "2027-01-03",
+      "type": "btts_yes_elite",
+      "league": "BERMUDA: Premier League",
+      "home_team": "X-Roads Warriors",
+      "away_team": "Dandy Town Hornets",
+      "confidence": "elite",
+      "prob": 67.0,
+      "prediction": "yes",
+      "result": "pending",
+      "recorded_at": "2026-12-30T14:27:03.617088"
+    }
+  ],
   "btts_no_elite": [
     {
       "date": "2026-12-30",
@@ -6720,6 +7010,54 @@
       "prediction": "no",
       "result": "pending",
       "recorded_at": "2026-12-30T10:47:32.610450"
+    },
+    {
+      "date": "2027-01-01",
+      "type": "btts_no_elite",
+      "league": "Football League Championship",
+      "home_team": "Wrexham",
+      "away_team": "Bolton",
+      "confidence": "elite",
+      "prob": 39.2,
+      "prediction": "no",
+      "result": "pending",
+      "recorded_at": "2026-12-30T14:15:21.857222"
+    },
+    {
+      "date": "2027-01-10",
+      "type": "btts_no_elite",
+      "league": "Portuguese Liga",
+      "home_team": "Arouca",
+      "away_team": "Benfica",
+      "confidence": "elite",
+      "prob": 43.9,
+      "prediction": "no",
+      "result": "pending",
+      "recorded_at": "2026-12-30T14:15:21.857222"
+    },
+    {
+      "date": "2027-01-02",
+      "type": "btts_no_elite",
+      "league": "ENGLAND: Southern League Premier Central",
+      "home_team": "Banbury",
+      "away_team": "Anstey Nomads",
+      "confidence": "elite",
+      "prob": 53.6,
+      "prediction": "no",
+      "result": "pending",
+      "recorded_at": "2026-12-30T14:27:03.674897"
+    },
+    {
+      "date": "2027-01-02",
+      "type": "btts_no_elite",
+      "league": "GHANA: Division One League",
+      "home_team": "7th Wave",
+      "away_team": "ADVSA",
+      "confidence": "elite",
+      "prob": 63.7,
+      "prediction": "no",
+      "result": "pending",
+      "recorded_at": "2026-12-30T14:27:03.674897"
     }
   ]
 }
