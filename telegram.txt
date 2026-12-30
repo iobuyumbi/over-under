@@ -1,271 +1,673 @@
-📅 Daily Soccer Picks · 2026-12-28
+📅 Daily Soccer Picks · 2026-12-29
 Every fixture, split by market and side, grouped by confidence.
 
-📊 Over/Under 2.5 3 · BTTS 1 · Home Win 4 · Over 0.5 Team Goal 45
-   Total: 53 picks
+📊 Over/Under 2.5 21 · BTTS 40 · Home Win 57 · Over 0.5 Team Goal 429
+   Total: 547 picks
+   Window: 2026-12-29 → 2027-01-10
 
 Tier: 🔥 Premium · ✅ Solid · 👀 Watchlist    ⚠ weak-ROI caution
 
 ═══════════════════════════
-📊 YESTERDAY · 2026-12-27
+📊 YESTERDAY · 2026-12-29
 ═══════════════════════════
-Market / Side   Tier     Tot  W   L   P  Pend  Win%
----------------------------------------------------
-Over 2.5        Solid    6    4   2   0  0     66.7%
-BTTS No         Premium  2    2   0   0  0     100.0%
-BTTS No         Solid    6    5   1   0  0     83.3%
-BTTS No         ALL      8    7   1   0  0     87.5%
-Home Win        Solid    3    0   3   0  0     0.0%
-Home to Score   Premium  1    1   0   0  0     100.0%
-Home to Score   Solid    28   22  4   0  2     84.6%
-Home to Score   ALL      29   23  4   0  2     85.2%
-Away to Score   Solid    9    5   2   0  2     71.4%
-BB Home Win     Premium  3    0   0   0  3     -
-BB Home Win     Solid    11   1   0   0  10    100.0%
-BB Home Win     ALL      14   1   0   0  13    100.0%
-BB Q4 Under 40  Premium  6    0   0   0  6     -
-BB Q4 Under 40  Solid    3    1   0   0  2     100.0%
-BB Q4 Under 40  ALL      9    1   0   0  8     100.0%
-BB Q4 Under 43  Premium  13   0   0   0  13    -
-BB Q4 Under 43  Solid    8    0   0   0  8     -
-BB Q4 Under 43  ALL      21   0   0   0  21    -
-TOTAL                    99   41  12  0  46    77.4%
+Market / Side  Tier     Tot  W  L  P  Pend  Win%
+------------------------------------------------
+Over 2.5       Solid    2    0  0  0  2     -
+BTTS Yes       Solid    1    0  0  0  1     -
+BTTS No        Solid    1    0  0  0  1     -
+Home Win       Premium  1    0  0  0  1     -
+Home Win       Solid    1    0  0  0  1     -
+Home Win       ALL      2    0  0  0  2     -
+Home to Score  Solid    12   0  0  0  12    -
+Away to Score  Solid    10   0  0  0  10    -
+TOTAL                   28   0  0  0  28    -
 
 Tot = picks · W-L-P = win-loss-push (void) · Pend awaits settlement · Win% = W/(W+L)
 
 ═══════════════════════════
-📋 YESTERDAY PICKS · 2026-12-27
+📋 YESTERDAY PICKS · 2026-12-29
 ═══════════════════════════
-Market / Side   Match                       League            Result   Score  Flag
-----------------------------------------------------------------------------------
-Over 2.5        Coventry vs Chelsea         Premier League    Win      1-3
-Over 2.5        Man Utd vs Nottm Forest     Premier League    Loss     2-0
-Over 2.5        Genk vs Lommel              Belgium League    Loss     0-1
-Over 2.5        Gent vs Royal Antwerp       Belgium League    Win      3-0
-Over 2.5        Santa Clara vs Estrela      Portuguese Liga   Win      4-0
-Over 2.5        Melbourne C vs Auckland     Australian A-Le…  Win      3-0
-BTTS No         Ethiopia Nigd Bank vs Wel…  ETHIOPIA: Premi…  Win      1-0    ⚠
-BTTS No         Alfalah Atbra vs Al Hilal…  SUDAN: Premier …  Win      1-0
-BTTS No         Coton FC vs ASVO            BENIN: Ligue 1    Win      2-0
-BTTS No         Dcheira vs Stade Marocain   MOROCCO: Botola…  Win      1-0
-BTTS No         Juk vs JS Talangai          REPUBLIC OF THE…  Win      0-1
-BTTS No         Kigali FC vs Police         RWANDA: Premier…  Loss     2-1
-BTTS No         Mbour vs Casa               SENEGAL: Ligue 1  Win      0-1
-BTTS No         Binah vs Gbohloe-Su         TOGO: Championn…  Win      0-0
-Home Win        Anderlecht vs Sint-Truide…  Belgium League    Loss     2-2
-Home Win        Dreams vs Young Apostles    GHANA: Premier …  Loss     0-0
-Home Win        Modena vs Palermo           ITALY: Serie B    Loss     1-1    ⚠
-Home to Score   Santa Clara vs Estrela      Portuguese Liga   Win      4-0
-Home to Score   Coventry vs Chelsea         Premier League    Win      1-3
-Home to Score   Man Utd vs Nottm Forest     Premier League    Win      2-0
-Home to Score   C Palace vs Arsenal         Premier League    Win      1-1
-Home to Score   Hearts vs Hibernian         Scottish Premier  Win      1-0
-Home to Score   Troon vs Cumnock            Scottish Lowlan…  Pending  -
-Home to Score   Anderlecht vs Sint-Truide…  Belgium League    Win      2-2
-Home to Score   Genk vs Lommel              Belgium League    Loss     0-1
-Home to Score   Gent vs Royal Antwerp       Belgium League    Win      3-0
-Home to Score   Gent vs Antwerp             BELGIUM: Jupile…  Win      3-0
-Home to Score   Anderlecht vs St. Truiden   BELGIUM: Jupile…  Win      2-2
-Home to Score   Life FC vs NagaWorld        CAMBODIA: CPL     Win      1-1
-Home to Score   Dynamo Douala vs Canon Ya…  CAMEROON: Elite…  Loss     0-4
-Home to Score   Crystal Palace vs Arsenal   ENGLAND: Premie…  Win      1-1
-Home to Score   Hearts of Oak vs Ashanti    GHANA: Premier …  Win      2-2
-Home to Score   Mighty Royals vs Bectero …  GHANA: Division…  Win      1-0
-Home to Score   Techiman Liberty vs VC Wa…  GHANA: Division…  Win      1-0
-Home to Score   Inter Allies vs Hakla SC    GHANA: Division…  Win      1-2
-Home to Score   Modena vs Palermo           ITALY: Serie B    Win      1-1
-Home to Score   Catanzaro vs Empoli         ITALY: Serie B    Loss     0-0
-Home to Score   Yamoussoukro vs Korhogo     IVORY COAST: Li…  Win      1-0
-Home to Score   Mount Pleasant vs Dunbeho…  JAMAICA: Premie…  Win      1-0
-Home to Score   Wydad Fes vs Ittihad Khem…  MOROCCO: Botola…  Loss     0-1
-Home to Score   AFS vs FC Porto B           PORTUGAL: Liga …  Win      2-3
-Home to Score   Felgueiras vs Academica     PORTUGAL: Liga …  Win      2-1
-Home to Score   Nathalys vs V. Club Mokan…  REPUBLIC OF THE…  Pending  -
-Home to Score   Monastir vs Olympique Beja  TUNISIA: Ligue …  Win      2-1
-Home to Score   Zarzis vs Etoile Sahel      TUNISIA: Ligue …  Win      1-1
-Home to Score   Gulf United vs Dubai City   UNITED ARAB EMI…  Win      2-1
-Away to Score   Coventry vs Chelsea         Premier League    Win      1-3
-Away to Score   C Palace vs Arsenal         Premier League    Win      1-1
-Away to Score   Troon vs Cumnock            Scottish Lowlan…  Pending  -
-Away to Score   Aston Villa vs Green City   ANTIGUA & BARBU…  Pending  -
-Away to Score   Life FC vs NagaWorld        CAMBODIA: CPL     Win      1-1
-Away to Score   APEJES Academy vs Gazelle   CAMEROON: Elite…  Loss     0-0
-Away to Score   Crystal Palace vs Arsenal   ENGLAND: Premie…  Win      1-1
-Away to Score   Khonkaen Utd. vs Uttaradit  THAILAND: Thai …  Loss     3-0
-Away to Score   Al Ittifaq vs Al Fujairah   UNITED ARAB EMI…  Win      0-1
-BB Home Win     Shanghai vs Xinjiang        CHINA: CBA        Pending  -
-BB Home Win     Zhejiang Chouzhou vs Ning…  CHINA: CBA        Pending  -
-BB Home Win     Brno vs Opava               CZECH REPUBLIC:…  Pending  -
-BB Home Win     Olympiacos vs Mykonos       GREECE: Basket …  Pending  -
-BB Home Win     Hapoel Jerusalem vs Ironi…  ISRAEL: Super L…  Pending  -
-BB Home Win     Kumamoto vs Saitama         JAPAN: B.League…  Win      94-57
-BB Home Win     Enisey Krasnoyarsk W vs N…  RUSSIA: Premier…  Pending  -
-BB Home Win     Dynamo Moscow W vs Nadezh…  RUSSIA: Premier…  Pending  -
-BB Home Win     Jamtland vs Sodertalje      SWEDEN: Basketl…  Pending  -
-BB Home Win     Orlando Magic vs Toronto …  USA: NBA          Pending  -
-BB Home Win     Maine Celtics vs Capital …  USA: NBA G Leag…  Pending  -
-BB Home Win     Delaware Blue Coats vs Wi…  USA: NBA G Leag…  Pending  -
-BB Home Win     LSU Tigers W vs Alcorn St…  USA: NCAA Women   Pending  -
-BB Home Win     Ole Miss W vs Miss. Valle…  USA: NCAA Women   Pending  -
-BB Q4 Under 40  Beijing W vs Shaanxi Tian…  CHINA: WCBA Wom…  Win      89-47
-BB Q4 Under 40  Enisey Krasnoyarsk W vs N…  RUSSIA: Premier…  Pending  -
-BB Q4 Under 40  Neftyanik Omsk W vs Ivano…  RUSSIA: Premier…  Pending  -
-BB Q4 Under 40  Spartak Moscow W vs Dynam…  RUSSIA: Premier…  Pending  -
-BB Q4 Under 40  Dynamo Moscow W vs Nadezh…  RUSSIA: Premier…  Pending  -
-BB Q4 Under 40  Samara W vs UMMC Ekaterin…  RUSSIA: Premier…  Pending  -
-BB Q4 Under 40  KB Stars W vs S-Birds W     SOUTH KOREA: WK…  Pending  -
-BB Q4 Under 40  LSU Tigers W vs Alcorn St…  USA: NCAA Women   Pending  -
-BB Q4 Under 40  Ole Miss W vs Miss. Valle…  USA: NCAA Women   Pending  -
-BB Q4 Under 43  Corinthians Paulista vs U…  BRAZIL: NBB       Pending  -
-BB Q4 Under 43  Osasco vs Franca            BRAZIL: NBB       Pending  -
-BB Q4 Under 43  Paulistano vs Caxias do S…  BRAZIL: NBB       Pending  -
-BB Q4 Under 43  Minas vs Flamengo           BRAZIL: NBB       Pending  -
-BB Q4 Under 43  Guangdong W vs Shandong W   CHINA: WCBA Wom…  Pending  -
-BB Q4 Under 43  KK Krka Novo mesto vs Cib…  EUROPE: Admiral…  Pending  -
-BB Q4 Under 43  Cedevita Olimpija vs Siro…  EUROPE: Admiral…  Pending  -
-BB Q4 Under 43  Bydgoszcz vs Dziki Warsza…  POLAND: Basket …  Pending  -
-BB Q4 Under 43  Enisey Krasnoyarsk W vs N…  RUSSIA: Premier…  Pending  -
-BB Q4 Under 43  Neftyanik Omsk W vs Ivano…  RUSSIA: Premier…  Pending  -
-BB Q4 Under 43  Spartak Moscow W vs Dynam…  RUSSIA: Premier…  Pending  -
-BB Q4 Under 43  Dynamo Moscow W vs Nadezh…  RUSSIA: Premier…  Pending  -
-BB Q4 Under 43  Samara W vs UMMC Ekaterin…  RUSSIA: Premier…  Pending  -
-BB Q4 Under 43  Inter Basket vs Nitra Blu…  SLOVAKIA: Extra…  Pending  -
-BB Q4 Under 43  Spisski Rytieri vs MBK Ha…  SLOVAKIA: Extra…  Pending  -
-BB Q4 Under 43  Seoul Knights vs Mobis Ph…  SOUTH KOREA: KBL  Pending  -
-BB Q4 Under 43  LG Sakers vs Goyang Sono    SOUTH KOREA: KBL  Pending  -
-BB Q4 Under 43  KB Stars W vs S-Birds W     SOUTH KOREA: WK…  Pending  -
-BB Q4 Under 43  Bristol Flyers vs Sheffie…  UNITED KINGDOM:…  Pending  -
-BB Q4 Under 43  LSU Tigers W vs Alcorn St…  USA: NCAA Women   Pending  -
-BB Q4 Under 43  Ole Miss W vs Miss. Valle…  USA: NCAA Women   Pending  -
+Market / Side  Match                       League            Result   Score  Flag
+---------------------------------------------------------------------------------
+Over 2.5       Everton vs Man City         Premier League    Pending  -
+Over 2.5       City Club vs Dhaka Wander…  BANGLADESH: Fed…  Pending  -
+BTTS Yes       Barnsley vs Burton          Football League…  Pending  -
+BTTS No        MO Constantine vs Djijel    ALGERIA: Ligue 2  Pending  -
+Home Win       ASM Oran vs Tlemcen         ALGERIA: Ligue 2  Pending  -
+Home Win       Al Nasr vs Al Samail        OMAN: Professio…  Pending  -
+Home to Score  Hull vs Leeds               Premier League    Pending  -
+Home to Score  Wrexham vs Blackburn        Football League…  Pending  -
+Home to Score  Middlesbrough vs Bolton     Football League…  Pending  -
+Home to Score  West Brom vs Preston        Football League…  Pending  -
+Home to Score  Wealdstone vs Eastleigh     National League   Pending  -
+Home to Score  Cliftonville vs Dungannon…  Northern Irish …  Pending  -
+Home to Score  MO Bejaia vs Telaghema      ALGERIA: Ligue 2  Pending  -
+Home to Score  Arnett Gardens vs Cavalier  JAMAICA: Premie…  Pending  -
+Home to Score  Cliftonville vs Dungannon   NORTHERN IRELAN…  Pending  -
+Home to Score  FC Porto vs Nacional        PORTUGAL: Liga …  Pending  -
+Home to Score  Hottain vs Mudhar Club      SAUDI ARABIA: D…  Pending  -
+Home to Score  Al Ain vs Ajman             UNITED ARAB EMI…  Pending  -
+Away to Score  Everton vs Man City         Premier League    Pending  -
+Away to Score  AFC W'bledon vs Luton       Football League…  Pending  -
+Away to Score  AFC Wimbledon vs Luton      ENGLAND: League…  Pending  -
+Away to Score  SDS vs Wembley Rangers      ENGLAND: Baller…  Pending  -
+Away to Score  Greater Tomorrow vs Fortu…  GAMBIA: GFA Lea…  Pending  -
+Away to Score  Garhwal United W vs Gokul…  INDIA: IWL Women  Pending  -
+Away to Score  Blue Star vs UP Country L…  SRI LANKA: Supe…  Pending  -
+Away to Score  Hottain vs Mudhar Club      SAUDI ARABIA: D…  Pending  -
+Away to Score  Al Kawkab vs Jerash         SAUDI ARABIA: D…  Pending  -
+Away to Score  United FC vs Khorfakkan     UNITED ARAB EMI…  Pending  -
 
 ⚠ = league keeps failing (auto-blocked on that market)
 
 ═══════════════════════════
-⚽️ OVER / UNDER 2.5  (3)
+⚽️ OVER / UNDER 2.5  (21)
 ═══════════════════════════
-── ⬆️ OVER 2.5  (3) ──
-━━━ 🟢 HIGH CONFIDENCE  (3) ━━━
-#  Match                   League                Conf   Tier
-------------------------------------------------------------
-1  Wembley Rangers vs NDL  ENGLAND: Baller Lea…  96.9%  ✅
-2  Brentwood T vs Aveley   Ryman Premier         86.1%  ✅⚠
-3  Brentwood vs Aveley     ENGLAND: Isthmian L…  86.0%  ✅⚠
+── ⬆️ OVER 2.5  (21) ──
+━━━ 🟢 HIGH CONFIDENCE  (21) ━━━
+#   Match                       Date        League              Conf   Tier
+---------------------------------------------------------------------------
+1   Fraserburgh vs Inverurie …  2027-01-09  Scottish Highland…  94.1%  ✅
+2   Somerset vs Devonshire Co…  2027-01-03  BERMUDA: Premier …  88.9%  ✅
+3   Darlington vs Telford       2027-01-09  Football Conferen…  88.6%  ✅
+4   Harrogate vs Carlisle       2027-01-09  National League     86.5%  ✅
+5   Scunthorpe vs Forest Green  2027-01-05  National League     86.3%  ✅
+6   Halifax vs Carlisle         2027-01-05  National League     85.6%  ✅
+7   FC Porto vs Benfica         2027-01-05  PORTUGAL: League …  83.4%  ✅
+8   FC Porto vs Benfica         2027-01-06  PORTUGAL: League …  83.4%  ✅
+9   Scunthorpe vs Tamworth      2027-01-09  National League     82.4%  ✅
+10  Cumnock vs Kilwinning Rang  2027-01-09  Scottish Lowland …  78.7%  ✅
+11  Warrington vs Leek          2027-01-02  Unibond Premier     78.2%  ✅
+12  City Club vs Dhaka Wander…  2026-12-29  BANGLADESH: Feder…  76.9%  ✅
+13  Loughgall vs Queens Univ.   2027-01-01  NORTHERN IRELAND:…  76.2%  ✅
+14  Afragolese vs Gelbison      2027-01-06  ITALY: Serie D - …  74.8%  ✅
+15  Woking vs Scunthorpe        2027-01-02  National League     73.1%  ✅
+16  Partick vs Livingston       2027-01-09  Scottish Champion…  71.1%  ✅⚠
+17  Spartans vs Forfar          2027-01-09  Scottish League T…  69.9%  ✅
+18  Everton vs Man City         2026-12-29  Premier League      62.2%  ✅
+19  Everton vs Manchester City  2026-12-29  ENGLAND: Premier …  62.0%  ✅
+20  Everton vs Manchester City  2026-12-30  ENGLAND: Premier …  62.0%  ✅
+21  Chelsea vs Man Utd          2027-01-10  English FA Cup      61.4%  ✅
 
 ═══════════════════════════
-🎯 BTTS (YES / NO)  (1)
+🎯 BTTS (YES / NO)  (40)
 ═══════════════════════════
-── ✅ BTTS YES  (1) ──
-━━━ 🟢 HIGH CONFIDENCE  (1) ━━━
-#  Match                   League                Conf   Tier
-------------------------------------------------------------
-1  Wembley Rangers vs NDL  ENGLAND: Baller Lea…  93.8%  🔥
+── ✅ BTTS YES  (7) ──
+━━━ 🟢 HIGH CONFIDENCE  (7) ━━━
+#  Match                       Date        League              Conf   Tier
+--------------------------------------------------------------------------
+1  Pollok vs Cumbernauld C     2027-01-09  Scottish Lowland …  85.2%  ✅
+2  Barnsley vs Burton          2026-12-29  Football League O…  82.2%  ✅
+3  North District vs Eastern…  2027-01-01  HONG KONG: Premie…  76.6%  ✅
+4  Panthere vs Aigle Royal     2027-01-03  CAMEROON: Elite O…  76.2%  🔥
+5  Warrington vs Leek          2027-01-02  Unibond Premier     74.7%  🔥
+6  Ispe FC vs Ayeyawady        2027-01-04  MYANMAR: M League   74.4%  ✅
+7  Fiorentina U20 vs Torino …  2027-01-03  ITALY: Primavera 1  72.0%  ✅
+
+── 🚫 BTTS NO  (33) ──
+━━━ 🟢 HIGH CONFIDENCE  (33) ━━━
+#   Match                       Date        League              Conf   Tier
+---------------------------------------------------------------------------
+1   Star Sport Academy vs Bha…  2027-01-02  SIERRA LEONE: Pre…  84.5%  ✅
+2   Ebiemo FC vs Sefwi All St…  2027-01-02  GHANA: Division O…  81.9%  🔥
+3   Biskra vs Olympique Akbou   2027-01-02  ALGERIA: Ligue 1    81.8%  ✅
+4   King Faisal vs Nations FC   2027-01-02  GHANA: Division O…  81.2%  🔥
+5   Karela vs Bibiani Gold St…  2027-01-03  GHANA: Premier Le…  80.8%  🔥
+6   NAPSA Stars vs Kansanshi    2027-01-02  ZAMBIA: Super Lea…  80.8%  ✅
+7   Vigor Lamezia vs Nissa      2027-01-06  ITALY: Serie D - …  80.6%  🔥
+8   Entente II vs Tambo         2027-01-05  TOGO: Championnat…  79.5%  🔥
+9   FUS Rabat vs FAR Rabat      2027-01-03  MOROCCO: Botola P…  78.6%  🔥
+10  FUS Rabat vs FAR Rabat      2027-01-04  MOROCCO: Botola P…  78.6%  🔥
+11  Al Majd vs Al Ittihad Mis…  2027-01-02  LIBYA: Premier Le…  78.5%  ✅
+12  Olympique de Safi vs KAC …  2027-01-03  MOROCCO: Botola 2   78.2%  ✅
+13  AS Sobemap vs AS Cotonou    2027-01-05  BENIN: Ligue 1      78.0%  🔥
+14  Rouisset vs Oran            2027-01-02  ALGERIA: Ligue 1    77.6%  ✅
+15  Hawks vs Colley Stars       2027-01-06  GAMBIA: GFA League  77.2%  ✅
+16  MUZA vs Nchanga Rangers     2027-01-02  ZAMBIA: Super Lea…  76.4%  ✅
+17  Medeama vs Hearts of Oak    2027-01-03  GHANA: Premier Le…  75.9%  ✅
+18  Berekum Chelsea vs Hearts…  2027-01-03  GHANA: Premier Le…  75.4%  ✅
+19  Marbelli vs Mancha          2027-01-03  SPAIN: Tercera RF…  75.3%  🔥
+20  Wa Power vs Real Tamale     2027-01-02  GHANA: Division O…  74.6%  ✅
+21  Atlantic vs Bamboutos FC    2027-01-06  CAMEROON: Elite T…  74.4%  🔥
+22  Maleyeit Kafr El Zayiat v…  2026-12-30  EGYPT: Division 2…  74.2%  🔥
+23  MO Constantine vs Djijel    2026-12-29  ALGERIA: Ligue 2    73.8%  ✅
+24  AC Rangers vs Celeste       2026-12-30  DR CONGO: Ligue 1   73.5%  🔥
+25  Skyy vs Rospak              2027-01-02  GHANA: Division O…  73.1%  ✅
+26  Waterloo vs Bai Bureh War…  2027-01-03  SIERRA LEONE: Pre…  73.1%  ✅
+27  Swedru All Blacks vs Holy…  2027-01-03  GHANA: Premier Le…  72.9%  🔥
+28  Bahir Dar Kenema vs St. G…  2027-01-03  ETHIOPIA: Premier…  72.0%  ✅⚠
+29  Etoile Filante vs Binah     2027-01-03  TOGO: Championnat…  71.5%  ✅
+30  Temouchent vs Ben Aknoun    2027-01-03  ALGERIA: Ligue 1    71.3%  ✅
+31  Karela vs Samartex          2027-01-03  GHANA: Premier Le…  71.1%  ✅
+32  Samartex vs Heart of Lions  2027-01-03  GHANA: Premier Le…  71.1%  🔥
+33  Welwalo Adigrat vs Ethiop…  2027-01-02  ETHIOPIA: Premier…  70.4%  ✅⚠
 
 ═══════════════════════════
-🏠 HOME WIN  (4)
+🏠 HOME WIN  (57)
 ═══════════════════════════
-━━━ 🟢 HIGH CONFIDENCE  (4) ━━━
-#  Match                     League                Conf   Tier
---------------------------------------------------------------
-1  Worthing vs Aldershot     National League       90.3%  ✅
-2  Stade Malien vs AS Kayes  MALI: Premiere Divi…  89.7%  ✅
-3  Chesham vs Slough         Football Conference…  89.5%  ✅
-4  Halifax vs Scunthorpe     National League       88.7%  ✅
+━━━ 🟢 HIGH CONFIDENCE  (57) ━━━
+#   Match                       Date        League              Conf   Tier
+---------------------------------------------------------------------------
+1   Dunfermline vs Queen's Pa…  2027-01-09  Scottish Champion…  94.8%  ✅
+2   Rangers vs Dundee           2026-12-30  Scottish Premier    94.8%  🔥
+3   Celtic II vs Newton S       2027-01-09  Scottish Lowland …  93.9%  ✅
+4   Lentigione vs Pro Sesto     2027-01-06  ITALY: Serie D - …  93.0%  ✅
+5   Ravenna vs Reggiana         2027-01-03  ITALY: Serie C - …  93.0%  ✅
+6   Edusport Acad vs Dalbeatt…  2027-01-09  Scottish Lowland …  92.9%  ✅
+7   The New Saints vs Holywel…  2026-12-31  Welsh Premier       92.9%  ✅
+8   Ebbsfleet vs Hampton & R    2027-01-09  Football Conferen…  92.8%  ✅
+9   Bnei Yehuda vs H. Akko      2027-01-01  ISRAEL: Leumit Le…  92.4%  ✅
+10  CRB U20 vs Portuguesa San…  2027-01-05  BRAZIL: Copinha     91.8%  ✅
+11  MS Tira vs M. Kiryat Ata-…  2027-01-01  ISRAEL: Liga Alef…  91.8%  ✅
+12  Mintack vs Kumba            2027-01-06  CAMEROON: Elite T…  91.8%  ✅
+13  Spezia vs Grosseto          2027-01-02  ITALY: Serie C - …  91.7%  ✅
+14  Siena vs Scandicci          2027-01-06  ITALY: Serie D - …  91.3%  ✅
+15  Teramo vs Maceratese        2027-01-06  ITALY: Serie D - …  91.3%  ✅
+16  Al Anwar vs Al Bukiryah     2027-01-05  SAUDI ARABIA: Div…  90.7%  ✅
+17  Al Nasr vs Al Samail        2026-12-29  OMAN: Professiona…  90.7%  ✅
+18  Ibis Sport Club vs Maguary  2027-01-04  BRAZIL: Pernambuc…  90.7%  ✅
+19  ZESCO vs Nkwazi             2027-01-03  ZAMBIA: Super Lea…  90.6%  ✅
+20  TNS vs Holywell             2026-12-31  WALES: Cymru Prem…  90.4%  ✅
+21  AEK Athens vs Atromitos     2027-01-09  Greek Super League  90.3%  ✅
+22  Dungannon Sw vs Limavady …  2027-01-02  Northern Irish Pr…  90.2%  ✅
+23  Monastir vs Sarrabus Ogli…  2027-01-03  GHANA: Premier Le…  90.2%  ✅
+24  Brighton vs Man Utd         2027-01-02  Premier League      90.1%  ✅
+25  Horriya vs Al Jaish         2027-01-01  SYRIA: Premier Le…  89.9%  ✅
+26  Linlithgow Rose vs E Stir…  2027-01-09  Scottish Lowland …  89.1%  ✅
+27  Castellon vs Cadiz          2027-01-10  Spanish Segunda     89.0%  ✅
+28  VC Warriors vs Mighty Roy…  2027-01-02  GHANA: Division O…  89.0%  ✅
+29  Cambridge Utd vs Mansfield  2027-01-02  ENGLAND: League O…  88.9%  ✅
+30  E Frankfurt vs Schalke      2027-01-09  German Bundesliga   88.9%  ✅
+31  Motril vs Huetor Vega       2027-01-03  SPAIN: Tercera RF…  88.8%  ✅
+32  Selangor vs Kelantan Red …  2027-01-02  MALAYSIA: Super L…  88.8%  ✅
+33  Brighton vs Manchester Utd  2027-01-02  ENGLAND: Premier …  88.7%  ✅
+34  Dungannon vs Limavady       2027-01-02  NORTHERN IRELAND:…  88.7%  ✅
+35  Tonbridge vs Maidenhead     2027-01-09  Football Conferen…  88.7%  ✅
+36  Pure Swansea vs Afan Lido   2027-01-02  WALES: Cymru South  88.3%  ✅
+37  Al Jazira vs Bani Yas       2026-12-30  UNITED ARAB EMIRA…  88.2%  ✅
+38  Tranmere vs Swindon         2027-01-09  Football League T…  88.2%  ✅
+39  Larne vs Ballymena          2027-01-02  Northern Irish Pr…  88.0%  ✅
+40  ASM Oran vs Tlemcen         2026-12-29  ALGERIA: Ligue 2    87.8%  🔥
+41  Hapoel Karmiel vs Araba     2027-01-01  ISRAEL: Liga Alef…  87.4%  ✅
+42  Esperance Tunis vs CA Biz…  2027-01-02  TUNISIA: Ligue Pr…  87.2%  ✅
+43  Leo Victor vs Flora         2027-01-05  SURINAME: SML       87.0%  🔥
+44  Mohammedan vs Brothers U.   2027-01-01  BANGLADESH: BFL     85.6%  ✅
+45  Leeds vs Everton            2027-01-02  ENGLAND: Premier …  85.3%  ✅
+46  Inverness CT vs Raith       2027-01-09  Scottish Champion…  84.9%  ✅
+47  Leeds vs Everton            2027-01-01  Premier League      84.8%  ✅
+48  AS Roma U20 vs Cagliari U…  2027-01-03  ITALY: Primavera 1  84.7%  ✅⚠
+49  Milazzo vs Castrumfavara    2027-01-06  ITALY: Serie D - …  84.5%  ✅
+50  Dormaa vs KAC Soccer        2027-01-02  GHANA: Division O…  83.1%  ✅
+51  CR Belouizdad vs Constant…  2026-12-30  ALGERIA: Ligue 1    82.9%  ✅
+52  Kabylie vs Constantine      2027-01-04  ALGERIA: Ligue 1    82.9%  ✅
+53  Nof Hagalil vs Ironi Nesh…  2027-01-01  ISRAEL: Liga Alef…  82.8%  ✅
+54  Waterhouse vs Chapelton     2026-12-31  JAMAICA: Premier …  81.3%  ✅
+55  Bangor 1876 vs Denbigh      2027-01-02  WALES: Cymru North  80.5%  ✅
+56  Melilla vs Torredonjimeno   2027-01-04  SPAIN: Tercera RF…  79.4%  ✅
+57  UD Samano vs Escobedo       2027-01-03  SPAIN: Tercera RF…  77.3%  ✅
 
 ═══════════════════════════
-🎯 OVER 0.5 TEAM GOAL  (45)
+🎯 OVER 0.5 TEAM GOAL  (429)
 ═══════════════════════════
-── 🏠 HOME TO SCORE  (24) ──
-━━━ 🟢 HIGH CONFIDENCE  (22) ━━━
-#   Match                             League                Conf   Tier
------------------------------------------------------------------------
-1   Wembley Rangers vs NDL            ENGLAND: Baller Lea…  96.5%  ✅
-2   Uxbridge vs Chertsey              ENGLAND: Southern L…  93.9%  🔥
-3   Halifax vs Scunthorpe             National League       93.2%  ✅
-4   Montego Bay vs Racing United      JAMAICA: Premier Le…  92.9%  ✅
-5   Chichester C vs Gosport Bor       Southern League Pre…  91.7%  ✅
-6   Chichester vs Gosport             ENGLAND: Southern L…  91.7%  ✅
-7   Dartford vs Dulwich Hamlet        ENGLAND: Isthmian L…  91.7%  ✅
-8   Nasarawa vs Abia Warriors         NIGERIA: NPFL         91.6%  ✅
-9   Dartford vs Dulwich H             Ryman Premier         91.3%  ✅
-10  Morecambe vs Marine               Football Conference…  90.8%  ✅
-11  Chesham vs Slough                 Football Conference…  88.8%  ✅
-12  Billericay vs Chelmsford          Football Conference…  88.1%  ✅
-13  Carlisle vs Hartlepool            National League       84.1%  ✅
-14  Wingate & F vs St Albans          Ryman Premier         83.1%  ✅
-15  Wingate & Finchley vs St. Albans  ENGLAND: Isthmian L…  82.8%  ✅
-16  Buxton vs Radcliffe               ENGLAND: National L…  82.4%  ✅
-17  Buxton vs Radcliffe Boro          Football Conference…  82.4%  ✅
-18  Porto vs Nacional                 Portuguese Liga       82.3%  ✅
-19  Borneo vs Madura United           INDONESIA: Super Le…  81.2%  ✅
-20  Merthyr vs Brackley               Football Conference…  80.0%  ✅
-21  Merthyr Town vs Brackley Town     ENGLAND: National L…  79.8%  ✅
-22  Mount Pleasant vs Dunbeholden     JAMAICA: Premier Le…  78.3%  ✅
+── 🏠 HOME TO SCORE  (271) ──
+━━━ 🟢 HIGH CONFIDENCE  (223) ━━━
+#    Match                       Date        League              Conf   Tier
+----------------------------------------------------------------------------
+1    CRB U20 vs Portuguesa San…  2027-01-05  BRAZIL: Copinha     97.0%  ✅
+2    Edusport Acad vs Dalbeatt…  2027-01-09  Scottish Lowland …  97.0%  ✅
+3    Kilwinning Rang vs Troon    2027-01-02  Scottish Lowland …  97.0%  ✅
+4    Remo U20 vs Agua Santa U20  2027-01-04  BRAZIL: Copinha     97.0%  ✅
+5    Selangor vs Kelantan Red …  2027-01-02  MALAYSIA: Super L…  97.0%  ✅
+6    Kilwinning Rangers vs Tro…  2027-01-02  SCOTLAND: Lowland…  96.7%  ✅
+7    Porto Vitoria U20 vs Sant…  2027-01-06  BRAZIL: Copinha     96.7%  ✅
+8    Nautico U20 vs Ituano U20   2027-01-03  BRAZIL: Copinha     96.2%  ✅
+9    Nautico U20 vs Ituano U20   2027-01-04  BRAZIL: Copinha     96.2%  ✅
+10   Spezia vs Grosseto          2027-01-02  ITALY: Serie C - …  96.1%  ✅
+11   Fraserburgh vs Inverurie …  2027-01-09  Scottish Highland…  96.0%  ✅
+12   AS Roma U20 vs Cagliari U…  2027-01-03  ITALY: Primavera 1  95.1%  ✅
+13   FC Groningen vs Go A Eagl…  2027-01-10  Netherlands League  94.7%  ✅
+14   Cardiff Draconians vs Cae…  2027-01-02  WALES: Cymru South  94.6%  ✅
+15   Eastbourne Boro vs Lewes    2027-01-02  ENGLAND: Isthmian…  94.4%  ✅
+16   Eastbourne vs Lewes         2027-01-02  Ryman Premier       94.3%  ✅
+17   Penybont vs Cambrian Unit…  2027-01-01  Welsh Premier       94.2%  ✅
+18   Nof Hagalil vs Ironi Nesh…  2027-01-01  ISRAEL: Liga Alef…  94.1%  ✅
+19   Arsenal vs Ipswich          2027-01-02  Premier League      94.0%  ✅
+20   MS Tira vs M. Kiryat Ata-…  2027-01-01  ISRAEL: Liga Alef…  94.0%  ✅
+21   Huntly vs Buckie Thistle    2027-01-09  Scottish Highland…  93.7%  ✅
+22   Rangers vs Dundee           2026-12-30  Scottish Premier    93.7%  ✅
+23   E Frankfurt vs Schalke      2027-01-09  German Bundesliga   93.5%  ✅
+24   Stockport County vs Burton  2027-01-02  ENGLAND: League O…  93.5%  ✅
+25   Visakha vs Boeung Ket       2027-01-03  CAMBODIA: CPL       93.5%  ✅
+26   Mintack vs Kumba            2027-01-06  CAMEROON: Elite T…  93.4%  ✅
+27   Dungannon vs Limavady       2027-01-02  NORTHERN IRELAND:…  93.1%  ✅
+28   Hartlepool vs Fylde         2027-01-09  National League     93.1%  ✅
+29   Hitchin vs Bishop's Stort…  2027-01-02  ENGLAND: Southern…  93.1%  ✅
+30   Ironi Beit Shemesh vs H. …  2026-12-31  ISRAEL: Liga Alef…  93.1%  ✅
+31   Wealdstone vs Aldershot     2027-01-02  National League     92.9%  ✅
+32   Dunfermline vs Queen's Pa…  2027-01-09  Scottish Champion…  92.8%  ✅
+33   Celtic vs Dundee            2027-01-09  Scottish Premier    92.6%  ✅
+34   Taunton Town vs Yate        2027-01-02  Southern League P…  92.3%  ✅
+35   Siena vs Scandicci          2027-01-06  ITALY: Serie D - …  92.2%  ✅
+36   Brora Rangers vs Strathsp…  2027-01-09  Scottish Highland…  92.1%  ✅
+37   Morecambe vs Hebburn Town   2027-01-02  Football Conferen…  92.1%  ✅
+38   Al Wasl vs Al Nasr          2027-01-02  UNITED ARAB EMIRA…  91.9%  ✅
+39   Johnstone Burgh vs Beith …  2027-01-09  Scottish Lowland …  91.9%  ✅
+40   Atletico-MG U20 vs Ponte …  2027-01-03  BRAZIL: Copinha     91.6%  ✅
+41   Pollok vs Cumbernauld C     2027-01-09  Scottish Lowland …  91.5%  ✅
+42   Solihull M vs Wealdstone    2027-01-09  National League     91.5%  ✅
+43   Billericay vs Folkestone    2027-01-02  Football Conferen…  91.4%  ✅
+44   Pontardawe vs Llanelli      2027-01-02  WALES: Cymru South  91.4%  ✅
+45   Carlisle vs Solihull Moors  2027-01-02  ENGLAND: National…  91.3%  ✅
+46   Taunton vs Yate Town        2027-01-02  ENGLAND: Southern…  91.3%  ✅
+47   Chelmsford vs Chesham       2027-01-09  Football Conferen…  91.1%  ✅
+48   Dungannon Sw vs Limavady …  2027-01-02  Northern Irish Pr…  91.1%  ✅
+49   Al Zulfi vs Al Jeel         2027-01-05  SAUDI ARABIA: Div…  90.9%  ✅
+50   Luton vs Sheff Wed          2027-01-09  Football League O…  90.9%  ✅
+51   Annagh vs Dundela           2027-01-02  NORTHERN IRELAND:…  90.8%  ✅
+52   Bala vs Porthmadog          2027-01-02  WALES: Cymru North  90.8%  ✅
+53   Real Madrid vs Levante      2027-01-09  Spanish La Liga     90.7%  ✅
+54   Bnei Yehuda vs H. Akko      2027-01-01  ISRAEL: Leumit Le…  90.6%  ✅
+55   Pontypridd vs Treowen       2027-01-02  WALES: Cymru South  90.6%  ✅
+56   Bracknell vs Basingstoke    2027-01-02  Southern League P…  90.5%  ✅
+57   Merthyr Town vs Harborough  2027-01-02  ENGLAND: National…  90.5%  ✅
+58   B Dortmund vs Mainz         2027-01-08  German Bundesliga   90.2%  ✅
+59   Den Haag vs Telstar         2027-01-10  Netherlands League  90.2%  ✅
+60   Halifax vs Carlisle         2027-01-05  National League     90.1%  ✅
+61   Hapoel Mahane Yehuda vs T…  2027-01-02  ISRAEL: Liga Alef…  90.1%  ✅
+62   Woking vs Scunthorpe        2027-01-02  National League     90.1%  ✅
+63   Merthyr vs Harborough T     2027-01-02  Football Conferen…  90.0%  ✅
+64   Panthere vs Aigle Royal     2027-01-03  CAMEROON: Elite O…  90.0%  ✅
+65   Sankara Nationals vs Kali…  2027-01-02  GHANA: Division O…  90.0%  ✅
+66   Braga vs Porto              2027-01-10  Portuguese Liga     89.9%  ✅
+67   Lazio vs Inter              2027-01-06  Italian Serie A     89.9%  ✅
+68   Lochee Utd vs HOB Hawthorn  2027-01-09  Scottish Lowland …  89.9%  ✅
+69   Nsuopun Fidelity vs Pac A…  2027-01-01  GHANA: Division O…  89.8%  ✅
+70   Wealdstone vs Eastleigh     2026-12-29  National League     89.7%  ✅
+71   Bromsgrove vs Worcester     2027-01-02  ENGLAND: Southern…  89.4%  ✅
+72   CD Extremadura vs UD Oure…  2027-01-03  SPAIN: Primera RF…  89.4%  ✅
+73   Wrexham vs Blackburn        2026-12-29  Football League C…  89.2%  ✅
+74   JKT Tanzania vs Mashujaa    2026-12-31  TANZANIA: Ligi Ku…  89.0%  ✅
+75   Real Madrid vs Getafe       2027-01-03  Spanish La Liga     89.0%  ✅
+76   Cordoba vs FC Andorra       2027-01-03  Spanish Segunda     88.9%  ✅
+77   VC Warriors vs Mighty Roy…  2027-01-02  GHANA: Division O…  88.8%  ✅
+78   Vila Nova FC U20 vs Sao J…  2027-01-04  BRAZIL: Copinha     88.7%  ✅
+79   Havant & W vs Chichester    2027-01-02  ENGLAND: Southern…  88.6%  ✅
+80   AEK Athens vs Atromitos     2027-01-09  Greek Super League  88.4%  ✅
+81   Inter U23 vs Catania        2027-01-03  ITALY: Serie C - …  88.4%  ✅
+82   Redcar Athletic vs Stockt…  2027-01-02  ENGLAND: NPL Prem…  88.4%  ✅
+83   North District vs Eastern…  2027-01-01  HONG KONG: Premie…  88.2%  ✅
+84   Al Qalah vs Baish           2027-01-01  SAUDI ARABIA: Div…  88.1%  ✅
+85   Lecce U20 vs Empoli U20     2027-01-02  ITALY: Primavera 1  88.1%  ✅
+86   Redcar Athletic vs Stockt…  2027-01-02  Unibond Premier     88.1%  ✅
+87   Larne vs Ballymena          2027-01-02  Northern Irish Pr…  88.0%  ✅
+88   Trethomas Bluebirds vs Ne…  2027-01-02  WALES: Cymru South  88.0%  ✅
+89   Glentoran vs Cliftonville   2027-01-02  Northern Irish Pr…  87.9%  ✅
+90   Kahrabaa Ismailia vs Al S…  2026-12-30  EGYPT: Division 2…  87.9%  ✅
+91   Devonshire Colts vs PHC Z…  2027-01-03  BERMUDA: Premier …  87.8%  ✅
+92   Havant & W vs Chichester C  2027-01-02  Southern League P…  87.8%  ✅
+93   Savoia vs Picerno           2027-01-02  ITALY: Serie C - …  87.8%  ✅
+94   Star City vs Sabah          2027-01-04  MALAYSIA: Super L…  87.8%  ✅
+95   Monastir vs Sarrabus Ogli…  2027-01-06  ITALY: Serie D - …  87.6%  ✅
+96   Tonbridge vs Maidenhead     2027-01-09  Football Conferen…  87.6%  ✅
+97   Hamilton vs Queen of Sth    2027-01-09  Scottish League O…  87.5%  ✅
+98   Bury vs Ashton Utd          2027-01-09  Unibond Premier     87.4%  ✅
+99   Fluminense Piaui U20 vs V…  2027-01-06  BRAZIL: Copinha     87.4%  ✅
+100  Nagaland United vs Rajast…  2027-01-04  INDIA: IFL          87.4%  ✅
+101  Al Ain vs Ajman             2026-12-29  UNITED ARAB EMIRA…  87.3%  ✅
+102  M. Netanya vs Hap Ramat G…  2027-01-02  Israeli League      87.1%  ✅
+103  Norwich vs Lincoln          2027-01-01  Football League C…  87.1%  ✅
+104  Sholing vs Gloucester       2027-01-09  Southern League P…  87.1%  ✅
+105  Uniao Carmolandense U20 v…  2027-01-05  BRAZIL: Copinha     87.1%  ✅
+106  Uniao Carmolandense U20 v…  2027-01-06  BRAZIL: Copinha     87.1%  ✅
+107  Harrogate vs Carlisle       2027-01-09  National League     87.0%  ✅
+108  Southend vs Worthing        2027-01-09  National League     87.0%  ✅
+109  Buriram vs Prachuap         2027-01-06  THAILAND: Thai Le…  86.9%  ✅
+110  CR Belouizdad vs Constant…  2026-12-30  ALGERIA: Ligue 1    86.7%  ✅
+111  Certosa V. Campagnano vs …  2027-01-06  ITALY: Serie D - …  86.5%  ✅
+112  Cumnock vs Kilwinning Rang  2027-01-09  Scottish Lowland …  86.5%  ✅
+113  Iraklis vs Volos NFC        2027-01-09  Greek Super League  86.5%  ✅
+114  Aveley vs Stanway           2027-01-02  Ryman Premier       86.3%  ✅
+115  Cleethorpes T vs Gainsbor…  2027-01-02  Unibond Premier     86.3%  ✅
+116  Lentigione vs Pro Sesto     2027-01-06  ITALY: Serie D - …  86.2%  ✅
+117  Malaga B vs UD San Pedro    2027-01-03  SPAIN: Tercera RF…  86.2%  ✅
+118  Stirling vs Dumbarton       2027-01-02  Scottish League T…  86.2%  ✅
+119  Wellington Phoenix vs New…  2027-01-02  AUSTRALIA: A-Leag…  86.2%  ✅
+120  Ebusua vs New Edubiase      2027-01-02  GHANA: Division O…  86.1%  ✅
+121  Fiorentina U20 vs Torino …  2027-01-03  ITALY: Primavera 1  85.9%  ✅
+122  Warrington vs Leek          2027-01-02  Unibond Premier     85.9%  ✅
+123  Frosinone vs Bologna        2027-01-06  Italian Serie A     85.8%  ✅
+124  Pure Swansea vs Afan Lido   2027-01-02  WALES: Cymru South  85.8%  ✅
+125  Cleethorpes vs Gainsborou…  2027-01-02  ENGLAND: NPL Prem…  85.6%  ✅
+126  Cliftonville vs Dungannon   2026-12-29  NORTHERN IRELAND:…  85.6%  ✅
+127  Torquay vs Farnborough      2027-01-02  Football Conferen…  85.6%  ✅
+128  Monaco vs Nice              2027-01-02  French Ligue 1      85.5%  ✅
+129  Tranmere vs Swindon         2027-01-09  Football League T…  85.5%  ✅
+130  Barra FC U20 vs Vasco U20   2027-01-06  BRAZIL: Copinha     85.2%  ✅
+131  Brentford vs C Palace       2027-01-02  Premier League      85.2%  ✅
+132  Inter vs Sassuolo           2027-01-03  Italian Serie A     85.0%  ✅
+133  Kilmarnock vs St Mirren     2027-01-09  Scottish Premier    85.0%  ✅
+134  Leeds vs Everton            2027-01-02  ENGLAND: Premier …  85.0%  ✅
+135  Brentford vs Crystal Pala…  2027-01-02  ENGLAND: Premier …  84.9%  ✅
+136  Castellon vs Cadiz          2027-01-10  Spanish Segunda     84.9%  ✅
+137  Damac vs Al Saqer           2027-01-06  SAUDI ARABIA: Div…  84.9%  ✅
+138  Wellington vs Newcastle J…  2027-01-02  Australian A-Leag…  84.9%  ✅
+139  Glentoran vs Ballymena      2027-01-05  Northern Irish Pr…  84.6%  ✅
+140  Retro vs Academica Vitoria  2027-01-03  BRAZIL: Pernambuc…  84.6%  ✅
+141  Retro vs Academica Vitoria  2027-01-04  BRAZIL: Pernambuc…  84.6%  ✅
+142  Shabab Al Ahli Dubai vs I…  2026-12-30  UNITED ARAB EMIRA…  84.6%  ✅
+143  Al Shoalah vs Al Entesar    2027-01-01  SAUDI ARABIA: Div…  84.4%  ✅
+144  Cleethorpes T vs Quorn      2027-01-05  Unibond Premier     84.4%  ✅
+145  Ispe FC vs Ayeyawady        2027-01-04  MYANMAR: M League   84.3%  ✅
+146  Wrexham vs Bolton           2027-01-01  Football League C…  84.3%  ✅
+147  Albacete vs FC Andorra      2027-01-09  Spanish Segunda     84.1%  ✅
+148  Kabylie vs Constantine      2027-01-04  ALGERIA: Ligue 1    84.1%  ✅
+149  Salford vs Crewe            2027-01-09  Football League T…  84.0%  ✅
+150  Worthing vs Kidderminster   2027-01-02  National League     84.0%  ✅
+151  Olympique Khouribga vs US…  2027-01-02  MOROCCO: Botola 2   83.8%  ✅
+152  Al Qwarah vs Mudhar Club    2027-01-01  SAUDI ARABIA: Div…  83.6%  ✅
+153  Cleethorpes vs Quorn        2027-01-05  ENGLAND: NPL Prem…  83.6%  ✅
+154  Guiseley vs AFC Emley       2027-01-02  Unibond Premier     83.6%  ✅
+155  Cliftonville vs Dungannon…  2026-12-29  Northern Irish Pr…  83.5%  ✅
+156  Ebbsfleet vs Hampton & R    2027-01-09  Football Conferen…  83.5%  ✅
+157  C Palace vs Bournemouth     2026-12-30  Premier League      83.3%  ✅
+158  Stade Renard vs Aigle Mou…  2026-12-30  CAMEROON: Elite O…  83.3%  ✅
+159  Carlisle vs Solihull M      2027-01-02  National League     83.1%  ✅
+160  Ittihad Khemisset vs Jeun…  2027-01-02  MOROCCO: Botola 2   83.1%  ✅
+161  Crystal Palace vs Bournem…  2026-12-30  ENGLAND: Premier …  83.0%  ✅
+162  WS Wanderers vs Macarthur…  2027-01-01  AUSTRALIA: A-Leag…  83.0%  ✅
+163  Warrington vs Redcar Athl…  2027-01-09  Unibond Premier     83.0%  ✅
+164  Atalanta U23 vs Vado        2027-01-03  ITALY: Serie C - …  82.8%  ✅
+165  Cavese vs Bari              2027-01-03  ITALY: Serie C - …  82.8%  ✅
+166  Santarem vs Louletano       2027-01-03  PORTUGAL: Liga 3    82.8%  ✅
+167  Chertsey Town vs Hanworth…  2027-01-02  Southern League P…  82.6%  ✅
+168  Fiorentina vs Lecce         2027-01-10  Italian Serie A     82.6%  ✅
+169  Icasa vs Maranguape         2027-01-03  BRAZIL: Cearense    82.6%  ✅
+170  Icasa vs Maranguape         2027-01-04  BRAZIL: Cearense    82.6%  ✅
+171  Monaco vs Nice              2027-01-03  FRANCE: Ligue 1     82.6%  ✅
+172  Norwich vs Charlton         2026-12-29  Football League C…  82.6%  ✅
+173  Vibonese vs Trapani         2027-01-06  ITALY: Serie D - …  82.6%  ✅
+174  FC Porto vs Nacional        2026-12-29  PORTUGAL: Liga Po…  82.4%  ✅
+175  Montpellier vs Guingamp     2027-01-02  FRANCE: Ligue 2     82.4%  ✅
+176  Buxton vs Darlington        2027-01-02  Football Conferen…  82.1%  ✅
+177  Svay Rieng vs Phnom Penh …  2026-12-30  CAMBODIA: CPL       82.1%  ✅
+178  X-Roads Warriors vs Dandy…  2027-01-03  BERMUDA: Premier …  82.1%  ✅
+179  Middlesbrough vs Bolton     2026-12-29  Football League C…  81.9%  ✅
+180  West Brom vs Stoke          2027-01-01  Football League C…  81.9%  ✅
+181  Airbus UK vs Connah's Q     2026-12-31  Welsh Premier       81.7%  ✅
+182  Airbus vs Connahs Q.        2026-12-31  WALES: Cymru Prem…  81.7%  ✅
+183  Al Kawkab vs Al Qous        2027-01-02  SAUDI ARABIA: Div…  81.7%  ✅
+184  Chertsey vs Hanworth        2027-01-02  ENGLAND: Southern…  81.7%  ✅
+185  Esperance Tunis vs CA Biz…  2027-01-02  TUNISIA: Ligue Pr…  81.5%  ✅
+186  Leiston vs Bury Town        2027-01-02  ENGLAND: Southern…  81.5%  ✅
+187  Bury vs Hyde                2027-01-02  Unibond Premier     81.4%  ✅
+188  Cray W vs Brentwood T       2027-01-09  Ryman Premier       81.4%  ✅
+189  Trastevere Calcio vs Vena…  2027-01-06  ITALY: Serie D - …  81.4%  ✅
+190  Big Bullets vs Ekhaya       2027-01-03  MALAWI: Super Lea…  81.2%  ✅
+191  Maldon & T vs Brentwood T   2027-01-02  Ryman Premier       81.2%  ✅
+192  Shan Utd vs Yangon City     2027-01-02  MYANMAR: M League   81.2%  ✅
+193  Barnet vs Grimsby           2027-01-09  Football League T…  81.0%  ✅
+194  Fortaleza U20 vs Mirassol…  2027-01-03  BRAZIL: Copinha     81.0%  ✅
+195  Fortaleza U20 vs Mirassol…  2027-01-04  BRAZIL: Copinha     81.0%  ✅
+196  Maldon & Tiptree vs Brent…  2027-01-02  ENGLAND: Isthmian…  81.0%  ✅
+197  Hantharwady Utd vs Dagon    2027-01-02  MYANMAR: M League   80.8%  ✅
+198  Kilmarnock vs Falkirk       2026-12-30  Scottish Premier    80.8%  ✅
+199  Leeds vs Manchester City    2027-01-06  ENGLAND: Premier …  80.6%  ✅
+200  FC Cartagena SAD vs Huesca  2027-01-03  SPAIN: Primera RF…  80.4%  ✅
+201  Inter vs Juventus           2027-01-10  Italian Serie A     80.4%  ✅
+202  Taunton Town vs Poole Town  2027-01-09  Southern League P…  80.4%  ✅
+203  Duhok vs Al Kahraba         2026-12-31  IRAQ: Stars League  80.2%  ✅
+204  Southampton vs West Ham     2026-12-30  ENGLAND: Champion…  80.2%  ✅
+205  Hearts vs Kilmarnock        2027-01-02  Scottish Premier    80.0%  ✅
+206  Kahrabaa Ismailia vs Al N…  2027-01-04  EGYPT: Division 2…  80.0%  ✅
+207  Ferroviario vs Floresta EC  2027-01-06  BRAZIL: Cearense    79.8%  ✅
+208  Al Nassr vs Al Hilal        2027-01-01  SAUDI ARABIA: Sau…  79.6%  ✅
+209  Crystal Palace vs Chelsea   2027-01-06  ENGLAND: Premier …  79.6%  ✅
+210  Somerset vs Devonshire Co…  2027-01-03  BERMUDA: Premier …  79.6%  ✅
+211  Shan Utd vs Yangon Utd      2027-01-06  MYANMAR: M League   79.4%  ✅
+212  Fossombrone vs Giulianova   2027-01-06  ITALY: Serie D - …  79.2%  ✅
+213  Milazzo vs Castrumfavara    2027-01-06  ITALY: Serie D - …  79.2%  ✅
+214  Petrolina vs Santa Cruz     2027-01-03  BRAZIL: Pernambuc…  79.2%  ✅
+215  Sagaing Utd vs Yangon Utd   2027-01-01  MYANMAR: M League   79.2%  ✅
+216  C Palace vs Chelsea         2027-01-06  Premier League      78.8%  ✅
+217  M. Ironi Kiryat Malachi v…  2027-01-02  ISRAEL: Liga Alef…  78.8%  ✅
+218  Cumnock vs Auchinleck       2027-01-02  Scottish Lowland …  78.6%  ✅
+219  Aris vs Krasava             2027-01-04  CYPRUS: Cyprus Le…  78.3%  ✅
+220  Bologna vs Genoa            2027-01-09  Italian Serie A     78.3%  ✅
+221  Al Ettifaq vs Al Fayha      2026-12-31  SAUDI ARABIA: Sau…  78.1%  ✅
+222  Radcliffe Boro vs Southpo…  2027-01-09  Football Conferen…  78.1%  ✅
+223  St Johnstone vs Falkirk     2027-01-09  Scottish Premier    78.1%  ✅
 
-━━━ 🟡 MEDIUM CONFIDENCE  (2) ━━━
-#  Match                  League                Conf   Tier
------------------------------------------------------------
-1  Katsina Utd vs Bendel  NIGERIA: NPFL         77.9%  ✅
-2  Hednesford vs Chorley  Football Conference…  76.3%  ✅
+━━━ 🟡 MEDIUM CONFIDENCE  (45) ━━━
+#   Match                       Date        League              Conf   Tier
+---------------------------------------------------------------------------
+1   Torino vs Venezia           2027-01-02  Italian Serie A     77.9%  ✅
+2   Budoni vs Sarnese           2027-01-06  ITALY: Serie D - …  77.7%  ✅
+3   Cumnock Juniors vs Auchin…  2027-01-02  SCOTLAND: Lowland…  77.7%  ✅
+4   Derthona FbC vs Celle Var…  2027-01-06  ITALY: Serie D - …  77.5%  ✅
+5   North Esporte Clube vs URT  2027-01-03  BRAZIL: Mineiro     77.5%  ✅
+6   North Esporte Clube vs URT  2027-01-04  BRAZIL: Mineiro     77.5%  ✅
+7   Svay Rieng vs Dangkor       2027-01-03  CAMBODIA: CPL       77.5%  ✅
+8   Ternana vs Prato            2027-01-06  ITALY: Serie D - …  77.2%  ✅
+9   Arnett Gardens vs Cavalier  2026-12-29  JAMAICA: Premier …  77.0%  ✅
+10  EC Sao Jose U20 vs Avai U…  2027-01-06  BRAZIL: Copinha     77.0%  ✅
+11  Fiorentina vs Lazio         2027-01-02  Italian Serie A     77.0%  ✅
+12  Queen of South vs Alloa     2027-01-02  SCOTLAND: League …  77.0%  ✅
+13  Queen of Sth vs Alloa       2027-01-02  Scottish League O…  77.0%  ✅
+14  Al Shabab vs Al Nasr        2027-01-03  OMAN: Professiona…  76.8%  ✅
+15  MO Bejaia vs Telaghema      2026-12-29  ALGERIA: Ligue 2    76.5%  ✅
+16  Bury vs Guiseley            2027-01-05  Unibond Premier     76.3%  ✅
+17  Harborough T vs South Shi…  2027-01-09  Football Conferen…  76.3%  ✅
+18  Al Naser vs Al Salmiya      2027-01-03  KUWAIT: Premier L…  76.1%  ✅
+19  Dunbeholden vs Montego Bay  2026-12-30  JAMAICA: Premier …  76.1%  ✅
+20  Dunbeholden vs Montego Bay  2026-12-31  JAMAICA: Premier …  76.1%  ✅
+21  Eastleigh vs Forest Green   2027-01-09  National League     76.1%  ✅
+22  West Brom vs Preston        2026-12-29  Football League C…  76.1%  ✅
+23  Lusitania FC vs Leiria      2026-12-30  PORTUGAL: Liga Po…  75.8%  ✅
+24  Lusitania FC vs Leiria      2026-12-31  PORTUGAL: Liga Po…  75.8%  ✅
+25  Halaba Ketema vs Hawassa    2027-01-01  ETHIOPIA: Premier…  75.3%  ✅
+26  Alvechurch vs Rushall       2027-01-02  ENGLAND: Southern…  74.8%  ✅
+27  Middlesbrough vs Preston    2027-01-01  Football League C…  74.8%  ✅
+28  Hottain vs Mudhar Club      2026-12-29  SAUDI ARABIA: Div…  74.6%  ✅
+29  Hassania Agadir vs Amal T…  2027-01-02  MOROCCO: Botola P…  74.1%  ✅
+30  Masters FC vs Moyale Barr…  2027-01-03  MALAWI: Super Lea…  74.1%  ✅
+31  Hull vs Leeds               2026-12-29  Premier League      73.8%  ✅
+32  Melbourne Vic vs Perth Gl…  2027-01-03  Australian A-Leag…  73.8%  ✅
+33  Zamalek vs Wadi Degla       2027-01-04  EGYPT: Premier Le…  73.8%  ✅
+34  Oyem AC vs Mangasport       2027-01-02  GABON: Championna…  73.6%  ✅
+35  Palmese 1914 vs Virtus Fr…  2027-01-06  ITALY: Serie D - …  73.6%  ✅
+36  Alessandria vs Valenzana    2027-01-06  ITALY: Serie D - …  73.3%  ✅
+37  Medeama vs Dreams           2027-01-03  GHANA: Premier Le…  73.0%  ✅
+38  Torino vs Atalanta          2027-01-10  Italian Serie A     73.0%  ✅
+39  Bedford vs Brackley         2027-01-02  Football Conferen…  71.6%  ✅
+40  Bedford vs Brackley Town    2027-01-02  ENGLAND: National…  71.1%  ✅
+41  Bologna vs Juventus         2027-01-03  Italian Serie A     70.5%  ✅
+42  Al Jazira vs Bani Yas       2026-12-30  UNITED ARAB EMIRA…  69.0%  ✅
+43  WAFA vs Nania               2027-01-02  GHANA: Division O…  68.7%  ✅
+44  Nouakchott King's vs Tevr…  2027-01-01  MAURITANIA: Ligue…  68.3%  ✅
+45  Home Stars vs Inter Allies  2027-01-02  GHANA: Division O…  68.0%  ✅
 
-── ✈️ AWAY TO SCORE  (21) ──
-━━━ 🟢 HIGH CONFIDENCE  (20) ━━━
-#   Match                             League                Conf   Tier
------------------------------------------------------------------------
-1   Wembley Rangers vs NDL            ENGLAND: Baller Lea…  97.0%  ✅
-2   SDS vs Prime                      ENGLAND: Baller Lea…  96.5%  ✅
-3   Nairn County vs Inverurie         SCOTLAND: Highland …  94.6%  ✅
-4   Nairn County vs Inverurie Locos   Scottish Highland L…  93.0%  ✅
-5   Arema FC vs Persita               INDONESIA: Super Le…  92.6%  ✅
-6   Al Ittihad Misurata vs Al Ahly …  LIBYA: Premier Leag…  92.5%  ✅
-7   Southport vs Chester              Football Conference…  88.1%  ✅
-8   Aston Villa vs Green City         ANTIGUA & BARBUDA: …  87.0%  ✅
-9   Farnham Town vs Dorking W         Football Conference…  86.7%  ✅
-10  Oxford City vs Hereford           ENGLAND: National L…  85.0%  ✅
-11  Farnham vs Dorking                ENGLAND: National L…  84.6%  ✅
-12  Oxford C vs Hereford              Football Conference…  84.6%  ✅
-13  Worcester vs Halesowen            ENGLAND: Southern L…  84.3%  ✅
-14  Central FC vs La Horquetta        TRINIDAD AND TOBAGO…  83.0%  ✅
-15  Tamworth vs Kidderminster         National League       82.4%  ✅
-16  Morecambe vs Marine               Football Conference…  82.1%  ✅
-17  Lewes vs Welling                  Ryman Premier         81.0%  ✅
-18  Garden Stars vs Grenades          ANTIGUA & BARBUDA: …  80.6%  ✅
-19  Colombo vs Sea Hawks              SRI LANKA: Super Le…  80.0%  ✅
-20  Torquay vs Salisbury FC           Football Conference…  79.6%  ✅
+━━━ 🔵 LOW CONFIDENCE  (3) ━━━
+#  Match                       Date        League              Conf   Tier
+--------------------------------------------------------------------------
+1  Eleven Wonders vs Yapei     2027-01-02  GHANA: Division O…  67.7%  ✅
+2  Al Rayan vs Al Ain          2027-01-01  SAUDI ARABIA: Div…  66.7%  ✅
+3  Life FC vs Moi Kompong De…  2027-01-02  CAMBODIA: CPL       65.0%  ✅
 
-━━━ 🟡 MEDIUM CONFIDENCE  (1) ━━━
-#  Match                            League         Conf   Tier
---------------------------------------------------------------
-1  Ranchers Bees vs Sporting Lagos  NIGERIA: NPFL  72.7%  ✅
+── ✈️ AWAY TO SCORE  (158) ──
+━━━ 🟢 HIGH CONFIDENCE  (143) ━━━
+#    Match                       Date        League              Conf   Tier
+----------------------------------------------------------------------------
+1    Blue Star vs UP Country L…  2026-12-29  SRI LANKA: Super …  97.0%  ✅
+2    Fiorentina vs Lazio         2027-01-02  Italian Serie A     97.0%  ✅
+3    Juba Sangha W vs Nita FA W  2027-01-04  INDIA: IWL Women    97.0%  ✅
+4    Morvant Caledonia Utd vs …  2026-12-30  TRINIDAD AND TOBA…  97.0%  ✅
+5    Paget vs North Village Ra…  2027-01-03  BERMUDA: Premier …  97.0%  ✅
+6    SDS vs Wembley Rangers      2026-12-29  ENGLAND: Baller L…  97.0%  ✅
+7    Somerset vs Devonshire Co…  2027-01-03  BERMUDA: Premier …  97.0%  ✅
+8    Udinese vs Atalanta         2027-01-03  Italian Serie A     97.0%  ✅
+9    Racing Santander vs Ath B…  2027-01-03  SPAIN: LaLiga       96.2%  ✅
+10   Cavalier vs Mount Pleasant  2026-12-31  JAMAICA: Premier …  95.8%  ✅
+11   Cavalier vs Mount Pleasant  2027-01-01  JAMAICA: Premier …  95.8%  ✅
+12   Darlington vs Telford       2027-01-09  Football Conferen…  95.4%  ✅
+13   Quorn vs Curzon A           2027-01-09  Unibond Premier     95.1%  ✅
+14   Maidenhead vs Salisbury FC  2027-01-02  Football Conferen…  94.7%  ✅
+15   Pollok vs Clydebank         2027-01-02  Scottish Lowland …  94.6%  ✅
+16   Racing vs Ath Bilbao        2027-01-03  Spanish La Liga     94.6%  ✅
+17   St Johnstone vs Hearts      2026-12-30  Scottish Premier    94.6%  ✅
+18   Dunipace vs Bonnyrigg Rose  2027-01-09  Scottish Lowland …  94.3%  ✅
+19   Ispe FC vs Ayeyawady        2027-01-04  MYANMAR: M League   94.2%  ✅
+20   Scunthorpe vs Forest Green  2027-01-05  National League     94.2%  ✅
+21   Troyes vs Rennes            2027-01-02  French Ligue 1      94.1%  ✅
+22   Sheff Wed vs Huddersfield   2027-01-01  Football League O…  93.9%  ✅
+23   Grassina vs Follonica Gav…  2027-01-06  ITALY: Serie D - …  93.8%  ✅
+24   Bangladesh Police vs Bash…  2027-01-01  BANGLADESH: BFL     93.7%  ✅
+25   Fraserburgh vs Inverurie …  2027-01-09  Scottish Highland…  93.1%  ✅
+26   Aberdeen vs Hearts          2027-01-09  Scottish Premier    93.0%  ✅
+27   Torino vs Atalanta          2027-01-10  Italian Serie A     92.9%  ✅
+28   Strabane Athletic vs Warr…  2026-12-31  NORTHERN IRELAND:…  92.8%  ✅
+29   Cardiff MU vs Barry Town    2026-12-31  Welsh Premier       92.6%  ✅
+30   Harrogate vs Carlisle       2027-01-09  National League     92.5%  ✅
+31   Bristol R vs Rochdale       2027-01-09  Football League T…  92.3%  ✅
+32   Evesham vs Gloucester       2027-01-02  Southern League P…  92.3%  ✅
+33   Annagh vs Dundela           2027-01-02  NORTHERN IRELAND:…  92.2%  ✅
+34   Cardiff Draconians vs Cae…  2027-01-02  WALES: Cymru South  92.2%  ✅
+35   Ashton Utd vs Curzon Asht…  2027-01-02  ENGLAND: NPL Prem…  92.1%  ✅
+36   Dundee Utd vs Rangers       2027-01-09  Scottish Premier    92.1%  ✅
+37   Rayo Vallecano vs Atl Mad…  2027-01-02  Spanish La Liga     91.9%  ✅
+38   Shan Utd vs Yangon City     2027-01-02  MYANMAR: M League   91.8%  ✅
+39   Bo'ness United vs Linlith…  2027-01-02  SCOTLAND: Lowland…  91.7%  ✅
+40   Levante vs Valencia         2027-01-02  Spanish La Liga     91.7%  ✅
+41   Pollok vs Cumbernauld C     2027-01-09  Scottish Lowland …  91.6%  ✅
+42   Loughgall vs Queens Univ.   2027-01-01  NORTHERN IRELAND:…  91.2%  ✅
+43   AD Fafe vs Paredes          2027-01-04  PORTUGAL: Liga 3    91.1%  ✅
+44   Ashton Utd vs Curzon A      2027-01-02  Unibond Premier     91.0%  ✅
+45   Berwick vs Gala Fairydean   2027-01-02  Scottish Lowland …  90.9%  ✅
+46   St. Georges Colts vs YMSC   2027-01-02  BERMUDA: Premier …  90.9%  ✅
+47   Turriff U vs Banks o'Dee    2027-01-09  Scottish Highland…  90.8%  ✅
+48   Feyenoord vs PSV Eindhoven  2027-01-10  Netherlands League  90.6%  ✅
+49   Lazio vs Inter              2027-01-06  Italian Serie A     90.5%  ✅
+50   PVV vs Inter Moengotapoe    2027-01-05  SURINAME: SML       90.3%  ✅
+51   Boness Utd vs Linlithgow …  2027-01-02  Scottish Lowland …  90.1%  ✅
+52   Troyes vs Rennes            2027-01-03  FRANCE: Ligue 1     90.1%  ✅
+53   Paderborn vs RB Leipzig     2027-01-09  German Bundesliga   90.0%  ✅
+54   Victoria United vs Dynamo…  2027-01-03  CAMEROON: Elite O…  89.1%  ✅
+55   Albion vs Clydebank         2027-01-09  Scottish Lowland …  89.0%  ✅
+56   Clyde vs Stranraer          2027-01-02  Scottish League T…  88.8%  ✅
+57   Leighton Town vs Real Bed…  2027-01-02  ENGLAND: Southern…  88.8%  ✅
+58   Plymouth vs Luton           2027-01-02  Football League O…  88.8%  ✅
+59   Alfreton vs Leek            2027-01-09  Unibond Premier     88.2%  ✅
+60   Fluminense U20 vs Fast Cl…  2027-01-05  BRAZIL: Copinha     88.1%  ✅
+61   M. Ironi Kiryat Malachi v…  2027-01-02  ISRAEL: Liga Alef…  87.9%  ✅
+62   Man Utd vs Newcastle        2027-01-07  Premier League      87.9%  ✅
+63   Warrington vs Leek          2027-01-02  Unibond Premier     87.9%  ✅
+64   Sholing vs Gloucester       2027-01-09  Southern League P…  87.6%  ✅
+65   Telford vs Marine           2027-01-02  Football Conferen…  87.6%  ✅
+66   Pontypridd vs Treowen       2027-01-02  WALES: Cymru South  87.5%  ✅
+67   Fiorentina U20 vs Torino …  2027-01-03  ITALY: Primavera 1  87.4%  ✅
+68   Sutton vs Harrogate         2027-01-02  ENGLAND: National…  87.4%  ✅
+69   H&W Welders vs Glenavon     2027-01-01  NORTHERN IRELAND:…  87.3%  ✅
+70   Ostiamare vs Perugia        2027-01-04  ITALY: Serie C - …  87.3%  ✅
+71   Al Hamriyah vs Dibba Al H…  2027-01-03  UNITED ARAB EMIRA…  87.1%  ✅
+72   Banbury vs Anstey Nomads    2027-01-02  ENGLAND: Southern…  87.1%  ✅
+73   Braintree vs Ebbsfleet      2027-01-02  Football Conferen…  87.1%  ✅
+74   Bani Yas vs Al Sharjah      2027-01-03  UNITED ARAB EMIRA…  86.9%  ✅
+75   Chelsea vs Newcastle        2027-01-03  Premier League      86.7%  ✅
+76   Melfi vs Real Normanna      2027-01-06  ITALY: Serie D - …  86.7%  ✅
+77   Lancaster vs Gainsborough   2027-01-09  Unibond Premier     86.5%  ✅
+78   Accrington vs Shrewsbury    2027-01-01  Football League T…  86.1%  ✅
+79   Bamber Bridge vs Warringt…  2027-01-02  ENGLAND: NPL Prem…  86.1%  ✅
+80   Stenh'semuir vs Partick     2027-01-02  Scottish Champion…  85.9%  ✅
+81   Berkhamsted vs Bath City    2027-01-09  Southern League P…  85.3%  ✅
+82   Parma U20 vs AS Roma U20    2027-01-06  ITALY: Primavera 1  85.3%  ✅
+83   Hottain vs Mudhar Club      2026-12-29  SAUDI ARABIA: Div…  85.2%  ✅
+84   Carshalton vs Welling       2027-01-09  Ryman Premier       85.0%  ✅
+85   Stenhousemuir vs Partick …  2027-01-02  SCOTLAND: Champio…  85.0%  ✅
+86   Western Sydney vs Macarth…  2027-01-01  Australian A-Leag…  85.0%  ✅
+87   Stuttgart vs Augsburg       2027-01-09  German Bundesliga   84.9%  ✅
+88   Al Jazira Hamra vs Al Fuj…  2027-01-03  UNITED ARAB EMIRA…  84.4%  ✅
+89   Vis Pesaro vs Pescara       2027-01-04  ITALY: Serie C - …  84.3%  ✅
+90   Murcia vs Villarreal B      2027-01-04  SPAIN: Primera RF…  84.1%  ✅
+91   Murcia vs Villarreal B      2027-01-05  SPAIN: Primera RF…  84.1%  ✅
+92   Al Rawdah vs Jerash         2027-01-02  SAUDI ARABIA: Div…  83.8%  ✅
+93   Bengaluru Utd vs Gokulam    2027-01-03  INDIA: IFL          83.5%  ✅
+94   Hornchurch vs Hartlepool    2027-01-02  National League     83.5%  ✅
+95   Annan vs Spartans           2027-01-02  Scottish League T…  83.3%  ✅
+96   Harborough T vs South Shi…  2027-01-09  Football Conferen…  83.3%  ✅
+97   Petrojet vs Enppi           2027-01-05  EGYPT: Premier Le…  83.3%  ✅
+98   Maccabi Petah Tikva vs Be…  2027-01-02  ISRAEL: Ligat ha'…  83.1%  ✅
+99   M. Petah Tikva vs Beitar …  2027-01-02  Israeli League      83.0%  ✅
+100  Spartans vs Forfar          2027-01-09  Scottish League T…  82.6%  ✅
+101  Algeciras vs Zaragoza       2027-01-03  SPAIN: Primera RF…  82.4%  ✅
+102  Fulham vs Arsenal           2026-12-30  Premier League      82.4%  ✅
+103  Al Adalah vs Al Wehda       2027-01-05  SAUDI ARABIA: Div…  82.3%  ✅
+104  Baglan Dragons vs Llantwi…  2027-01-02  WALES: Cymru South  82.1%  ✅
+105  Chertsey vs Hanworth        2027-01-02  ENGLAND: Southern…  82.1%  ✅
+106  Al Okhdood vs Al Taee       2027-01-04  SAUDI ARABIA: Div…  81.9%  ✅
+107  Damac vs Al Jabalain        2026-12-30  SAUDI ARABIA: Div…  81.7%  ✅
+108  Garhwal United W vs Gokul…  2026-12-29  INDIA: IWL Women    81.7%  ✅
+109  H. Haifa vs Beitar J'salem  2027-01-10  Israeli League      81.5%  ✅
+110  Wick Academy vs Huntly      2027-01-04  Scottish Highland…  81.5%  ✅
+111  Chertsey Town vs Hanworth…  2027-01-02  Southern League P…  81.4%  ✅
+112  Uniao Carmolandense U20 v…  2027-01-05  BRAZIL: Copinha     81.4%  ✅
+113  Uniao Carmolandense U20 v…  2027-01-06  BRAZIL: Copinha     81.4%  ✅
+114  Bugesera vs APR             2026-12-31  RWANDA: Premier L…  81.2%  ✅
+115  X-Roads Warriors vs Dandy…  2027-01-03  BERMUDA: Premier …  81.2%  ✅
+116  AC Milan U20 vs Como U20    2027-01-02  ITALY: Primavera 1  81.0%  ✅
+117  Cowdenbeath vs Brechin      2027-01-09  Scottish Lowland …  81.0%  ✅
+118  Everton vs Man City         2026-12-29  Premier League      80.8%  ✅
+119  Brechin vs Lochee United    2027-01-02  SCOTLAND: Lowland…  80.2%  ✅
+120  Mufulira vs Green Buffalo…  2027-01-02  ZAMBIA: Super Lea…  80.2%  ✅
+121  Brechin vs Lochee Utd       2027-01-02  Scottish Lowland …  80.0%  ✅
+122  Everton vs Manchester City  2026-12-29  ENGLAND: Premier …  79.8%  ✅
+123  Everton vs Manchester City  2026-12-30  ENGLAND: Premier …  79.8%  ✅
+124  Worthing vs Kidderminster   2027-01-02  National League     79.8%  ✅
+125  El Gouna vs Al Ahly         2027-01-05  EGYPT: Premier Le…  79.6%  ✅
+126  NEC Nijmegen vs Cambuur     2027-01-10  Netherlands League  79.6%  ✅
+127  Al Diriyah vs Al Shabab     2027-01-02  SAUDI ARABIA: Sau…  79.4%  ✅
+128  Eastern District vs Lee M…  2027-01-02  HONG KONG: Premie…  79.2%  ✅
+129  Al Kawkab vs Jerash         2026-12-29  SAUDI ARABIA: Div…  79.0%  ✅
+130  Wellington vs Newcastle J…  2027-01-02  Australian A-Leag…  78.8%  ✅
+131  Hanwell Town vs Berkhamst…  2027-01-02  Southern League P…  78.6%  ✅
+132  Santos U20 vs Itabaiana U…  2027-01-04  BRAZIL: Copinha     78.6%  ✅
+133  Pro Palazzolo vs Real Cal…  2027-01-06  ITALY: Serie D - …  77.9%  ✅
+134  Sur Club vs Dhofar          2026-12-31  OMAN: Professiona…  77.7%  ✅
+135  Cray W vs Brentwood T       2027-01-09  Ryman Premier       77.5%  ✅
+136  Greater Tomorrow vs Fortu…  2026-12-29  GAMBIA: GFA League  77.5%  ✅
+137  Guiseley vs AFC Emley       2027-01-02  Unibond Premier     76.8%  ✅
+138  AFC Wimbledon vs Luton      2026-12-29  ENGLAND: League O…  76.5%  ✅
+139  Uxbridge vs Bracknell       2027-01-09  Southern League P…  76.5%  ✅
+140  AFC W'bledon vs Luton       2026-12-29  Football League O…  76.3%  ✅
+141  Al Wahda vs Al Jazira       2027-01-03  UNITED ARAB EMIRA…  75.6%  ✅
+142  Chanmari vs Real Kashmir    2027-01-02  INDIA: IFL          75.6%  ✅
+143  Brora Rangers vs Strathsp…  2027-01-09  Scottish Highland…  75.3%  ✅
+
+━━━ 🟡 MEDIUM CONFIDENCE  (15) ━━━
+#   Match                       Date        League              Conf   Tier
+---------------------------------------------------------------------------
+1   Casarano vs Potenza         2027-01-04  ITALY: Serie C - …  74.8%  ✅
+2   Sao Joao Ver vs Pacos Fer…  2027-01-03  PORTUGAL: Liga 3    74.1%  ✅
+3   Ath Bilbao vs Villarreal    2027-01-10  Spanish La Liga     72.7%  ✅
+4   Teruel vs Antequera         2027-01-03  SPAIN: Primera RF…  72.5%  ✅
+5   Conegliano vs Campodarsego  2027-01-06  ITALY: Serie D - …  72.2%  ✅
+6   Pelican Lambarene vs Vaut…  2027-01-03  GABON: Championna…  72.2%  ✅
+7   Wealdstone vs Aldershot     2027-01-02  National League     71.9%  ✅
+8   United FC vs Khorfakkan     2026-12-29  UNITED ARAB EMIRA…  71.6%  ✅
+9   Forest Green vs Barrow      2027-01-02  National League     71.1%  ✅
+10  Caldiero Terme vs AC Mila…  2027-01-06  ITALY: Serie D - …  70.5%  ✅
+11  Lumezzane vs Ospitaletto    2027-01-03  ITALY: Serie C - …  70.5%  ✅
+12  Oxford vs AFC W'bledon      2027-01-09  Football League O…  70.2%  ✅
+13  Cittadella Vis Modena vs …  2027-01-06  ITALY: Serie D - …  69.0%  ✅
+14  Maldon & T vs Brentwood T   2027-01-02  Ryman Premier       68.0%  ✅
+15  Maldon & Tiptree vs Brent…  2027-01-02  ENGLAND: Isthmian…  68.0%  ✅
 
 ═══════════════════════════
 🏀 BASKETBALL
 ═══════════════════════════
 ── 🏠 HOME WIN ──
-🔥 Premium (2)
-Virginia Tech W vs Charleston W · BB-HW · 78.8% · 2026-12-28
-Mississippi St. W vs Jackson State W · BB-HW · 79.8% · 2026-12-28
-
-✅ Solid (1)
-Old Dominion W vs Morgan State W · BB-HW · 70.4% · 2026-12-28
+— none
 
 ── 🎯 4TH QUARTER UNDER ──
-🔥 Premium (16)
-Bowling Green W vs Fresno State Bulldogs W · Q4U 40.0 · 74.5%
-Bowling Green W vs Fresno State Bulldogs W · Q4U 43.0 · 84.4%
-Georgia W vs Georgia Southern W · Q4U 40.0 · 77.0%
-Georgia W vs Georgia Southern W · Q4U 43.0 · 86.3%
-Hana Bank W vs Samsung Blue Minx W · Q4U 40.0 · 85.6%
-Hana Bank W vs Samsung Blue Minx W · Q4U 43.0 · 92.1%
-Hefei W vs Sichuan W · Q4U 43.0 · 73.7%
-Liaoning W vs Shanghai W · Q4U 43.0 · 75.2%
-Mississippi St. W vs Jackson State W · Q4U 40.0 · 75.5%
-Mississippi St. W vs Jackson State W · Q4U 43.0 · 85.2%
-Old Dominion W vs Morgan State W · Q4U 40.0 · 79.6%
-Old Dominion W vs Morgan State W · Q4U 43.0 · 88.1%
-Virginia Tech W vs Charleston W · Q4U 40.0 · 73.8%
-Virginia Tech W vs Charleston W · Q4U 43.0 · 83.9%
-Wonju DB vs Suwon KT · Q4U 43.0 · 78.2%
-Xinjiang W vs Jiangsu Phoenix W · Q4U 43.0 · 74.7%
+— none
 
 ───────────
 Info only · gamble responsibly

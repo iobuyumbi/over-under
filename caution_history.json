@@ -83,6 +83,18 @@
       "final_score": "1-2",
       "result_source": "manual",
       "updated_at": "2026-12-20T06:02:06.397736"
+    },
+    {
+      "date": "2027-01-03",
+      "type": "home_win_caution",
+      "league": "GHANA: Premier League",
+      "home_team": "Medeama",
+      "away_team": "Dreams",
+      "confidence": "qualified",
+      "prob": 81.6,
+      "prediction": null,
+      "result": "pending",
+      "recorded_at": "2026-12-30T04:22:39.958442"
     }
   ],
   "banker": [
@@ -5938,6 +5950,55 @@
       "prob": 92.8,
       "result": "pending",
       "recorded_at": "2026-12-30T02:53:24.895870"
+    },
+    {
+      "date": "2026-12-30",
+      "type": "home_win_elite",
+      "league": "ALGERIA: Ligue 1",
+      "home_team": "CR Belouizdad",
+      "away_team": "Constantine",
+      "confidence": "elite",
+      "prob": 82.9,
+      "prediction": null,
+      "result": "pending",
+      "recorded_at": "2026-12-30T04:22:40.012009"
+    },
+    {
+      "date": "2027-01-02",
+      "type": "home_win_elite",
+      "league": "GHANA: Division One League",
+      "home_team": "VC Warriors",
+      "away_team": "Mighty Royals",
+      "confidence": "elite",
+      "prob": 89.0,
+      "prediction": null,
+      "result": "pending",
+      "recorded_at": "2026-12-30T04:22:40.012009"
+    },
+    {
+      "date": "2027-01-04",
+      "type": "home_win_elite",
+      "league": "ALGERIA: Ligue 1",
+      "home_team": "Kabylie",
+      "away_team": "Constantine",
+      "confidence": "elite",
+      "prob": 82.9,
+      "prediction": null,
+      "result": "pending",
+      "recorded_at": "2026-12-30T04:22:40.012009"
+    },
+    {
+      "date": "2027-01-06",
+      "type": "home_win_elite",
+      "league": "ITALY: Serie D - Group I",
+      "home_team": "Milazzo",
+      "away_team": "Castrumfavara",
+      "confidence": "elite",
+      "prob": 84.5,
+      "prediction": null,
+      "result": "pending",
+      "recorded_at": "2026-12-30T04:22:40.012009"
     }
-  ]
+  ],
+  "oo05_elite": []
 }

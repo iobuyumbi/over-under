@@ -4,6 +4,38 @@ Consolidated archive of generated reports (newest first): weekly/monthly
 performance reports plus a compact per-day digest of the market picks.
 Maintained automatically by `consolidate_reports.py` -- do not edit by hand.
 
+<!-- report: daily 2026-12-29 -->
+## Daily Picks — 2026-12-29
+
+### Over/Under 2.5  (2)
+  ✅ City Club vs Dhaka Wanderers (BANGLADESH: Federation Cup) — Over 2.5 · High 76.9%
+  ✅ Everton vs Manchester City (ENGLAND: Premier League) — Over 2.5 · High 62.0%
+
+### BTTS  (1)
+  ✅ MO Constantine vs Djijel (ALGERIA: Ligue 2) — BTTS No · High 73.8%
+
+### Home Win  (2)
+  🔥 ASM Oran vs Tlemcen (ALGERIA: Ligue 2) — Home Win · High 87.8%
+  ✅ Al Nasr vs Al Samail (OMAN: Professional League) — Home Win · High 90.7%
+
+### Team Goals Over 0.5  (15)
+  ✅ MO Bejaia vs Telaghema (ALGERIA: Ligue 2) — Home to Score · Medium 76.5%
+  ✅ Arnett Gardens vs Cavalier (JAMAICA: Premier League) — Home to Score · Medium 77.0%
+  ✅ Cliftonville vs Dungannon (NORTHERN IRELAND: NIFL Premiership) — Home to Score · High 85.6%
+  ✅ FC Porto vs Nacional (PORTUGAL: Liga Portugal) — Home to Score · High 82.4%
+  ✅ Hottain vs Mudhar Club (SAUDI ARABIA: Division 2) — Home to Score · Medium 74.6%
+  ✅ Al Ain vs Ajman (UNITED ARAB EMIRATES: UAE League) — Home to Score · High 87.3%
+  ✅ Everton vs Manchester City (ENGLAND: Premier League) — Away to Score · High 79.8%
+  ✅ AFC Wimbledon vs Luton (ENGLAND: League One) — Away to Score · High 76.5%
+  ✅ SDS vs Wembley Rangers (ENGLAND: Baller League - UK - Play Offs) — Away to Score · High 97.0%
+  ✅ Greater Tomorrow vs Fortune (GAMBIA: GFA League) — Away to Score · High 77.5%
+  ✅ Garhwal United W vs Gokulam Kerala W (INDIA: IWL Women) — Away to Score · High 81.7%
+  ✅ Blue Star vs UP Country Lions (SRI LANKA: Super League - Championship Group) — Away to Score · High 97.0%
+  ✅ Hottain vs Mudhar Club (SAUDI ARABIA: Division 2) — Away to Score · High 85.2%
+  ✅ Al Kawkab vs Jerash (SAUDI ARABIA: Division 2) — Away to Score · High 79.0%
+  ✅ United FC vs Khorfakkan (UNITED ARAB EMIRATES: UAE League) — Away to Score · Medium 71.6%
+
+
 <!-- report: weekly 2026-12-28 -->
 ## Weekly Report — 2026-12-28
 
