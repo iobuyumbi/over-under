@@ -1639,11 +1639,12 @@ class Q4UnderEdgeGateTests(unittest.TestCase):
 
     def test_43_line_with_a_real_margin_survives(self):
         with tempfile.TemporaryDirectory() as directory:
-            # Expected Q4 total 37 clears 43 by 6.0, so the under-probability
-            # clears the Premium cutoff and the pick publishes.  Q4 Under is now
-            # Premium-only (2026-12-27), so a margin must clear the higher bar;
-            # a 43 line with less buffer falls to the retired Watchlist lane.
-            conn = self._conn_with_games(directory, "TEST: Edge38", 18, 19)
+            # Expected Q4 total 33 clears 43 by 10.0, so the under-probability
+            # (~87%) clears the 43 floor (0.80, raised 2026-12-30) and the pick
+            # publishes.  Q4 Under is Premium-only, so a margin must clear the
+            # probability floor as well as the edge buffer -- a thinner margin
+            # (e.g. expected 37, ~74%) now falls below the floor and is dropped.
+            conn = self._conn_with_games(directory, "TEST: Edge38", 16, 17)
             card = {"home_team": "Home FC", "away_team": "Away FC",
                     "league": "TEST: Edge38", "date": "2026-12-14"}
             try:
@@ -1651,6 +1652,141 @@ class Q4UnderEdgeGateTests(unittest.TestCase):
             finally:
                 conn.close()
         self.assertIn(43.0, {p["line"] for p in picks})
+
+
+class Q4UnderHistoryGateTests(unittest.TestCase):
+    """The tight 40 line also demands both teams have a real under-40 record.
+
+    Raised alongside the 2026-12-30 probability floors: at prob>=0.78 the 40
+    line ran 88.9%, and requiring both teams' recent combined Q4 to have landed
+    under 40 in at least 60% of games lifted the same band to 91.9%.
+    """
+
+    def _hist_rate(self, pairs):
+        form = {"games": [{"q4_for": f, "q4_against": a} for f, a in pairs]}
+        return basketball_q4_under._hist_u40_rate(form)
+
+    def test_rate_counts_combined_q4_under_40(self):
+        # 3 of 4 recent games finished under 40 combined.
+        self.assertAlmostEqual(
+            self._hist_rate([(16, 14), (18, 20), (22, 25), (16, 16)]),
+            0.75,
+        )
+
+    def test_rate_skips_games_without_valid_quarters(self):
+        # A game missing Q4 (stored as None) is ignored, not counted as a miss.
+        form = {"games": [{"q4_for": 16, "q4_against": 14},
+                          {"q4_for": None, "q4_against": 14}]}
+        self.assertEqual(basketball_q4_under._hist_u40_rate(form), 1.0)
+
+    def test_rate_is_none_without_history(self):
+        self.assertIsNone(self._hist_rate([]))
+
+    def _conn(self, directory, league, home_games, away_games):
+        """Insert the given (q4_home, q4_away) pairs for Home FC / Away FC."""
+        conn = basketball_data.open_results_db(os.path.join(directory, "bb.db"))
+
+        def ins(mid, date, ht, at, q4h, q4a):
+            q1 = q2 = q3 = 20
+            conn.execute(
+                "INSERT INTO bball_results (match_id, date, league, home_team, "
+                "away_team, home_score, away_score, q1_home, q1_away, q2_home, "
+                "q2_away, q3_home, q3_away, q4_home, q4_away) "
+                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (mid, date, league, ht, at,
+                 q1 + q2 + q3 + q4h, q1 + q2 + q3 + q4a,
+                 q1, q1, q2, q2, q3, q3, q4h, q4a),
+            )
+
+        for i, (q4h, q4a) in enumerate(home_games):
+            ins("h%d" % i, "2026-12-0%d" % (i + 1), "Home FC",
+                "Rival H%d" % i, q4h, q4a)
+        for i, (q4h, q4a) in enumerate(away_games):
+            ins("a%d" % i, "2026-12-1%d" % (i + 1), "Rival A%d" % i,
+                "Away FC", q4h, q4a)
+        conn.commit()
+        return conn
+
+    def _picks(self, directory, league, home_games, away_games):
+        conn = self._conn(directory, league, home_games, away_games)
+        card = {"home_team": "Home FC", "away_team": "Away FC",
+                "league": league, "date": "2026-12-20"}
+        try:
+            return basketball_q4_under.process_match(conn, card)
+        finally:
+            conn.close()
+
+    def test_40_line_publishes_when_both_teams_keep_it_under_40(self):
+        with tempfile.TemporaryDirectory() as directory:
+            picks = self._picks(directory, "TEST: BothU40",
+                                [(15, 13), (15, 13)], [(13, 15), (13, 15)])
+        self.assertIn(40.0, {p["line"] for p in picks})
+
+    def test_40_line_blocked_when_a_team_lacks_under40_history(self):
+        with tempfile.TemporaryDirectory() as directory:
+            # Away FC has one combined Q4 of 42 in its last two games, so its
+            # under-40 rate is 0.5 -- below the 0.60 gate.  The model still
+            # likes the 40 (expected ~31.5, ~83%), so without the gate this
+            # would publish; the gate drops it, while the looser 43 line (no
+            # gate, ~90%) survives.
+            picks = self._picks(directory, "TEST: OneU40",
+                                [(15, 13), (15, 13)], [(13, 15), (21, 21)])
+        lines = {p["line"] for p in picks}
+        self.assertNotIn(40.0, lines)
+        self.assertIn(43.0, lines)
+
+
+class BasketballHomeWinFloorTests(unittest.TestCase):
+    """The Home Win probability floor was raised 0.68 -> 0.72 (2026-12-30).
+
+    The 2026-12-30 backtest (944 major-league fixtures) showed the whole lane
+    running 89.9% at prob>=0.68 but 92.2% at prob>=0.72, so the floor moved up
+    to hold the lane at 90%+.
+    """
+
+    def _conn(self, directory, home_margin, away_margin):
+        """Home FC wins its two games by `home_margin`; Away FC loses away by
+        `away_margin`.  Strength is the shrinkage-adjusted average point diff
+        (weight 0.55), so a raw +/-X becomes +/-0.45*X."""
+        conn = basketball_data.open_results_db(os.path.join(directory, "bb.db"))
+        rows = [
+            ("g1", "2026-12-01", "Home FC", "Rival A", 100, 100 - home_margin),
+            ("g2", "2026-12-02", "Home FC", "Rival B", 100, 100 - home_margin),
+            ("g3", "2026-12-03", "Rival C", "Away FC", 90 + away_margin, 90),
+            ("g4", "2026-12-04", "Rival D", "Away FC", 90 + away_margin, 90),
+        ]
+        for mid, date, ht, at, hs, as_ in rows:
+            conn.execute(
+                "INSERT INTO bball_results (match_id, date, league, home_team, "
+                "away_team, home_score, away_score) VALUES (?,?,?,?,?,?,?)",
+                (mid, date, "TEST: HWFloor", ht, at, hs, as_),
+            )
+        conn.commit()
+        return conn
+
+    def _pick(self, directory, home_margin, away_margin):
+        import basketball_home_win
+        conn = self._conn(directory, home_margin, away_margin)
+        card = {"home_team": "Home FC", "away_team": "Away FC",
+                "league": "TEST: HWFloor", "date": "2026-12-20"}
+        try:
+            return basketball_home_win.process_match(conn, card)
+        finally:
+            conn.close()
+
+    def test_pick_below_the_floor_is_dropped(self):
+        with tempfile.TemporaryDirectory() as directory:
+            # Strength gap ~12.6 -> margin ~15.6 -> prob ~70%, inside the band
+            # that used to publish under the old 0.68 floor.
+            pick = self._pick(directory, 20, 8)
+        self.assertIsNone(pick)
+
+    def test_pick_above_the_floor_publishes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            # Strength gap ~20.7 -> prob ~79%, above the raised floor.
+            pick = self._pick(directory, 40, 6)
+        self.assertIsNotNone(pick)
+        self.assertGreaterEqual(pick["model"]["home_win_prob"], 0.72)
 
 
 class OO05VenueStreakGateTests(unittest.TestCase):

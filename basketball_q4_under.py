@@ -38,6 +38,7 @@ from config import (
     BB_Q4_MIN_DATA_GAMES,
     BB_Q4_MIN_MODEL_PROB,
     BB_Q4_LINE_MIN_MODEL_PROB,
+    BB_Q4_LINE_MIN_HIST_U40_RATE,
     BB_Q4_TIER_PREMIUM_CUTOFF,
     BB_Q4_TIER_SOLID_CUTOFF,
     BB_Q4_EDGE_BUFFER,
@@ -97,6 +98,20 @@ def _team_q4_scoring(conn, team_id, league, games=10, team_name=None):
     return avg_for, avg_against, form
 
 
+def _hist_u40_rate(form, line=40.0):
+    """Share of a team's recent games whose combined Q4 total landed under 40.
+
+    Uses the same per-game q4_for/q4_against the model's averages are built
+    from (games without valid quarters are already stored as None and skipped).
+    Returns None when the team has no usable Q4 history.
+    """
+    totals = [g["q4_for"] + g["q4_against"] for g in form["games"]
+              if g["q4_for"] is not None and g["q4_against"] is not None]
+    if not totals:
+        return None
+    return sum(1 for t in totals if t < line) / len(totals)
+
+
 def process_match(conn, card, games=10):
     """Evaluate one fixture against every configured Q4 line.
 
@@ -136,10 +151,19 @@ def process_match(conn, card, games=10):
     for line in BB_Q4_LINES:
         prob_under = _normal_cdf(line - 0.5, expected_total, Q4_TOTAL_STDDEV)
 
-        # Tighter lines (e.g. 40) carry a structurally lower under-probability,
-        # so they get a looser gate; unknown lines fall back to the globals.
+        # Per-line gates: each line carries its own probability floor and edge
+        # buffer (the tight 40 line is the most selective); unknown lines fall
+        # back to the globals.
         min_prob = BB_Q4_LINE_MIN_MODEL_PROB.get(line, BB_Q4_MIN_MODEL_PROB)
         edge_buffer = BB_Q4_LINE_EDGE_BUFFER.get(line, BB_Q4_EDGE_BUFFER)
+
+        # The tight 40 line additionally requires BOTH teams to have a real
+        # under-40 track record (see config.BB_Q4_LINE_MIN_HIST_U40_RATE).
+        min_u40_rate = BB_Q4_LINE_MIN_HIST_U40_RATE.get(line)
+        home_u40 = away_u40 = None
+        if min_u40_rate is not None:
+            home_u40 = _hist_u40_rate(home_form)
+            away_u40 = _hist_u40_rate(away_form)
 
         score = 0
         details = {}
@@ -159,6 +183,14 @@ def process_match(conn, card, games=10):
             ("not_high_pace", expected_total < line,
              f"expected {expected_total:.1f} < line {line}"),
         ]
+        if min_u40_rate is not None:
+            have_u40 = home_u40 is not None and away_u40 is not None
+            fmt = ("both teams' Q4U40 rate >= %.0f%%" % (min_u40_rate * 100)
+                   + (" (home %.0f%%, away %.0f%%)" % (home_u40 * 100, away_u40 * 100)
+                      if have_u40 else " (no Q4 history)"))
+            checks.append(("hist_u40_rate",
+                           have_u40 and min(home_u40, away_u40) >= min_u40_rate,
+                           fmt))
         for name, passed, note in checks:
             if passed:
                 score += 1
@@ -168,6 +200,11 @@ def process_match(conn, card, games=10):
         # (a real margin, not a coin-flip) and the model under-probability must
         # clear the line's floor.
         if (line - expected_total) < edge_buffer or prob_under < min_prob:
+            continue
+        # ...and, for lines that carry one, both teams must have a genuine
+        # under-40 history.
+        if min_u40_rate is not None and (home_u40 is None or away_u40 is None
+                                         or min(home_u40, away_u40) < min_u40_rate):
             continue
 
         if prob_under >= BB_Q4_TIER_PREMIUM_CUTOFF:

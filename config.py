@@ -577,12 +577,16 @@ BBALL_MIN_DATA_GAMES = 2
 BBALL_SHRINKAGE_WEIGHT = 0.55
 
 # ----- Home Win -----
+# 2026-12-30 backtest (_bball_audit.py, 944 major-league fixtures replayed
+# with date-filtered form): the published set is prob-driven, and the
+# probability bands ran 0.68->89.9%, 0.72->92.2%, 0.75->97.3%.  The floor was
+# raised 0.68 -> 0.72 to hold the whole lane at 90%+ (92.2%, n=64).
 BB_HW_MAX_SCORE = 10
 BB_HW_MIN_DATA_GAMES = 2
-BB_HW_MIN_MODEL_PROB = 0.68
+BB_HW_MIN_MODEL_PROB = 0.72
 BB_HW_MIN_STRENGTH_GAP = 4.0          # avg point-diff edge (home - away)
-BB_HW_TIER_PREMIUM_CUTOFF = 0.72
-BB_HW_TIER_SOLID_CUTOFF = 0.62
+BB_HW_TIER_PREMIUM_CUTOFF = 0.75      # 0.75+ ran 97.3%
+BB_HW_TIER_SOLID_CUTOFF = 0.72
 BB_HW_BANKER_MIN_PROB = 0.82
 
 # Form gate: favour a home side whose recent win rate clears this bar, against
@@ -625,8 +629,26 @@ BB_Q4_EDGE_BUFFER = 2.0
 # The 43 edge buffer was raised 1.5 -> 2.0 after Slavia Prague ERA NBK vs NH
 # Ostrava (2026-12-14) cleared 43 by only +1.7 on a 2-game cross-competition
 # sample and lost; 43 picks now need a real margin, not a coin-flip.
-BB_Q4_LINE_MIN_MODEL_PROB = {40.0: 0.42, 43.0: 0.50}
+#
+# 2026-12-30 backtest (_bball_audit.py, 838 major-league fixtures replayed with
+# date-filtered form): the per-line probability floor is the dominant gate --
+# once it clears ~0.78 the edge buffer is slack, so it is no longer the lever.
+# Q4 Under 40 ran 44.4% overall; prob>=0.78 -> 88.9%, and prob>=0.80 -> 83.9%
+# (the tail past 0.78 is thin and noisier).  Q4 Under 43 ran 54.9%; prob>=0.78
+# -> 90.2%, prob>=0.80 -> 92.1%, prob>=0.85 -> 93.6%.  Floors were therefore
+# raised: 40 -> 0.78 (paired with the history gate below), 43 -> 0.80 (a
+# comfortable margin over the 90% bar at 92.1%, n=140).
+BB_Q4_LINE_MIN_MODEL_PROB = {40.0: 0.78, 43.0: 0.80}
 BB_Q4_LINE_EDGE_BUFFER = {40.0: 1.0, 43.0: 2.0}
+
+# The tight 40 line tops out just below the 90% bar on the model probability
+# alone (prob>=0.78 -> 88.9%, n=45).  Requiring BOTH teams to have landed the
+# combined Q4 under 40 in at least this share of their recent games lifts that
+# same band to 91.9% (n=37); the band below 0.6 only reaches 88.9%, so the gate
+# is worth the small volume cost.  Keyed by line like the other overrides; a
+# line absent here carries no such gate.  (The 43 line already clears 90% on
+# probability alone, so it is not listed.)
+BB_Q4_LINE_MIN_HIST_U40_RATE = {40.0: 0.6}
 
 # Watchlist (the weakest tier).  Both basketball markets' "close" picks have
 # been their weakest performers (Q4 Under ~70%, Home Win ~61%, against the
