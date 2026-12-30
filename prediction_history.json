@@ -6324,9 +6324,12 @@
       "home_team": "Juventus",
       "away_team": "Monza",
       "confidence": "qualified",
-      "result": "pending",
+      "result": "push",
       "recorded_at": "2026-12-15T00:18:53.703993",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-30T14:54:17.093420",
+      "final_score": "NOT PLAYED",
+      "result_source": "manual"
     },
     {
       "date": "2026-12-15",
@@ -6335,9 +6338,12 @@
       "home_team": "Latina",
       "away_team": "Livorno",
       "confidence": "qualified",
-      "result": "pending",
+      "result": "push",
       "recorded_at": "2026-12-15T00:18:53.729172",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-30T14:54:17.094124",
+      "final_score": "NOT PLAYED",
+      "result_source": "manual"
     },
     {
       "date": "2026-12-15",
@@ -23696,9 +23702,12 @@
       "prediction": "over",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "push",
       "recorded_at": "2026-12-15T00:18:35.614821",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-30T14:54:17.095622",
+      "final_score": "NOT PLAYED",
+      "result_source": "manual"
     },
     {
       "date": "2026-12-15",
@@ -23773,9 +23782,12 @@
       "prediction": "over",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "push",
       "recorded_at": "2026-12-15T00:18:35.868085",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-30T14:54:17.096005",
+      "final_score": "NOT PLAYED",
+      "result_source": "manual"
     },
     {
       "date": "2026-12-15",
@@ -30515,9 +30527,12 @@
       "prediction": "yes",
       "prob": 67.7,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "push",
       "recorded_at": "2026-12-15T00:19:18.559632",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-30T14:54:17.096703",
+      "final_score": "NOT PLAYED",
+      "result_source": "manual"
     },
     {
       "date": "2026-12-15",
@@ -99513,9 +99528,12 @@
       "prediction": "home_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "push",
       "recorded_at": "2026-12-15T00:19:35.436252",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-30T14:54:17.098441",
+      "final_score": "NOT PLAYED",
+      "result_source": "manual"
     },
     {
       "date": "2026-12-15",
@@ -99526,9 +99544,12 @@
       "prediction": "home_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "push",
       "recorded_at": "2026-12-15T00:19:35.449307",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-30T14:54:17.099069",
+      "final_score": "NOT PLAYED",
+      "result_source": "manual"
     },
     {
       "date": "2026-12-15",
@@ -99603,9 +99624,12 @@
       "prediction": "home_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "push",
       "recorded_at": "2026-12-15T00:19:35.623843",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-30T14:54:17.099773",
+      "final_score": "NOT PLAYED",
+      "result_source": "manual"
     },
     {
       "date": "2026-12-15",

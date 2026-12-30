@@ -3929,7 +3929,7 @@ date,home_team,away_team,score
 2026-12-15,Doncaster,Oxford Utd,1-0
 2026-12-15,Dunfermline,Morton,1-0
 2026-12-15,EGS Gafsa,Kalaa,1-1
-2026-12-15,Eldense,Andorra,
+2026-12-15,Eldense,Andorra,NOT PLAYED
 2026-12-15,Exeter U21,Bristol City U21,1-1
 2026-12-15,Express,URA SC,1-0
 2026-12-15,Flamurtari,Besa Kavaje,2-3
@@ -3949,12 +3949,12 @@ date,home_team,away_team,score
 2026-12-15,Holon Yermiyahu,Hapoel Herzliya,0-1
 2026-12-15,Huddersfield U21,Bolton U21,3-1
 2026-12-15,Ironi Nesher,Hapoel Umm al-Fahm,3-0
-2026-12-15,Juventus,Monza,
+2026-12-15,Juventus,Monza,NOT PLAYED
 2026-12-15,Kaizer Chiefs,TS Galaxy,1-1
 2026-12-15,Kasserine,Ksour Essef,3-0
-2026-12-15,Latina,Livorno,
+2026-12-15,Latina,Livorno,NOT PLAYED
 2026-12-15,MS Tira,Hapoel Karmiel,6-4
-2026-12-15,Mamelodi Sundowns,Sekhukhune,
+2026-12-15,Mamelodi Sundowns,Sekhukhune,NOT PLAYED
 2026-12-15,Man City,Bradford,5-0
 2026-12-15,Manchester City,Bradford City,5-0
 2026-12-15,Millwall U21,Charlton U21,4-2
@@ -5269,23 +5269,23 @@ date,home_team,away_team,score
 2026-12-29,Wealdstone,Eastleigh,1-1
 2026-12-29,West Brom,Preston,0-6
 2026-12-29,Wrexham,Blackburn,0-1
-2026-12-30,AC Rangers,Celeste,
+2026-12-30,AC Rangers,Celeste,1-1
 2026-12-30,Al Jazira,Bani Yas,
 2026-12-30,CR Belouizdad,Constantine,
 2026-12-30,Damac,Al Jabalain,
 2026-12-30,Dunbeholden,Montego Bay,
 2026-12-30,Fulham,Arsenal,
-2026-12-30,Kahrabaa Ismailia,Al Sekka,
+2026-12-30,Kahrabaa Ismailia,Al Sekka,1-0
 2026-12-30,Kilmarnock,Falkirk,
 2026-12-30,Lusitania FC,Leiria,
-2026-12-30,Maleyeit Kafr El Zayiat,El Ismaily,
+2026-12-30,Maleyeit Kafr El Zayiat,El Ismaily,3-1
 2026-12-30,Morvant Caledonia Utd,San Juan Jabloteh,0-5
 2026-12-30,Rangers,Dundee,
-2026-12-30,Shabab Al Ahli Dubai,Ittihad Kalba,
+2026-12-30,Shabab Al Ahli Dubai,Ittihad Kalba,2-3
 2026-12-30,Southampton,West Ham,0-3
 2026-12-30,St Johnstone,Hearts,
 2026-12-30,Stade Renard,Aigle Moungo,
-2026-12-30,Svay Rieng,Phnom Penh Crown,
+2026-12-30,Svay Rieng,Phnom Penh Crown,0-1
 2026-12-31,Airbus,Connahs Q.,
 2026-12-31,Airbus UK,Connah's Q,
 2026-12-31,Al Ettifaq,Al Fayha,
@@ -5300,6 +5300,7 @@ date,home_team,away_team,score
 2026-12-31,TNS,Holywell,
 2026-12-31,Waterhouse,Chapelton,
 2027-01-01,Accrington,Shrewsbury,
+2027-01-01,Al Batnan,Al Sharara,
 2027-01-01,Al Nassr,Al Hilal,
 2027-01-01,Al Qalah,Baish,
 2027-01-01,Al Qwarah,Mudhar Club,
@@ -5321,6 +5322,7 @@ date,home_team,away_team,score
 2027-01-01,Nouakchott King's,Tevragh-Zeina,
 2027-01-01,Nsuopun Fidelity,Pac Academy,
 2027-01-01,Penybont,Cambrian United,
+2027-01-01,Pompiers,Kaedi,
 2027-01-01,Sagaing Utd,Yangon Utd,
 2027-01-01,Sheff Wed,Huddersfield,
 2027-01-01,WS Wanderers,Macarthur FC,
@@ -5332,6 +5334,7 @@ date,home_team,away_team,score
 2027-01-02,Al Kawkab,Al Qous,
 2027-01-02,Al Majd,Al Ittihad Misurata,
 2027-01-02,Al Rawdah,Jerash,
+2027-01-02,Al Wasl,Al Nasr,
 2027-01-02,Alvechurch,Rushall,
 2027-01-02,Annagh,Dundela,
 2027-01-02,Annan,Spartans,
@@ -5438,6 +5441,7 @@ date,home_team,away_team,score
 2027-01-02,Shan Utd,Yangon City,
 2027-01-02,Skyy,Rospak,
 2027-01-02,Spezia,Grosseto,
+2027-01-02,Sport Recife,Decisao,
 2027-01-02,Star Sport Academy,Bhantal,
 2027-01-02,Stenh'semuir,Partick,
 2027-01-02,Stenhousemuir,Partick Thistle,
@@ -5468,12 +5472,14 @@ date,home_team,away_team,score
 2027-01-03,Al Shabab,Al Nasr,
 2027-01-03,Al Wahda,Al Jazira,
 2027-01-03,Algeciras,Zaragoza,
+2027-01-03,Asante Kotoko,Debibi,
 2027-01-03,Atalanta U23,Vado,
 2027-01-03,Atletico-MG U20,Ponte Preta U20,
 2027-01-03,Bahir Dar Kenema,St. George,
 2027-01-03,Bani Yas,Al Sharjah,
 2027-01-03,Bengaluru Utd,Gokulam,
 2027-01-03,Berekum Chelsea,Hearts of Oak,
+2027-01-03,Bibiani Gold Stars,Bechem United,
 2027-01-03,Big Bullets,Ekhaya,
 2027-01-03,Bologna,Juventus,
 2027-01-03,Cavese,Bari,
@@ -5490,8 +5496,10 @@ date,home_team,away_team,score
 2027-01-03,Karela,Bibiani Gold Stars,
 2027-01-03,Karela,Samartex,
 2027-01-03,Lumezzane,Ospitaletto,
+2027-01-03,Maghreb Fez,Union Touarga,
 2027-01-03,Marbelli,Mancha,
 2027-01-03,Masters FC,Moyale Barracks,
+2027-01-03,Mberi Sportif,Missile,
 2027-01-03,Medeama,Dreams,
 2027-01-03,Medeama,Hearts of Oak,
 2027-01-03,Melbourne Vic,Perth Glory,
@@ -5587,9 +5595,11 @@ date,home_team,away_team,score
 2027-01-06,Melfi,Real Normanna,
 2027-01-06,Milazzo,Castrumfavara,
 2027-01-06,Mintack,Kumba,
+2027-01-06,Modica,USD Ragusa,
 2027-01-06,Monastir,Sarrabus Ogliastra,
 2027-01-06,Palmese 1914,Virtus Francavilla,
 2027-01-06,Parma U20,AS Roma U20,
+2027-01-06,Piacenza,Tritium,
 2027-01-06,Pro Palazzolo,Real Calepina,
 2027-01-06,Shan Utd,Yangon Utd,
 2027-01-06,Siena,Scandicci,
@@ -5620,10 +5630,12 @@ date,home_team,away_team,score
 2027-01-09,E Frankfurt,Schalke,
 2027-01-09,Eastleigh,Forest Green,
 2027-01-09,Edusport Acad,Dalbeattie Star,
+2027-01-09,Formartine Utd,Rothes,
 2027-01-09,Fraserburgh,Inverurie Locos,
 2027-01-09,Hamilton,Queen of Sth,
 2027-01-09,Harborough T,South Shields,
 2027-01-09,Harrogate,Carlisle,
+2027-01-09,Huddersfield,Barnsley,
 2027-01-09,Huntly,Buckie Thistle,
 2027-01-09,Inverness CT,Raith,
 2027-01-09,Iraklis,Volos NFC,
@@ -5644,6 +5656,7 @@ date,home_team,away_team,score
 2027-01-09,Scunthorpe,Tamworth,
 2027-01-09,Sholing,Gloucester,
 2027-01-09,Solihull M,Wealdstone,
+2027-01-09,Southend,Worthing,
 2027-01-09,Spartans,Forfar,
 2027-01-09,St Johnstone,Falkirk,
 2027-01-09,Stuttgart,Augsburg,
@@ -5674,16 +5687,3 @@ date,home_team,away_team,score
 2027-01-12,RB Leipzig,Stuttgart,
 2027-01-12,Woking,Forest Green,
 2027-01-12,Workington,Curzon A,
-2027-01-09,Huddersfield,Barnsley,
-2027-01-09,Southend,Worthing,
-2027-01-09,Formartine Utd,Rothes,
-2027-01-01,Al Batnan,Al Sharara,
-2027-01-01,Pompiers,Kaedi,
-2027-01-02,Sport Recife,Decisao,
-2027-01-02,Al Wasl,Al Nasr,
-2027-01-03,Mberi Sportif,Missile,
-2027-01-03,Asante Kotoko,Debibi,
-2027-01-03,Bibiani Gold Stars,Bechem United,
-2027-01-03,Maghreb Fez,Union Touarga,
-2027-01-06,Piacenza,Tritium,
-2027-01-06,Modica,USD Ragusa,
