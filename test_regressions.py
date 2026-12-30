@@ -1118,18 +1118,26 @@ class HomeWinWatchlistGuardTests(unittest.TestCase):
         self.assertFalse(hw._hw_pick_is_vetoed(data))
         self.assertEqual(hw.hw_lane_for_pick(data), "watchlist")
 
-    def test_qualified_pick_with_last_home_veto_is_demoted(self):
+    def test_qualified_pick_with_last_home_veto_is_kept(self):
         import home_win_soccerbase as hw
 
         self._enable_watchlist()
         data = self._pick(tier="qualified", last_home_veto=True)
-        self.assertEqual(hw.hw_lane_for_pick(data), "close")
+        self.assertEqual(hw.hw_lane_for_pick(data), "qualified")
 
-    def test_demoted_qualified_pick_is_dropped_when_retired(self):
+    def test_last_home_veto_no_longer_blocks_when_retired(self):
         import home_win_soccerbase as hw
 
         data = self._pick(tier="qualified", last_home_veto=True)
-        self.assertIsNone(hw.hw_lane_for_pick(data))
+        self.assertEqual(hw.hw_lane_for_pick(data), "qualified")
+
+    def test_symmetry_veto_is_no_longer_a_hard_block(self):
+        import home_win_soccerbase as hw
+
+        # 2026-12-30 veto audit: overall-form symmetry double-counted the score
+        # bar + model gate and blocked winners, so it is no longer decisive.
+        data = self._pick(symmetry_veto=True)
+        self.assertFalse(hw._hw_pick_is_vetoed(data))
 
     def test_perfect_tier_is_its_own_lane(self):
         import home_win_soccerbase as hw

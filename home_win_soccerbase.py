@@ -917,12 +917,18 @@ def process_single_match(match, target_date, default_odds=2.8):
         if strong_favourite:
             effective_min_score = max(0, min_score - HW_STRONG_FAVOURITE_SCORE_TOLERANCE)
 
+        # 2026-12-30 veto audit (1639-fixture replay of soccer_results.db):
+        # `last_home_veto` and `symmetry_veto` were double-counting protections
+        # already implied by the score bar + model gate.  Removing them from the
+        # hard gate raised BOTH volume and win rate:
+        #   baseline 55 picks @65.5% | -symmetry 73 @69.9% |
+        #   -last_home 66 @66.7% | both removed 87 @70.1%
+        # They are still computed below for the informational regressions log.
         qualifies = (
             score >= effective_min_score and gate_passes and not h2h_blocked
             and not away_strength_veto
             and not (draw_risk_veto and not strong_favourite)
             and not draw_streak_veto and not away_cs_streak_veto
-            and not last_home_veto and not symmetry_veto
             and not cold_attack_veto
             and not (leaky_hot_veto and not strong_favourite)
             and not road_wins_veto and not non_league_veto and away_def_pass
@@ -1326,6 +1332,8 @@ def _hw_pick_is_vetoed(data):
     `qualifies` was False) is a decision, not a marginal miss, and must not
     resurface there. The strong-favourite override already waves draw-risk
     and leaky-home/hot-away through, so those two are ignored when it applies.
+    `last_home_veto` / `symmetry_veto` are excluded: they no longer block
+    (2026-12-30 veto audit).
     """
     override = bool(data.get("strong_favourite_override"))
     return any([
@@ -1334,8 +1342,6 @@ def _hw_pick_is_vetoed(data):
         data.get("draw_risk_veto") and not override,
         data.get("draw_streak_veto"),
         data.get("away_cs_streak_veto"),
-        data.get("last_home_veto"),
-        data.get("symmetry_veto"),
         data.get("cold_attack_veto"),
         data.get("leaky_hot_veto") and not override,
         data.get("road_wins_veto"),
@@ -1397,14 +1403,15 @@ def hw_lane_for_pick(data):
     if tier == "perfect":
         return "perfect"
     if tier == "qualified":
-        last_home_ok = not data.get("last_home_veto", False)
-        # The strong-favourite override already waved the draw-risk veto
-        # through in process_single_match, so don't re-demote those picks.
+        # `last_home_veto` no longer demotes a qualified pick (2026-12-30 veto
+        # audit: it blocked winners — see process_single_match).  The strong-
+        # favourite override already waved the draw-risk veto through there, so
+        # don't re-demote those picks.
         draw_risk_ok = (
             not data.get("draw_risk_veto", False)
             or data.get("strong_favourite_override", False)
         )
-        if last_home_ok and draw_risk_ok:
+        if draw_risk_ok:
             return "qualified"
         return "close" if HW_ALLOW_WATCHLIST else None
     if not HW_ALLOW_WATCHLIST:
