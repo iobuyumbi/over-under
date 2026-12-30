@@ -5893,5 +5893,51 @@
       "result": "pending",
       "recorded_at": "2026-12-28T12:27:21.498515"
     }
+  ],
+  "elite": [
+    {
+      "date": "2026-12-31",
+      "type": "home_win_elite",
+      "league": "Welsh Premier",
+      "home_team": "The New Saints",
+      "away_team": "Holywell Town",
+      "confidence": "elite",
+      "prob": 92.9,
+      "result": "pending",
+      "recorded_at": "2026-12-30T02:53:24.895870"
+    },
+    {
+      "date": "2027-01-09",
+      "type": "home_win_elite",
+      "league": "Scottish Lowland League",
+      "home_team": "Celtic II",
+      "away_team": "Newton S",
+      "confidence": "elite",
+      "prob": 93.9,
+      "result": "pending",
+      "recorded_at": "2026-12-30T02:53:24.895870"
+    },
+    {
+      "date": "2027-01-09",
+      "type": "home_win_elite",
+      "league": "Football Conference South",
+      "home_team": "Tonbridge",
+      "away_team": "Maidenhead",
+      "confidence": "elite",
+      "prob": 88.7,
+      "result": "pending",
+      "recorded_at": "2026-12-30T02:53:24.895870"
+    },
+    {
+      "date": "2027-01-09",
+      "type": "home_win_elite",
+      "league": "Football Conference South",
+      "home_team": "Ebbsfleet",
+      "away_team": "Hampton & R",
+      "confidence": "elite",
+      "prob": 92.8,
+      "result": "pending",
+      "recorded_at": "2026-12-30T02:53:24.895870"
+    }
   ]
 }

@@ -2281,7 +2281,7 @@ class TeamScoreEliteTests(unittest.TestCase):
         self.assertEqual(results["Shutout FC"], "loss")
 
     # ── strict away sub-lane ────────────────────────────────────────────────
-    def _away_streak(self, n=5):
+    def _away_streak(self, n=6):
         # scored in every one of the last n AWAY games
         return [(1, 0)] * n
 
@@ -2292,20 +2292,20 @@ class TeamScoreEliteTests(unittest.TestCase):
     def test_away_elite_gate_passes_on_the_strict_scenario(self):
         import oo05_soccerbase
 
-        passed, detail = oo05_soccerbase.oo05_elite_away_gate(self._away_streak(5), self._host_leaky(12))
+        passed, detail = oo05_soccerbase.oo05_elite_away_gate(self._away_streak(6), self._host_leaky(12))
         self.assertTrue(passed, detail)
 
     def test_away_elite_gate_fails_when_host_is_not_leaking(self):
         import oo05_soccerbase
 
         host = [(1, 0)] * 2 + [(1, 2)] * 10  # two clean sheets -> not 12 in a row
-        passed, _ = oo05_soccerbase.oo05_elite_away_gate(self._away_streak(5), host)
+        passed, _ = oo05_soccerbase.oo05_elite_away_gate(self._away_streak(6), host)
         self.assertFalse(passed)
 
     def test_away_elite_gate_fails_when_away_streak_is_broken(self):
         import oo05_soccerbase
 
-        away = [(1, 1)] * 4 + [(0, 1)]  # blanked in the most recent away game
+        away = [(1, 1)] * 5 + [(0, 1)]  # blanked in the most recent away game
         passed, _ = oo05_soccerbase.oo05_elite_away_gate(away, self._host_leaky(12))
         self.assertFalse(passed)
 

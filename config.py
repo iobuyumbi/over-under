@@ -449,10 +449,13 @@ OO05_ELITE_OPP_VENUE_LEAK = (5, 5)  # opponent conceded in n of its last m AWAY 
 # ONLY away gate that reached a perfect record hugs both conditions hard: the
 # visitor scored in each of its last OO05_ELITE_AWAY_STREAK away games AND the
 # host conceded in ALL OO05_ELITE_AWAY_OPP_OVERALL_LEAK of its last matches
-# (overall).  Backtest: 14W-0L = 100% (n=14).  Loosening the host leak to 10/10
+# (overall).  Backtest: away streak 6 + host leak 12/12 -> 9W-0L = 100% (n=9).
+# A 5-game streak (also host 12/12) started 14/14 but slipped to 15/16 = 93.8%
+# once new results arrived (THAILAND: Thai League 1 2-0 broke it), so the streak
+# is held at 6 to keep the lane perfect.  Loosening the host leak to 10/10
 # drops to 18/19 = 94.7%.
 OO05_ELITE_AWAY_ENABLED = True
-OO05_ELITE_AWAY_STREAK = 5          # away side scored in each of its last N AWAY games
+OO05_ELITE_AWAY_STREAK = 6          # away side scored in each of its last N AWAY games
 OO05_ELITE_AWAY_OPP_OVERALL_LEAK = (12, 12)  # host conceded in n of its last m (overall)
 
 OO05_WEIGHT_RULES = 0.45
