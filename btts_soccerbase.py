@@ -56,6 +56,10 @@ from config import (
     # BTTS Yes perfect BTTS-venue requirement
     BTTS_YES_REQUIRE_HOT_BTTS_VENUE,
 
+    # BTTS cup / European hard drop
+    BTTS_CUP_COMPETITION_KEYWORDS,
+    BTTS_DROP_CUP_COMPETITIONS,
+
     # BTTS tiers / weights / data
     BTTS_WEIGHT_RULES,
     BTTS_WEIGHT_MODEL,
@@ -1353,6 +1357,10 @@ def _is_weak_roi_league(league_name):
     return _shared_is_weak_roi_league(league_name, BTTS_WEAK_ROI_LEAGUE_KEYWORDS)
 
 
+def _is_cup_competition(league_name):
+    return _shared_is_weak_roi_league(league_name, BTTS_CUP_COMPETITION_KEYWORDS)
+
+
 def _load_league_baselines():
     if _LEAGUE_BASELINE_CACHE:
         return _LEAGUE_BASELINE_CACHE
@@ -1577,6 +1585,7 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
         extended_drought_veto, extended_drought_reason = _extended_scoring_drought_veto(home_3, away_3)
         min_attack_veto, min_attack_reason = _minimum_attack_rate_veto(home_3, away_3)
         cup_veto, cup_reason = _cup_mismatch_veto(match, home_lambda, away_lambda)
+        cup_drop = BTTS_DROP_CUP_COMPETITIONS and _is_cup_competition(league_name)
         cs_freq_veto, cs_freq_reason = _clean_sheet_and_blank_frequency_veto(home_6, away_6)
         non_league_veto, non_league_reason = _non_league_reliability_veto(match, home_6, away_6)
         overall_btts_yes_veto, overall_btts_yes_reason = _overall_btts_symmetry_veto(
@@ -1630,10 +1639,12 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
         # BTTS No quality bar: require BTTS_NO_MIN_SCORE_BUMP extra No rules so
         # the weak mid-tier stops publishing (see config).
         no_min = max(8, base_min_n + thin_gap) + BTTS_NO_MIN_SCORE_BUMP
-        # Numeric confidence floor (2026-12-27, borrowed from overunder-v2,
-        # which gates every market on a model-probability floor): each side must
-        # clear BTTS_MIN_MODEL_PROB on its OWN probability.  Backtest: BTTS win%
-        # rises cleanly with the floor (58.9% all -> 62.4% at prob>=70).
+        # Numeric confidence floor (2026-12-27, raised to 0.75 on 2026-12-30,
+        # borrowed from overunder-v2, which gates every market on a model-
+        # probability floor): each side must clear BTTS_MIN_MODEL_PROB on its
+        # OWN probability.  Backtest: the sweep is monotone on both sides
+        # (Yes 61.3% all -> 67.3% at >=70 -> 72.0% at >=75; No 58.3% -> 59.5%
+        # -> 77.1%).
         min_prob_pct = BTTS_MIN_MODEL_PROB * 100.0
         yes_prob_ok = btts_yes_pct >= min_prob_pct
         no_prob_ok = btts_no_pct >= min_prob_pct
@@ -1652,6 +1663,7 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
             and not extended_drought_veto
             and not min_attack_veto
             and not cup_veto
+            and not cup_drop
             and not cs_freq_veto
             and not non_league_veto
             and not overall_btts_yes_veto
@@ -1666,6 +1678,7 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
             and no_prob_ok
             and non_btts_gate and o25tips_no_ok
             and not h2h_btts_no_blocked
+            and not cup_drop
             and not non_league_veto
             and not overall_btts_no_veto
             and not mutual_active_veto and not h2h_btts_no_2g_veto
@@ -1739,6 +1752,8 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
             regressions.append(f"minimum attack rate ({min_attack_reason})")
         if cup_veto:
             regressions.append(f"cup tier mismatch ({cup_reason})")
+        if cup_drop:
+            regressions.append("cup competition (dropped)")
         if cs_freq_veto:
             regressions.append(f"clean-sheet frequency ({cs_freq_reason})")
         if non_league_veto:
@@ -1849,6 +1864,7 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
                 "o25tips": o25tips_details,
                 "guards": {
                     "weak_roi_league": weak,
+                    "cup_dropped": cup_drop,
                     "chaos_btts_bonus": _chaos_btts_bonus(home_6, away_6),
                     "compact_btts_no_bonus": _compact_btts_no_bonus(home_6, away_6),
                     "btts_gate_passed": btts_gate,

@@ -338,6 +338,24 @@ BTTS_HOT_VENUE_MIN_GAMES = 4
 # when no side has enough data.
 BTTS_YES_REQUIRE_HOT_BTTS_VENUE = True
 
+# Cup / European hard drop (2026-12-30).  Settled BTTS Yes picks split
+# CUP 42.3% (11W-15L, n=26, CP-low 25.5%) against LEAGUE 64.0% (119W-67L,
+# n=186) -- the same blunting effect already documented for Home Win and
+# Team-to-score (two-legged ties, rotation, quality mismatches).  The older
+# _cup_mismatch_veto only blocked cups carrying a >=1.8x lambda gap and its
+# keyword list ("cup", "trophy", "shield", "challenge") missed copa / coupe /
+# europa / beker, so most cup picks still published.  With this on, a cup tie
+# publishes on neither side.  The BTTS No cup sample is tiny (n=5) and
+# neutral, but the flag stays market-wide to mirror HW_DROP_CUP_COMPETITIONS
+# and OO05_DROP_CUP_COMPETITIONS.  Set False to restore the veto-only
+# behaviour.
+BTTS_CUP_COMPETITION_KEYWORDS = (
+    "cup", "copa", "coupe", "trophy", "pokal",
+    "europa", "conference league", "champions league",
+    "beker", "kupa", "puchar", "taça",
+)
+BTTS_DROP_CUP_COMPETITIONS = True
+
 BTTS_WEIGHT_RULES = 0.40
 BTTS_WEIGHT_MODEL = 0.40
 BTTS_WEIGHT_EDGE = 0.20
@@ -354,13 +372,18 @@ BTTS_TIER_SOLID_CUTOFF = 0.54
 # Raised 1 -> 2 on 2026-12-27 after the No side stayed sub-56% with the bump
 # at 1.  The Yes bar is untouched.  Set 0 to disable.
 BTTS_NO_MIN_SCORE_BUMP = 2
-# BTTS model-probability floor (2026-12-27).  The backtest shows BTTS win% rises
-# cleanly with the model probability (P(both score) for Yes, P(not both) for No):
-# all settled picks are 58.9%, prob>=70 is 62.4% (n=170) and prob>=75 is 71.4%
-# (n=84).  Borrowed from overunder-v2, which gates every market on a numeric
-# confidence floor.  A pick must clear this on its own side's probability
-# (0..1 scale).  Set 0 to disable.
-BTTS_MIN_MODEL_PROB = 0.70
+# BTTS model-probability floor (2026-12-27, raised 2026-12-30).  The backtest
+# shows BTTS win% rises cleanly with the model probability (P(both score) for
+# Yes, P(not both) for No) — the sweep is monotone on both sides, so this is a
+# real signal rather than tier noise:
+#   Yes  all 61.3% -> >=70 67.3% (n=98) -> >=72 70.5% (n=78) -> >=75 72.0% (n=50)
+#   No   all 58.3% -> >=70 59.5% (n=74) -> >=72 63.6% (n=55) -> >=75 77.1% (n=35)
+# The 0.70 floor was not enough: picks recorded after the 12/27 gate still ran
+# 35.7% on the Yes side (5W-9L, n=14), the weakest lane in the book, so the
+# floor moves to 0.75.  Borrowed from overunder-v2, which gates every market on
+# a numeric confidence floor.  A pick must clear this on its own side's
+# probability (0..1 scale).  Set 0 to disable.
+BTTS_MIN_MODEL_PROB = 0.75
 BTTS_MIN_DATA_GAMES = 5
 BTTS_MIN_FORM_HALFLIFE = 3.0
 

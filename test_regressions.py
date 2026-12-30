@@ -1905,6 +1905,102 @@ class BTTSHotBttsVenueGateTests(unittest.TestCase):
         self.assertFalse(details["hot_btts_venue_evaluated"])
 
 
+class BTTSCupDropTests(unittest.TestCase):
+    """Cup/European fixtures are hard-dropped from BTTS (both lanes).
+
+    Settled BTTS Yes picks run 42.3% in cups against 64.0% in league play, the
+    same blunting effect already documented for Home Win and team-to-score.
+    """
+
+    def _run(self, league, yes_pct=80.0, no_pct=80.0):
+        form = [(1, 1)] * 6
+        overall = [(1, 1)] * 6
+        with patch.multiple(
+            btts_soccerbase,
+            get_team_form=Mock(return_value=form),
+            get_team_overall_form=Mock(return_value=overall),
+            data_volume_penalty=Mock(return_value=1.0),
+            get_match_lambdas=Mock(return_value=(1.4, 1.3)),
+            calculate_poisson_btts_yes=Mock(return_value=yes_pct),
+            calculate_poisson_btts_no=Mock(return_value=no_pct),
+            apply_btts_yes_algorithm=Mock(return_value=(["a"] * 12, [], {}, True)),
+            apply_btts_no_algorithm=Mock(return_value=(["a"] * 12, [], {}, True)),
+            _chaos_btts_bonus=Mock(return_value=False),
+            _compact_btts_no_bonus=Mock(return_value=False),
+            lambda_gate_passes=Mock(return_value=True),
+            _btts_gate_passes=Mock(return_value=True),
+            _non_btts_gate_passes=Mock(return_value=True),
+            _h2h_btts_yes_blocked=Mock(return_value=(False, [])),
+            _h2h_btts_yes_blocked_2game=Mock(return_value=(False, [])),
+            _h2h_btts_no_blocked=Mock(return_value=(False, [])),
+            _h2h_btts_no_blocked_2game=Mock(return_value=(False, [])),
+            _venue_h2h_btts_bogey_veto=Mock(return_value=(False, [])),
+            calculate_o25tips_btts_score=Mock(
+                return_value=(0.0, {"o25tips_yes_ok": True, "o25tips_no_ok": True})),
+            _hot_venue_over_gate=Mock(return_value=(True, {})),
+            _hot_venue_btts_gate=Mock(return_value=(True, {})),
+            _scoring_drought_veto=Mock(return_value=(False, "")),
+            _defensive_wall_veto=Mock(return_value=(False, "")),
+            _lambda_mismatch_veto=Mock(return_value=(False, "")),
+            _recent_shutout_shock_veto=Mock(return_value=(False, "")),
+            _extended_scoring_drought_veto=Mock(return_value=(False, "")),
+            _minimum_attack_rate_veto=Mock(return_value=(False, "")),
+            _clean_sheet_and_blank_frequency_veto=Mock(return_value=(False, "")),
+            _non_league_reliability_veto=Mock(return_value=(False, "")),
+            _overall_btts_symmetry_veto=Mock(return_value=(False, "")),
+            _home_winless_scoreless_crisis_veto=Mock(return_value=(False, "")),
+            _overall_shutout_frequency_veto=Mock(return_value=(False, "")),
+            _elite_defence_vs_dead_attack_veto=Mock(return_value=(False, "")),
+            _tightened_mismatch_with_form_veto=Mock(return_value=(False, "")),
+            _recent_heavy_blowout_loss_veto=Mock(return_value=(False, "")),
+            _dominant_favourite_clean_sheet_veto=Mock(return_value=(False, "")),
+            _extreme_shutout_potential_veto=Mock(return_value=(False, "")),
+            _mutual_consistent_scoring_conceding_veto=Mock(return_value=(False, "")),
+            _last_two_matches_both_scored_veto=Mock(return_value=(False, "")),
+            _even_game_leaky_defences_veto=Mock(return_value=(False, "")),
+            _defensive_permeability_check=Mock(return_value=([], [], {})),
+            compute_confidence_score=Mock(return_value=0.9),
+            tier_from_confidence=Mock(return_value="qualified"),
+            calculate_kelly=Mock(return_value=0.0),
+            _is_weak_roi_league=Mock(return_value=False),
+        ):
+            match = {"league": league, "home": "H", "away": "A",
+                     "home_team_id": 1, "away_team_id": 2}
+            return btts_soccerbase.process_single_match(match, "2026-12-30")["data"]
+
+    def test_cup_tie_is_dropped_on_both_sides(self):
+        self.assertTrue(btts_soccerbase.BTTS_DROP_CUP_COMPETITIONS)
+        data = self._run("English FA Cup")
+        self.assertTrue(data["guards"]["cup_dropped"])
+        self.assertIsNone(data["yes"]["tier"])
+        self.assertIsNone(data["no"]["tier"])
+
+    def test_foreign_cup_names_are_dropped(self):
+        for league in ("NETHERLANDS: KNVB Beker", "PORTUGAL: Taça de Portugal",
+                       "SPAIN: Copa del Rey", "THAILAND: Thai FA Cup"):
+            with self.subTest(league=league):
+                self.assertTrue(self._run(league)["guards"]["cup_dropped"])
+
+    def test_domestic_tie_is_kept(self):
+        data = self._run("Premier League")
+        self.assertFalse(data["guards"]["cup_dropped"])
+        self.assertEqual(data["yes"]["tier"], "qualified")
+        self.assertEqual(data["no"]["tier"], "qualified")
+
+    def test_cup_filter_does_not_catch_ordinary_leagues(self):
+        for league in ("SPAIN: La Liga", "ITALY: Serie A", "TOGO: Championnat National"):
+            with self.subTest(league=league):
+                self.assertFalse(btts_soccerbase._is_cup_competition(league))
+
+    def test_model_prob_floor_is_raised_to_75(self):
+        self.assertEqual(btts_soccerbase.BTTS_MIN_MODEL_PROB, 0.75)
+
+    def test_prob_below_the_floor_does_not_qualify(self):
+        data = self._run("Premier League", yes_pct=70.0, no_pct=70.0)
+        self.assertIsNone(data["yes"]["tier"])
+        self.assertIsNone(data["no"]["tier"])
+
+
 class CautionTrackingTests(unittest.TestCase):
     """Blocked home-win clubs are tracked in their own file, never as picks."""
 
