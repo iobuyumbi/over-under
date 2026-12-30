@@ -80,6 +80,18 @@ from config import (
     BTTS_H2H_MIN_MEETINGS,
     BTTS_H2H_YES_BLOCK_RATE,
     BTTS_H2H_NO_BLOCK_RATE,
+
+    # BTTS strict ">=90%" Elite scenarios (see btts_yes_elite_gate / btts_no_elite_gate)
+    BTTS_YES_ELITE_ENABLED,
+    BTTS_YES_ELITE_WINDOW,
+    BTTS_YES_ELITE_BTTS_MIN,
+    BTTS_YES_ELITE_GF_MIN,
+    BTTS_NO_ELITE_ENABLED,
+    BTTS_NO_ELITE_WINDOW,
+    BTTS_NO_ELITE_AWAY_GF_MIN,
+    BTTS_NO_ELITE_AWAY_SCORED_MIN,
+    BTTS_NO_ELITE_HOME_U25_MIN,
+    BTTS_ELITE_MIN_GAMES,
 )
 
 # Shared scraping/caching/date/staking helpers (see utils.py) — do not
@@ -119,6 +131,7 @@ from scraping import (
 
 from prediction_tracker import (
     record_predictions,
+    record_caution_predictions,
     format_vip_extra_lines,
     format_pick_block,
     format_compact_pick_line,
@@ -1515,6 +1528,86 @@ def apply_portfolio_kelly(recommendations, side_key, bankroll, max_exposure=MAX_
     return _shared_apply_portfolio_kelly(recommendations, side_key, bankroll, max_exposure)
 
 
+def _elite_form_stats(form, window):
+    """Return the (gf/game, scored rate, u25 rate, btts rate) of the last ``window``
+    overall (gf, ga) tuples, most-recent-first, or ``None`` when too thin."""
+    sample = list(form or [])[:window]
+    if len(sample) < BTTS_ELITE_MIN_GAMES:
+        return None
+    n = len(sample)
+    return {
+        "n": n,
+        "gf": sum(gf for gf, _ in sample) / n,
+        "scored": sum(1 for gf, _ in sample if gf > 0) / n,
+        "u25": sum(1 for gf, ga in sample if gf + ga <= 2) / n,
+        "btts": sum(1 for gf, ga in sample if gf > 0 and ga > 0) / n,
+    }
+
+
+def btts_yes_elite_gate(home_overall_form, away_overall_form):
+    """Return ``(passed, detail)`` for the strict >=90% "BTTS Yes Elite" scenario.
+
+    BTTS Yes is a near coin-flip (51.9% base) that dies whenever a side fails to
+    score, so the gate demands both sides live in both-teams-scored games AND
+    attack well (last BTTS_YES_ELITE_WINDOW overall games each):
+
+      * BOTH sides' BTTS rate >= BTTS_YES_ELITE_BTTS_MIN, AND
+      * BOTH sides score >= BTTS_YES_ELITE_GF_MIN goals/game.
+
+    ``home_overall_form``/``away_overall_form`` are overall (both-venue) form
+    lists of ``(gf, ga)`` tuples, most-recent-first. Both sides need
+    BTTS_ELITE_MIN_GAMES. CAVEAT: backtest sample is small (11/12 = 91.7%);
+    treat as an experiment to be measured.
+    """
+    home = _elite_form_stats(home_overall_form, BTTS_YES_ELITE_WINDOW)
+    away = _elite_form_stats(away_overall_form, BTTS_YES_ELITE_WINDOW)
+    if not home or not away:
+        return False, "thin data"
+    detail = (
+        f"BTTS rates {home['btts']:.0%}/{away['btts']:.0%} · "
+        f"scoring {home['gf']:.2f}/{away['gf']:.2f} per game"
+    )
+    passed = (
+        home["btts"] >= BTTS_YES_ELITE_BTTS_MIN
+        and away["btts"] >= BTTS_YES_ELITE_BTTS_MIN
+        and home["gf"] >= BTTS_YES_ELITE_GF_MIN
+        and away["gf"] >= BTTS_YES_ELITE_GF_MIN
+    )
+    return passed, detail
+
+
+def btts_no_elite_gate(home_overall_form, away_overall_form):
+    """Return ``(passed, detail)`` for the strict >=90% "BTTS No Elite" scenario.
+
+    BTTS No is a near coin-flip (48.1% base) that dies when a side cannot be
+    kept off the board, so the gate pairs a strong, reliable visiting attack
+    with a low-event host (last BTTS_NO_ELITE_WINDOW overall games each):
+
+      * away side scores >= BTTS_NO_ELITE_AWAY_GF_MIN per game AND scored in
+        >= BTTS_NO_ELITE_AWAY_SCORED_MIN of its last window games, AND
+      * the home side's games stayed under 2.5 in >= BTTS_NO_ELITE_HOME_U25_MIN
+        of its last window games.
+
+    ``home_overall_form``/``away_overall_form`` are overall (both-venue) form
+    lists of ``(gf, ga)`` tuples, most-recent-first. Both sides need
+    BTTS_ELITE_MIN_GAMES. Backtest: 10/11 = 90.9% (train 100%, holdout 85.7%).
+    """
+    home = _elite_form_stats(home_overall_form, BTTS_NO_ELITE_WINDOW)
+    away = _elite_form_stats(away_overall_form, BTTS_NO_ELITE_WINDOW)
+    if not home or not away:
+        return False, "thin data"
+    detail = (
+        f"host under-2.5 {home['u25']:.0%} · "
+        f"away scoring {away['gf']:.2f}/game ({away['scored']:.0%} of games)"
+    )
+    passed = (
+        away["gf"] >= BTTS_NO_ELITE_AWAY_GF_MIN
+        and away["scored"] >= BTTS_NO_ELITE_AWAY_SCORED_MIN
+        and home["u25"] >= BTTS_NO_ELITE_HOME_U25_MIN
+    )
+    return passed, detail
+
+
 # =============================================================================
 # MATCH PROCESSING
 # =============================================================================
@@ -1527,6 +1620,10 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
         away_6 = get_team_form(match["away_team_id"], False, 6, target_date)
         home_overall_6 = get_team_overall_form(match["home_team_id"], 6, target_date)
         away_overall_6 = get_team_overall_form(match["away_team_id"], 6, target_date)
+        # Last-10 OVERALL form (both venues) for the strict ">=90%" elite lanes.
+        _elite_window = max(BTTS_YES_ELITE_WINDOW, BTTS_NO_ELITE_WINDOW)
+        home_overall_10 = get_team_overall_form(match["home_team_id"], _elite_window, target_date)
+        away_overall_10 = get_team_overall_form(match["away_team_id"], _elite_window, target_date)
 
         if len(home_3) < 2 or len(away_3) < 2:
             return {"status": "insufficient"}
@@ -1733,6 +1830,20 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
         yes_confidence = "HIGH" if btts_yes_pct >= 58 else "MEDIUM" if btts_yes_pct >= 52 else "LOW"
         no_confidence = "HIGH" if btts_no_pct >= 58 else "MEDIUM" if btts_no_pct >= 52 else "LOW"
 
+        # Strict ">=90%" Elite scenarios (see btts_yes_elite_gate /
+        # btts_no_elite_gate). Routed EXCLUSIVELY to their own lanes in main(),
+        # so they never overlap (or dilute) the value Yes/No tiers.
+        yes_elite_ok, yes_elite_detail = (False, "disabled")
+        if BTTS_YES_ELITE_ENABLED:
+            yes_elite_ok, yes_elite_detail = btts_yes_elite_gate(
+                home_overall_10, away_overall_10
+            )
+        no_elite_ok, no_elite_detail = (False, "disabled")
+        if BTTS_NO_ELITE_ENABLED:
+            no_elite_ok, no_elite_detail = btts_no_elite_gate(
+                home_overall_10, away_overall_10
+            )
+
         regressions = []
         if h2h_btts_yes_blocked:
             regressions.append(f"h2h non-btts bogey ({len(h2h_btts_yes_meetings)} meetings)")
@@ -1831,6 +1942,8 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
                     "hot_btts_venue_ok": hot_btts_venue_ok,
                     "hot_btts_venue_details": hot_btts_venue_details,
                     "min_score_threshold": yes_min,
+                    "elite_gate": yes_elite_ok,
+                    "elite_detail": yes_elite_detail,
                 },
                 "no": {
                     "score": no_score,
@@ -1853,6 +1966,8 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
                     "o25tips_points": o25tips_total,
                     "o25tips_passed": o25tips_no_ok,
                     "min_score_threshold": no_min,
+                    "elite_gate": no_elite_ok,
+                    "elite_detail": no_elite_detail,
                 },
                 "poisson": {
                     "home_lambda": home_lambda,
@@ -1906,7 +2021,8 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
 # =============================================================================
 # REPORTING
 # =============================================================================
-def _append_btts_pick(lines, idx, item, side, odds, detailed, compact=False):
+def _append_btts_pick(lines, idx, item, side, odds, detailed, compact=False,
+                      tier_override=None, confidence_override=None):
     m = item["match"]
     p = item["poisson"]
     tgt = item[side]
@@ -1914,10 +2030,12 @@ def _append_btts_pick(lines, idx, item, side, odds, detailed, compact=False):
     label = "BTTS Yes" if side == "yes" else "BTTS No"
     market = MARKET_BTTS_YES if side == "yes" else MARKET_BTTS_NO
     max_score = MAX_BTTS_YES_SCORE + 1 if side == "yes" else MAX_BTTS_NO_SCORE + 1
+    tier = tier_override if tier_override is not None else tgt.get("tier")
+    confidence = confidence_override if confidence_override is not None else tgt["confidence"]
     if compact:
         lines.append(format_compact_pick_line(
             m["home"], m["away"], "BTTS+" if side == "yes" else "BTTS-",
-            tgt.get("tier"), p[prob_key], m.get("date"),
+            tier, p[prob_key], m.get("date"),
         ))
         return
     extra = None
@@ -1929,12 +2047,12 @@ def _append_btts_pick(lines, idx, item, side, odds, detailed, compact=False):
     categories = describe_pick_categories(
         m["home"], m["away"], m.get("league", ""),
         market=market,
-        tier=tgt.get("tier"),
+        tier=tier,
         weak_roi_league=bool((item.get("guards") or {}).get("weak_roi_league")),
     )
     lines.extend(format_pick_block(
         idx, m["home"], m["away"], m["date"],
-        f"{label} · {format_confidence_label(tgt['confidence'])} ({p[prob_key]}%)",
+        f"{label} · {format_confidence_label(confidence)} ({p[prob_key]}%)",
         extra,
         league=m.get("league"),
         categories=categories,
@@ -1945,7 +2063,7 @@ def build_report(yes_perfect, yes_qualified, yes_close,
                  no_perfect, no_qualified, no_close,
                  scanned_dates, odds_yes, odds_no, detailed=False, compact=False,
                  include_yesterday=True, include_header=True, include_footer=True,
-                 report_date=None, report_dates=None):
+                 report_date=None, report_dates=None, elite_yes=None, elite_no=None):
     included_yes = [
         item for item in (yes_perfect + yes_qualified + yes_close)
         if not is_static_blocked_fixture(item.get("match", {}))
@@ -1954,12 +2072,25 @@ def build_report(yes_perfect, yes_qualified, yes_close,
         item for item in (no_perfect + no_qualified + no_close)
         if not is_static_blocked_fixture(item.get("match", {}))
     ]
+    # BTTS "Elite" lanes: the strict >=90% scenarios (see btts_yes_elite_gate /
+    # btts_no_elite_gate). Routed exclusively in main(), so they never overlap
+    # the value Yes/No tiers.
+    elite_yes_items = [
+        item for item in (elite_yes or [])
+        if not is_static_blocked_fixture(item.get("match", {}))
+    ]
+    elite_no_items = [
+        item for item in (elite_no or [])
+        if not is_static_blocked_fixture(item.get("match", {}))
+    ]
     # The publish window: a list of dates for a multi-day board (see
     # --publish-days), or the single report_date when only one day is published.
     window = report_dates or ([report_date] if report_date else None)
     if window:
         included_yes = filter_pick_items_by_dates(included_yes, window)
         included_no = filter_pick_items_by_dates(included_no, window)
+        elite_yes_items = filter_pick_items_by_dates(elite_yes_items, window)
+        elite_no_items = filter_pick_items_by_dates(elite_no_items, window)
     base_date = scanned_dates[0] if scanned_dates else datetime.now().strftime("%Y-%m-%d")
 
     lines = []
@@ -2013,13 +2144,57 @@ def build_report(yes_perfect, yes_qualified, yes_close,
         ], "BTTS YES (BTTS+)", "yes", "btts_yes_prob")
         if any_yes and (n_perfect or n_qualified or n_close):
             lines.append("")
-        _append_compact_tier_group([
+        any_no = _append_compact_tier_group([
             (COMPACT_TIER_HEADER_PREMIUM, n_perfect),
             (COMPACT_TIER_HEADER_STRONG, n_qualified),
             (COMPACT_TIER_HEADER_WATCH, n_close),
         ], "BTTS NO (BTTS-)", "no", "btts_no_prob")
 
+        # BTTS Yes "Elite" lane: the strict >=90% scenario, kept in its own block.
+        if elite_yes_items:
+            if any_yes or any_no:
+                lines.append("")
+            lines.append("▸ BTTS YES ELITE (90%+ scenario)")
+            for item in elite_yes_items:
+                lines.append(f"  {format_compact_pick_line(
+                    item['match']['home'], item['match']['away'], 'BTTS+', 'elite',
+                    item['poisson']['btts_yes_prob'], item['match'].get('date'),
+                )}")
+
+        # BTTS No "Elite" lane: the strict >=90% scenario, kept in its own block.
+        if elite_no_items:
+            if any_yes or any_no or elite_yes_items:
+                lines.append("")
+            lines.append("▸ BTTS NO ELITE (90%+ scenario)")
+            for item in elite_no_items:
+                lines.append(f"  {format_compact_pick_line(
+                    item['match']['home'], item['match']['away'], 'BTTS-', 'elite',
+                    item['poisson']['btts_no_prob'], item['match'].get('date'),
+                )}")
+
     if not compact:
+        # BTTS Yes "Elite" lane — the strict >=90% scenario is the headline
+        # product. Rendered before the value tiers so it is never buried.
+        if elite_yes_items:
+            lines.append("")
+            lines.append("🎯 BTTS Yes Elite — strict 90%+ scenario")
+            lines.append("Both sides live in both-teams-scored games and scoring well:")
+            lines.append("")
+            for i, item in enumerate(elite_yes_items, 1):
+                _append_btts_pick(lines, i, item, "yes", odds_yes, detailed,
+                                  tier_override="elite", confidence_override="elite")
+
+        # BTTS No "Elite" lane — the strict >=90% scenario is the headline
+        # product. Rendered before the value tiers so it is never buried.
+        if elite_no_items:
+            lines.append("")
+            lines.append("🎯 BTTS No Elite — strict 90%+ scenario")
+            lines.append("Reliable visitor vs a low-event host:")
+            lines.append("")
+            for i, item in enumerate(elite_no_items, 1):
+                _append_btts_pick(lines, i, item, "no", odds_no, detailed,
+                                  tier_override="elite", confidence_override="elite")
+
         if included_yes:
             lines.append("")
             lines.append("🟢 BTTS Yes")
@@ -2134,6 +2309,10 @@ def main():
 
     yes_perfect, yes_qualified, yes_close, yes_weak = [], [], [], []
     no_perfect, no_qualified, no_close, no_weak = [], [], [], []
+    # "Elite" lanes (strict >=90% scenarios, see btts_yes_elite_gate /
+    # btts_no_elite_gate). Routed exclusively so they never overlap the tiers.
+    yes_elite = []
+    no_elite = []
     scanned_dates = []
 
     print(f"Starting BTTS analysis from {args.date}...")
@@ -2170,7 +2349,12 @@ def main():
                 data = res["data"]
                 yt = data["yes"].get("tier")
                 nt = data["no"].get("tier")
-                if yt == "perfect":
+                # Strict "BTTS Yes Elite" scenario: routed EXCLUSIVELY to its own
+                # lane so it is never diluted by (or duplicated in) the value Yes
+                # tiers. See btts_yes_elite_gate.
+                if data["yes"].get("elite_gate"):
+                    yes_elite.append(data)
+                elif yt == "perfect":
                     yes_perfect.append(data)
                 elif yt == "qualified":
                     yes_qualified.append(data)
@@ -2178,7 +2362,12 @@ def main():
                     yes_close.append(data)
                 elif data["yes"]["score"] >= max(1, MAX_BTTS_YES_SCORE - 4):
                     yes_weak.append(data)
-                if nt == "perfect":
+                # Strict "BTTS No Elite" scenario: routed EXCLUSIVELY to its own
+                # lane so it is never diluted by (or duplicated in) the value No
+                # tiers. See btts_no_elite_gate.
+                if data["no"].get("elite_gate"):
+                    no_elite.append(data)
+                elif nt == "perfect":
                     no_perfect.append(data)
                 elif nt == "qualified":
                     no_qualified.append(data)
@@ -2194,6 +2383,7 @@ def main():
         yes_perfect, yes_qualified, yes_close,
         no_perfect, no_qualified, no_close,
         scanned_dates, args.odds_yes, args.odds_no, detailed=False,
+        elite_yes=yes_elite, elite_no=no_elite,
     )
     telegram_report, _, _, _ = build_report(
         yes_perfect, yes_qualified, yes_close,
@@ -2201,12 +2391,13 @@ def main():
         scanned_dates, args.odds_yes, args.odds_no,
         detailed=False, compact=False,
         include_yesterday=False, include_header=False, include_footer=False,
-        report_dates=publish_dates,
+        report_dates=publish_dates, elite_yes=yes_elite, elite_no=no_elite,
     )
     detailed_report, _, _, _ = build_report(
         yes_perfect, yes_qualified, yes_close,
         no_perfect, no_qualified, no_close,
         scanned_dates, args.odds_yes, args.odds_no, detailed=True,
+        elite_yes=yes_elite, elite_no=no_elite,
     )
 
     print("\n===EMAIL_START===")
@@ -2228,8 +2419,8 @@ def main():
                 "odds_no": args.odds_no,
                 "generated_at": datetime.now().isoformat(),
             },
-            "yes": {"perfect": yes_perfect, "qualified": yes_qualified, "close": yes_close, "weak": yes_weak},
-            "no": {"perfect": no_perfect, "qualified": no_qualified, "close": no_close, "weak": no_weak},
+            "yes": {"perfect": yes_perfect, "qualified": yes_qualified, "close": yes_close, "weak": yes_weak, "elite": yes_elite},
+            "no": {"perfect": no_perfect, "qualified": no_qualified, "close": no_close, "weak": no_weak, "elite": no_elite},
         }, f, indent=2, default=str)
 
     try:
@@ -2286,6 +2477,46 @@ def main():
             print(f"Predictions already recorded ({stats['skipped']} skipped)")
     except Exception as e:
         print(f"Could not record predictions: {e}")
+
+    # Record the "Elite" lanes in their own store (caution_history.json), so they
+    # never touch prediction_history.json or the value-lane stats.
+    try:
+        elite_yes_picks = []
+        for pick in filter_pick_items_by_dates(yes_elite, publish_dates):
+            elite_yes_picks.append({
+                "league": pick["match"]["league"],
+                "home": pick["match"]["home"],
+                "away": pick["match"]["away"],
+                "date": pick["match"]["date"],
+                "prediction": "yes",
+                "confidence": "elite",
+                "prob": pick["poisson"]["btts_yes_prob"],
+            })
+        if elite_yes_picks:
+            estats = record_caution_predictions(base_date, elite_yes_picks, kind="btts_yes_elite")
+            if estats["added"]:
+                print(f"BTTS Yes Elite picks recorded ({estats['added']} new)")
+    except Exception as e:
+        print(f"Could not record BTTS Yes Elite picks: {e}")
+
+    try:
+        elite_no_picks = []
+        for pick in filter_pick_items_by_dates(no_elite, publish_dates):
+            elite_no_picks.append({
+                "league": pick["match"]["league"],
+                "home": pick["match"]["home"],
+                "away": pick["match"]["away"],
+                "date": pick["match"]["date"],
+                "prediction": "no",
+                "confidence": "elite",
+                "prob": pick["poisson"]["btts_no_prob"],
+            })
+        if elite_no_picks:
+            estats = record_caution_predictions(base_date, elite_no_picks, kind="btts_no_elite")
+            if estats["added"]:
+                print(f"BTTS No Elite picks recorded ({estats['added']} new)")
+    except Exception as e:
+        print(f"Could not record BTTS No Elite picks: {e}")
 
     print(f"\nReport saved: {json_path}")
     print(f"VIP report saved: {vip_path}")

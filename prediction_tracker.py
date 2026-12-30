@@ -1230,11 +1230,18 @@ def load_caution_history():
                         scored every recent match vs a visitor conceding away).
       - "under_elite" : football strict >=90% "Under Elite" picks (a quiet host
                         vs a solid two-way visitor), measured alone.
+      - "over_elite"  : football strict >=90% "Over Elite" picks (both sides
+                        high-scoring; host reverts after a blank), measured alone.
+      - "btts_yes_elite" : football strict >=90% "BTTS Yes Elite" picks (both
+                        sides live in both-teams-scored games), measured alone.
+      - "btts_no_elite"  : football strict >=90% "BTTS No Elite" picks (a strong
+                        visitor vs a quiet, low-event host), measured alone.
       - "bb_caution"  : basketball blocked clubs — logged so the basketball block
                         can be reviewed and auto-released the same way.
     """
     default = {"caution": [], "banker": [], "elite": [], "oo05_elite": [],
-               "under_elite": [], "bb_caution": []}
+               "under_elite": [], "over_elite": [], "btts_yes_elite": [],
+               "btts_no_elite": [], "bb_caution": []}
     if not os.path.exists(CAUTION_HISTORY_FILE):
         return default
     try:
@@ -1610,15 +1617,18 @@ def settle_basketball_caution_predictions(dry_run=False):
 
 
 def record_caution_predictions(date_str, picks, kind="caution"):
-    """Record a side lane (caution/banker/elite/oo05_elite/under_elite) in a SEPARATE file.
+    """Record a side lane (caution/banker/elite/oo05_elite/under_elite/over_elite/
+    btts_yes_elite/btts_no_elite) in a SEPARATE file.
 
     These fixtures are never published as normal value picks, so they must not
     touch prediction_history.json or the stats. ``kind`` selects the list:
     "caution" (football blocked clubs), "banker" (football high-probability
     home favourites the rules didn't qualify), "elite" (football strict >=90%
     home-dominance scenario), "oo05_elite" (football strict 100% team-to-score
-    scenario), "under_elite" (football strict >=90% Under-2.5 scenario), or
-    "bb_caution" (basketball blocked clubs).
+    scenario), "under_elite" (football strict >=90% Under-2.5 scenario),
+    "over_elite" (football strict >=90% Over-2.5 scenario), "btts_yes_elite"
+    (football strict >=90% BTTS-Yes scenario), "btts_no_elite" (football strict
+    >=90% BTTS-No scenario), or "bb_caution" (basketball blocked clubs).
     Deduped on (date, home, away, prediction) — the prediction is part of the
     key so a fixture that qualifies on BOTH sides of the team-to-score lane
     (home and away) keeps two distinct entries.
@@ -1635,6 +1645,9 @@ def record_caution_predictions(date_str, picks, kind="caution"):
         "elite": "home_win_elite",
         "oo05_elite": "oo05_elite",
         "under_elite": "under_elite",
+        "over_elite": "over_elite",
+        "btts_yes_elite": "btts_yes_elite",
+        "btts_no_elite": "btts_no_elite",
         "bb_caution": "basketball_home_win_caution",
     }.get(kind, kind)
     existing = {
@@ -1672,17 +1685,22 @@ def record_caution_predictions(date_str, picks, kind="caution"):
 
 
 def settle_caution_predictions(dry_run=False, kind=None):
-    """Settle pending side-lane picks (caution/banker/elite/oo05_elite/under_elite) against real results.
+    """Settle pending side-lane picks (caution/banker/elite/oo05_elite/under_elite/
+    over_elite/btts_yes_elite/btts_no_elite) against real results.
 
     Reuses the tracker's own score sources (lazy import keeps this out of the
     fetch_results <-> prediction_tracker import cycle). Most lanes settle on the
     Home Win rule; the "oo05_elite" lane settles on the team-to-score rule
-    (did the backed home side score?) and "under_elite" on the Over/Under rule
-    (did the match stay under 2.5?). ``kind`` limits to one list; the default
-    settles them all. Results land only in caution_history.json.
+    (did the backed home side score?), "under_elite"/"over_elite" on the
+    Over/Under rule (did the match stay under/over 2.5?), and the BTTS elite
+    lanes on the BTTS rule. ``kind`` limits to one list; the default settles
+    them all. Results land only in caution_history.json.
     """
     history = load_caution_history()
-    kinds = [kind] if kind else ["caution", "banker", "elite", "oo05_elite", "under_elite"]
+    kinds = [kind] if kind else [
+        "caution", "banker", "elite", "oo05_elite", "under_elite",
+        "over_elite", "btts_yes_elite", "btts_no_elite",
+    ]
     pending = [
         (k, p) for k in kinds for p in history.get(k, [])
         if p.get("result") == "pending"
@@ -1693,7 +1711,7 @@ def settle_caution_predictions(dry_run=False, kind=None):
     from fetch_results import (
         fetch_match_results, find_matching_result,
         determine_home_win_result, determine_oo05_result,
-        determine_over_under_result,
+        determine_over_under_result, determine_btts_result,
     )
 
     today = datetime.now().strftime("%Y-%m-%d")
@@ -1715,8 +1733,10 @@ def settle_caution_predictions(dry_run=False, kind=None):
                 continue
             if lane == "oo05_elite":
                 result = determine_oo05_result(pick, [match])
-            elif lane == "under_elite":
+            elif lane in ("under_elite", "over_elite"):
                 result = determine_over_under_result(pick, [match])
+            elif lane in ("btts_yes_elite", "btts_no_elite"):
+                result = determine_btts_result(pick, [match])
             else:
                 result = determine_home_win_result(pick, [match])
             if not result:

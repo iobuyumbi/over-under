@@ -219,6 +219,26 @@ UNDER_ELITE_AWAY_GF_MIN = 1.2      # away scored >=1.2/game overall
 UNDER_ELITE_AWAY_GA_MAX = 1.0      # away conceded <=1.0/game overall
 UNDER_ELITE_MIN_GAMES = 8          # need >=8 overall games per side to judge
 
+# ── Over "Elite" lane (>=90% target, 2026-12-30) ──────────────────────────
+# The Over-2.5 loss pattern from the published picks is a COLD side: the market
+# is a near coin-flip (52.2% base) and bleeds whenever either team arrives
+# low-scoring. Curbing it means demanding BOTH sides be genuinely high-scoring
+# overall AND that the host -- a near-certain scorer -- was blanked in its most
+# recent game (a short-term dip that reverts toward its own mean):
+#   * combined recent scoring (home gf/game + away gf/game, last
+#     OVER_ELITE_WINDOW overall each) >= OVER_ELITE_COMB_GF_MIN, AND
+#   * the home side scored in >= OVER_ELITE_HOME_SCORED_MIN of its last
+#     OVER_ELITE_WINDOW overall games, AND
+#   * the home side is on a zero scoring streak (blanked last time out).
+# Backtest (cup ties dropped, chronological 60/40): 15/16 = 93.8% overall
+# (train 90.9%, holdout 100%). Rare on purpose (~1-2 picks/week). The lane
+# publishes separately; the value Over tiers are never loosened by it.
+OVER_ELITE_ENABLED = True
+OVER_ELITE_WINDOW = 10
+OVER_ELITE_COMB_GF_MIN = 3.4      # home gf/game + away gf/game over last 10
+OVER_ELITE_HOME_SCORED_MIN = 0.9  # home scored in >=90% of last 10 overall
+OVER_ELITE_MIN_GAMES = 8          # need >=8 overall games per side to judge
+
 # =============================================================================
 # Home Win
 # =============================================================================
@@ -424,6 +444,37 @@ BTTS_H2H_MAX_LOOKBACK = 6
 BTTS_H2H_MIN_MEETINGS = 3
 BTTS_H2H_YES_BLOCK_RATE = 0.33
 BTTS_H2H_NO_BLOCK_RATE = 0.67
+
+# ── BTTS "Elite" lanes (>=90% target, 2026-12-30) ─────────────────────────
+# Both BTTS sides are near coin-flips on their own (Yes 51.9%, No 48.1%), and
+# the published picks lose exactly where form says they should: Yes dies when a
+# side fails to score, No dies when a side can't be kept off the board. Two
+# strict mismatch scenarios clear 90% on the Dec-2026 backtest (cup-free,
+# chronological 60/40):
+#
+# BTTS Yes -- both sides live in both-teams-scored games AND attack well:
+#   * BOTH sides scored (in both halves) in >= BTTS_YES_ELITE_BTTS_MIN of their
+#     last BTTS_YES_ELITE_WINDOW overall games, AND
+#   * BOTH sides average >= BTTS_YES_ELITE_GF_MIN goals/game over that window.
+# Backtest: 11/12 = 91.7%. CAVEAT: n is small and the holdout slice is a single
+# match, so this lane is an experiment to be measured, not a proven edge.
+#
+# BTTS No -- a strong visiting attack meets a quiet host:
+#   * away side averages >= BTTS_NO_ELITE_AWAY_GF_MIN goals/game AND scored in
+#     >= BTTS_NO_ELITE_AWAY_SCORED_MIN of its last window games, AND
+#   * the home side's games stayed under 2.5 goals in >=
+#     BTTS_NO_ELITE_HOME_U25_MIN of its last window games (a low-event host).
+# Backtest: 10/11 = 90.9% (train 100%, holdout 85.7%).
+BTTS_YES_ELITE_ENABLED = True
+BTTS_YES_ELITE_WINDOW = 10
+BTTS_YES_ELITE_BTTS_MIN = 0.8   # both sides BTTS'd in >=80% of last 10
+BTTS_YES_ELITE_GF_MIN = 1.8     # both sides scored >=1.8/game over last 10
+BTTS_NO_ELITE_ENABLED = True
+BTTS_NO_ELITE_WINDOW = 10
+BTTS_NO_ELITE_AWAY_GF_MIN = 1.8      # away scored >=1.8/game over last 10
+BTTS_NO_ELITE_AWAY_SCORED_MIN = 0.9  # away scored in >=90% of last 10
+BTTS_NO_ELITE_HOME_U25_MIN = 0.8     # home under 2.5 in >=80% of last 10
+BTTS_ELITE_MIN_GAMES = 8             # need >=8 overall games per side to judge
 
 # =============================================================================
 # OO.5 Team Goals (Over 0.5 Team Goal)

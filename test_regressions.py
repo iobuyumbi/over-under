@@ -2555,5 +2555,339 @@ class UnderEliteTests(unittest.TestCase):
         self.assertEqual(results["Goal Fest FC"], "loss")
 
 
+class TestOverEliteLane(unittest.TestCase):
+    """The strict >=90% 'Over Elite' lane for Over 2.5 (high-scoring pair, host reverts after a blank)."""
+
+    def _hot_home(self):
+        # blanked last game, then scored in 9 of 10 → 1.8/game, scored rate 90%.
+        return [(0, 1)] + [(2, 1)] * 9
+
+    def _hot_away(self):
+        return [(2, 1)] * 10
+
+    def test_elite_gate_passes_on_the_strict_scenario(self):
+        import over25_soccerbase
+
+        passed, detail = over25_soccerbase.over_elite_gate(self._hot_home(), self._hot_away())
+        self.assertTrue(passed, detail)
+
+    def test_elite_gate_fails_when_combined_scoring_is_low(self):
+        import over25_soccerbase
+
+        away = [(1, 1)] * 10  # 1.0/game → combined well under the floor
+        passed, _ = over25_soccerbase.over_elite_gate(self._hot_home(), away)
+        self.assertFalse(passed)
+
+    def test_elite_gate_fails_when_host_did_not_just_blank(self):
+        import over25_soccerbase
+
+        home = [(2, 1)] * 10  # scored in the last game → no reversion trigger
+        passed, _ = over25_soccerbase.over_elite_gate(home, self._hot_away())
+        self.assertFalse(passed)
+
+    def test_elite_gate_needs_min_games(self):
+        import over25_soccerbase
+
+        passed, detail = over25_soccerbase.over_elite_gate([(0, 1)] * 5, self._hot_away())
+        self.assertFalse(passed)
+        self.assertIn("thin", detail)
+
+    def _elite_item(self, home, away="Getafe"):
+        return {
+            "match": {"home": home, "away": away, "date": "2026-12-20", "league": "Test Liga"},
+            "poisson": {"over25_prob": 71.0, "under25_prob": 29.0,
+                        "home_lambda": 1.6, "away_lambda": 1.5},
+            "over": {"tier": None, "confidence": "HIGH", "kelly": 2.0, "score": 11,
+                     "details": {}},
+        }
+
+    def test_elite_is_shown_in_its_own_block(self):
+        import over25_soccerbase
+
+        report, *_ = over25_soccerbase.build_report(
+            [], [], [], [], [], [], [], [], ["2026-12-20"], 1000, 1.9, 2.1,
+            include_yesterday=False, include_header=False, include_footer=False,
+            elite_over=[self._elite_item("LASK Linz")])
+        self.assertIn("Over 2.5 Elite", report)
+        self.assertIn("LASK Linz vs Getafe", report)
+
+    def test_elite_goes_to_over_elite_list_only(self):
+        with tempfile.TemporaryDirectory() as directory:
+            old_cwd = os.getcwd()
+            try:
+                os.chdir(directory)
+                with patch.object(prediction_tracker, "CAUTION_HISTORY_FILE", "caution.json"), \
+                     patch.object(prediction_tracker, "HISTORY_FILE", "history.json"):
+                    prediction_tracker.record_caution_predictions(
+                        "2026-12-01",
+                        [{"home": "LASK Linz", "away": "Getafe",
+                          "league": "Austrian Bundesliga", "date": "2026-12-01",
+                          "confidence": "elite", "prob": 71.0,
+                          "prediction": "over"}],
+                        kind="over_elite")
+                    caution = prediction_tracker.load_caution_history()
+                    main_history_written = os.path.exists("history.json")
+            finally:
+                os.chdir(old_cwd)
+        self.assertEqual(len(caution["over_elite"]), 1)
+        self.assertEqual(caution["over_elite"][0]["type"], "over_elite")
+        self.assertEqual(caution["caution"], [])
+        self.assertFalse(main_history_written)
+
+    def test_settle_uses_over_under_rule(self):
+        with tempfile.TemporaryDirectory() as directory:
+            old_cwd = os.getcwd()
+            try:
+                os.chdir(directory)
+                with patch.object(prediction_tracker, "CAUTION_HISTORY_FILE", "caution.json"):
+                    prediction_tracker.record_caution_predictions(
+                        "2026-12-01",
+                        [{"home": "Goal Fest FC", "away": "Getafe",
+                          "league": "Austrian Bundesliga", "date": "2026-12-01",
+                          "confidence": "elite", "prediction": "over"}],
+                        kind="over_elite")
+                    prediction_tracker.record_caution_predictions(
+                        "2026-12-01",
+                        [{"home": "LASK Linz", "away": "Getafe",
+                          "league": "Austrian Bundesliga", "date": "2026-12-01",
+                          "confidence": "elite", "prediction": "over"}],
+                        kind="over_elite")
+                    with patch.object(fetch_results, "fetch_match_results", return_value=[
+                        {"home_team": "Goal Fest FC", "away_team": "Getafe", "score": "2-2", "source": "test"},
+                        {"home_team": "LASK Linz", "away_team": "Getafe", "score": "1-0", "source": "test"},
+                    ]):
+                        out = prediction_tracker.settle_caution_predictions()
+                    caution = prediction_tracker.load_caution_history()
+            finally:
+                os.chdir(old_cwd)
+        self.assertEqual(out["settled"], 2)
+        results = {p["home_team"]: p["result"] for p in caution["over_elite"]}
+        self.assertEqual(results["Goal Fest FC"], "win")
+        self.assertEqual(results["LASK Linz"], "loss")
+
+
+class TestBttsYesEliteLane(unittest.TestCase):
+    """The strict >=90% 'BTTS Yes Elite' lane (both sides live in both-teams-scored games and scoring)."""
+
+    def _live_side(self, gf=2, ga=1):
+        return [(gf, ga)] * 10
+
+    def test_elite_gate_passes_on_the_strict_scenario(self):
+        import btts_soccerbase
+
+        passed, detail = btts_soccerbase.btts_yes_elite_gate(
+            self._live_side(2, 1), self._live_side(2, 2))
+        self.assertTrue(passed, detail)
+
+    def test_elite_gate_fails_when_a_side_rarely_concedes(self):
+        import btts_soccerbase
+
+        away = [(2, 0)] * 10  # clean sheets everywhere → BTTS rate 0%
+        passed, _ = btts_soccerbase.btts_yes_elite_gate(self._live_side(2, 1), away)
+        self.assertFalse(passed)
+
+    def test_elite_gate_fails_when_a_side_under_scores(self):
+        import btts_soccerbase
+
+        away = [(1, 1)] * 10  # 1.0/game → below the scoring floor
+        passed, _ = btts_soccerbase.btts_yes_elite_gate(self._live_side(2, 1), away)
+        self.assertFalse(passed)
+
+    def test_elite_gate_needs_min_games(self):
+        import btts_soccerbase
+
+        passed, detail = btts_soccerbase.btts_yes_elite_gate([(2, 1)] * 5, self._live_side(2, 2))
+        self.assertFalse(passed)
+        self.assertIn("thin", detail)
+
+    def _elite_item(self, home, away="Getafe"):
+        return {
+            "match": {"home": home, "away": away, "date": "2026-12-20", "league": "Test Liga"},
+            "poisson": {"btts_yes_prob": 71.0, "btts_no_prob": 29.0,
+                        "home_lambda": 1.6, "away_lambda": 1.5},
+            "yes": {"tier": None, "confidence": "HIGH", "kelly": 2.0, "score": 11,
+                    "details": {}},
+            "no": {"tier": None, "confidence": "LOW", "kelly": 0.0, "score": 3,
+                   "details": {}},
+        }
+
+    def test_elite_is_shown_in_its_own_block(self):
+        import btts_soccerbase
+
+        report, *_ = btts_soccerbase.build_report(
+            [], [], [], [], [], [], ["2026-12-20"], 1.9, 2.1,
+            include_yesterday=False, include_header=False, include_footer=False,
+            elite_yes=[self._elite_item("LASK Linz")])
+        self.assertIn("BTTS Yes Elite", report)
+        self.assertIn("LASK Linz vs Getafe", report)
+
+    def test_elite_goes_to_btts_yes_elite_list_only(self):
+        with tempfile.TemporaryDirectory() as directory:
+            old_cwd = os.getcwd()
+            try:
+                os.chdir(directory)
+                with patch.object(prediction_tracker, "CAUTION_HISTORY_FILE", "caution.json"), \
+                     patch.object(prediction_tracker, "HISTORY_FILE", "history.json"):
+                    prediction_tracker.record_caution_predictions(
+                        "2026-12-01",
+                        [{"home": "LASK Linz", "away": "Getafe",
+                          "league": "Austrian Bundesliga", "date": "2026-12-01",
+                          "confidence": "elite", "prob": 71.0,
+                          "prediction": "yes"}],
+                        kind="btts_yes_elite")
+                    caution = prediction_tracker.load_caution_history()
+                    main_history_written = os.path.exists("history.json")
+            finally:
+                os.chdir(old_cwd)
+        self.assertEqual(len(caution["btts_yes_elite"]), 1)
+        self.assertEqual(caution["btts_yes_elite"][0]["type"], "btts_yes_elite")
+        self.assertEqual(caution["caution"], [])
+        self.assertFalse(main_history_written)
+
+    def test_settle_uses_btts_rule(self):
+        with tempfile.TemporaryDirectory() as directory:
+            old_cwd = os.getcwd()
+            try:
+                os.chdir(directory)
+                with patch.object(prediction_tracker, "CAUTION_HISTORY_FILE", "caution.json"):
+                    prediction_tracker.record_caution_predictions(
+                        "2026-12-01",
+                        [{"home": "Goal Fest FC", "away": "Getafe",
+                          "league": "Austrian Bundesliga", "date": "2026-12-01",
+                          "confidence": "elite", "prediction": "yes"}],
+                        kind="btts_yes_elite")
+                    prediction_tracker.record_caution_predictions(
+                        "2026-12-01",
+                        [{"home": "LASK Linz", "away": "Getafe",
+                          "league": "Austrian Bundesliga", "date": "2026-12-01",
+                          "confidence": "elite", "prediction": "yes"}],
+                        kind="btts_yes_elite")
+                    with patch.object(fetch_results, "fetch_match_results", return_value=[
+                        {"home_team": "Goal Fest FC", "away_team": "Getafe", "score": "2-2", "source": "test"},
+                        {"home_team": "LASK Linz", "away_team": "Getafe", "score": "1-0", "source": "test"},
+                    ]):
+                        out = prediction_tracker.settle_caution_predictions()
+                    caution = prediction_tracker.load_caution_history()
+            finally:
+                os.chdir(old_cwd)
+        self.assertEqual(out["settled"], 2)
+        results = {p["home_team"]: p["result"] for p in caution["btts_yes_elite"]}
+        self.assertEqual(results["Goal Fest FC"], "win")
+        self.assertEqual(results["LASK Linz"], "loss")
+
+
+class TestBttsNoEliteLane(unittest.TestCase):
+    """The strict >=90% 'BTTS No Elite' lane (reliable visitor vs a low-event host)."""
+
+    def _quiet_home(self, quiet=8, total=10):
+        return [(1, 0)] * quiet + [(3, 3)] * (total - quiet)
+
+    def _reliable_away(self):
+        return [(2, 1)] * 10
+
+    def test_elite_gate_passes_on_the_strict_scenario(self):
+        import btts_soccerbase
+
+        passed, detail = btts_soccerbase.btts_no_elite_gate(
+            self._quiet_home(), self._reliable_away())
+        self.assertTrue(passed, detail)
+
+    def test_elite_gate_fails_when_host_is_not_quiet(self):
+        import btts_soccerbase
+
+        home = self._quiet_home(quiet=7)  # only 7 of 10 under 2.5
+        passed, _ = btts_soccerbase.btts_no_elite_gate(home, self._reliable_away())
+        self.assertFalse(passed)
+
+    def test_elite_gate_fails_when_visitor_does_not_score(self):
+        import btts_soccerbase
+
+        away = [(0, 1)] * 10  # never scores → cannot keep btts-no alive on the road
+        passed, _ = btts_soccerbase.btts_no_elite_gate(self._quiet_home(), away)
+        self.assertFalse(passed)
+
+    def test_elite_gate_needs_min_games(self):
+        import btts_soccerbase
+
+        passed, detail = btts_soccerbase.btts_no_elite_gate([(1, 0)] * 5, self._reliable_away())
+        self.assertFalse(passed)
+        self.assertIn("thin", detail)
+
+    def _elite_item(self, home, away="Getafe"):
+        return {
+            "match": {"home": home, "away": away, "date": "2026-12-20", "league": "Test Liga"},
+            "poisson": {"btts_yes_prob": 29.0, "btts_no_prob": 71.0,
+                        "home_lambda": 0.8, "away_lambda": 1.6},
+            "yes": {"tier": None, "confidence": "LOW", "kelly": 0.0, "score": 3,
+                    "details": {}},
+            "no": {"tier": None, "confidence": "HIGH", "kelly": 2.0, "score": 11,
+                   "details": {}},
+        }
+
+    def test_elite_is_shown_in_its_own_block(self):
+        import btts_soccerbase
+
+        report, *_ = btts_soccerbase.build_report(
+            [], [], [], [], [], [], ["2026-12-20"], 1.9, 2.1,
+            include_yesterday=False, include_header=False, include_footer=False,
+            elite_no=[self._elite_item("LASK Linz")])
+        self.assertIn("BTTS No Elite", report)
+        self.assertIn("LASK Linz vs Getafe", report)
+
+    def test_elite_goes_to_btts_no_elite_list_only(self):
+        with tempfile.TemporaryDirectory() as directory:
+            old_cwd = os.getcwd()
+            try:
+                os.chdir(directory)
+                with patch.object(prediction_tracker, "CAUTION_HISTORY_FILE", "caution.json"), \
+                     patch.object(prediction_tracker, "HISTORY_FILE", "history.json"):
+                    prediction_tracker.record_caution_predictions(
+                        "2026-12-01",
+                        [{"home": "LASK Linz", "away": "Getafe",
+                          "league": "Austrian Bundesliga", "date": "2026-12-01",
+                          "confidence": "elite", "prob": 71.0,
+                          "prediction": "no"}],
+                        kind="btts_no_elite")
+                    caution = prediction_tracker.load_caution_history()
+                    main_history_written = os.path.exists("history.json")
+            finally:
+                os.chdir(old_cwd)
+        self.assertEqual(len(caution["btts_no_elite"]), 1)
+        self.assertEqual(caution["btts_no_elite"][0]["type"], "btts_no_elite")
+        self.assertEqual(caution["caution"], [])
+        self.assertFalse(main_history_written)
+
+    def test_settle_uses_btts_rule(self):
+        with tempfile.TemporaryDirectory() as directory:
+            old_cwd = os.getcwd()
+            try:
+                os.chdir(directory)
+                with patch.object(prediction_tracker, "CAUTION_HISTORY_FILE", "caution.json"):
+                    prediction_tracker.record_caution_predictions(
+                        "2026-12-01",
+                        [{"home": "Quiet FC", "away": "Getafe",
+                          "league": "Austrian Bundesliga", "date": "2026-12-01",
+                          "confidence": "elite", "prediction": "no"}],
+                        kind="btts_no_elite")
+                    prediction_tracker.record_caution_predictions(
+                        "2026-12-01",
+                        [{"home": "LASK Linz", "away": "Getafe",
+                          "league": "Austrian Bundesliga", "date": "2026-12-01",
+                          "confidence": "elite", "prediction": "no"}],
+                        kind="btts_no_elite")
+                    with patch.object(fetch_results, "fetch_match_results", return_value=[
+                        {"home_team": "Quiet FC", "away_team": "Getafe", "score": "0-0", "source": "test"},
+                        {"home_team": "LASK Linz", "away_team": "Getafe", "score": "2-2", "source": "test"},
+                    ]):
+                        out = prediction_tracker.settle_caution_predictions()
+                    caution = prediction_tracker.load_caution_history()
+            finally:
+                os.chdir(old_cwd)
+        self.assertEqual(out["settled"], 2)
+        results = {p["home_team"]: p["result"] for p in caution["btts_no_elite"]}
+        self.assertEqual(results["Quiet FC"], "win")
+        self.assertEqual(results["LASK Linz"], "loss")
+
+
 if __name__ == "__main__":
     unittest.main()
