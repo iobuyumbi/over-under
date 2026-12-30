@@ -440,6 +440,18 @@
       "auto": true,
       "blocked_on": "2026-12-26",
       "reason": "lost 104-126 vs Philadelphia 76ers"
+    },
+    {
+      "name": "Enisey Krasnoyarsk W",
+      "auto": true,
+      "blocked_on": "2026-12-27",
+      "reason": "lost 55-60 vs Novosibirsk W"
+    },
+    {
+      "name": "Dynamo Moscow W",
+      "auto": true,
+      "blocked_on": "2026-12-27",
+      "reason": "lost 55-86 vs Nadezhda W"
     }
   ]
 }

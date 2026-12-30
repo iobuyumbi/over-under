@@ -4,6 +4,31 @@ Consolidated archive of generated reports (newest first): weekly/monthly
 performance reports plus a compact per-day digest of the market picks.
 Maintained automatically by `consolidate_reports.py` -- do not edit by hand.
 
+<!-- report: daily 2026-12-30 -->
+## Daily Picks — 2026-12-30
+
+### Over/Under 2.5  (1)
+  ✅ Everton vs Manchester City (ENGLAND: Premier League) — Over 2.5 · High 62.0%
+
+### Home Win  (1)
+  ✅ CR Belouizdad vs Constantine (ALGERIA: Ligue 1) — Home Win · High 81.8%
+
+### Team Goals Over 0.5  (13)
+  ✅ Crystal Palace vs Bournemouth (ENGLAND: Premier League) — Home to Score · High 83.0%
+  ✅ Svay Rieng vs Phnom Penh Crown (CAMBODIA: CPL) — Home to Score · High 82.1%
+  ✅ Stade Renard vs Aigle Moungo (CAMEROON: Elite One) — Home to Score · High 83.3%
+  ✅ CR Belouizdad vs Constantine (ALGERIA: Ligue 1) — Home to Score · High 86.7%
+  ✅ Kahrabaa Ismailia vs Al Sekka (EGYPT: Division 2 A) — Home to Score · High 87.9%
+  ✅ Southampton vs West Ham (ENGLAND: Championship) — Home to Score · High 80.2%
+  ✅ Dunbeholden vs Montego Bay (JAMAICA: Premier League) — Home to Score · Medium 76.1%
+  ✅ Lusitania FC vs Leiria (PORTUGAL: Liga Portugal 2) — Home to Score · Medium 75.8%
+  ✅ Shabab Al Ahli Dubai vs Ittihad Kalba (UNITED ARAB EMIRATES: UAE League) — Home to Score · High 84.6%
+  ✅ Al Jazira vs Bani Yas (UNITED ARAB EMIRATES: UAE League) — Home to Score · Medium 69.0%
+  ✅ Everton vs Manchester City (ENGLAND: Premier League) — Away to Score · High 79.8%
+  ✅ Damac vs Al Jabalain (SAUDI ARABIA: Division 1) — Away to Score · High 81.7%
+  ✅ Morvant Caledonia Utd vs San Juan Jabloteh (TRINIDAD AND TOBAGO: TT Premier League) — Away to Score · High 97.0%
+
+
 <!-- report: daily 2026-12-29 -->
 ## Daily Picks — 2026-12-29
 
