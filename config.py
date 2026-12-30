@@ -197,6 +197,28 @@ UNDER_MIN_SCORE_BUMP = 3
 UNDER_REQUIRE_PERFECT = True
 UNDER_REQUIRE_LOW_LAMBDA = True
 
+# ── Under "Elite" lane (>=90% target, 2026-12-30) ─────────────────────────
+# Built from the same Dec-2026 Soccerbase scenario backtest used for the other
+# elite lanes. Under 2.5 was the ONLY one of the five core markets (Under /
+# Over / BTTS Yes / BTTS No / Home Win) whose result could be pushed past 90%
+# on a usable sample -- the rest are near coin-flips (base rates 42-54%) and
+# cap out around 77-82%. The winning gate is a scoring mismatch on the sides:
+#   * the HOME side has stayed quiet -- total goals <= 2 in at least
+#     UNDER_ELITE_HOME_UNDER25_MIN of its last UNDER_ELITE_HOME_WINDOW games
+#     overall (a sustained low-scoring host), AND
+#   * the AWAY side is solid end-to-end -- scoring >= UNDER_ELITE_AWAY_GF_MIN
+#     per game AND conceding <= UNDER_ELITE_AWAY_GA_MAX per game over its last
+#     UNDER_ELITE_HOME_WINDOW overall games.
+# Backtest (cup ties dropped): 28/29 = 96.6% (train 100%, chronological
+# holdout 91.7%). The lane publishes separately under its own block; the value
+# Under tiers are never loosened by it (see under_elite_gate()).
+UNDER_ELITE_ENABLED = True
+UNDER_ELITE_HOME_WINDOW = 10
+UNDER_ELITE_HOME_UNDER25_MIN = 8   # total goals <=2 in >=8 of last 10 overall
+UNDER_ELITE_AWAY_GF_MIN = 1.2      # away scored >=1.2/game overall
+UNDER_ELITE_AWAY_GA_MAX = 1.0      # away conceded <=1.0/game overall
+UNDER_ELITE_MIN_GAMES = 8          # need >=8 overall games per side to judge
+
 # =============================================================================
 # Home Win
 # =============================================================================

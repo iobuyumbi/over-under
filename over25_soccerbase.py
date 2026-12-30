@@ -95,6 +95,14 @@ from config import (
     UNDER_MIN_SCORE_BUMP,
     UNDER_REQUIRE_PERFECT,
     UNDER_REQUIRE_LOW_LAMBDA,
+
+    # Under-2.5 strict ">=90%" Elite scenario (see under_elite_gate)
+    UNDER_ELITE_ENABLED,
+    UNDER_ELITE_HOME_WINDOW,
+    UNDER_ELITE_HOME_UNDER25_MIN,
+    UNDER_ELITE_AWAY_GF_MIN,
+    UNDER_ELITE_AWAY_GA_MAX,
+    UNDER_ELITE_MIN_GAMES,
 )
 
 # ─── Shared infrastructure helpers ────────────────────────────────────────
@@ -130,6 +138,7 @@ from scraping import (
 # ─── Prediction tracker I/O ───────────────────────────────────────────────
 from prediction_tracker import (
     record_predictions,
+    record_caution_predictions,
     format_vip_extra_lines,
     format_pick_block,
     format_compact_pick_line,
@@ -278,6 +287,42 @@ def _team_under35_every_recent_match(form):
         threshold=UNDER_LAST6_UNDER35_MAX_TOTAL,
         compare=lambda total, thr: total <= thr,
     )
+
+
+def under_elite_gate(home_overall_form, away_overall_form):
+    """Return ``(passed, detail)`` for the strict >=90% "Under Elite" scenario.
+
+    Built from the Dec-2026 Soccerbase backtest where Under 2.5 was the only
+    core market that could be driven past 90% on a usable sample. The gate is a
+    scoring mismatch (not a model probability), judged on OVERALL form:
+
+      * home side: total goals <= 2 in >= UNDER_ELITE_HOME_UNDER25_MIN of its
+        last UNDER_ELITE_HOME_WINDOW games (a quiet, low-scoring host), AND
+      * away side: >= UNDER_ELITE_AWAY_GF_MIN scored/game AND
+        <= UNDER_ELITE_AWAY_GA_MAX conceded/game over the same window.
+
+    ``home_overall_form``/``away_overall_form`` are overall (both-venue) form
+    lists of ``(gf, ga)`` tuples. Both sides need UNDER_ELITE_MIN_GAMES.
+    """
+    home = list(home_overall_form or [])[:UNDER_ELITE_HOME_WINDOW]
+    away = list(away_overall_form or [])[:UNDER_ELITE_HOME_WINDOW]
+    if len(home) < UNDER_ELITE_MIN_GAMES or len(away) < UNDER_ELITE_MIN_GAMES:
+        return False, "thin data"
+
+    home_under2 = sum(1 for gf, ga in home if gf + ga <= 2)
+    away_gf = sum(gf for gf, _ in away) / len(away)
+    away_ga = sum(ga for _, ga in away) / len(away)
+
+    detail = (
+        f"home {home_under2}/{len(home)} under 2.5 · "
+        f"away {away_gf:.2f} scored / {away_ga:.2f} conceded per game"
+    )
+    passed = (
+        home_under2 >= UNDER_ELITE_HOME_UNDER25_MIN
+        and away_gf >= UNDER_ELITE_AWAY_GF_MIN
+        and away_ga <= UNDER_ELITE_AWAY_GA_MAX
+    )
+    return passed, detail
 
 
 # _thin_count/_thin_total and _count_* form helpers are imported from scraping.py —
@@ -1986,6 +2031,13 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
         away_6 = get_team_form(match["away_team_id"], False, 6, target_date)
         home_overall_6 = get_team_overall_form(match["home_team_id"], 6, target_date)
         away_overall_6 = get_team_overall_form(match["away_team_id"], 6, target_date)
+        # Last-10 OVERALL form (both venues) for the strict "Under Elite" gate.
+        home_overall_10 = get_team_overall_form(
+            match["home_team_id"], UNDER_ELITE_HOME_WINDOW, target_date
+        )
+        away_overall_10 = get_team_overall_form(
+            match["away_team_id"], UNDER_ELITE_HOME_WINDOW, target_date
+        )
 
         data_mult = data_volume_penalty(home_6, away_6)
 
@@ -2246,6 +2298,15 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
             under_tier = None
             under_kelly = 0.0
 
+        # Strict "Under Elite" scenario (see under_elite_gate / UNDER_ELITE_*).
+        # Routed EXCLUSIVELY to its own lane in main(), so it never overlaps (or
+        # dilutes) the value Under tiers.
+        under_elite_gate_ok, under_elite_detail = (False, "disabled")
+        if UNDER_ELITE_ENABLED:
+            under_elite_gate_ok, under_elite_detail = under_elite_gate(
+                home_overall_10, away_overall_10
+            )
+
         regressions = []
         if over_regression_penalty < 1.0:
             regressions.append("over streak")
@@ -2448,6 +2509,8 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
                     "regression_mult": round(under_regression_penalty, 2),
                     "min_score_threshold": under_min_score,
                     "data_volume_ok": data_volume_ok,
+                    "elite_gate": under_elite_gate_ok,
+                    "elite_detail": under_elite_detail,
                 },
                 "poisson": {
                     "home_lambda": home_lambda,
@@ -2540,7 +2603,8 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
 # =============================================================================
 # REPORTING
 # =============================================================================
-def _append_ou_pick(lines, idx, item, side, odds, detailed, compact=False):
+def _append_ou_pick(lines, idx, item, side, odds, detailed, compact=False,
+                    tier_override=None, confidence_override=None):
     """Append one over/under pick with consistent spacing."""
     m = item["match"]
     p = item["poisson"]
@@ -2549,10 +2613,12 @@ def _append_ou_pick(lines, idx, item, side, odds, detailed, compact=False):
     max_score = MAX_OVER_SCORE if side == "over" else MAX_UNDER_SCORE
     market_label = "Over 2.5" if side == "over" else "Under 2.5"
     market = MARKET_OVER25 if side == "over" else MARKET_UNDER25
+    tier = tier_override if tier_override is not None else tgt.get("tier")
+    confidence = confidence_override if confidence_override is not None else tgt["confidence"]
     if compact:
         lines.append(format_compact_pick_line(
             m["home"], m["away"], "O2.5" if side == "over" else "U2.5",
-            tgt.get("tier"), p[prob_key], m.get("date"),
+            tier, p[prob_key], m.get("date"),
         ))
         return
     extra = None
@@ -2575,12 +2641,12 @@ def _append_ou_pick(lines, idx, item, side, odds, detailed, compact=False):
     categories = describe_pick_categories(
         m["home"], m["away"], m.get("league", ""),
         market=market,
-        tier=tgt.get("tier"),
+        tier=tier,
         weak_roi_league=bool((item.get("guards") or {}).get("weak_roi_league")),
     )
     lines.extend(format_pick_block(
         idx, m["home"], m["away"], m["date"],
-        f"{market_label} · {format_confidence_label(tgt['confidence'])} ({p[prob_key]}%)",
+        f"{market_label} · {format_confidence_label(confidence)} ({p[prob_key]}%)",
         extra,
         league=m.get("league"),
         categories=categories,
@@ -2591,7 +2657,7 @@ def build_report(over_perfect, over_qualified, over_close, over_weak,
                under_perfect, under_qualified, under_close, under_weak,
                scanned_dates, bankroll, odds_over, odds_under, detailed=False, compact=False,
                include_yesterday=True, include_header=True, include_footer=True,
-               report_date=None, report_dates=None):
+               report_date=None, report_dates=None, elite=None):
     """
     Build a clean, mobile-friendly report - both channels show all picks, free is simplified
     Returns: (report, base_date, included_over, included_under)
@@ -2604,12 +2670,19 @@ def build_report(over_perfect, over_qualified, over_close, over_weak,
         item for item in (under_perfect + under_qualified + under_close)
         if not is_static_blocked_fixture(item.get("match", {}))
     ]
+    # Under "Elite" lane: the strict >=90% scenario (see under_elite_gate).
+    # Routed exclusively here in main(), so these never overlap the value lanes.
+    elite_items = [
+        item for item in (elite or [])
+        if not is_static_blocked_fixture(item.get("match", {}))
+    ]
     # The publish window: a list of dates for a multi-day board (see
     # --publish-days), or the single report_date when only one day is published.
     window = report_dates or ([report_date] if report_date else None)
     if window:
         included_over = filter_pick_items_by_dates(included_over, window)
         included_under = filter_pick_items_by_dates(included_under, window)
+        elite_items = filter_pick_items_by_dates(elite_items, window)
     included_dates = scanned_dates
     
     base_date = scanned_dates[0] if scanned_dates else datetime.now().strftime("%Y-%m-%d")
@@ -2673,7 +2746,29 @@ def build_report(over_perfect, over_qualified, over_close, over_weak,
             (COMPACT_TIER_HEADER_WATCH, under_watch_tier),
         ], "UNDER 2.5")
 
+        # Under "Elite" lane: the strict >=90% scenario, kept in its own block.
+        if elite_items:
+            if any_over or under_perfect_tier or under_strong_tier or under_watch_tier:
+                lines.append("")
+            lines.append("▸ UNDER 2.5 ELITE (90%+ scenario)")
+            for item in elite_items:
+                lines.append(f"  {format_compact_pick_line(
+                    item['match']['home'], item['match']['away'], 'under', 'elite',
+                    item['poisson']['under25_prob'], item['match'].get('date'),
+                )}")
+
     if not compact:
+        # Under "Elite" lane first — the strict >=90% scenario is the headline
+        # product. Rendered before the value tiers so it is never buried.
+        if elite_items:
+            lines.append("")
+            lines.append("🎯 Under 2.5 Elite — strict 90%+ scenario")
+            lines.append("Quiet host vs a solid two-way visitor:")
+            lines.append("")
+            for i, item in enumerate(elite_items, 1):
+                _append_ou_pick(lines, i, item, "under", odds_under, detailed,
+                                tier_override="elite", confidence_override="elite")
+
         # Over 2.5 section (full detail)
         if included_over:
             lines.append("")
@@ -2836,6 +2931,8 @@ def main():
     over_perfect, over_qualified, over_close, over_weak = [], [], [], []
     # Under 2.5 buckets
     under_perfect, under_qualified, under_close, under_weak = [], [], [], []
+    # Under "Elite" lane (strict >=90% scenario, see under_elite_gate)
+    under_elite = []
 
     scanned_dates = []
 
@@ -2892,7 +2989,12 @@ def main():
                         over_weak.append(data)
 
                     under_tier = data["under"]["tier"]
-                    if under_tier == "perfect":
+                    # Strict "Under Elite" scenario: routed EXCLUSIVELY to its
+                    # own lane so it is never diluted by (or duplicated in) the
+                    # value Under tiers. See under_elite_gate / UNDER_ELITE_*.
+                    if data["under"].get("elite_gate"):
+                        under_elite.append(data)
+                    elif under_tier == "perfect":
                         under_perfect.append(data)
                     elif under_tier == "qualified":
                         under_qualified.append(data)
@@ -2909,7 +3011,8 @@ def main():
     free_report, base_date, included_over, included_under = build_report(
         over_perfect, over_qualified, over_close, over_weak,
         under_perfect, under_qualified, under_close, under_weak,
-        scanned_dates, args.bankroll, args.odds_over, args.odds_under, detailed=False
+        scanned_dates, args.bankroll, args.odds_over, args.odds_under, detailed=False,
+        elite=under_elite,
     )
     telegram_report, _, _, _ = build_report(
         over_perfect, over_qualified, over_close, over_weak,
@@ -2917,12 +3020,13 @@ def main():
         scanned_dates, args.bankroll, args.odds_over, args.odds_under,
         detailed=False, compact=False,
         include_yesterday=False, include_header=False, include_footer=False,
-        report_dates=publish_dates,
+        report_dates=publish_dates, elite=under_elite,
     )
     detailed_report, _, _, _ = build_report(
         over_perfect, over_qualified, over_close, over_weak,
         under_perfect, under_qualified, under_close, under_weak,
-        scanned_dates, args.bankroll, args.odds_over, args.odds_under, detailed=True
+        scanned_dates, args.bankroll, args.odds_over, args.odds_under, detailed=True,
+        elite=under_elite,
     )
 
     # Output free report (default)
@@ -2964,7 +3068,8 @@ def main():
                 "perfect": under_perfect,
                 "qualified": under_qualified,
                 "close": under_close,
-                "weak": under_weak
+                "weak": under_weak,
+                "elite": under_elite
             }
         }, f, indent=2, default=str)
 
@@ -3011,6 +3116,26 @@ def main():
             print(f"Predictions already recorded ({stats['skipped']} skipped)")
     except Exception as e:
         print(f"Could not record predictions: {e}")
+
+    # Record the Under "Elite" lane in its own store (caution_history.json), so
+    # it never touches prediction_history.json or the value-lane stats.
+    try:
+        elite_picks = []
+        for pick in filter_pick_items_by_dates(under_elite, publish_dates):
+            elite_picks.append({
+                "league": pick["match"]["league"],
+                "home": pick["match"]["home"],
+                "away": pick["match"]["away"],
+                "date": pick["match"]["date"],
+                "prediction": "under",
+                "confidence": "elite",
+            })
+        if elite_picks:
+            estats = record_caution_predictions(base_date, elite_picks, kind="under_elite")
+            if estats["added"]:
+                print(f"Under Elite picks recorded ({estats['added']} new)")
+    except Exception as e:
+        print(f"Could not record Under Elite picks: {e}")
 
     print(f"\nReport saved: {output_path}")
     print(f"VIP report saved: {detailed_report_path}")
