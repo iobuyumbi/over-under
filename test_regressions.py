@@ -2280,6 +2280,65 @@ class TeamScoreEliteTests(unittest.TestCase):
         self.assertEqual(results["LASK Linz"], "win")
         self.assertEqual(results["Shutout FC"], "loss")
 
+    # ── strict away sub-lane ────────────────────────────────────────────────
+    def _away_streak(self, n=5):
+        # scored in every one of the last n AWAY games
+        return [(1, 0)] * n
+
+    def _host_leaky(self, conceded=12):
+        # host conceded in every one of its last `conceded` matches (overall)
+        return [(1, 2)] * conceded
+
+    def test_away_elite_gate_passes_on_the_strict_scenario(self):
+        import oo05_soccerbase
+
+        passed, detail = oo05_soccerbase.oo05_elite_away_gate(self._away_streak(5), self._host_leaky(12))
+        self.assertTrue(passed, detail)
+
+    def test_away_elite_gate_fails_when_host_is_not_leaking(self):
+        import oo05_soccerbase
+
+        host = [(1, 0)] * 2 + [(1, 2)] * 10  # two clean sheets -> not 12 in a row
+        passed, _ = oo05_soccerbase.oo05_elite_away_gate(self._away_streak(5), host)
+        self.assertFalse(passed)
+
+    def test_away_elite_gate_fails_when_away_streak_is_broken(self):
+        import oo05_soccerbase
+
+        away = [(1, 1)] * 4 + [(0, 1)]  # blanked in the most recent away game
+        passed, _ = oo05_soccerbase.oo05_elite_away_gate(away, self._host_leaky(12))
+        self.assertFalse(passed)
+
+    def test_away_elite_is_shown_in_its_block(self):
+        import oo05_soccerbase
+
+        report, *_ = oo05_soccerbase.build_report(
+            [], [], [], [], [], [], [], [], ["2026-12-20"], 1000, 1.9, 2.1,
+            include_header=False, include_footer=False,
+            elite_away=[self._elite_item("LASK Linz", away="Getafe")])
+        self.assertIn("Team Score Elite", report)
+        self.assertIn("Away side scored", report)
+        self.assertIn("LASK Linz vs Getafe", report)
+
+    def test_home_and_away_elite_are_kept_apart(self):
+        with tempfile.TemporaryDirectory() as directory:
+            old_cwd = os.getcwd()
+            try:
+                os.chdir(directory)
+                with patch.object(prediction_tracker, "CAUTION_HISTORY_FILE", "caution.json"):
+                    prediction_tracker.record_caution_predictions(
+                        "2026-12-01",
+                        [{"home": "LASK Linz", "away": "Getafe", "date": "2026-12-01",
+                          "confidence": "elite", "prediction": "home_team_goals"},
+                         {"home": "LASK Linz", "away": "Getafe", "date": "2026-12-01",
+                          "confidence": "elite", "prediction": "away_team_goals"}],
+                        kind="oo05_elite")
+                    caution = prediction_tracker.load_caution_history()
+            finally:
+                os.chdir(old_cwd)
+        predictions = sorted(p["prediction"] for p in caution["oo05_elite"])
+        self.assertEqual(predictions, ["away_team_goals", "home_team_goals"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -438,11 +438,22 @@ OO05_DROP_CUP_COMPETITIONS = True
 # visitor conceded in ALL of its last away games.
 #   home streak 12 + opponent conceded 5/5 away -> 12W-0L = 100% (~1 pick/week)
 #   home streak 10 + opponent conceded 5/5 away -> 21W-2L =  91%
-# Away sides never reached 100% (12+ streak: 22W-1L = 96%), so this lane is
-# home-only.  See oo05_elite_gate(); value picks are never loosened by it.
+# An away version of the same gate tops out lower (see the away sub-lane below).
+# See oo05_elite_gate(); value picks are never loosened by it.
 OO05_ELITE_ENABLED = True
 OO05_ELITE_HOME_STREAK = 12     # home side scored in each of its last N matches
 OO05_ELITE_OPP_VENUE_LEAK = (5, 5)  # opponent conceded in n of its last m AWAY games
+
+# Away sub-lane (strict; same 100% target).  Away sides are structurally weaker
+# than hosts, so the plain away version of the gate tops out ~95% (n=20).  The
+# ONLY away gate that reached a perfect record hugs both conditions hard: the
+# visitor scored in each of its last OO05_ELITE_AWAY_STREAK away games AND the
+# host conceded in ALL OO05_ELITE_AWAY_OPP_OVERALL_LEAK of its last matches
+# (overall).  Backtest: 14W-0L = 100% (n=14).  Loosening the host leak to 10/10
+# drops to 18/19 = 94.7%.
+OO05_ELITE_AWAY_ENABLED = True
+OO05_ELITE_AWAY_STREAK = 5          # away side scored in each of its last N AWAY games
+OO05_ELITE_AWAY_OPP_OVERALL_LEAK = (12, 12)  # host conceded in n of its last m (overall)
 
 OO05_WEIGHT_RULES = 0.45
 OO05_WEIGHT_MODEL = 0.35

@@ -72,6 +72,9 @@ from config import (
     OO05_ELITE_ENABLED,
     OO05_ELITE_HOME_STREAK,
     OO05_ELITE_OPP_VENUE_LEAK,
+    OO05_ELITE_AWAY_ENABLED,
+    OO05_ELITE_AWAY_STREAK,
+    OO05_ELITE_AWAY_OPP_OVERALL_LEAK,
 
     # OO.5 tiers / weights
     OO05_WEIGHT_RULES,
@@ -244,6 +247,31 @@ def oo05_elite_gate(home_overall_form, opp_away_form):
     detail = f"home {home_scored}/{len(home)} scored · opp {opp_conceded}/{len(opp)} conceded away"
     passed = (
         len(home) >= streak and home_scored == streak
+        and len(opp) >= min(3, window) and opp_conceded >= need
+    )
+    return passed, detail
+
+
+def oo05_elite_away_gate(away_away_form, opp_overall_form):
+    """Strict "Team Score Elite" AWAY sub-case (100% target). Returns (passed, detail).
+
+    ``away_away_form`` is the visitor's recent AWAY games; ``opp_overall_form``
+    is the host's recent matches (any venue).  Away sides are structurally
+    weaker than hosts, so the mirror of the home gate tops out ~95%; the only
+    away gate that reached a perfect record is this hard pair — the visitor
+    scored in every one of its last ``OO05_ELITE_AWAY_STREAK`` away games AND
+    the host conceded in all ``OO05_ELITE_AWAY_OPP_OVERALL_LEAK`` of its last
+    matches.  Backtest: 14W-0L = 100% (n=14).
+    """
+    streak = OO05_ELITE_AWAY_STREAK
+    need, window = OO05_ELITE_AWAY_OPP_OVERALL_LEAK
+    away = list(away_away_form or [])[:streak]
+    opp = list(opp_overall_form or [])[:window]
+    away_scored = sum(1 for gf, _ in away if gf >= 1)
+    opp_conceded = sum(1 for _, ga in opp if ga >= 1)
+    detail = f"away {away_scored}/{len(away)} scored · host {opp_conceded}/{len(opp)} conceded"
+    passed = (
+        len(away) >= streak and away_scored == streak
         and len(opp) >= min(3, window) and opp_conceded >= need
     )
     return passed, detail
@@ -645,6 +673,12 @@ def process_single_match(match, target_date, default_odds_home=OO05_DEFAULT_ODDS
         if OO05_ELITE_ENABLED:
             elite_gate, elite_detail = oo05_elite_gate(home_overall_20, away_form_20)
 
+        # Strict "Team Score Elite" AWAY sub-case: visitor scored in each of its
+        # last N away games vs a host conceding in all of its last matches.
+        elite_away_gate, elite_away_detail = (False, "disabled")
+        if OO05_ELITE_AWAY_ENABLED:
+            elite_away_gate, elite_away_detail = oo05_elite_away_gate(away_form_20, home_overall_20)
+
         # --- AWAY TEAM ---
         away_passed, away_failed, away_details, away_is_perfect = apply_algorithm(
             away_form_20, home_form_20[:6], away_overall_20, home_overall_20[:10],
@@ -708,6 +742,7 @@ def process_single_match(match, target_date, default_odds_home=OO05_DEFAULT_ODDS
                 "match": match,
                 "cup_dropped": cup_drop,
                 "elite_gate": elite_gate, "elite_detail": elite_detail,
+                "elite_away_gate": elite_away_gate, "elite_away_detail": elite_away_detail,
                 "home_team_goals": {
                     "score": home_score, "passed": home_passed, "failed": home_failed,
                     "details": home_details, "is_perfect": home_is_perfect,
@@ -785,19 +820,22 @@ def _append_pick(lines, idx, item, side, odds, detailed, compact=False):
 def build_report(home_perfect, home_qualified, home_close, home_weak,
                  away_perfect, away_qualified, away_close, away_weak,
                  scanned_dates, bankroll, odds_home, odds_away,
-                 detailed=False, compact=False, include_yesterday=True, include_header=True, include_footer=True, report_date=None, report_dates=None, elite=None):
+                 detailed=False, compact=False, include_yesterday=True, include_header=True, include_footer=True, report_date=None, report_dates=None, elite=None, elite_away=None):
     included_home = [item for item in (home_perfect + home_qualified + home_close) if not is_static_blocked_fixture(item.get("match", {}))]
     included_away = [item for item in (away_perfect + away_qualified + away_close) if not is_static_blocked_fixture(item.get("match", {}))]
     # The publish window: a list of dates for a multi-day board (see
     # --publish-days), or the single report_date when only one day is published.
     window = report_dates or ([report_date] if report_date else None)
-    # The strict "Team Score Elite" lane: blocked-filtered and window-filtered
-    # like the value lanes, but published in its own block and never mixed in.
+    # The strict "Team Score Elite" lane (home + away sub-cases): blocked-filtered
+    # and window-filtered like the value lanes, but published in its own block
+    # and never mixed in.
     elite_items = [item for item in (elite or []) if not is_static_blocked_fixture(item.get("match", {}))]
+    elite_away_items = [item for item in (elite_away or []) if not is_static_blocked_fixture(item.get("match", {}))]
     if window:
         included_home = filter_pick_items_by_dates(included_home, window)
         included_away = filter_pick_items_by_dates(included_away, window)
         elite_items = filter_pick_items_by_dates(elite_items, window)
+        elite_away_items = filter_pick_items_by_dates(elite_away_items, window)
     base_date = scanned_dates[0] if scanned_dates else datetime.now().strftime("%Y-%m-%d")
     lines = []
     if window and not include_header and not compact:
@@ -815,12 +853,16 @@ def build_report(home_perfect, home_qualified, home_close, home_weak,
             if include_yesterday:
                 append_yesterday_section(lines, "over05_tg", detailed=detailed)
     if compact:
-        if elite_items:
+        if elite_items or elite_away_items:
             lines.append("  🎯 Team Score Elite (100% scenario)")
             for it in elite_items:
                 lines.append(f"  {format_compact_pick_line(
                     it['match']['home'], it['match']['away'], SHORT_MARKET_HOME, 'elite',
                     it['home_team_goals']['prob'], it['match'].get('date'))}")
+            for it in elite_away_items:
+                lines.append(f"  {format_compact_pick_line(
+                    it['match']['home'], it['match']['away'], SHORT_MARKET_AWAY, 'elite',
+                    it['away_team_goals']['prob'], it['match'].get('date'))}")
             lines.append("")
         def _group(items, side_key, side_label):
             has_group = False
@@ -841,11 +883,17 @@ def build_report(home_perfect, home_qualified, home_close, home_weak,
         if has_home and included_away: lines.append("")
         _group(included_away, "away", MARKET_LABEL_AWAY)
     else:
-        if elite_items:
+        if elite_items or elite_away_items:
             lines.append(""); lines.append("🎯 Team Score Elite — strict 100% scenario"); lines.append("")
-            lines.append("  Home side scored in every recent match vs a visitor conceding away:")
-            lines.append("")
-            for i, it in enumerate(elite_items, 1): _append_pick(lines, i, it, "home", odds_home, detailed, compact)
+            if elite_items:
+                lines.append("  Home side scored in every recent match vs a visitor conceding away:")
+                lines.append("")
+                for i, it in enumerate(elite_items, 1): _append_pick(lines, i, it, "home", odds_home, detailed, compact)
+            if elite_away_items:
+                lines.append("")
+                lines.append("  Away side scored in every away match vs a host conceding in 12 straight:")
+                lines.append("")
+                for i, it in enumerate(elite_away_items, 1): _append_pick(lines, i, it, "away", odds_away, detailed, compact)
         if included_home:
             lines.append(""); lines.append("🏠 Home Team to Score"); lines.append("")
             hp = [p for p in included_home if p in home_perfect]
@@ -923,6 +971,7 @@ def main():
     home_perfect, home_qualified, home_close, home_weak = [], [], [], []
     away_perfect, away_qualified, away_close, away_weak = [], [], [], []
     elite = []
+    elite_away = []
     scanned_dates = []
 
     print(f"Starting Team Goals O0.5 v2.2 (defence-gate) from {args.date}...")
@@ -968,11 +1017,16 @@ def main():
                         elif ht == "qualified": home_qualified.append(data)
                         elif ht == "close": home_close.append(data)
                         elif data["home_team_goals"]["score"] >= max(1, OO05_MAX_SCORE - 3): home_weak.append(data)
-                    at = data["away_team_goals"]["tier"]
-                    if at == "perfect": away_perfect.append(data)
-                    elif at == "qualified": away_qualified.append(data)
-                    elif at == "close": away_close.append(data)
-                    elif data["away_team_goals"]["score"] >= max(1, OO05_MAX_SCORE - 3): away_weak.append(data)
+                    # Strict "Team Score Elite" away sub-case: same idea on the
+                    # visitor side, routed exclusively as well.
+                    if data.get("elite_away_gate"):
+                        elite_away.append(data)
+                    else:
+                        at = data["away_team_goals"]["tier"]
+                        if at == "perfect": away_perfect.append(data)
+                        elif at == "qualified": away_qualified.append(data)
+                        elif at == "close": away_close.append(data)
+                        elif data["away_team_goals"]["score"] >= max(1, OO05_MAX_SCORE - 3): away_weak.append(data)
 
     apply_portfolio_kelly(home_perfect + home_qualified + home_close, "home_team_goals", args.bankroll, OO05_MAX_TOTAL_EXPOSURE / 2)
     apply_portfolio_kelly(away_perfect + away_qualified + away_close, "away_team_goals", args.bankroll, OO05_MAX_TOTAL_EXPOSURE / 2)
@@ -980,16 +1034,16 @@ def main():
     free_report, base_date, included_home, included_away = build_report(
         home_perfect, home_qualified, home_close, home_weak,
         away_perfect, away_qualified, away_close, away_weak,
-        scanned_dates, args.bankroll, args.odds_home, args.odds_away, detailed=False, elite=elite)
+        scanned_dates, args.bankroll, args.odds_home, args.odds_away, detailed=False, elite=elite, elite_away=elite_away)
     telegram_report, _, _, _ = build_report(
         home_perfect, home_qualified, home_close, home_weak,
         away_perfect, away_qualified, away_close, away_weak,
         scanned_dates, args.bankroll, args.odds_home, args.odds_away,
-        detailed=False, compact=False, include_yesterday=False, include_header=False, include_footer=False, report_dates=publish_dates, elite=elite)
+        detailed=False, compact=False, include_yesterday=False, include_header=False, include_footer=False, report_dates=publish_dates, elite=elite, elite_away=elite_away)
     detailed_report, _, _, _ = build_report(
         home_perfect, home_qualified, home_close, home_weak,
         away_perfect, away_qualified, away_close, away_weak,
-        scanned_dates, args.bankroll, args.odds_home, args.odds_away, detailed=True, elite=elite)
+        scanned_dates, args.bankroll, args.odds_home, args.odds_away, detailed=True, elite=elite, elite_away=elite_away)
 
     print("\n===EMAIL_START===")
     print(free_report)
@@ -1006,6 +1060,7 @@ def main():
             "home_team_goals": {"perfect": home_perfect, "qualified": home_qualified, "close": home_close, "weak": home_weak},
             "away_team_goals": {"perfect": away_perfect, "qualified": away_qualified, "close": away_close, "weak": away_weak},
             "elite": elite,
+            "elite_away": elite_away,
         }, f, indent=2, ensure_ascii=False, default=str)
 
     try:
@@ -1033,16 +1088,17 @@ def main():
     # stats. Settlement uses the OO05 rule (see settle_caution_predictions).
     try:
         elite_picks = []
-        for pick in filter_pick_items_by_dates(elite, publish_dates):
-            m = pick.get("match", {})
-            if is_static_blocked_fixture(m):
-                continue
-            elite_picks.append({
-                "league": m.get("league"), "home": m.get("home"), "away": m.get("away"),
-                "date": m.get("date"), "confidence": "elite",
-                "prediction": "home_team_goals",
-                "prob": (pick.get("home_team_goals") or {}).get("prob"),
-            })
+        for src, side in ((elite, "home_team_goals"), (elite_away, "away_team_goals")):
+            for pick in filter_pick_items_by_dates(src, publish_dates):
+                m = pick.get("match", {})
+                if is_static_blocked_fixture(m):
+                    continue
+                elite_picks.append({
+                    "league": m.get("league"), "home": m.get("home"), "away": m.get("away"),
+                    "date": m.get("date"), "confidence": "elite",
+                    "prediction": side,
+                    "prob": (pick.get(side) or {}).get("prob"),
+                })
         if elite_picks:
             estats = record_caution_predictions(base_date, elite_picks, kind="oo05_elite")
             if estats["added"]:

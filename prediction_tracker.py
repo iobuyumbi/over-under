@@ -1614,7 +1614,9 @@ def record_caution_predictions(date_str, picks, kind="caution"):
     home favourites the rules didn't qualify), "elite" (football strict >=90%
     home-dominance scenario), "oo05_elite" (football strict 100% team-to-score
     scenario), or "bb_caution" (basketball blocked clubs).
-    Deduped on (date, home, away).
+    Deduped on (date, home, away, prediction) — the prediction is part of the
+    key so a fixture that qualifies on BOTH sides of the team-to-score lane
+    (home and away) keeps two distinct entries.
     """
     picks = list(picks or [])
     if not picks:
@@ -1630,7 +1632,7 @@ def record_caution_predictions(date_str, picks, kind="caution"):
         "bb_caution": "basketball_home_win_caution",
     }.get(kind, kind)
     existing = {
-        (p.get("date"), p.get("home_team"), p.get("away_team"))
+        (p.get("date"), p.get("home_team"), p.get("away_team"), p.get("prediction"))
         for p in bucket
     }
     added = skipped = 0
@@ -1649,7 +1651,7 @@ def record_caution_predictions(date_str, picks, kind="caution"):
             "result": "pending",
             "recorded_at": datetime.now().isoformat(),
         }
-        key = (entry["date"], home, away)
+        key = (entry["date"], home, away, entry.get("prediction"))
         if not (home and away) or key in existing:
             skipped += 1
             continue
