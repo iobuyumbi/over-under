@@ -6705,5 +6705,21 @@
       "result": "pending",
       "recorded_at": "2026-12-30T05:47:17.051342"
     }
+  ],
+  "over_elite": [],
+  "btts_yes_elite": [],
+  "btts_no_elite": [
+    {
+      "date": "2026-12-30",
+      "type": "btts_no_elite",
+      "league": "OMAN: Professional League",
+      "home_team": "Al Seeb",
+      "away_team": "Al Shabab",
+      "confidence": "elite",
+      "prob": 53.2,
+      "prediction": "no",
+      "result": "pending",
+      "recorded_at": "2026-12-30T10:47:32.610450"
+    }
   ]
 }
