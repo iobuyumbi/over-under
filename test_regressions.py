@@ -2159,5 +2159,127 @@ class HomeEliteTests(unittest.TestCase):
         self.assertEqual(caution["elite"][0]["result"], "win")
 
 
+class TeamScoreEliteTests(unittest.TestCase):
+    """The strict 100% 'Team Score Elite' lane for team-to-score (oo05)."""
+
+    def _home_streak(self, n=12):
+        # scored in every one of the last n matches (any venue)
+        return [(1, 0)] * n
+
+    def _opp_away(self, conceded=5):
+        # visitor conceded in all of its last away games
+        return [(0, 2)] * conceded + [(0, 1)] * 3
+
+    def test_elite_gate_passes_on_the_strict_scenario(self):
+        import oo05_soccerbase
+
+        passed, detail = oo05_soccerbase.oo05_elite_gate(self._home_streak(12), self._opp_away(5))
+        self.assertTrue(passed, detail)
+
+    def test_elite_gate_fails_when_streak_is_broken(self):
+        import oo05_soccerbase
+
+        home = [(1, 1)] * 5 + [(0, 0)] + [(1, 1)] * 6
+        passed, _ = oo05_soccerbase.oo05_elite_gate(home, self._opp_away(5))
+        self.assertFalse(passed)
+
+    def test_elite_gate_fails_when_opponent_is_not_conceding(self):
+        import oo05_soccerbase
+
+        opp = [(1, 0)] * 2 + [(0, 1)] * 3  # kept clean sheets away
+        passed, _ = oo05_soccerbase.oo05_elite_gate(self._home_streak(12), opp)
+        self.assertFalse(passed)
+
+    def test_elite_gate_needs_a_full_streak(self):
+        import oo05_soccerbase
+
+        passed, _ = oo05_soccerbase.oo05_elite_gate(self._home_streak(9), self._opp_away(5))
+        self.assertFalse(passed)
+
+    def test_cup_filter_catches_foreign_cup_names(self):
+        import oo05_soccerbase
+
+        self.assertTrue(oo05_soccerbase._is_cup_competition("NETHERLANDS: KNVB Beker"))
+        self.assertTrue(oo05_soccerbase._is_cup_competition("PORTUGAL: Taça de Portugal"))
+        self.assertTrue(oo05_soccerbase._is_cup_competition("POLAND: Polish Cup"))
+        self.assertFalse(oo05_soccerbase._is_cup_competition("SPAIN: La Liga"))
+
+    def _elite_item(self, home, away="Getafe"):
+        tgt = {
+            "prob": 71.0, "tier": None, "kelly": 2.0, "score": 12, "xg": 2.1,
+            "streak_label": "venue_6/6", "defence_label": "venue_5/5",
+            "defence_elite": True, "confidence": "HIGH", "details": {},
+        }
+        return {
+            "match": {"home": home, "away": away, "date": "2026-12-20", "league": "Test Liga"},
+            "home_team_goals": tgt, "away_team_goals": dict(tgt),
+        }
+
+    def test_elite_is_shown_in_its_own_block(self):
+        import oo05_soccerbase
+
+        report, *_ = oo05_soccerbase.build_report(
+            [], [], [], [], [], [], [], [], ["2026-12-20"], 1000, 1.9, 2.1,
+            include_header=False, include_footer=False,
+            elite=[self._elite_item("LASK Linz")])
+        self.assertIn("Team Score Elite", report)
+        self.assertIn("LASK Linz vs Getafe", report)
+
+    def test_elite_goes_to_oo05_elite_list_only(self):
+        with tempfile.TemporaryDirectory() as directory:
+            old_cwd = os.getcwd()
+            try:
+                os.chdir(directory)
+                with patch.object(prediction_tracker, "CAUTION_HISTORY_FILE", "caution.json"), \
+                     patch.object(prediction_tracker, "HISTORY_FILE", "history.json"):
+                    prediction_tracker.record_caution_predictions(
+                        "2026-12-01",
+                        [{"home": "LASK Linz", "away": "Getafe",
+                          "league": "Austrian Bundesliga", "date": "2026-12-01",
+                          "confidence": "elite", "prob": 71.0,
+                          "prediction": "home_team_goals"}],
+                        kind="oo05_elite")
+                    caution = prediction_tracker.load_caution_history()
+                    main_history_written = os.path.exists("history.json")
+            finally:
+                os.chdir(old_cwd)
+        self.assertEqual(len(caution["oo05_elite"]), 1)
+        self.assertEqual(caution["oo05_elite"][0]["type"], "oo05_elite")
+        self.assertEqual(caution["caution"], [])
+        self.assertFalse(main_history_written)
+
+    def test_settle_uses_team_to_score_rule(self):
+        with tempfile.TemporaryDirectory() as directory:
+            old_cwd = os.getcwd()
+            try:
+                os.chdir(directory)
+                with patch.object(prediction_tracker, "CAUTION_HISTORY_FILE", "caution.json"):
+                    prediction_tracker.record_caution_predictions(
+                        "2026-12-01",
+                        [{"home": "LASK Linz", "away": "Getafe",
+                          "league": "Austrian Bundesliga", "date": "2026-12-01",
+                          "confidence": "elite", "prediction": "home_team_goals"}],
+                        kind="oo05_elite")
+                    prediction_tracker.record_caution_predictions(
+                        "2026-12-01",
+                        [{"home": "Shutout FC", "away": "Getafe",
+                          "league": "Austrian Bundesliga", "date": "2026-12-01",
+                          "confidence": "elite", "prediction": "home_team_goals"}],
+                        kind="oo05_elite")
+                    with patch.object(fetch_results, "fetch_match_results", return_value=[
+                        {"home_team": "LASK Linz", "away_team": "Getafe", "score": "2-0", "source": "test"},
+                        {"home_team": "Shutout FC", "away_team": "Getafe", "score": "0-1", "source": "test"},
+                    ]):
+                        out = prediction_tracker.settle_caution_predictions()
+                    caution = prediction_tracker.load_caution_history()
+            finally:
+                os.chdir(old_cwd)
+        self.assertEqual(out["settled"], 2)
+        # A home win by team-to-score is "did the home side score", not the result.
+        results = {p["home_team"]: p["result"] for p in caution["oo05_elite"]}
+        self.assertEqual(results["LASK Linz"], "win")
+        self.assertEqual(results["Shutout FC"], "loss")
+
+
 if __name__ == "__main__":
     unittest.main()

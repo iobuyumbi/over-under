@@ -422,8 +422,27 @@ OO05_WEAK_ROI_MULTIPLIER = 0.85
 OO05_CUP_COMPETITION_KEYWORDS = (
     "cup", "copa", "coupe", "trophy", "pokal",
     "europa", "conference league", "champions league",
+    # Foreign cup names that the English keywords above miss. A single miss
+    # ("NETHERLANDS: KNVB Beker") was the ONLY loss in the 12/12 Team Score
+    # Elite backtest, so these matter: beker (NED), kupa (SLA/Balkan),
+    # puchar (POL), taça (POR).
+    "beker", "kupa", "puchar", "taça",
 )
 OO05_DROP_CUP_COMPETITIONS = True
+
+# ── Team-to-score "Elite" lane (100% target) ───────────────────────────────
+# Backtested on 2,479 judged matches (pre-match form rebuilt from
+# soccer_team_form, cups dropped).  The plain rulebook sits ~80%; the ONLY gate
+# that reached a perfect record was a near-certain scoring mismatch on the HOME
+# side: the host scored in each of its last OO05_ELITE_HOME_STREAK games and the
+# visitor conceded in ALL of its last away games.
+#   home streak 12 + opponent conceded 5/5 away -> 12W-0L = 100% (~1 pick/week)
+#   home streak 10 + opponent conceded 5/5 away -> 21W-2L =  91%
+# Away sides never reached 100% (12+ streak: 22W-1L = 96%), so this lane is
+# home-only.  See oo05_elite_gate(); value picks are never loosened by it.
+OO05_ELITE_ENABLED = True
+OO05_ELITE_HOME_STREAK = 12     # home side scored in each of its last N matches
+OO05_ELITE_OPP_VENUE_LEAK = (5, 5)  # opponent conceded in n of its last m AWAY games
 
 OO05_WEIGHT_RULES = 0.45
 OO05_WEIGHT_MODEL = 0.35

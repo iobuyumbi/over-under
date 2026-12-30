@@ -1216,19 +1216,21 @@ def save_history(history):
 
 
 def load_caution_history():
-    """Separate store for the home-win side lanes (caution + banker + elite).
+    """Separate store for the side lanes (caution + banker + elite + oo05_elite).
 
     Kept entirely apart from prediction_history.json so these never appear in
-    the picks, the win/loss stats, or the results reports. Four lists:
+    the picks, the win/loss stats, or the results reports. Five lists:
       - "caution"    : football blocked clubs (blacklist) — logged to review the block.
       - "banker"     : football high-probability home favourites the value rules
                        didn't qualify — logged so the banker lane can be measured alone.
       - "elite"      : football strict >=90% "Home Elite" scenario picks (home
                        dominance vs a side that loses away), measured alone.
+      - "oo05_elite" : football strict 100% "Team Score Elite" picks (home side
+                       scored every recent match vs a visitor conceding away).
       - "bb_caution" : basketball blocked clubs — logged so the basketball block
                        can be reviewed and auto-released the same way.
     """
-    default = {"caution": [], "banker": [], "elite": [], "bb_caution": []}
+    default = {"caution": [], "banker": [], "elite": [], "oo05_elite": [], "bb_caution": []}
     if not os.path.exists(CAUTION_HISTORY_FILE):
         return default
     try:
@@ -1604,13 +1606,14 @@ def settle_basketball_caution_predictions(dry_run=False):
 
 
 def record_caution_predictions(date_str, picks, kind="caution"):
-    """Record a home-win side lane (caution/banker/elite) in a SEPARATE file.
+    """Record a side lane (caution/banker/elite/oo05_elite) in a SEPARATE file.
 
     These fixtures are never published as normal value picks, so they must not
     touch prediction_history.json or the stats. ``kind`` selects the list:
     "caution" (football blocked clubs), "banker" (football high-probability
     home favourites the rules didn't qualify), "elite" (football strict >=90%
-    home-dominance scenario) or "bb_caution" (basketball blocked clubs).
+    home-dominance scenario), "oo05_elite" (football strict 100% team-to-score
+    scenario), or "bb_caution" (basketball blocked clubs).
     Deduped on (date, home, away).
     """
     picks = list(picks or [])
@@ -1623,6 +1626,7 @@ def record_caution_predictions(date_str, picks, kind="caution"):
         "caution": "home_win_caution",
         "banker": "home_win_banker",
         "elite": "home_win_elite",
+        "oo05_elite": "oo05_elite",
         "bb_caution": "basketball_home_win_caution",
     }.get(kind, kind)
     existing = {
@@ -1641,6 +1645,7 @@ def record_caution_predictions(date_str, picks, kind="caution"):
             "away_team": away,
             "confidence": pick.get("confidence", MEDIUM),
             "prob": pick.get("prob"),
+            "prediction": pick.get("prediction"),
             "result": "pending",
             "recorded_at": datetime.now().isoformat(),
         }
@@ -1659,27 +1664,31 @@ def record_caution_predictions(date_str, picks, kind="caution"):
 
 
 def settle_caution_predictions(dry_run=False, kind=None):
-    """Settle pending side-lane picks (caution/banker/elite) against real results.
+    """Settle pending side-lane picks (caution/banker/elite/oo05_elite) against real results.
 
-    Reuses the tracker's own score sources and Home Win win/loss rule (lazy
-    import keeps this out of the fetch_results <-> prediction_tracker import
-    cycle). ``kind`` limits to one list; the default settles them all. Results
-    land only in caution_history.json.
+    Reuses the tracker's own score sources (lazy import keeps this out of the
+    fetch_results <-> prediction_tracker import cycle). Most lanes settle on the
+    Home Win rule; the "oo05_elite" lane settles on the team-to-score rule
+    (did the backed home side score?). ``kind`` limits to one list; the default
+    settles them all. Results land only in caution_history.json.
     """
     history = load_caution_history()
-    kinds = [kind] if kind else ["caution", "banker", "elite"]
+    kinds = [kind] if kind else ["caution", "banker", "elite", "oo05_elite"]
     pending = [
-        p for k in kinds for p in history.get(k, [])
+        (k, p) for k in kinds for p in history.get(k, [])
         if p.get("result") == "pending"
     ]
     if not pending:
         return {"settled": 0, "pending": 0}
 
-    from fetch_results import fetch_match_results, find_matching_result, determine_home_win_result
+    from fetch_results import (
+        fetch_match_results, find_matching_result,
+        determine_home_win_result, determine_oo05_result,
+    )
 
     today = datetime.now().strftime("%Y-%m-%d")
     dates = sorted({
-        str(p.get("date", ""))[:10] for p in pending
+        str(p.get("date", ""))[:10] for _, p in pending
         if str(p.get("date", ""))[:10] and str(p.get("date", ""))[:10] <= today
     })
 
@@ -1688,13 +1697,16 @@ def settle_caution_predictions(dry_run=False, kind=None):
         results = fetch_match_results(date_str)
         if not results:
             continue
-        for pick in pending:
+        for lane, pick in pending:
             if pick.get("result") != "pending" or str(pick.get("date", ""))[:10] != date_str:
                 continue
             match = find_matching_result(pick, results)
             if not match:
                 continue
-            result = determine_home_win_result(pick, [match])
+            if lane == "oo05_elite":
+                result = determine_oo05_result(pick, [match])
+            else:
+                result = determine_home_win_result(pick, [match])
             if not result:
                 continue
             if not dry_run:
