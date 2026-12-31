@@ -6632,9 +6632,12 @@
       "home_team": "Tusker",
       "away_team": "Muranga",
       "confidence": "close",
-      "result": "pending",
+      "result": "push",
       "recorded_at": "2026-12-16T06:23:51.695196",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-31T15:06:12.652535",
+      "final_score": "NOT PLAYED",
+      "result_source": "manual"
     },
     {
       "date": "2026-12-16",
@@ -100095,9 +100098,12 @@
       "prediction": "home_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "push",
       "recorded_at": "2026-12-16T06:25:24.668198",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-31T15:06:12.654354",
+      "final_score": "NOT PLAYED",
+      "result_source": "manual"
     },
     {
       "date": "2026-12-16",
@@ -100124,9 +100130,12 @@
       "prediction": "home_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "push",
       "recorded_at": "2026-12-16T06:25:24.841990",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-31T15:06:12.654764",
+      "final_score": "NOT PLAYED",
+      "result_source": "manual"
     },
     {
       "date": "2026-12-16",
@@ -100233,9 +100242,12 @@
       "prediction": "home_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "push",
       "recorded_at": "2026-12-16T06:25:25.363011",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-31T15:06:12.655098",
+      "final_score": "NOT PLAYED",
+      "result_source": "manual"
     },
     {
       "date": "2026-12-16",
@@ -100390,9 +100402,12 @@
       "prediction": "away_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "push",
       "recorded_at": "2026-12-16T06:25:26.063132",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-31T15:06:12.655355",
+      "final_score": "NOT PLAYED",
+      "result_source": "manual"
     },
     {
       "date": "2026-12-16",
@@ -100403,9 +100418,12 @@
       "prediction": "away_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "push",
       "recorded_at": "2026-12-16T06:25:26.099586",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-31T15:06:12.655741",
+      "final_score": "NOT PLAYED",
+      "result_source": "manual"
     },
     {
       "date": "2026-12-16",
@@ -100448,9 +100466,12 @@
       "prediction": "away_team_goals",
       "prob": null,
       "confidence": "qualified",
-      "result": "pending",
+      "result": "push",
       "recorded_at": "2026-12-16T06:25:26.225323",
-      "published": true
+      "published": true,
+      "updated_at": "2026-12-31T15:06:12.656093",
+      "final_score": "NOT PLAYED",
+      "result_source": "manual"
     },
     {
       "date": "2026-12-16",
