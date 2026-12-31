@@ -11,6 +11,7 @@ import backtest_shot_luck
 import basketball_data
 import basketball_q4_under
 import btts_soccerbase
+import calibration
 import collect_flashscore_stats
 import config
 import fetch_results
@@ -120,6 +121,42 @@ class ResultTrackingTests(unittest.TestCase):
         ):
             block = prediction_tracker.build_telegram_yesterday_block()
         self.assertEqual([line for line in block if line in results], results)
+
+
+class CalibrationTests(unittest.TestCase):
+    """A model probability must be re-mapped onto the rate its band delivered."""
+
+    def _rows(self, prob, wins, losses):
+        return ([{"prob": prob, "result": "win"} for _ in range(wins)] +
+                [{"prob": prob, "result": "loss"} for _ in range(losses)])
+
+    def test_thin_history_leaves_the_probability_untouched(self):
+        rows = self._rows(92.0, 4, 1)
+        self.assertEqual(calibration.fit_curve(rows), [])
+        self.assertEqual(calibration.calibrate(92.0, []), 92.0)
+
+    def test_high_bands_are_pulled_down_to_their_realised_rate(self):
+        # The lane claims 92% and 97% but settles at 60% and 84%.
+        rows = self._rows(92.0, 18, 12) + self._rows(97.0, 21, 4)
+        curve = calibration.fit_curve(rows)
+        self.assertTrue(curve)
+        self.assertAlmostEqual(calibration.calibrate(92.0, curve), 60.0, places=1)
+        self.assertAlmostEqual(calibration.calibrate(97.0, curve), 84.0, places=1)
+
+    def test_an_inversion_is_pooled_flat(self):
+        # 85-90% wins 75% while 95-100% wins 25%: the curve must still rise,
+        # so the two bands are pooled into one flat 58.3% step.
+        rows = self._rows(85.0, 30, 10) + self._rows(97.0, 5, 15)
+        curve = calibration.fit_curve(rows)
+        rates = [rate for _lo, _hi, rate, _n in curve]
+        self.assertEqual(rates, sorted(rates))
+        self.assertEqual(len(curve), 1)
+        self.assertAlmostEqual(calibration.calibrate(85.0, curve), calibration.calibrate(97.0, curve))
+
+    def test_well_calibrated_lane_keeps_its_probability(self):
+        rows = self._rows(96.0, 47, 3) + self._rows(92.0, 21, 4)
+        curve = calibration.fit_curve(rows)
+        self.assertAlmostEqual(calibration.calibrate(96.0, curve), 94.0, places=1)
 
 
 class FixtureDedupTests(unittest.TestCase):
