@@ -80,6 +80,37 @@ class ResultTrackingTests(unittest.TestCase):
         self.assertEqual(stats["added"], 1)
         self.assertEqual(history["oo05"][0]["prediction"], "away_team_goals")
 
+    def test_football_lanes_record_the_model_probability(self):
+        """Home Win, Over/Under 2.5 and OO05 must persist ``prob`` so they can be
+        audited and probability-banded like BTTS and the basketball lanes."""
+        with tempfile.TemporaryDirectory() as directory:
+            old_cwd = os.getcwd()
+            try:
+                os.chdir(directory)
+                with patch.object(prediction_tracker, "HISTORY_FILE", "history.json"), \
+                     patch.object(prediction_tracker, "is_statistical_block_only", return_value=False):
+                    prediction_tracker.record_predictions(
+                        "2026-09-11",
+                        home_win_picks=[{
+                            "home": "Home", "away": "Away", "league": "Test League",
+                            "confidence": "qualified", "prob": 93.4,
+                        }],
+                        over_under_picks=[{
+                            "home": "Home", "away": "Away", "league": "Test League",
+                            "prediction": "under", "confidence": "qualified", "prob": 61.2,
+                        }],
+                        oo05_picks=[{
+                            "home": "Home", "away": "Away", "league": "Test League",
+                            "prediction": "home_team_goals", "confidence": "qualified", "prob": 88.7,
+                        }],
+                    )
+                    history = prediction_tracker.load_history()
+            finally:
+                os.chdir(old_cwd)
+        self.assertEqual(history["home_win"][0]["prob"], 93.4)
+        self.assertEqual(history["over_under"][0]["prob"], 61.2)
+        self.assertEqual(history["oo05"][0]["prob"], 88.7)
+
     def test_yesterday_telegram_block_includes_every_settled_pick_by_default(self):
         results = ["first", "second", "third"]
         with patch.object(

@@ -3207,6 +3207,9 @@ def main():
                 "date": pick["match"]["date"],
                 "prediction": "over",
                 "confidence": tier,
+                # Model probability, recorded so this lane can be audited and
+                # probability-banded after the fact (see BTTS / basketball lanes).
+                "prob": (pick.get("over") or {}).get("prob"),
             })
         all_under = filter_pick_items_by_dates(under_perfect + under_qualified + under_close, publish_dates)
         for pick in all_under:
@@ -3221,6 +3224,9 @@ def main():
                 "date": pick["match"]["date"],
                 "prediction": "under",
                 "confidence": tier,
+                # Model probability, recorded so this lane can be audited and
+                # probability-banded after the fact (see BTTS / basketball lanes).
+                "prob": (pick.get("under") or {}).get("prob"),
             })
         stats = record_predictions(base_date, [], ou_picks)
         if stats["added"]:

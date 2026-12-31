@@ -1648,6 +1648,10 @@ def main():
                 "away": pick["match"]["away"],
                 "date": pick["match"]["date"],
                 "confidence": tier,
+                # Record the model probability so this lane can be audited and
+                # probability-banded after the fact, exactly like BTTS and the
+                # basketball lanes already are.
+                "prob": (pick.get("model") or {}).get("home_win_prob"),
             })
         stats = record_predictions(base_date, hw_picks, [])
         if stats["added"]:

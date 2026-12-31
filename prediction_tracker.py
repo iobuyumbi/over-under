@@ -1294,6 +1294,7 @@ def record_predictions(date_str, home_win_picks=None, over_under_picks=None, btt
                 "home_team": home,
                 "away_team": away,
                 "confidence": pick.get("confidence", MEDIUM),
+                "prob": pick.get("prob", pick.get("home_win_prob")),
                 "result": "pending",
                 "recorded_at": datetime.now().isoformat(),
                 "published": published,
