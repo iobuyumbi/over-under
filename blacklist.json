@@ -298,46 +298,10 @@
       ]
     },
     {
-      "name": "Gargzdai",
-      "auto": true,
-      "blocked_on": "2026-12-19",
-      "reason": "lost 88-101 vs Rytas"
-    },
-    {
-      "name": "Sloga Uppsala",
-      "auto": true,
-      "blocked_on": "2026-12-19",
-      "reason": "lost 78-83 vs BC Lulea"
-    },
-    {
       "name": "Decin",
       "auto": true,
       "blocked_on": "2026-12-19",
       "reason": "lost 71-73 vs Hradec Kralove"
-    },
-    {
-      "name": "Rotterdam",
-      "auto": true,
-      "blocked_on": "2026-12-19",
-      "reason": "lost 72-85 vs Zwolle"
-    },
-    {
-      "name": "Juventus",
-      "auto": true,
-      "blocked_on": "2026-12-19",
-      "reason": "lost 90-91 vs Siauliai"
-    },
-    {
-      "name": "Rio Grande Valley Vipers",
-      "auto": true,
-      "blocked_on": "2026-12-19",
-      "reason": "lost 119-124 vs Motor City Cruise"
-    },
-    {
-      "name": "Maryland",
-      "auto": true,
-      "blocked_on": "2026-12-19",
-      "reason": "lost 66-75 vs South Carolina"
     },
     {
       "name": "Chattanooga Mocs",
@@ -352,40 +316,10 @@
       "reason": "lost 60-74 vs Wisconsin"
     },
     {
-      "name": "Georgia Southern W",
-      "auto": true,
-      "blocked_on": "2026-12-19",
-      "reason": "lost 71-85 vs Arkansas State W"
-    },
-    {
-      "name": "Mercer Bears W",
-      "auto": true,
-      "blocked_on": "2026-12-19",
-      "reason": "lost 48-68 vs Winthrop W"
-    },
-    {
       "name": "Florida A&M W",
       "auto": true,
       "blocked_on": "2026-12-19",
       "reason": "lost 57-77 vs South Carolina State W"
-    },
-    {
-      "name": "Beijing W",
-      "auto": true,
-      "blocked_on": "2026-12-22",
-      "reason": "lost 76-80 vs Zhejiang Golden Bulls W"
-    },
-    {
-      "name": "Hebei W",
-      "auto": true,
-      "blocked_on": "2026-12-22",
-      "reason": "lost 76-81 vs Liaoning W"
-    },
-    {
-      "name": "Belmont Bruins W",
-      "auto": true,
-      "blocked_on": "2026-12-22",
-      "reason": "lost 55-58 vs Bradley W"
     },
     {
       "name": "Rice",
@@ -394,58 +328,10 @@
       "reason": "lost 79-83 vs Texas Southern"
     },
     {
-      "name": "Ulm",
-      "auto": true,
-      "blocked_on": "2026-12-23",
-      "reason": "lost 77-81 vs PAOK"
-    },
-    {
       "name": "FC Porto",
       "auto": true,
       "blocked_on": "2026-12-23",
       "reason": "lost 96-98 vs Bonn"
-    },
-    {
-      "name": "Pardubice",
-      "auto": true,
-      "blocked_on": "2026-12-23",
-      "reason": "lost 93-105 vs Reggiana"
-    },
-    {
-      "name": "Arkansas State W",
-      "auto": true,
-      "blocked_on": "2026-12-23",
-      "reason": "lost 58-70 vs Southern Indiana W"
-    },
-    {
-      "name": "Rostock",
-      "auto": true,
-      "blocked_on": "2026-12-26",
-      "reason": "lost 106-109 vs Basketball Braunschweig"
-    },
-    {
-      "name": "Denso Iris W",
-      "auto": true,
-      "blocked_on": "2026-12-26",
-      "reason": "lost 66-70 vs Sunshine Rabbits W"
-    },
-    {
-      "name": "KB Stars W",
-      "auto": true,
-      "blocked_on": "2026-12-26",
-      "reason": "lost 54-61 vs Hana Bank W"
-    },
-    {
-      "name": "Los Angeles Lakers",
-      "auto": true,
-      "blocked_on": "2026-12-26",
-      "reason": "lost 104-126 vs Philadelphia 76ers"
-    },
-    {
-      "name": "Enisey Krasnoyarsk W",
-      "auto": true,
-      "blocked_on": "2026-12-27",
-      "reason": "lost 55-60 vs Novosibirsk W"
     },
     {
       "name": "Dynamo Moscow W",

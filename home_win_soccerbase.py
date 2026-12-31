@@ -40,6 +40,8 @@ from config import (
     HW_HALFLIFE,
     HW_BANKER_ENABLED,
     HW_BANKER_MIN_PROB,
+    # Shared ">=90%" elite-lane model-probability floor
+    ELITE_MIN_PROB,
     HW_ELITE_ENABLED,
     HW_ELITE_WINDOW,
     HW_ELITE_HOME_WIN_RATE,
@@ -900,6 +902,12 @@ def process_single_match(match, target_date, default_odds=2.8):
         elite_gate, elite_detail = (False, "disabled")
         if HW_ELITE_ENABLED:
             elite_gate, elite_detail = hw_elite_gate(home_form, away_form)
+            # The pattern gate alone published sub-90% picks under a "90%+"
+            # banner; require the model probability to clear the shared floor too.
+            if elite_gate and home_win_prob < ELITE_MIN_PROB:
+                elite_gate, elite_detail = False, (
+                    f"{elite_detail} · prob {home_win_prob * 100:.1f}% < {ELITE_MIN_PROB * 100:.0f}%"
+                )
 
         weak_league = is_weak_roi_league(league_name, HW_WEAK_ROI_LEAGUE_KEYWORDS)
         cup_competition = is_weak_roi_league(league_name, HW_CUP_COMPETITION_KEYWORDS)

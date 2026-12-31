@@ -97,6 +97,7 @@ from config import (
     UNDER_REQUIRE_LOW_LAMBDA,
 
     # Under-2.5 strict ">=90%" Elite scenario (see under_elite_gate)
+    ELITE_MIN_PROB,
     UNDER_ELITE_ENABLED,
     UNDER_ELITE_HOME_WINDOW,
     UNDER_ELITE_HOME_UNDER25_MIN,
@@ -2360,6 +2361,12 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
             under_elite_gate_ok, under_elite_detail = under_elite_gate(
                 home_overall_10, away_overall_10
             )
+            # The pattern gate alone published sub-90% picks under a "90%+"
+            # banner; require the model probability to clear the shared floor too.
+            if under_elite_gate_ok and under25_prob < ELITE_MIN_PROB:
+                under_elite_gate_ok, under_elite_detail = False, (
+                    f"{under_elite_detail} · prob {under25_prob * 100:.1f}% < {ELITE_MIN_PROB * 100:.0f}%"
+                )
 
         # Strict "Over Elite" scenario (see over_elite_gate / OVER_ELITE_*).
         # Routed EXCLUSIVELY to its own lane in main() — same separation as the
@@ -2369,6 +2376,10 @@ def process_single_match(match, target_date, default_odds_over=2.0, default_odds
             over_elite_gate_ok, over_elite_detail = over_elite_gate(
                 home_overall_10, away_overall_10
             )
+            if over_elite_gate_ok and over25_prob < ELITE_MIN_PROB:
+                over_elite_gate_ok, over_elite_detail = False, (
+                    f"{over_elite_detail} · prob {over25_prob * 100:.1f}% < {ELITE_MIN_PROB * 100:.0f}%"
+                )
 
         regressions = []
         if over_regression_penalty < 1.0:

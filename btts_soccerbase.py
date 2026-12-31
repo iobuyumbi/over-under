@@ -82,6 +82,7 @@ from config import (
     BTTS_H2H_NO_BLOCK_RATE,
 
     # BTTS strict ">=90%" Elite scenarios (see btts_yes_elite_gate / btts_no_elite_gate)
+    ELITE_MIN_PROB,
     BTTS_YES_ELITE_ENABLED,
     BTTS_YES_ELITE_WINDOW,
     BTTS_YES_ELITE_BTTS_MIN,
@@ -1838,11 +1839,21 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
             yes_elite_ok, yes_elite_detail = btts_yes_elite_gate(
                 home_overall_10, away_overall_10
             )
+            # The pattern gate alone published sub-90% picks under a "90%+"
+            # banner; require the model probability to clear the shared floor too.
+            if yes_elite_ok and btts_yes_pct < ELITE_MIN_PROB * 100:
+                yes_elite_ok, yes_elite_detail = False, (
+                    f"{yes_elite_detail} · prob {btts_yes_pct:.1f}% < {ELITE_MIN_PROB * 100:.0f}%"
+                )
         no_elite_ok, no_elite_detail = (False, "disabled")
         if BTTS_NO_ELITE_ENABLED:
             no_elite_ok, no_elite_detail = btts_no_elite_gate(
                 home_overall_10, away_overall_10
             )
+            if no_elite_ok and btts_no_pct < ELITE_MIN_PROB * 100:
+                no_elite_ok, no_elite_detail = False, (
+                    f"{no_elite_detail} · prob {btts_no_pct:.1f}% < {ELITE_MIN_PROB * 100:.0f}%"
+                )
 
         regressions = []
         if h2h_btts_yes_blocked:

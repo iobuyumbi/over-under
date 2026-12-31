@@ -4,6 +4,31 @@ Consolidated archive of generated reports (newest first): weekly/monthly
 performance reports plus a compact per-day digest of the market picks.
 Maintained automatically by `consolidate_reports.py` -- do not edit by hand.
 
+<!-- report: daily 2026-12-31 -->
+## Daily Picks — 2026-12-31
+
+### Home Win  (3)
+  ✅ Waterhouse vs Chapelton (JAMAICA: Premier League) — Home Win · High 79.4%
+  ✅ Al Nasr Omdurman vs Kober (SUDAN: Premier League) — Home Win · High 82.0%
+  ✅ TNS vs Holywell (WALES: Cymru Premier) — Home Win · High 89.3%
+
+### Team Goals Over 0.5  (14)
+  ✅ Duhok vs Al Kahraba (IRAQ: Stars League) — Home to Score · High 80.2%
+  ✅ Dunbeholden vs Montego Bay (JAMAICA: Premier League) — Home to Score · Medium 76.3%
+  ✅ Ironi Beit Shemesh vs H. Marmorek (ISRAEL: Liga Alef South) — Home to Score · High 93.1%
+  ✅ Lusitania FC vs Leiria (PORTUGAL: Liga Portugal 2) — Home to Score · Medium 75.8%
+  ✅ Al Ettifaq vs Al Fayha (SAUDI ARABIA: Saudi Professional League) — Home to Score · High 78.1%
+  ✅ Al Nasr Omdurman vs Kober (SUDAN: Premier League) — Home to Score · High 93.8%
+  ✅ Airbus vs Connahs Q. (WALES: Cymru Premier) — Home to Score · High 81.7%
+  ✅ JKT Tanzania vs Mashujaa (TANZANIA: Ligi Kuu Bara) — Home to Score · High 89.0%
+  ✅ Cavalier vs Mount Pleasant (JAMAICA: Premier League) — Away to Score · High 95.8%
+  ✅ Strabane Athletic vs Warrenpoint (NORTHERN IRELAND: NIFL Championship) — Away to Score · High 92.8%
+  ✅ Bugesera vs APR (RWANDA: Premier League) — Away to Score · High 81.2%
+  ✅ Damac vs Al Jabalain (SAUDI ARABIA: Division 1) — Away to Score · High 81.7%
+  ✅ Al Wadi vs Ahli Khartoum (SUDAN: Premier League) — Away to Score · High 83.0%
+  ✅ Sur Club vs Dhofar (OMAN: Professional League) — Away to Score · High 77.7%
+
+
 <!-- report: daily 2026-12-30 -->
 ## Daily Picks — 2026-12-30
 

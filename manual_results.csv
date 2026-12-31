@@ -5270,21 +5270,21 @@ date,home_team,away_team,score
 2026-12-29,West Brom,Preston,0-6
 2026-12-29,Wrexham,Blackburn,0-1
 2026-12-30,AC Rangers,Celeste,1-1
-2026-12-30,Al Jazira,Bani Yas,
-2026-12-30,CR Belouizdad,Constantine,
+2026-12-30,Al Jazira,Bani Yas,4-1
+2026-12-30,CR Belouizdad,Constantine,1-1
 2026-12-30,Damac,Al Jabalain,
-2026-12-30,Dunbeholden,Montego Bay,
-2026-12-30,Fulham,Arsenal,
+2026-12-30,Dunbeholden,Montego Bay,2-2
+2026-12-30,Fulham,Arsenal,1-2
 2026-12-30,Kahrabaa Ismailia,Al Sekka,1-0
-2026-12-30,Kilmarnock,Falkirk,
-2026-12-30,Lusitania FC,Leiria,
+2026-12-30,Kilmarnock,Falkirk,2-1
+2026-12-30,Lusitania FC,Leiria,3-3
 2026-12-30,Maleyeit Kafr El Zayiat,El Ismaily,3-1
 2026-12-30,Morvant Caledonia Utd,San Juan Jabloteh,0-5
-2026-12-30,Rangers,Dundee,
+2026-12-30,Rangers,Dundee,3-0
 2026-12-30,Shabab Al Ahli Dubai,Ittihad Kalba,2-3
 2026-12-30,Southampton,West Ham,0-3
-2026-12-30,St Johnstone,Hearts,
-2026-12-30,Stade Renard,Aigle Moungo,
+2026-12-30,St Johnstone,Hearts,0-0
+2026-12-30,Stade Renard,Aigle Moungo,3-0
 2026-12-30,Svay Rieng,Phnom Penh Crown,0-1
 2026-12-31,Airbus,Connahs Q.,
 2026-12-31,Airbus UK,Connah's Q,
@@ -5298,7 +5298,7 @@ date,home_team,away_team,score
 2026-12-31,Strabane Athletic,Warrenpoint,
 2026-12-31,Sur Club,Dhofar,
 2026-12-31,TNS,Holywell,
-2026-12-31,Waterhouse,Chapelton,
+2026-12-31,Waterhouse,Chapelton,6-1
 2027-01-01,Accrington,Shrewsbury,
 2027-01-01,Al Batnan,Al Sharara,
 2027-01-01,Al Nassr,Al Hilal,
@@ -5687,3 +5687,5 @@ date,home_team,away_team,score
 2027-01-12,RB Leipzig,Stuttgart,
 2027-01-12,Woking,Forest Green,
 2027-01-12,Workington,Curzon A,
+2026-12-31,Al Nasr Omdurman,Kober,
+2026-12-31,Al Wadi,Ahli Khartoum,

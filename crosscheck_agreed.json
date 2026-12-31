@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T09:00:29",
+  "updated": "2026-12-31T09:29:02",
   "picks": [
     {
       "date": "2026-12-05",
@@ -6696,6 +6696,30 @@
       "source": "TotalCorner",
       "confidence": 94.6,
       "site": "scored 12 in a row + opp conceded 11 in a row"
+    },
+    {
+      "date": "2026-12-31",
+      "home": "The New Saints",
+      "away": "Holywell Town",
+      "league": "Welsh Premier",
+      "market": "home_win",
+      "side": "",
+      "pick_text": "Home Win",
+      "source": "Forebet/Statarea",
+      "confidence": 92.9,
+      "site": "FB ❔  SA 85%✅"
+    },
+    {
+      "date": "2026-12-31",
+      "home": "Woking",
+      "away": "Scunthorpe",
+      "league": "National League",
+      "market": "oo05",
+      "side": "home",
+      "pick_text": "Home to Score",
+      "source": "TotalCorner",
+      "confidence": 90.1,
+      "site": "scored 12 in a row"
     }
   ]
 }

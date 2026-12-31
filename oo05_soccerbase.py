@@ -69,6 +69,7 @@ from config import (
     OO05_DROP_CUP_COMPETITIONS,
 
     # OO.5 team-to-score "Elite" lane (100% target)
+    ELITE_MIN_PROB,
     OO05_ELITE_ENABLED,
     OO05_ELITE_HOME_STREAK,
     OO05_ELITE_OPP_VENUE_LEAK,
@@ -673,12 +674,15 @@ def process_single_match(match, target_date, default_odds_home=OO05_DEFAULT_ODDS
         elite_gate, elite_detail = (False, "disabled")
         if OO05_ELITE_ENABLED:
             elite_gate, elite_detail = oo05_elite_gate(home_overall_20, away_form_20)
+            # The pattern gate alone published sub-90% picks under a "100%"
+            # banner; require the model probability to clear the shared floor too.
+            if elite_gate and home_prob_pct < ELITE_MIN_PROB * 100:
+                elite_gate, elite_detail = False, (
+                    f"{elite_detail} · prob {home_prob_pct:.1f}% < {ELITE_MIN_PROB * 100:.0f}%"
+                )
 
-        # Strict "Team Score Elite" AWAY sub-case: visitor scored in each of its
-        # last N away games vs a host conceding in all of its last matches.
-        elite_away_gate, elite_away_detail = (False, "disabled")
-        if OO05_ELITE_AWAY_ENABLED:
-            elite_away_gate, elite_away_detail = oo05_elite_away_gate(away_form_20, home_overall_20)
+        # Strict "Team Score Elite" AWAY sub-case is evaluated below, once the
+        # away model probability (away_prob_pct) is available for the floor check.
 
         # --- AWAY TEAM ---
         away_passed, away_failed, away_details, away_is_perfect = apply_algorithm(
@@ -691,6 +695,18 @@ def process_single_match(match, target_date, default_odds_home=OO05_DEFAULT_ODDS
 
         away_xg = get_team_xg(away_form_20[:6], home_form_20[:6], league_name=league_name, is_home=False)
         away_prob_pct = calculate_poisson_team_over05(away_xg)
+
+        # Strict "Team Score Elite" AWAY sub-case: visitor scored in each of its
+        # last N away games vs a host conceding in all of its last matches. The
+        # pattern gate alone published sub-90% picks under a "100%" banner, so
+        # the model probability must also clear the shared floor.
+        elite_away_gate, elite_away_detail = (False, "disabled")
+        if OO05_ELITE_AWAY_ENABLED:
+            elite_away_gate, elite_away_detail = oo05_elite_away_gate(away_form_20, home_overall_20)
+            if elite_away_gate and away_prob_pct < ELITE_MIN_PROB * 100:
+                elite_away_gate, elite_away_detail = False, (
+                    f"{elite_away_detail} · prob {away_prob_pct:.1f}% < {ELITE_MIN_PROB * 100:.0f}%"
+                )
 
         away_h2h_veto, _, away_h2h_reason = _h2h_shutout_bogey_veto(match["away_team_id"], match["home_team_id"], target_date, False)
         away_cold_veto, away_cold_reason = _combined_mutual_cold_start_veto(away_overall_20[:6], home_overall_20[:6])

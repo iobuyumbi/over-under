@@ -197,6 +197,16 @@ UNDER_MIN_SCORE_BUMP = 3
 UNDER_REQUIRE_PERFECT = True
 UNDER_REQUIRE_LOW_LAMBDA = True
 
+# ── "Elite" lanes: model-probability floor (2026-12-31) ───────────────────
+# Every "Elite 90%+/strict 100%" lane (Under/Over, BTTS Yes/No, Home Win,
+# Team Score home/away) is a FORM pattern gate with no probability check, so it
+# was publishing picks well below its banner -- e.g. an oo05_elite home pick at
+# 83.5% (C Palace vs Bournemouth, lost 0-2), a Home-Win elite at 82.9% (lost
+# 1-1) and BTTS elite picks at 39-52%. ELITE_MIN_PROB is required ON TOP of
+# each pattern gate so the label is true: a pick only enters an Elite lane when
+# its model probability also clears this floor.
+ELITE_MIN_PROB = 0.90
+
 # ── Under "Elite" lane (>=90% target, 2026-12-30) ─────────────────────────
 # Built from the same Dec-2026 Soccerbase scenario backtest used for the other
 # elite lanes. Under 2.5 was the ONLY one of the five core markets (Under /

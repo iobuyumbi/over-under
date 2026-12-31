@@ -5956,8 +5956,11 @@
       "confidence": "perfect",
       "prob": 86.2,
       "prediction": null,
-      "result": "pending",
-      "recorded_at": "2026-12-30T05:50:01.446591"
+      "result": "win",
+      "recorded_at": "2026-12-30T05:50:01.446591",
+      "final_score": "109-56",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-31T10:13:56.198452"
     },
     {
       "date": "2026-12-30",
@@ -5968,8 +5971,11 @@
       "confidence": "perfect",
       "prob": 93.7,
       "prediction": null,
-      "result": "pending",
-      "recorded_at": "2026-12-30T05:50:01.446591"
+      "result": "win",
+      "recorded_at": "2026-12-30T05:50:01.446591",
+      "final_score": "104-24",
+      "result_source": "basketball_results.db",
+      "updated_at": "2026-12-31T10:13:56.206947"
     }
   ],
   "elite": [
@@ -6026,8 +6032,11 @@
       "confidence": "elite",
       "prob": 82.9,
       "prediction": null,
-      "result": "pending",
-      "recorded_at": "2026-12-30T04:22:40.012009"
+      "result": "loss",
+      "recorded_at": "2026-12-30T04:22:40.012009",
+      "final_score": "1-1",
+      "result_source": "manual",
+      "updated_at": "2026-12-31T09:16:14.079853"
     },
     {
       "date": "2027-01-02",
@@ -6076,8 +6085,11 @@
       "confidence": "elite",
       "prob": 83.5,
       "prediction": "home_team_goals",
-      "result": "pending",
-      "recorded_at": "2026-12-30T05:46:10.484388"
+      "result": "loss",
+      "recorded_at": "2026-12-30T05:46:10.484388",
+      "final_score": "0-2",
+      "result_source": "soccerbase",
+      "updated_at": "2026-12-31T09:16:14.085381"
     },
     {
       "date": "2026-12-30",
@@ -6088,8 +6100,11 @@
       "confidence": "elite",
       "prob": 93.7,
       "prediction": "home_team_goals",
-      "result": "pending",
-      "recorded_at": "2026-12-30T05:46:10.484388"
+      "result": "win",
+      "recorded_at": "2026-12-30T05:46:10.484388",
+      "final_score": "3-0",
+      "result_source": "manual",
+      "updated_at": "2026-12-31T09:16:14.088391"
     },
     {
       "date": "2027-01-01",
@@ -6328,8 +6343,11 @@
       "confidence": "elite",
       "prob": 83.0,
       "prediction": "home_team_goals",
-      "result": "pending",
-      "recorded_at": "2026-12-30T05:49:29.419740"
+      "result": "loss",
+      "recorded_at": "2026-12-30T05:49:29.419740",
+      "final_score": "0-2",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-31T09:16:14.089907"
     },
     {
       "date": "2027-01-02",
@@ -6486,8 +6504,11 @@
       "confidence": "elite",
       "prob": null,
       "prediction": "under",
-      "result": "pending",
-      "recorded_at": "2026-12-30T05:47:17.051342"
+      "result": "loss",
+      "recorded_at": "2026-12-30T05:47:17.051342",
+      "final_score": "2-1",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-31T09:16:14.091437"
     },
     {
       "date": "2026-12-30",
@@ -6498,8 +6519,11 @@
       "confidence": "elite",
       "prob": null,
       "prediction": "under",
-      "result": "pending",
-      "recorded_at": "2026-12-30T05:47:17.051342"
+      "result": "win",
+      "recorded_at": "2026-12-30T05:47:17.051342",
+      "final_score": "1-1",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-31T09:16:14.093944"
     },
     {
       "date": "2026-12-30",
@@ -6510,8 +6534,11 @@
       "confidence": "elite",
       "prob": null,
       "prediction": "under",
-      "result": "pending",
-      "recorded_at": "2026-12-30T05:47:17.051342"
+      "result": "win",
+      "recorded_at": "2026-12-30T05:47:17.051342",
+      "final_score": "1-0",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-31T09:16:14.142621"
     },
     {
       "date": "2026-12-31",
@@ -7008,8 +7035,11 @@
       "confidence": "elite",
       "prob": 53.2,
       "prediction": "no",
-      "result": "pending",
-      "recorded_at": "2026-12-30T10:47:32.610450"
+      "result": "win",
+      "recorded_at": "2026-12-30T10:47:32.610450",
+      "final_score": "1-0",
+      "result_source": "flashscore",
+      "updated_at": "2026-12-31T09:16:14.145174"
     },
     {
       "date": "2027-01-01",
