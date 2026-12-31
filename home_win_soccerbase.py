@@ -64,6 +64,7 @@ from config import (
     HW_H2H_MAX_LOOKBACK,
     HW_H2H_AWAY_WIN_RATIO,
     HW_H2H_MIN_AWAY_WINS_FOR_ADVANTAGE,
+    HW_H2H_LAST_MEETING_VETO_ENABLED,
 )
 
 # Shared scraping/caching/date/staking helpers (see utils.py) — do not
@@ -192,6 +193,32 @@ def _h2h_home_win_blocked(home_team_id, away_team_id, target_date_str=None):
             and away_wins >= HW_H2H_AWAY_WIN_RATIO * max(1, home_wins)):
         return True, meetings, "away_h2h_advantage"
     return False, meetings, "ok"
+
+
+def _hw_h2h_last_meeting_veto(meetings):
+    """Veto a home win when the most recent head-to-head went badly for the host.
+
+    Backtest (backtest_patterns.py section 4, 455 fixtures with a recoverable
+    prior meeting): the host scoring 0 in the last meeting hit just 29.6% Home
+    Win, and losing it 33.2%, against a 40.2% pool baseline.  Either is a veto;
+    everything else (draw / 1-goal / win) is left alone.
+
+    ``meetings`` is the list from get_h2h_meetings (newest first), each viewed
+    from the HOME team's perspective, so ``gf`` is the host's goals in that
+    meeting.  Returns (blocked, reason).
+    """
+    if not meetings:
+        return False, "no h2h"
+    last = meetings[0]
+    gf = last.get("gf")
+    ga = last.get("ga")
+    if gf is None or ga is None:
+        return False, "no h2h score"
+    if gf == 0:
+        return True, "host blanked last meeting"
+    if gf < ga:
+        return True, "host lost last meeting"
+    return False, "ok"
 
 
 def _hw_weighted_win_rate(form, halflife=HW_HALFLIFE):
@@ -879,6 +906,7 @@ def process_single_match(match, target_date, default_odds=2.8):
         h2h_blocked, h2h_meetings, h2h_reason = _h2h_home_win_blocked(
             match["home_team_id"], match["away_team_id"], target_date
         )
+        last_h2h_veto, last_h2h_reason = _hw_h2h_last_meeting_veto(h2h_meetings)
         away_strength_veto, away_strength_reason = _away_strength_veto(home_strength, away_strength)
         draw_risk_veto, draw_risk_reason = _draw_risk_veto(home_form, away_form)
         draw_streak_veto, draw_streak_reason = _home_draw_streak_veto(home_form)
@@ -934,6 +962,7 @@ def process_single_match(match, target_date, default_odds=2.8):
         # They are still computed below for the informational regressions log.
         qualifies = (
             score >= effective_min_score and gate_passes and not h2h_blocked
+            and not (last_h2h_veto and HW_H2H_LAST_MEETING_VETO_ENABLED)
             and not away_strength_veto
             and not (draw_risk_veto and not strong_favourite)
             and not draw_streak_veto and not away_cs_streak_veto
@@ -971,6 +1000,8 @@ def process_single_match(match, target_date, default_odds=2.8):
             regressions.append(f"away defence gate ({away_def_label})")
         if h2h_blocked:
             regressions.append(f"h2h {h2h_reason} (home winless/bogey or away h2h advantage)")
+        if last_h2h_veto:
+            regressions.append(f"h2h last meeting ({last_h2h_reason})")
         if away_strength_veto:
             regressions.append(f"away strength veto ({away_strength_reason})")
         if draw_risk_veto:
@@ -1012,6 +1043,8 @@ def process_single_match(match, target_date, default_odds=2.8):
                 "gate_passed": gate_passes,
                 "h2h_blocked": h2h_blocked,
                 "h2h_meetings": len(h2h_meetings),
+                "last_h2h_veto": last_h2h_veto,
+                "last_h2h_reason": last_h2h_reason,
                 "away_strength_veto": away_strength_veto,
                 "away_strength_reason": away_strength_reason,
                 "draw_risk_veto": draw_risk_veto,
@@ -1048,6 +1081,8 @@ def process_single_match(match, target_date, default_odds=2.8):
                 "guards": {
                     "weak_roi_league": weak_league,
                     "strong_favourite_override": strong_favourite,
+                    "last_h2h_veto": last_h2h_veto,
+                    "last_h2h_reason": last_h2h_reason,
                     "away_strength_veto": away_strength_veto,
                     "away_strength_reason": away_strength_reason,
                     "draw_risk_veto": draw_risk_veto,
@@ -1346,6 +1381,7 @@ def _hw_pick_is_vetoed(data):
     override = bool(data.get("strong_favourite_override"))
     return any([
         data.get("h2h_blocked"),
+        data.get("last_h2h_veto") and HW_H2H_LAST_MEETING_VETO_ENABLED,
         data.get("away_strength_veto"),
         data.get("draw_risk_veto") and not override,
         data.get("draw_streak_veto"),

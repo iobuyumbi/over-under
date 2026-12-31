@@ -93,6 +93,11 @@ from config import (
     BTTS_NO_ELITE_AWAY_SCORED_MIN,
     BTTS_NO_ELITE_HOME_U25_MIN,
     BTTS_ELITE_MIN_GAMES,
+
+    # BTTS Yes "both score AND both concede" requirement (see config)
+    BTTS_YES_REQUIRE_BOTH_SCORE_CONCEDE,
+    BTTS_YES_BOTH_SCORE_CONCEDE_WINDOW,
+    BTTS_YES_BOTH_SCORE_CONCEDE_MIN,
 )
 
 # Shared scraping/caching/date/staking helpers (see utils.py) — do not
@@ -232,6 +237,25 @@ def _non_btts_gate_passes(home_6, away_6):
     h_ok = (h_len >= 6 and h_nb >= NON_BTTS_MIN_6) or (h_len >= 2 and h_nb >= h_min)
     a_ok = (a_len >= 6 and a_nb >= NON_BTTS_MIN_6) or (a_len >= 2 and a_nb >= a_min)
     return h_ok and a_ok
+
+
+def _both_score_concede_overall(home_overall_6, away_overall_6):
+    """True when BOTH sides scored AND both conceded across their recent games.
+
+    Backtest (see config.BTTS_YES_REQUIRE_BOTH_SCORE_CONCEDE): on top of the
+    BTTS gate this raised the Yes hit rate 51.9% -> 65.0% (n=60 vs 489).  A
+    side qualifies when it scored in >= MIN of its last WINDOW OVERALL games
+    AND conceded in >= MIN of them; both sides must qualify.
+    """
+    w = BTTS_YES_BOTH_SCORE_CONCEDE_WINDOW
+    need = BTTS_YES_BOTH_SCORE_CONCEDE_MIN
+    for form in (home_overall_6, away_overall_6):
+        rows = (form or [])[:w]
+        if sum(1 for gf, ga in rows if gf >= 1) < need:
+            return False
+        if sum(1 for gf, ga in rows if ga >= 1) < need:
+            return False
+    return True
 
 
 def _hot_venue_over(form):
@@ -1652,6 +1676,7 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
         no_gate = lambda_gate_passes(home_lambda, away_lambda, "no")
         btts_gate = _btts_gate_passes(home_6, away_6)
         non_btts_gate = _non_btts_gate_passes(home_6, away_6)
+        both_score_concede_ok = _both_score_concede_overall(home_overall_6, away_overall_6)
         h2h_btts_yes_blocked, h2h_btts_yes_meetings = _h2h_btts_yes_blocked(
             match["home_team_id"], match["away_team_id"], target_date
         )
@@ -1750,6 +1775,7 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
             bool(yes_passed) and yes_score >= yes_min and yes_gate
             and yes_prob_ok
             and btts_gate and o25tips_yes_ok
+            and (both_score_concede_ok or not BTTS_YES_REQUIRE_BOTH_SCORE_CONCEDE)
             and (hot_venue_ok or not BTTS_YES_REQUIRE_HOT_VENUE)
             and (hot_btts_venue_ok or not BTTS_YES_REQUIRE_HOT_BTTS_VENUE)
             and not h2h_btts_yes_blocked
@@ -1925,6 +1951,7 @@ def process_single_match(match, target_date, odds_yes=DEFAULT_ODDS_BTTS_YES, odd
                     "kelly": round(yes_kelly * 100, 2),
                     "gate_passed": yes_gate,
                     "form_gate_passed": btts_gate,
+                    "both_score_concede_ok": both_score_concede_ok,
                     "h2h_blocked": h2h_btts_yes_blocked,
                     "h2h_blocked_2game": h2h_btts_yes_blocked_2,
                     "h2h_meetings": len(h2h_btts_yes_meetings),

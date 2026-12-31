@@ -360,6 +360,16 @@ HW_H2H_MAX_LOOKBACK = 6
 HW_H2H_AWAY_WIN_RATIO = 2.0
 HW_H2H_MIN_AWAY_WINS_FOR_ADVANTAGE = 2
 
+# H2H last-meeting veto (2026-12-31 backtest, backtest_patterns.py section 4):
+# on the fancied-host pool, dropping picks where the host was BLANKED in, or
+# LOST, the most recent head-to-head meeting raised the win rate 51.2% -> 59.5%
+# (kept 84 of 168). The chronological split holds -- host blanked last meeting
+# 28.3% train / 37.2% holdout, host lost last meeting 34.8% / 36.7%, both far
+# under the ~40% pool baseline, i.e. these are genuine losers, not noise.
+# Applies only where a prior meeting is recoverable from the form blocks
+# (~29% of fixtures).  Set False to disable the veto.
+HW_H2H_LAST_MEETING_VETO_ENABLED = True
+
 # =============================================================================
 # BTTS (Both Teams To Score)
 # =============================================================================
@@ -492,6 +502,18 @@ BTTS_NO_ELITE_AWAY_GF_MIN = 1.8      # away scored >=1.8/game over last 10
 BTTS_NO_ELITE_AWAY_SCORED_MIN = 0.9  # away scored in >=90% of last 10
 BTTS_NO_ELITE_HOME_U25_MIN = 0.8     # home under 2.5 in >=80% of last 10
 BTTS_ELITE_MIN_GAMES = 8             # need >=8 overall games per side to judge
+
+# BTTS Yes "both score AND both concede" requirement (2026-12-31 backtest,
+# backtest_patterns.py sections 3 & 7).  On fixtures already clearing the BTTS
+# gate, adding "BOTH sides scored in >=4 of their last 5 OVERALL games AND
+# conceded in >=4 of their last 5" lifted the win rate 51.9% -> 65.0% (n=60 vs
+# the 489 without); the stricter both-scored>=3/4 & conceded>=4/4 reached 76.2%.
+# The chronological split holds (with-signal train 67.9% / holdout 50.0% vs
+# gate-only 52.6% / 44.2%).  This is a HARD requirement on the Yes lane, so it
+# cuts volume sharply as well as raising the hit rate.  Set False to disable.
+BTTS_YES_REQUIRE_BOTH_SCORE_CONCEDE = True
+BTTS_YES_BOTH_SCORE_CONCEDE_WINDOW = 5
+BTTS_YES_BOTH_SCORE_CONCEDE_MIN = 4
 
 # =============================================================================
 # OO.5 Team Goals (Over 0.5 Team Goal)
