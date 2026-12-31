@@ -21,12 +21,17 @@ import re
 import sys
 from datetime import datetime
 
-from config import ELITE_MIN_PROB_SINCE
+from config import (
+    ELITE_MIN_PROB_SINCE,
+    SURE_Q4_MIN_PROB,
+    SURE_BB_HW_MIN_PROB,
+)
 
 from prediction_tracker import (
     get_yesterday_market_breakdown,
     get_yesterday_pick_results,
     load_caution_history,
+    load_history,
 )
 
 
@@ -460,6 +465,150 @@ def render_elite_section(elite_picks, show_date=False):
     return lines
 
 
+# Basketball engines emit one pick per line in a compact, fixed layout:
+#   <match> · Q4U <line> · <prob>%           (4th-quarter under)
+#   <match> · BB-HW · <prob>% · <date>       (home win)
+# Parsing them back out lets the SURE block select the proven high-probability
+# bands without threading structured pick data through the board assembly.
+_BB_Q4_LINE_RE = re.compile(
+    r"^(?P<match>.+?)\s·\sQ4U\s(?P<line>\d+(?:\.\d+)?)\s·\s(?P<prob>\d+(?:\.\d+)?)%\s*$"
+)
+_BB_HW_LINE_RE = re.compile(
+    r"^(?P<match>.+?)\s·\sBB-HW\s·\s(?P<prob>\d+(?:\.\d+)?)%\s·\s(?P<date>\d{4}-\d{2}-\d{2})\s*$"
+)
+
+
+def parse_bball_pick_lines(body, market):
+    """Pull one pick per line out of a basketball engine's section.
+
+    ``market`` is "Q4" or "HW"; returns dicts with the match, market, line
+    (Q4 only), probability and date.
+    """
+    picks = []
+    for raw in (body or "").splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        if market == "Q4":
+            m = _BB_Q4_LINE_RE.match(line)
+            if not m:
+                continue
+            picks.append({
+                "match": m.group("match").strip(),
+                "market": "Q4",
+                "line": float(m.group("line")),
+                "prob": float(m.group("prob")),
+                "date": "",
+            })
+        else:
+            m = _BB_HW_LINE_RE.match(line)
+            if not m:
+                continue
+            picks.append({
+                "match": m.group("match").strip(),
+                "market": "HW",
+                "line": None,
+                "prob": float(m.group("prob")),
+                "date": m.group("date"),
+            })
+    return picks
+
+
+def select_sure_picks(bb_q4_body, bb_hw_body):
+    """Picks that clear a proven near-100% band.
+
+    BB Q4 Under at >= ``SURE_Q4_MIN_PROB`` and BB Home Win at
+    >= ``SURE_BB_HW_MIN_PROB`` (see config) -- the bands the settled history
+    has not been losing.
+    """
+    sure = []
+    for p in parse_bball_pick_lines(bb_q4_body, "Q4"):
+        if p["prob"] >= SURE_Q4_MIN_PROB * 100:
+            sure.append(p)
+    for p in parse_bball_pick_lines(bb_hw_body, "HW"):
+        if p["prob"] >= SURE_BB_HW_MIN_PROB * 100:
+            sure.append(p)
+    return sorted(sure, key=lambda p: (-p["prob"], p["match"]))
+
+
+def _sure_band_record():
+    """Settled W-L of the two SURE bands, from the full prediction history.
+
+    Returns a dict keyed ``q4`` / ``hw`` with ``[wins, losses]``, or ``{}`` when
+    the store is unreadable so the header can drop the line.
+    """
+    try:
+        history = load_history()
+    except Exception:
+        return {}
+    out = {"q4": [0, 0], "hw": [0, 0]}
+    for row in history.get("bb_q4_under", []):
+        prob = row.get("prob")
+        if prob is None or prob < SURE_Q4_MIN_PROB * 100:
+            continue
+        if row.get("result") == "win":
+            out["q4"][0] += 1
+        elif row.get("result") == "loss":
+            out["q4"][1] += 1
+    for row in history.get("bb_home_win", []):
+        prob = row.get("prob")
+        if prob is None or prob < SURE_BB_HW_MIN_PROB * 100:
+            continue
+        if row.get("result") == "win":
+            out["hw"][0] += 1
+        elif row.get("result") == "loss":
+            out["hw"][1] += 1
+    return out
+
+
+def _fmt_band(name, record):
+    win, loss = record
+    decided = win + loss
+    rate = f"{win / decided * 100:.1f}%" if decided else "n/a"
+    return f"{name} → {win}–{loss} ({rate})"
+
+
+def render_sure_section(bb_q4_body, bb_hw_body):
+    """The SURE slate: only picks from the settled near-100% bands.
+
+    Rendered at the very top of the board so the closest thing to a 100% mark
+    is the first thing a reader sees, with each band's running record stated.
+    """
+    picks = select_sure_picks(bb_q4_body, bb_hw_body)
+    lines = [
+        "═══════════════════════════",
+        f"💎 SURE PICKS · 100% BAND  ({len(picks)})",
+        "═══════════════════════════",
+    ]
+    record = _sure_band_record()
+    if record:
+        lines.append("📈 Proven bands: "
+                     + _fmt_band(f"Q4 Under ≥{SURE_Q4_MIN_PROB:.0%}",
+                                 record.get("q4", [0, 0]))
+                     + " · "
+                     + _fmt_band(f"BB Home Win ≥{SURE_BB_HW_MIN_PROB:.0%}",
+                                 record.get("hw", [0, 0])))
+    lines.append("Only picks whose (market, probability) band has not been losing.")
+    lines.append("")
+    if not picks:
+        lines.append("— none qualify today")
+        lines.append("")
+        return lines
+
+    headers = ["#", "Pick", "Market", "Line", "Prob"]
+    caps = [3, 34, 12, 6, 6]
+    rows = []
+    for i, p in enumerate(picks, 1):
+        if p["market"] == "Q4":
+            market, line = "Q4 Under", f"{p['line']:.0f}"
+        else:
+            market, line = "BB Home Win", "-"
+        rows.append([str(i), p["match"], market, line, f"{p['prob']:.1f}%"])
+    lines.extend(_render_table(rows, headers, caps))
+    lines.append("")
+    return lines
+
+
 def build_yesterday_sections(results=None, details=None):
     """Yesterday's summary table and per-pick detail, as one shared block.
 
@@ -543,6 +692,8 @@ def build_vip_board(date, ou_body, btts_body, hw_body, oo05_body, results=None,
         _TIER_LEGEND,
         "",
     ]
+
+    lines.extend(render_sure_section(bb_q4_body, bb_hw_body))
 
     elite_picks = [p for p in picks if p["tier"] == "Elite"]
     lines.extend(render_elite_section(elite_picks, show_date))

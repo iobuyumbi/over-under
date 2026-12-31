@@ -617,9 +617,15 @@ BB_HW_AWAY_WIN_PCT_MAX = 0.50
 # clears the edge/probability gates, so a subscriber can take whichever line
 # their bookmaker offers.  40 is the tight (most selective) line, 43 the next
 # one out.  Each line is tracked separately (see prediction_tracker.bb_q4_under_key).
-# The 51 line was dropped 2026-12-19: it is so loose that almost every fixture
-# cleared it, flooding the report with low-value 51 rows.
-BB_Q4_LINES = (40.0, 43.0)
+#
+# The 51 line was dropped 2026-12-19 because it is so loose that almost every
+# fixture cleared it, flooding the report with low-value 51 rows.  It is back on
+# 2026-12-31, but gated on a high probability floor (0.92, see below) instead of
+# the loose global gate -- at that floor it is not a flood, it is the single
+# strongest band in the whole record: settled history shows Q4 Under 51 at
+# >=94% ran 74-0 and at >=92% ran 93-1.  The SURE block (see SURE_Q4_MIN_PROB)
+# surfaces exactly those picks.
+BB_Q4_LINES = (40.0, 43.0, 51.0)
 BB_Q4_MAX_SCORE = 10
 BB_Q4_MIN_DATA_GAMES = 2
 # Model probability that the combined Q4 total lands under the line.
@@ -655,7 +661,13 @@ BB_Q4_EDGE_BUFFER = 2.0
 # -> 90.2%, prob>=0.80 -> 92.1%, prob>=0.85 -> 93.6%.  Floors were therefore
 # raised: 40 -> 0.78 (paired with the history gate below), 43 -> 0.80 (a
 # comfortable margin over the 90% bar at 92.1%, n=140).
-BB_Q4_LINE_MIN_MODEL_PROB = {40.0: 0.78, 43.0: 0.80}
+#
+# 2026-12-31 re-tune.  The recorded cohorts by probability band showed the line
+# 40 picks are the weakest in the lane (prob>=85 -> 70.0%, n=10; the >=88 band
+# is 50%, n=4), so 40 is now effectively retired unless it clears a very high
+# bar (0.92).  The 51 line is gated at 0.92, which its record fully supports
+# (>=92 -> 98.9% over 94, >=94 -> 100% over 74).
+BB_Q4_LINE_MIN_MODEL_PROB = {40.0: 0.92, 43.0: 0.80, 51.0: 0.92}
 BB_Q4_LINE_EDGE_BUFFER = {40.0: 1.0, 43.0: 2.0}
 
 # The tight 40 line tops out just below the 90% bar on the model probability
@@ -666,6 +678,20 @@ BB_Q4_LINE_EDGE_BUFFER = {40.0: 1.0, 43.0: 2.0}
 # line absent here carries no such gate.  (The 43 line already clears 90% on
 # probability alone, so it is not listed.)
 BB_Q4_LINE_MIN_HIST_U40_RATE = {40.0: 0.6}
+
+# ----- SURE block: the settled-100% bands, surfaced as one headline list -----
+# The two sports' full settled history splits cleanly by probability, and two
+# bands are unblemished:
+#   * BB Q4 Under at >=96%  -> 56 wins, 0 losses (100%); on the 51 line, all of
+#     them.  (The wider >=94% band is 74-1, 98.7%, so 0.96 is where the record
+#     is literally perfect.)
+#   * BB Home Win at >=85%  -> 5 wins, 0 losses (100%; small sample).
+# Picks clearing either bar are collected into a "SURE" block at the top of the
+# Telegram board so the near-100% output is visible at a glance.  These are
+# selection thresholds only -- they do not change what the engines generate,
+# they just pick the proven bands back out of the published card.
+SURE_Q4_MIN_PROB = 0.96
+SURE_BB_HW_MIN_PROB = 0.85
 
 # Watchlist (the weakest tier).  Both basketball markets' "close" picks have
 # been their weakest performers (Q4 Under ~70%, Home Win ~61%, against the

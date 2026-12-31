@@ -408,6 +408,41 @@ class TelegramTests(unittest.TestCase):
         self.assertIn("🎯 ELITE PICKS · COMBINED  (0)", board)
         self.assertIn("— none qualify today", board)
 
+    def test_sure_slate_selects_the_proven_bands(self):
+        bb_q4 = (
+            "🔥 Premium (2)\n"
+            "Alpha W vs Beta W · Q4U 51.0 · 96.3%\n"
+            "Gamma W vs Delta W · Q4U 43.0 · 85.0%\n"
+        )
+        bb_hw = (
+            "🔥 Premium (2)\n"
+            "Epsilon W vs Zeta W · BB-HW · 87.4% · 2026-12-31\n"
+            "Eta W vs Theta W · BB-HW · 74.0% · 2026-12-31\n"
+        )
+        board = build_telegram_daily.build_vip_board(
+            "2026-12-31", "", "", "", "", bb_hw_body=bb_hw, bb_q4_body=bb_q4)
+        self.assertIn("💎 SURE PICKS · 100% BAND  (2)", board)
+        # The Q4 51 @96% and the 87% Home Win clear the proven bands...
+        self.assertIn("Alpha W vs Beta W", board)
+        self.assertIn("Epsilon W vs Zeta W", board)
+        # ...the sub-band rows (85% Q4, 74% Home Win) stay out of the SURE list.
+        sure_block = board.split("🎯 ELITE PICKS")[0]
+        self.assertNotIn("Gamma W vs Delta W", sure_block)
+        self.assertNotIn("Eta W vs Theta W", sure_block)
+
+    def test_sure_slate_leads_the_board(self):
+        bb_q4 = "🔥 Premium (1)\nAlpha W vs Beta W · Q4U 51.0 · 96.3%\n"
+        board = build_telegram_daily.build_vip_board(
+            "2026-12-31", "", "", "", "", bb_q4_body=bb_q4)
+        self.assertLess(board.index("💎 SURE PICKS"),
+                        board.index("🎯 ELITE PICKS"))
+
+    def test_sure_slate_says_none_when_no_band_qualifies(self):
+        bb_q4 = "🔥 Premium (1)\nGamma W vs Delta W · Q4U 43.0 · 85.0%\n"
+        board = build_telegram_daily.build_vip_board(
+            "2026-12-31", "", "", "", "", bb_q4_body=bb_q4)
+        self.assertIn("💎 SURE PICKS · 100% BAND  (0)", board)
+
 
 class YesterdayBreakdownTests(unittest.TestCase):
     def test_breakdown_splits_sides_and_keeps_voids_out_of_the_win_rate(self):
@@ -1653,13 +1688,13 @@ class Q4UnderEdgeGateTests(unittest.TestCase):
         self.assertNotIn(43.0, lines)
         # 40 also fails the buffer here (expected ~41.6 sits barely under it).
         self.assertNotIn(40.0, lines)
-        # 51 is no longer offered at all.
+        # 51 sits at ~84% on this expected total, below its 0.92 floor.
         self.assertNotIn(51.0, lines)
 
-    def test_51_line_is_no_longer_offered(self):
-        self.assertNotIn(51.0, basketball_q4_under.BB_Q4_LINES)
+    def test_51_line_publishes_when_it_clears_its_floor(self):
+        self.assertIn(51.0, basketball_q4_under.BB_Q4_LINES)
         with tempfile.TemporaryDirectory() as directory:
-            # Expected Q4 total ~31: both 40 and 43 clear with a wide margin.
+            # Expected Q4 total ~31: 51 clears easily (~99%) and publishes.
             conn = self._conn_with_games(directory, "TEST: EdgeLow", 16, 15)
             card = {"home_team": "Home FC", "away_team": "Away FC",
                     "league": "TEST: EdgeLow", "date": "2026-12-14"}
@@ -1668,9 +1703,11 @@ class Q4UnderEdgeGateTests(unittest.TestCase):
             finally:
                 conn.close()
         lines = {p["line"] for p in picks}
-        self.assertIn(40.0, lines)
         self.assertIn(43.0, lines)
-        self.assertNotIn(51.0, lines)
+        self.assertIn(51.0, lines)
+        # The 40 line is retired below its high floor: expected ~31 gives it
+        # ~84%, under the 0.92 gate.
+        self.assertNotIn(40.0, lines)
 
     def test_43_line_with_a_real_margin_survives(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -1751,11 +1788,16 @@ class Q4UnderHistoryGateTests(unittest.TestCase):
         finally:
             conn.close()
 
-    def test_40_line_publishes_when_both_teams_keep_it_under_40(self):
+    def test_40_line_is_retired_below_its_high_floor(self):
         with tempfile.TemporaryDirectory() as directory:
+            # Expected Q4 total ~28 clears the 43 line (~91%) but leaves the 40
+            # line at ~91% too -- just under the raised 0.92 floor, so the 40
+            # line is retired here (it ran only 70% at 85-88% before the tune).
             picks = self._picks(directory, "TEST: BothU40",
                                 [(15, 13), (15, 13)], [(13, 15), (13, 15)])
-        self.assertIn(40.0, {p["line"] for p in picks})
+        lines = {p["line"] for p in picks}
+        self.assertNotIn(40.0, lines)
+        self.assertIn(43.0, lines)
 
     def test_40_line_blocked_when_a_team_lacks_under40_history(self):
         with tempfile.TemporaryDirectory() as directory:
