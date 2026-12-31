@@ -374,6 +374,40 @@ class TelegramTests(unittest.TestCase):
         self.assertIn("no settled picks yesterday", board)
         self.assertNotIn("📋 YESTERDAY PICKS", board)
 
+    def test_elite_picks_get_a_combined_slate_above_the_market_tables(self):
+        hw = (
+            "  1. Saints vs Holywell\n"
+            "     League: Welsh Premier\n"
+            "     Pick: Home Win · High confidence (92.9%)\n"
+            "     Category:\n"
+            "       • Tier: 🎯 Elite (90%+ scenario)\n"
+            "  2. Gamma vs Delta\n"
+            "     League: Other League\n"
+            "     Pick: Home Win · Medium confidence (60.0%)\n"
+            "     Category:\n"
+            "       • Tier: ✅ Solid\n"
+        )
+        board = build_telegram_daily.build_vip_board("2026-09-11", "", "", hw, "")
+        # The Elite pick is its own tier, not folded into "Solid"...
+        self.assertIn("🎯 ELITE PICKS · COMBINED  (1)", board)
+        self.assertIn("Saints vs Holywell", board)
+        self.assertIn("92.9%", board)
+        # ...and the combined slate is the headline, above the per-market table.
+        self.assertLess(board.index("🎯 ELITE PICKS · COMBINED"),
+                        board.index("🏠 HOME WIN"))
+
+    def test_elite_slate_says_none_when_no_lane_qualifies(self):
+        hw = (
+            "  1. Saints vs Holywell\n"
+            "     League: Welsh Premier\n"
+            "     Pick: Home Win · High confidence (92.9%)\n"
+            "     Category:\n"
+            "       • Tier: ✅ Solid\n"
+        )
+        board = build_telegram_daily.build_vip_board("2026-09-11", "", "", hw, "")
+        self.assertIn("🎯 ELITE PICKS · COMBINED  (0)", board)
+        self.assertIn("— none qualify today", board)
+
 
 class YesterdayBreakdownTests(unittest.TestCase):
     def test_breakdown_splits_sides_and_keeps_voids_out_of_the_win_rate(self):

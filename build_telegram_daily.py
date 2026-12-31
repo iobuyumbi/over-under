@@ -21,9 +21,12 @@ import re
 import sys
 from datetime import datetime
 
+from config import ELITE_MIN_PROB_SINCE
+
 from prediction_tracker import (
     get_yesterday_market_breakdown,
     get_yesterday_pick_results,
+    load_caution_history,
 )
 
 
@@ -107,6 +110,20 @@ _PICK_RE = re.compile(
     r"^\s+Pick:\s+(.+?)\s*·\s*(High|Medium|Low)\s+confidence\s+\((\d+(?:\.\d+)?)\%\)\s*$"
 )
 _TIER_ICON = {"Premium": "🔥", "Elite": "🎯", "Solid": "✅", "Watchlist": "👀"}
+_TIER_LEGEND = ("Tier: 🔥 Premium · 🎯 Elite · ✅ Solid · 👀 Watchlist"
+                "    ⚠ weak-ROI caution")
+
+# win / loss / push bucket index for an Elite record row; anything else counts
+# as still pending.
+_RESULT_INDEX = {"win": 0, "loss": 1, "push": 2}
+
+# The Elite lanes ("strict 90%+ / 100% scenario") across the football markets.
+# They are recorded separately in caution_history.json; listing the keys here
+# lets the combined Elite slate report the lanes' running record in one place.
+_ELITE_LANES = (
+    "elite", "oo05_elite", "under_elite", "over_elite",
+    "btts_yes_elite", "btts_no_elite",
+)
 _CONF_GROUPS = (
     ("🟢 HIGH CONFIDENCE", "High"),
     ("🟡 MEDIUM CONFIDENCE", "Medium"),
@@ -366,6 +383,83 @@ def _render_results_detail(rows):
     return lines
 
 
+def _elite_record():
+    """Combined W-L-P of every Elite lane, overall and since the floor.
+
+    Returns ``{"all": [w, l, p, pending], "since": [...]}`` -- the "since"
+    bucket only counts picks recorded on/after ``ELITE_MIN_PROB_SINCE``, i.e.
+    the ones actually gated on the 90% floor.  Returns ``None`` if the store is
+    unreadable so the slate can simply drop the line.
+    """
+    try:
+        history = load_caution_history()
+    except Exception:
+        return None
+    buckets = {"all": [0, 0, 0, 0], "since": [0, 0, 0, 0]}  # w, l, p, pending
+    for lane in _ELITE_LANES:
+        for row in history.get(lane, []):
+            idx = _RESULT_INDEX.get(row.get("result"), 3)
+            buckets["all"][idx] += 1
+            if str(row.get("recorded_at", "")) >= ELITE_MIN_PROB_SINCE:
+                buckets["since"][idx] += 1
+    return buckets
+
+
+def _fmt_elite_record(bucket):
+    win, loss, push, pending = bucket
+    decided = win + loss + push
+    rate = f"{win / decided * 100:.1f}%" if decided else "n/a"
+    return f"W{win} L{loss} P{push} ({decided} settled · {rate} · {pending} pend)"
+
+
+def render_elite_section(elite_picks, show_date=False):
+    """The combined Elite slate: every 90%+/100% lane pick in one list.
+
+    The per-market tables already show these picks inside their own market, so
+    this is a convenience view -- the one place a reader can see the whole Elite
+    output at a glance (the "acca sheet") plus how the lanes are running.
+    """
+    lines = [
+        "═══════════════════════════",
+        f"🎯 ELITE PICKS · COMBINED  ({len(elite_picks)})",
+        "═══════════════════════════",
+    ]
+    record = _elite_record()
+    if record:
+        if sum(record["since"]) == 0:
+            lines.append("📈 Since the 90% floor: no gated pick recorded yet")
+        else:
+            lines.append("📈 Since the 90% floor: "
+                         + _fmt_elite_record(record["since"]))
+        lines.append("📈 All-time (incl. pre-floor): "
+                     + _fmt_elite_record(record["all"]))
+    lines.append("Every pick below is probability-gated on the strict 90%+ floor.")
+    lines.append("")
+    if not elite_picks:
+        lines.append("— none qualify today")
+        lines.append("")
+        return lines
+
+    if show_date:
+        headers = ["#", "Match", "Date", "League", "Market", "Pick", "Prob"]
+        caps = [3, 26, 10, 16, 14, 15, 6]
+    else:
+        headers = ["#", "Match", "League", "Market", "Pick", "Prob"]
+        caps = [3, 30, 18, 14, 15, 6]
+
+    rows = []
+    for i, p in enumerate(sorted(elite_picks, key=lambda x: -x["pct"]), 1):
+        market = _variant_label(p["market"], p["pick"]) or p["market"]
+        row = [str(i), p["fixture"]]
+        if show_date:
+            row.append(p["date"])
+        row += [p["league"], market, p["pick"], f"{p['pct']:.1f}%"]
+        rows.append(row)
+    lines.extend(_render_table(rows, headers, caps))
+    lines.append("")
+    return lines
+
+
 def build_yesterday_sections(results=None, details=None):
     """Yesterday's summary table and per-pick detail, as one shared block.
 
@@ -446,9 +540,12 @@ def build_vip_board(date, ou_body, btts_body, hw_body, oo05_body, results=None,
         lines.append(f"   Window: {dates[0]} → {dates[-1]}")
     lines += [
         "",
-        "Tier: 🔥 Premium · ✅ Solid · 👀 Watchlist    ⚠ weak-ROI caution",
+        _TIER_LEGEND,
         "",
     ]
+
+    elite_picks = [p for p in picks if p["tier"] == "Elite"]
+    lines.extend(render_elite_section(elite_picks, show_date))
 
     lines.extend(build_yesterday_sections(results=results, details=details))
 

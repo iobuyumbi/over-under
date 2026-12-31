@@ -207,6 +207,13 @@ UNDER_REQUIRE_LOW_LAMBDA = True
 # its model probability also clears this floor.
 ELITE_MIN_PROB = 0.90
 
+# The floor only went live on this run; picks recorded before it pre-date the
+# gate (they were published on the pattern alone). The combined Elite slate
+# splits the record on this timestamp so the "since floor" cohort -- the one the
+# 100% target is actually measured against -- is not dragged down by those
+# older, ungated picks.
+ELITE_MIN_PROB_SINCE = "2026-12-31T00:00:00"
+
 # ── Under "Elite" lane (>=90% target, 2026-12-30) ─────────────────────────
 # Built from the same Dec-2026 Soccerbase scenario backtest used for the other
 # elite lanes. Under 2.5 was the ONLY one of the five core markets (Under /
