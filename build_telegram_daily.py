@@ -106,7 +106,7 @@ _DATE_RE = re.compile(r"^\s+Date:\s*(\d{4}-\d{2}-\d{2})\s*$")
 _PICK_RE = re.compile(
     r"^\s+Pick:\s+(.+?)\s*·\s*(High|Medium|Low)\s+confidence\s+\((\d+(?:\.\d+)?)\%\)\s*$"
 )
-_TIER_ICON = {"Premium": "🔥", "Solid": "✅", "Watchlist": "👀"}
+_TIER_ICON = {"Premium": "🔥", "Elite": "🎯", "Solid": "✅", "Watchlist": "👀"}
 _CONF_GROUPS = (
     ("🟢 HIGH CONFIDENCE", "High"),
     ("🟡 MEDIUM CONFIDENCE", "Medium"),
@@ -198,6 +198,11 @@ def parse_telegram_section(body, market):
         if "• Tier:" in line:
             if "Premium" in line:
                 current["tier"] = "Premium"
+            elif "Elite" in line:
+                # The Elite lanes (🎯 Elite (90%+ scenario) / (100% scenario))
+                # used to fall through to "Solid", so an Elite pick was
+                # published wearing a ✅ Solid badge. Give it its own tier.
+                current["tier"] = "Elite"
             elif "Watchlist" in line:
                 current["tier"] = "Watchlist"
             else:

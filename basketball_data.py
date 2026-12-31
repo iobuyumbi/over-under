@@ -204,7 +204,7 @@ def parse_day_feed(text):
 # ---------------------------------------------------------------------------
 # Fetching (cached)
 # ---------------------------------------------------------------------------
-def _cache_get(key):
+def _cache_get(key, ttl=12 * 3600):
     try:
         conn = sqlite3.connect(BBALL_CACHE_DB)
         c = conn.cursor()
@@ -213,7 +213,7 @@ def _cache_get(key):
         c.execute("SELECT data, timestamp FROM cache WHERE key = ?", (key,))
         row = c.fetchone()
         conn.close()
-        if row and (time.time() - row[1] < 12 * 3600):
+        if row and (time.time() - row[1] < ttl):
             return json.loads(row[0])
     except Exception as e:
         logger.warning("bball cache read error: %s", e)
@@ -236,9 +236,19 @@ def _cache_set(key, data):
 
 def fetch_day_cards(offset, use_cache=True):
     """Day cards for `offset` days from today (0 = today, -1 = yesterday)."""
-    cache_key = f"bball_cards_{offset}"
+    # Key the cache by the CALENDAR DATE the offset resolves to, not the offset
+    # itself.  Offset -1 names a different date every day, so an offset-keyed
+    # entry kept serving the *previous* day's card for up to 12h after midnight
+    # -- which is why finished scores for the most recent day went missing and
+    # basketball picks silently stayed "pending" at settlement time.
+    date_str = (datetime.now().date() + timedelta(days=offset)).isoformat()
+    cache_key = f"bball_cards_{date_str}"
+    # The two most recent days are still filling in (late games finish
+    # overnight), so only trust a 30-minute-old snapshot for them; older days
+    # are settled and can keep the long TTL.
+    ttl = 30 * 60 if offset >= -1 else 12 * 3600
     if use_cache:
-        cached = _cache_get(cache_key)
+        cached = _cache_get(cache_key, ttl=ttl)
         if cached is not None:
             return cached
     resp = _get_session().get(

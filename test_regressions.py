@@ -12,6 +12,7 @@ import basketball_data
 import basketball_q4_under
 import btts_soccerbase
 import collect_flashscore_stats
+import config
 import fetch_results
 import generate_weekly_report
 import oo05_soccerbase
@@ -3031,6 +3032,45 @@ class TestBttsNoEliteLane(unittest.TestCase):
         results = {p["home_team"]: p["result"] for p in caution["btts_no_elite"]}
         self.assertEqual(results["Quiet FC"], "win")
         self.assertEqual(results["LASK Linz"], "loss")
+
+
+class EliteFloorTests(unittest.TestCase):
+    """The shared ELITE_MIN_PROB floor must stay wired into every Elite lane.
+
+    Each Elite lane is a form-pattern gate with no probability check of its own,
+    so without this floor it publishes picks well under its "90%+" banner (the
+    C Palace 83.5% and CR Belouizdad 82.9% losses).  The floor is applied at the
+    call site in each engine, so pin the wiring at source level.
+    """
+
+    # engine source file -> number of Elite lanes in it (each needs the check)
+    LANE_SITES = {
+        "home_win_soccerbase.py": 1,   # Home Elite
+        "oo05_soccerbase.py": 2,       # Team Score Elite (home + away)
+        "over25_soccerbase.py": 2,     # Under Elite + Over Elite
+        "btts_soccerbase.py": 2,       # BTTS Yes Elite + BTTS No Elite
+    }
+
+    def test_floor_is_a_probability(self):
+        self.assertIsInstance(config.ELITE_MIN_PROB, (int, float))
+        self.assertGreater(config.ELITE_MIN_PROB, 0.0)
+        self.assertLessEqual(config.ELITE_MIN_PROB, 1.0)
+
+    def test_floor_wired_into_every_elite_lane(self):
+        for filename, lanes in self.LANE_SITES.items():
+            with self.subTest(engine=filename):
+                with open(filename, "r", encoding="utf-8") as f:
+                    source = f.read()
+                self.assertIn(
+                    "ELITE_MIN_PROB", source,
+                    f"{filename} no longer uses ELITE_MIN_PROB",
+                )
+                found = source.count("< ELITE_MIN_PROB")
+                self.assertEqual(
+                    found, lanes,
+                    f"{filename} should gate {lanes} Elite lane(s) on "
+                    f"ELITE_MIN_PROB; found {found}",
+                )
 
 
 if __name__ == "__main__":

@@ -3242,6 +3242,9 @@ def main():
                 "date": pick["match"]["date"],
                 "prediction": "under",
                 "confidence": "elite",
+                # Record the model probability too, so the ELITE_MIN_PROB floor
+                # this lane is gated on can actually be audited after the fact.
+                "prob": pick["under"].get("prob"),
             })
         if elite_picks:
             estats = record_caution_predictions(base_date, elite_picks, kind="under_elite")
@@ -3262,6 +3265,8 @@ def main():
                 "date": pick["match"]["date"],
                 "prediction": "over",
                 "confidence": "elite",
+                # Same reasoning as the Under Elite lane above.
+                "prob": pick["over"].get("prob"),
             })
         if elite_over_picks:
             estats = record_caution_predictions(base_date, elite_over_picks, kind="over_elite")

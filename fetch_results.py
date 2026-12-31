@@ -1234,6 +1234,16 @@ def main():
 
     # Basketball picks are settled from the local results store (no football
     # results source covers hoops), so run that pass alongside the football one.
+    # Refresh the store FIRST: it is gitignored, so in CI it starts empty every
+    # run, and the day feed only holds ~8 days of finished games -- without this
+    # collection every basketball pick would silently stay "pending" forever.
+    if not args.dry_run:
+        try:
+            import basketball_data as bbdata
+            bbdata.collect_results(days=bbdata.BBALL_MAX_DAYS_BACK)
+        except Exception as exc:
+            logger.warning("Basketball result collection skipped: %s", exc)
+
     try:
         from prediction_tracker import (
             settle_basketball_predictions,
