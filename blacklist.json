@@ -293,6 +293,18 @@
       "auto": true,
       "blocked_on": "2026-12-31",
       "reason": "lost 1-2 vs Kober"
+    },
+    {
+      "name": "Nof Hagalil",
+      "auto": true,
+      "blocked_on": "2027-01-01",
+      "reason": "lost 0-0 vs Ironi Nesher"
+    },
+    {
+      "name": "MS Tira",
+      "auto": true,
+      "blocked_on": "2027-01-01",
+      "reason": "lost 1-2 vs M. Kiryat Ata-Bialik"
     }
   ],
   "blocked_basketball_home_win_teams": [

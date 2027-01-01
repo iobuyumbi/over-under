@@ -5976,6 +5976,18 @@
       "final_score": "104-24",
       "result_source": "basketball_results.db",
       "updated_at": "2026-12-31T10:13:56.206947"
+    },
+    {
+      "date": "2027-01-02",
+      "type": "basketball_home_win_caution",
+      "league": "USA: NCAA Women",
+      "home_team": "West Georgia W",
+      "away_team": "Bellarmine W",
+      "confidence": "qualified",
+      "prob": 74.3,
+      "prediction": null,
+      "result": "pending",
+      "recorded_at": "2027-01-02T02:07:53.131601"
     }
   ],
   "elite": [
@@ -5987,8 +5999,11 @@
       "away_team": "Holywell Town",
       "confidence": "elite",
       "prob": 92.9,
-      "result": "pending",
-      "recorded_at": "2026-12-30T02:53:24.895870"
+      "result": "win",
+      "recorded_at": "2026-12-30T02:53:24.895870",
+      "final_score": "4-1",
+      "result_source": "soccerbase",
+      "updated_at": "2027-01-02T01:14:35.241062"
     },
     {
       "date": "2027-01-09",
@@ -6115,8 +6130,11 @@
       "confidence": "elite",
       "prob": 87.1,
       "prediction": "home_team_goals",
-      "result": "pending",
-      "recorded_at": "2026-12-30T05:46:10.484388"
+      "result": "win",
+      "recorded_at": "2026-12-30T05:46:10.484388",
+      "final_score": "3-0",
+      "result_source": "flashscore",
+      "updated_at": "2027-01-02T01:14:35.279998"
     },
     {
       "date": "2027-01-02",
@@ -6492,6 +6510,18 @@
       "prediction": "away_team_goals",
       "result": "pending",
       "recorded_at": "2026-12-30T05:49:29.419740"
+    },
+    {
+      "date": "2027-01-02",
+      "type": "oo05_elite",
+      "league": "National League",
+      "home_team": "Carlisle",
+      "away_team": "Solihull M",
+      "confidence": "elite",
+      "prob": 91.4,
+      "prediction": "home_team_goals",
+      "result": "pending",
+      "recorded_at": "2027-01-02T02:00:16.176732"
     }
   ],
   "under_elite": [
@@ -6549,8 +6579,11 @@
       "confidence": "elite",
       "prob": null,
       "prediction": "under",
-      "result": "pending",
-      "recorded_at": "2026-12-30T05:47:17.051342"
+      "result": "win",
+      "recorded_at": "2026-12-30T05:47:17.051342",
+      "final_score": "1-0",
+      "result_source": "flashscore",
+      "updated_at": "2027-01-02T01:14:35.241062"
     },
     {
       "date": "2026-12-31",
@@ -6561,8 +6594,11 @@
       "confidence": "elite",
       "prob": null,
       "prediction": "under",
-      "result": "pending",
-      "recorded_at": "2026-12-30T05:47:17.051342"
+      "result": "win",
+      "recorded_at": "2026-12-30T05:47:17.051342",
+      "final_score": "0-2",
+      "result_source": "flashscore",
+      "updated_at": "2027-01-02T01:14:35.242069"
     },
     {
       "date": "2027-01-02",
@@ -6839,8 +6875,11 @@
       "confidence": "elite",
       "prob": null,
       "prediction": "over",
-      "result": "pending",
-      "recorded_at": "2026-12-30T14:25:28.663668"
+      "result": "loss",
+      "recorded_at": "2026-12-30T14:25:28.663668",
+      "final_score": "0-0",
+      "result_source": "flashscore",
+      "updated_at": "2027-01-02T01:14:35.285026"
     },
     {
       "date": "2027-01-02",
@@ -7050,8 +7089,11 @@
       "confidence": "elite",
       "prob": 39.2,
       "prediction": "no",
-      "result": "pending",
-      "recorded_at": "2026-12-30T14:15:21.857222"
+      "result": "loss",
+      "recorded_at": "2026-12-30T14:15:21.857222",
+      "final_score": "1-2",
+      "result_source": "manual",
+      "updated_at": "2027-01-02T01:14:35.286535"
     },
     {
       "date": "2027-01-10",
