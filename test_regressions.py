@@ -1794,6 +1794,35 @@ class Q4UnderEdgeGateTests(unittest.TestCase):
         self.assertIn(43.0, {p["line"] for p in picks})
 
 
+class Q4UnderReportedLinesTests(unittest.TestCase):
+    """Every configured Q4 line must have a reported side on the VIP board.
+
+    The 51 line was added back to ``config.BB_Q4_LINES`` on 2026-12-31 and the
+    results block then died with ``KeyError: 'BB Q4 Under 51'`` because the
+    reported labels were a hand-written copy of that list.
+    """
+
+    def test_every_configured_line_has_a_reported_side(self):
+        for line in config.BB_Q4_LINES:
+            label = prediction_tracker.bb_q4_side_label({"line": line})
+            self.assertIn(label, prediction_tracker.VIP_RESULT_GROUPS)
+            self.assertEqual(
+                prediction_tracker._LABEL_TO_MARKET[label],
+                prediction_tracker.MARKET_BB_Q4_UNDER,
+            )
+
+    def test_reported_sides_match_the_configured_lines(self):
+        reported = [
+            label for label in prediction_tracker.VIP_RESULT_GROUPS
+            if label.startswith("BB Q4 Under ")
+        ]
+        self.assertEqual(
+            reported,
+            [f"BB Q4 Under {int(float(line))}"
+             for line in sorted(config.BB_Q4_LINES)],
+        )
+
+
 class Q4UnderHistoryGateTests(unittest.TestCase):
     """The tight 40 line also demands both teams have a real under-40 record.
 

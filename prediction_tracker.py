@@ -14,6 +14,8 @@ import tempfile
 from datetime import datetime, timedelta
 from collections import defaultdict
 
+from config import BB_Q4_LINES
+
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO) 
  
@@ -2231,6 +2233,14 @@ def get_yesterday_results(prediction_type=None, detailed=False, compact=False):
 # BTTS Yes vs No, home-to-score vs away-to-score), so its results block reports
 # the same split: one row per side, never a blended market total.
 
+# Basketball Q4-under picks are published one row per line (config.BB_Q4_LINES)
+# and reported the same way, so the labels are derived from that list rather
+# than spelled out here -- a line added in config used to crash the results
+# block on the next run (e.g. the 51 line, back on 2026-12-31).
+BB_Q4_LINE_LABELS = tuple(
+    f"BB Q4 Under {int(float(line))}" for line in sorted(BB_Q4_LINES)
+)
+
 VIP_RESULT_GROUPS = (
     "Over 2.5",
     "Under 2.5",
@@ -2240,9 +2250,7 @@ VIP_RESULT_GROUPS = (
     "Home to Score",
     "Away to Score",
     "BB Home Win",
-    "BB Q4 Under 40",
-    "BB Q4 Under 43",
-)
+) + BB_Q4_LINE_LABELS
 
 # Confidence tiers, strongest first, mirroring the VIP board's tip grouping.
 VIP_RESULT_TIERS = ("Premium", "Solid", "Watchlist")
@@ -2280,7 +2288,7 @@ def oo05_side_label(pick):
 
 
 def bb_q4_side_label(pick):
-    """'BB Q4 Under 40' / 'BB Q4 Under 43' for a basketball Q4-under pick.
+    """'BB Q4 Under 40' / 'BB Q4 Under 43' / 'BB Q4 Under 51' for a Q4 pick.
 
     Each line is tracked (and reported) separately, mirroring how the engine
     publishes one row per line (see config.BB_Q4_LINES).
@@ -2368,8 +2376,7 @@ _LABEL_TO_MARKET = {
     "Home to Score": MARKET_OVER05_TG,
     "Away to Score": MARKET_OVER05_TG,
     "BB Home Win": MARKET_BB_HOME_WIN,
-    "BB Q4 Under 40": MARKET_BB_Q4_UNDER,
-    "BB Q4 Under 43": MARKET_BB_Q4_UNDER,
+    **{label: MARKET_BB_Q4_UNDER for label in BB_Q4_LINE_LABELS},
 }
 
 
@@ -2390,6 +2397,11 @@ def get_yesterday_pick_results():
     by_label = {label: [] for label in VIP_RESULT_GROUPS}
 
     def add(pick, label):
+        if label not in by_label:
+            # A side the board does not report (e.g. a Q4 pick stored without a
+            # line): drop the row instead of failing the whole results block.
+            logger.warning("Skipping unreported result label: %s", label)
+            return
         result = resolve_pick_result(pick)
         home = pick.get("home_team", pick.get("home"))
         away = pick.get("away_team", pick.get("away"))
