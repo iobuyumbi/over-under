@@ -2970,6 +2970,86 @@ Gamble responsibly
   ✅ Daegu vs Hwaseong (Korean K-League 2) — Away to Score · Low 57.3%
 
 
+<!-- report: monthly 2026-12 -->
+## Monthly Report — 2026-12
+
+MONTHLY PERFORMANCE REPORT
+December 2026
+
+Home win picks
+Total picks: 365
+Wins: 203
+Losses: 149
+Pushes: 5
+Pending: 0
+Win Rate: 57.7%
+
+DOUBLE CHANCE (HOME OR DRAW)
+Total picks: 365
+Wins: 286
+Losses: 66
+Pending: 13
+Win Rate: 81.2%
+
+OVER 2.5 GOALS
+Total picks: 479
+Wins: 290
+Losses: 175
+Pushes: 7
+Pending: 0
+Win Rate: 62.4%
+
+OVER 1.5 GOALS
+Total picks: 479
+Wins: 387
+Losses: 78
+Pending: 14
+Win Rate: 83.2%
+
+UNDER 2.5 GOALS
+Total picks: 20
+Wins: 8
+Losses: 11
+Pushes: 0
+Pending: 0
+Win Rate: 42.1%
+
+UNDER 3.5 GOALS
+Total picks: 20
+Wins: 13
+Losses: 6
+Pending: 1
+Win Rate: 68.4%
+
+BTTS YES
+Total picks: 106
+Wins: 65
+Losses: 38
+Pushes: 2
+Pending: 0
+Win Rate: 63.1%
+
+BTTS NO
+Total picks: 105
+Wins: 62
+Losses: 39
+Pushes: 1
+Pending: 0
+Win Rate: 61.4%
+
+OVER 0.5 TEAM GOAL
+Total picks: 2450
+Wins: 1903
+Losses: 471
+Pushes: 45
+Pending: 2
+Win Rate: 80.2%
+
+---
+For informational purposes only
+Gamble responsibly
+
+
 <!-- report: daily 2026-11-30 -->
 ## Daily Picks — 2026-11-30
 

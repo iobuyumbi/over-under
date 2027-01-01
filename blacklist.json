@@ -287,6 +287,12 @@
       "auto": true,
       "blocked_on": "2026-12-27",
       "reason": "lost 1-1 vs Palermo"
+    },
+    {
+      "name": "Al Nasr Omdurman",
+      "auto": true,
+      "blocked_on": "2026-12-31",
+      "reason": "lost 1-2 vs Kober"
     }
   ],
   "blocked_basketball_home_win_teams": [
@@ -338,6 +344,30 @@
       "auto": true,
       "blocked_on": "2026-12-27",
       "reason": "lost 55-86 vs Nadezhda W"
+    },
+    {
+      "name": "Eastern Illinois",
+      "auto": true,
+      "blocked_on": "2026-12-31",
+      "reason": "lost 64-88 vs Southeast Missouri State"
+    },
+    {
+      "name": "Incarnate Word W",
+      "auto": true,
+      "blocked_on": "2026-12-31",
+      "reason": "lost 72-77 vs UTRGV W"
+    },
+    {
+      "name": "Stetson W",
+      "auto": true,
+      "blocked_on": "2026-12-31",
+      "reason": "lost 58-72 vs UALR W"
+    },
+    {
+      "name": "West Georgia W",
+      "auto": true,
+      "blocked_on": "2026-12-31",
+      "reason": "lost 71-79 vs Lipscomb Bisons W"
     }
   ]
 }

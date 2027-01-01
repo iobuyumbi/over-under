@@ -4043,7 +4043,7 @@ date,home_team,away_team,score
 2026-12-17,Al Hilal,Abha,1-0
 2026-12-17,Al Nahda,Sohar,5-0
 2026-12-17,Al Shamiya,Khaitan,0-4
-2026-12-17,Alajuelense,Cartagines,
+2026-12-17,Alajuelense,Cartagines,NOT PLAYED
 2026-12-17,Atalanta,Mjallby,4-0
 2026-12-17,Atletico Bucaramanga,Santa Fe,1-4
 2026-12-17,B. Banja Luka,Riga FC,0-6
@@ -4080,7 +4080,7 @@ date,home_team,away_team,score
 2026-12-17,Pekanbaru,Persitara,2-1
 2026-12-17,Persipa Pati,Persika Karanganyar,2-2
 2026-12-17,Pharco,Tanta,0-0
-2026-12-17,Qamishli,Tishreen,
+2026-12-17,Qamishli,Tishreen,NOT PLAYED
 2026-12-17,Qarabag,Kapaz,1-1
 2026-12-17,Salavan United,Oudomxay Entremets,5-0
 2026-12-17,Sepahan,Aluminium Arak,0-1
@@ -5272,7 +5272,7 @@ date,home_team,away_team,score
 2026-12-30,AC Rangers,Celeste,1-1
 2026-12-30,Al Jazira,Bani Yas,4-1
 2026-12-30,CR Belouizdad,Constantine,1-1
-2026-12-30,Damac,Al Jabalain,
+2026-12-30,Damac,Al Jabalain,2-1
 2026-12-30,Dunbeholden,Montego Bay,2-2
 2026-12-30,Fulham,Arsenal,1-2
 2026-12-30,Kahrabaa Ismailia,Al Sekka,1-0
@@ -5287,17 +5287,17 @@ date,home_team,away_team,score
 2026-12-30,Stade Renard,Aigle Moungo,3-0
 2026-12-30,Svay Rieng,Phnom Penh Crown,0-1
 2026-12-31,Airbus,Connahs Q.,0-3
-2026-12-31,Airbus UK,Connah's Q,
-2026-12-31,Al Ettifaq,Al Fayha,
-2026-12-31,Al Nasr Omdurman,Kober,
+2026-12-31,Airbus UK,Connah's Q,0-3
+2026-12-31,Al Ettifaq,Al Fayha,2-1
+2026-12-31,Al Nasr Omdurman,Kober,1-2
 2026-12-31,Al Wadi,Ahli Khartoum,
 2026-12-31,Bugesera,APR,0-3
-2026-12-31,Cardiff MU,Barry Town,
-2026-12-31,Cavalier,Mount Pleasant,
+2026-12-31,Cardiff MU,Barry Town,4-0
+2026-12-31,Cavalier,Mount Pleasant,0-0
 2026-12-31,Duhok,Al Kahraba,1-1
-2026-12-31,Ironi Beit Shemesh,H. Marmorek,
+2026-12-31,Ironi Beit Shemesh,H. Marmorek,1-0
 2026-12-31,JKT Tanzania,Mashujaa,
-2026-12-31,Strabane Athletic,Warrenpoint,
+2026-12-31,Strabane Athletic,Warrenpoint,0-2
 2026-12-31,Sur Club,Dhofar,0-1
 2026-12-31,TNS,Holywell,4-1
 2026-12-31,Waterhouse,Chapelton,6-1
@@ -5320,14 +5320,14 @@ date,home_team,away_team,score
 2027-01-01,Middlesbrough,Preston,
 2027-01-01,Mohammedan,Brothers U.,
 2027-01-01,Nof Hagalil,Ironi Nesher,
-2027-01-01,North District,Eastern AA,
+2027-01-01,North District,Eastern AA,1-0
 2027-01-01,Nouakchott King's,Tevragh-Zeina,
 2027-01-01,Nsuopun Fidelity,Pac Academy,
 2027-01-01,Penybont,Cambrian United,
 2027-01-01,Pompiers,Kaedi,
 2027-01-01,Sagaing Utd,Yangon Utd,
 2027-01-01,Sheff Wed,Huddersfield,
-2027-01-01,WS Wanderers,Macarthur FC,
+2027-01-01,WS Wanderers,Macarthur FC,3-1
 2027-01-01,West Brom,Stoke,
 2027-01-01,Western Sydney,Macarthur FC,
 2027-01-01,Wrexham,Bolton,
